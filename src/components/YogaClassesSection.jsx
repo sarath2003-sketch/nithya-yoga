@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Clock, User, ChevronRight, Sparkles, Compass, Play, Pause, RotateCcw, X, Video } from 'lucide-react';
 import { ThreeDLotus } from './ThreeDIcons';
 import { audioEngine } from '../utils/audioEngine';
+import CardSplitAccordion from './CardSplitAccordion';
 
 export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'en' }) {
   const [activeTab, setActiveTab] = useState('classes'); // 'classes' | 'asanas'
@@ -178,21 +179,28 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
         </button>
       </div>
 
-      {/* Segmented Switch: Classes vs Daily Asanas */}
+      {/* Segmented Switch: Classes vs Daily Asanas vs Interactive Split Syllabus */}
       <div className="yoga-view-switch-tabs flex p-1 bg-subtle rounded-xl my-2.5">
         <button
           type="button"
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'classes' ? 'bg-card text-heading shadow-sm' : 'text-muted hover:text-heading'}`}
+          className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'classes' ? 'bg-card text-heading shadow-sm' : 'text-muted hover:text-heading'}`}
           onClick={() => setActiveTab('classes')}
         >
-          {lang === 'ta' ? '🧘 நேரலை வகுப்புகள்' : '🧘 Live Classes (4)'}
+          {lang === 'ta' ? '🧘 யோகா வகுப்புகள்' : '🧘 Yoga Classes (4)'}
         </button>
         <button
           type="button"
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'asanas' ? 'bg-card text-heading shadow-sm' : 'text-muted hover:text-heading'}`}
+          className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'asanas' ? 'bg-card text-heading shadow-sm' : 'text-muted hover:text-heading'}`}
           onClick={() => setActiveTab('asanas')}
         >
-          {lang === 'ta' ? '🪷 5 சக்கர ஆசனங்கள்' : '🪷 Daily Asanas (5)'}
+          {lang === 'ta' ? '🪷 சக்கர ஆசனங்கள்' : '🪷 Daily Asanas (5)'}
+        </button>
+        <button
+          type="button"
+          className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'syllabus' ? 'bg-card text-heading shadow-sm' : 'text-muted hover:text-heading'}`}
+          onClick={() => setActiveTab('syllabus')}
+        >
+          {lang === 'ta' ? '✨ ஸ்பிளிட் சிலபஸ்' : '✨ Split Syllabus'}
         </button>
       </div>
 
@@ -307,6 +315,22 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
         </div>
       )}
 
+      {/* VIEW C: Watermelon Card Split Accordion Syllabus */}
+      {activeTab === 'syllabus' && (
+        <div className="py-2 animate-fadeIn" style={{ padding: '8px 0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', padding: '0 4px' }}>
+            <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-heading, #1e1b4b)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Sparkles size={14} className="text-primary" />
+              <span>{lang === 'ta' ? 'அதிநவீன ஸ்பிளிட் அக்கார்டியன் பாடத்திட்டம்' : 'Interactive Split-Radius Syllabus'}</span>
+            </span>
+            <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted, #94a3b8)', background: 'var(--bg-subtle, #f1f5f9)', padding: '2px 8px', borderRadius: '12px' }}>
+              Watermelon UI
+            </span>
+          </div>
+          <CardSplitAccordion />
+        </div>
+      )}
+
       {/* MODAL 0: INTERACTIVE CLASS CURRICULUM & PRACTICE MODAL */}
       {activeClassModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm ya-modal-overlay">
@@ -367,18 +391,44 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
 
             {/* Action Buttons */}
             <div className="flex items-center gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  const target = activeClassModal;
-                  setActiveClassModal(null);
-                  if (onSelectClass) onSelectClass(target);
-                }}
-                className="ya-btn ya-btn--primary flex-1 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-primary/25"
-              >
-                <Video size={14} />
-                <span>{lang === 'ta' ? 'வகுப்பைத் தொடங்கு / இணையவும்' : 'Start & Enter Live Studio'}</span>
-              </button>
+              {Boolean(typeof localStorage !== 'undefined' && localStorage.getItem('nithya_admin_token')) ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = activeClassModal;
+                    setActiveClassModal(null);
+                    if (onSelectClass) onSelectClass(target);
+                  }}
+                  className="ya-btn ya-btn--primary flex-1 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-primary/25"
+                >
+                  <Video size={14} />
+                  <span>{lang === 'ta' ? 'பயிற்றுநர் ஸ்டுடியோவில் தொடங்கவும்' : 'Launch Studio as Instructor'}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = activeClassModal;
+                    setActiveClassModal(null);
+                    handlePracticeAsana({
+                      id: target?.id || 'as-custom',
+                      name: target?.title || 'Yoga Practice',
+                      nameTa: target?.titleTa || 'யோகா பயிற்சி',
+                      sanskrit: 'योग साधना',
+                      chakra: 'Anahata • Heart Chakra 💚',
+                      chakraTa: 'அனாகத சக்கரம் 💚',
+                      duration: target?.duration || '10 min',
+                      benefit: target?.desc || 'Mindful flexibility and posture alignment',
+                      benefitTa: target?.descTa || 'ஆழ்ந்த உடற்பயிற்சி மற்றும் அமைதி',
+                      bgGrad: 'linear-gradient(135deg, rgba(168,85,247,0.1), rgba(139,92,246,0.1))'
+                    });
+                  }}
+                  className="ya-btn ya-btn--primary flex-1 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-primary/25"
+                >
+                  <Sparkles size={14} />
+                  <span>{lang === 'ta' ? 'ஆசனப் பயிற்சியைத் தொடங்கு 🪷' : 'Start Asana Practice 🪷'}</span>
+                </button>
+              )}
 
               <button
                 type="button"
@@ -521,17 +571,31 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowAllModal(false);
-                      if (onSelectClass) onSelectClass(c);
-                    }}
-                    className="ya-btn ya-btn--primary text-xs py-1.5 rounded-lg flex items-center justify-center gap-1.5 font-bold cursor-pointer mt-1"
-                  >
-                    <Video size={12} />
-                    <span>{lang === 'ta' ? 'வகுப்பில் இணையவும்' : 'Join Live Class'}</span>
-                  </button>
+                  {Boolean(typeof localStorage !== 'undefined' && localStorage.getItem('nithya_admin_token')) ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowAllModal(false);
+                        if (onSelectClass) onSelectClass(c);
+                      }}
+                      className="ya-btn ya-btn--primary text-xs py-1.5 rounded-lg flex items-center justify-center gap-1.5 font-bold cursor-pointer mt-1"
+                    >
+                      <Video size={12} />
+                      <span>{lang === 'ta' ? 'நேரலை ஸ்டுடியோ' : 'Live Studio'}</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowAllModal(false);
+                        setActiveClassModal(c);
+                      }}
+                      className="ya-btn ya-btn--primary text-xs py-1.5 rounded-lg flex items-center justify-center gap-1.5 font-bold cursor-pointer mt-1"
+                    >
+                      <Sparkles size={12} />
+                      <span>{lang === 'ta' ? 'பாடத்திட்டம் & ஆசனங்கள்' : 'View Syllabus & Poses'}</span>
+                    </button>
+                  )}
                 </div>
               ))}
             </div>

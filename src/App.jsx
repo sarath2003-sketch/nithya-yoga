@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { HashRouter, Routes, Route, useNavigate, useParams, Navigate } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
@@ -23,7 +24,13 @@ import StudentDashboard from './components/StudentDashboard';
 import InAppUpdateBanner from './components/InAppUpdateBanner';
 import BottomBanner from './components/BottomBanner';
 import RecentlyPlayedDailyMix from './components/RecentlyPlayedDailyMix';
-import { ArrowLeft } from 'lucide-react';
+import TeacherLoginPage from './components/TeacherLoginPage';
+import TeacherRegisterPage from './components/TeacherRegisterPage';
+import TeacherDashboardPage from './components/TeacherDashboardPage';
+import StudentJoinPage from './components/StudentJoinPage';
+import TeacherLiveStudioRoute from './components/TeacherLiveStudioRoute';
+import StudentLiveStudioRoute from './components/StudentLiveStudioRoute';
+import { ArrowLeft, Play } from 'lucide-react';
 
 import { 
   loadStorage, 
@@ -48,17 +55,78 @@ import {
   applyAppUpdate 
 } from './utils/versionManager';
 
-export default function App() {
+function TeacherRegisterRoute({ lang }) {
+  const navigate = useNavigate();
+  return (
+    <TeacherRegisterPage
+      onNavigate={(path) => navigate(path)}
+      onRegisterSuccess={() => navigate('/teacher/dashboard')}
+      lang={lang}
+    />
+  );
+}
+
+function TeacherLoginRoute({ lang }) {
+  const navigate = useNavigate();
+  return (
+    <TeacherLoginPage
+      onNavigate={(path) => navigate(path)}
+      onLoginSuccess={() => navigate('/teacher/dashboard')}
+      lang={lang}
+    />
+  );
+}
+
+function TeacherDashboardRoute({ lang }) {
+  const navigate = useNavigate();
+  return (
+    <TeacherDashboardPage
+      onNavigate={(path) => navigate(path)}
+      onLaunchLive={(cls) => navigate(`/teacher/live/${encodeURIComponent(cls?.id || cls?.sessionId || 'session')}`)}
+      lang={lang}
+    />
+  );
+}
+
+function StudentJoinRoute({ lang }) {
+  const navigate = useNavigate();
+  const { sessionId } = useParams();
+  return (
+    <StudentJoinPage
+      sessionId={sessionId}
+      onNavigate={(path) => navigate(path)}
+      onJoinClass={(cls, session) => navigate(`/student/live/${encodeURIComponent(sessionId)}`)}
+      lang={lang}
+    />
+  );
+}
+
+function MainPublicApp({ lang, setLang, theme, setTheme }) {
+  const navigate = useNavigate();
+
+  // Forward student query parameters or deep links to canonical student join route
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const liveParam = params.get('live') || params.get('room');
+      const isStudent = params.get('join') === 'student' || params.get('role') === 'student';
+      if (liveParam && isStudent) {
+        navigate(`/student/join/${encodeURIComponent(liveParam)}`);
+      }
+    } catch (_) {}
+  }, [navigate]);
+
   const [currentTab, setCurrentTab] = useState(() => {
     try {
       const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-      const tabParam = params ? params.get('tab') : null;
-      if (tabParam) return tabParam;
+      if (params) {
+        if (params.get('live') || params.get('room')) return 'live';
+        const tabParam = params.get('tab');
+        if (tabParam) return tabParam;
+      }
     } catch (_) {}
     return loadStorage('nithya_active_tab', 'home');
   });
-  const [theme, setTheme] = useState(() => loadStorage('nithya_theme', 'light'));
-  const [lang, setLang] = useState(() => loadStorage('nithya_lang', 'en'));
   const [searchQuery, setSearchQuery] = useState('');
   const [updateAvailable, setUpdateAvailable] = useState(false);
 
@@ -79,7 +147,17 @@ export default function App() {
   const [studentSession, setStudentSession] = useState(() => {
     return loadStorage('nithya_student_session', null);
   });
-  const [showStudentJoinModal, setShowStudentJoinModal] = useState(false);
+  const [showStudentJoinModal, setShowStudentJoinModal] = useState(() => {
+    try {
+      const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      if (params && (params.get('live') || params.get('room') || params.get('join') === 'student')) {
+        const rawSession = loadStorage('nithya_student_session', null);
+        const isValid = rawSession && rawSession.name && rawSession.phone && rawSession.phone.replace(/\D/g, '').length >= 10 && !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram'].includes(rawSession.name);
+        return !isValid;
+      }
+    } catch (_) {}
+    return false;
+  });
 
   // States - Default role is Yoga Student; trainer only when verified with trainer/admin token
   const [user, setUser] = useState(() => {
@@ -88,7 +166,11 @@ export default function App() {
       const isStudentQuery = params && (params.get('join') === 'student' || params.get('role') === 'student' || Boolean(params.get('live')));
       const activeRole = typeof localStorage !== 'undefined' ? localStorage.getItem('nithya_active_role') : null;
       const studentSession = loadStorage('nithya_student_session', null);
-      const hasTeacherToken = typeof localStorage !== 'undefined' && Boolean(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token'));
+      const hasTeacherToken = typeof localStorage !== 'undefined' && Boolean(
+        localStorage.getItem('nithya_admin_token') || 
+        localStorage.getItem('nithya_teacher_token') || 
+        localStorage.getItem('nithya_trainer_token')
+      );
       
       // If arriving via live link or explicitly in student mode, strictly initialize as student
       if (isStudentQuery || activeRole === 'student' || (!hasTeacherToken && studentSession)) {
@@ -122,6 +204,14 @@ export default function App() {
       }
 
       const stored = loadStorage('nithya_user', null);
+      if (stored && stored.role === 'trainer' && !hasTeacherToken) {
+        return {
+          ...DEFAULT_USER,
+          name: stored.name || 'Yoga Student',
+          role: 'student',
+          isInstructor: false
+        };
+      }
       if (stored) return stored;
     } catch (_) {}
 
@@ -134,7 +224,28 @@ export default function App() {
   });
   const [reminders, setReminders] = useState(() => loadStorage('nithya_reminders', DEFAULT_REMINDERS));
   const [classes, setClasses] = useState(() => loadStorage('nithya_classes', DEFAULT_CLASSES));
-  const [activeClass, setActiveClass] = useState(() => classes[0] || DEFAULT_CLASSES[0]);
+  const [activeClass, setActiveClass] = useState(() => {
+    try {
+      const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      const liveId = params ? (params.get('live') || params.get('room')) : null;
+      if (liveId) {
+        const initialClasses = loadStorage('nithya_classes', DEFAULT_CLASSES);
+        const match = initialClasses.find(c => c.id === liveId);
+        if (match) return match;
+        return {
+          id: liveId,
+          title: 'Live Yoga Class',
+          name: 'Live Yoga Class',
+          courseName: 'Live Yoga Flow',
+          room_name: liveId.startsWith('nithya-') ? liveId : `nithya-${liveId}`,
+          status: 'live',
+          duration: 60,
+          instructor: 'NITHYA Master'
+        };
+      }
+    } catch (_) {}
+    return classes[0] || DEFAULT_CLASSES[0];
+  });
   const [attendanceLogs, setAttendanceLogs] = useState(() => loadStorage('nithya_attendance', DEFAULT_ATTENDANCE_LOGS));
   const [toasts, setToasts] = useState([]);
 
@@ -210,6 +321,33 @@ export default function App() {
   // Initialize native Android notification channel and pre-request permission on mount
   useEffect(() => {
     initNotificationSystem();
+  }, []);
+
+  // Validate and restore administrator session with backend on mount
+  useEffect(() => {
+    const token = typeof localStorage !== 'undefined' ? (
+      localStorage.getItem('nithya_admin_token') || 
+      localStorage.getItem('nithya_teacher_token') || 
+      localStorage.getItem('nithya_trainer_token')
+    ) : null;
+    if (!token) return;
+
+    fetch('./api/teacher/verify', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.ok && data.user) {
+          setUser(prev => ({
+            ...prev,
+            name: data.user.name || 'NITHYA Master',
+            email: data.user.email || prev.email,
+            role: 'trainer',
+            isInstructor: true
+          }));
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Active reminder scheduler loop - checks device clock & triggers alarms without duplicates
@@ -364,39 +502,65 @@ export default function App() {
     }, 100);
   };
 
-  // URL query parameter (?live=cls-1 or ?room=... or ?join=student) listener
+  // URL query parameter (?live=cls-1 or ?room=... or ?join=student) and Android Deep Link listener
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const liveId = (params.get('live') || params.get('room') || '').trim();
-      const isStudentExplicit = params.get('join') === 'student' || params.get('role') === 'student' || Boolean(params.get('invite'));
-      const hasTeacherToken = Boolean(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token'));
+    const processDeepLinkUrl = (rawUrl) => {
+      try {
+        if (!rawUrl) return;
+        let liveId = '';
+        let isStudentExplicit = false;
 
-      if (liveId || isStudentExplicit) {
-        if (liveId) {
-          const found = classes.find(c => c.id === liveId);
-          if (found) {
-            setActiveClass(found);
-          } else {
-            // Fetch exact class from backend; do NOT fall back to classes[0]
-            apiFetch(`/api/classes/${encodeURIComponent(liveId)}`)
-              .then(backendCls => {
-                if (backendCls && backendCls.id) {
-                  const clsObj = {
-                    id: backendCls.id,
-                    title: backendCls.title,
-                    name: backendCls.title,
-                    courseName: backendCls.course_name,
-                    course_name: backendCls.course_name,
-                    room_name: backendCls.room_name || (backendCls.id.startsWith('nithya-') ? backendCls.id : `nithya-${backendCls.id}`),
-                    status: backendCls.status || 'live',
-                    duration: backendCls.duration_minutes || 60,
-                    instructor: 'NITHYA Master'
-                  };
-                  setActiveClass(clsObj);
-                  setClasses(prev => [clsObj, ...prev.filter(c => c.id !== clsObj.id)]);
-                } else {
-                  // Fallback: create dynamic activeClass with exact specified ID
+        if (rawUrl.startsWith('nithyayoga://')) {
+          const fakeUrl = rawUrl.replace('nithyayoga://', 'https://nithya.local/');
+          const parsed = new URL(fakeUrl);
+          liveId = (parsed.searchParams.get('id') || parsed.searchParams.get('live') || parsed.searchParams.get('room') || '').trim();
+          isStudentExplicit = parsed.searchParams.get('join') === 'student' || parsed.searchParams.get('role') === 'student' || Boolean(parsed.searchParams.get('invite'));
+        } else if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) {
+          const parsed = new URL(rawUrl);
+          liveId = (parsed.searchParams.get('live') || parsed.searchParams.get('room') || parsed.searchParams.get('id') || '').trim();
+          isStudentExplicit = parsed.searchParams.get('join') === 'student' || parsed.searchParams.get('role') === 'student' || Boolean(parsed.searchParams.get('invite'));
+        }
+
+        const hasTeacherToken = Boolean(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token'));
+
+        if (liveId || isStudentExplicit) {
+          setCurrentTab('live');
+          if (liveId) {
+            const found = classes.find(c => c.id === liveId);
+            if (found) {
+              setActiveClass(found);
+            } else {
+              apiFetch(`/api/classes/${encodeURIComponent(liveId)}`)
+                .then(backendCls => {
+                  if (backendCls && backendCls.id) {
+                    const clsObj = {
+                      id: backendCls.id,
+                      title: backendCls.title,
+                      name: backendCls.title,
+                      courseName: backendCls.course_name,
+                      course_name: backendCls.course_name,
+                      room_name: backendCls.room_name || (backendCls.id.startsWith('nithya-') ? backendCls.id : `nithya-${backendCls.id}`),
+                      status: backendCls.status || 'live',
+                      duration: backendCls.duration_minutes || 60,
+                      instructor: 'NITHYA Master'
+                    };
+                    setActiveClass(clsObj);
+                    setClasses(prev => [clsObj, ...prev.filter(c => c.id !== clsObj.id)]);
+                  } else {
+                    const dynCls = {
+                      id: liveId,
+                      title: 'Live Yoga Class',
+                      name: 'Live Yoga Class',
+                      courseName: 'Live Yoga Flow',
+                      room_name: liveId.startsWith('nithya-') ? liveId : `nithya-${liveId}`,
+                      status: 'live',
+                      duration: 60,
+                      instructor: 'NITHYA Master'
+                    };
+                    setActiveClass(dynCls);
+                  }
+                })
+                .catch(() => {
                   const dynCls = {
                     id: liveId,
                     title: 'Live Yoga Class',
@@ -408,59 +572,68 @@ export default function App() {
                     instructor: 'NITHYA Master'
                   };
                   setActiveClass(dynCls);
-                }
-              })
-              .catch(() => {
-                const dynCls = {
-                  id: liveId,
-                  title: 'Live Yoga Class',
-                  name: 'Live Yoga Class',
-                  courseName: 'Live Yoga Flow',
-                  room_name: liveId.startsWith('nithya-') ? liveId : `nithya-${liveId}`,
-                  status: 'live',
-                  duration: 60,
-                  instructor: 'NITHYA Master'
-                };
-                setActiveClass(dynCls);
-              });
+                });
+            }
           }
-        }
-        // Check if user is instructor or student:
-        const rawSession = loadStorage('nithya_student_session', null);
-        const isValidSession = rawSession && rawSession.name && rawSession.phone && rawSession.phone.replace(/\D/g, '').length >= 10 && !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram'].includes(rawSession.name);
-        const session = isValidSession ? rawSession : null;
-        if (!isValidSession) {
-          try {
-            localStorage.removeItem('nithya_student_session');
-          } catch (_) {}
-        }
 
-        const activeRole = localStorage.getItem('nithya_active_role');
-        const isTrainerMode = !isStudentExplicit && activeRole !== 'student' && hasTeacherToken && user?.role === 'trainer';
+          // Check if user is instructor or student:
+          const rawSession = loadStorage('nithya_student_session', null);
+          const isValidSession = rawSession && rawSession.name && rawSession.phone && rawSession.phone.replace(/\D/g, '').length >= 10 && !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram'].includes(rawSession.name);
+          const session = isValidSession ? rawSession : null;
+          if (!isValidSession) {
+            try {
+              localStorage.removeItem('nithya_student_session');
+            } catch (_) {}
+          }
 
-        if (isTrainerMode) {
-          localStorage.setItem('nithya_active_role', 'instructor');
-          setShowStudentJoinModal(false);
-          setCurrentTab('live');
-        } else {
-          localStorage.setItem('nithya_active_role', 'student');
-          // Always prompt the Student Join modal when arriving via student link
-          if (isStudentExplicit || !session) {
-            setShowStudentJoinModal(true);
-          } else {
-            setUser(prev => ({
-              ...prev,
-              name: session.name,
-              phone: session.phone,
-              role: 'student',
-              isInstructor: false
-            }));
+          const activeRole = localStorage.getItem('nithya_active_role');
+          const isTrainerMode = !isStudentExplicit && activeRole !== 'student' && hasTeacherToken && user?.role === 'trainer';
+
+          if (isTrainerMode) {
+            localStorage.setItem('nithya_active_role', 'instructor');
             setShowStudentJoinModal(false);
             setCurrentTab('live');
+          } else {
+            localStorage.setItem('nithya_active_role', 'student');
+            if (isStudentExplicit || !session) {
+              setShowStudentJoinModal(true);
+            } else {
+              setUser(prev => ({
+                ...prev,
+                name: session.name,
+                phone: session.phone,
+                role: 'student',
+                isInstructor: false
+              }));
+              setShowStudentJoinModal(false);
+              setCurrentTab('live');
+            }
           }
         }
+      } catch (err) {
+        console.warn('Error processing deep link / URL params:', err);
       }
-    } catch (_) {}
+    };
+
+    // 1. Initial page load URL
+    if (typeof window !== 'undefined' && window.location) {
+      processDeepLinkUrl(window.location.href);
+    }
+
+    // 2. Android cold-start deep link
+    if (typeof window !== 'undefined' && window.AndroidNativeUpdater && typeof window.AndroidNativeUpdater.getInitialDeepLink === 'function') {
+      const initialLink = window.AndroidNativeUpdater.getInitialDeepLink();
+      if (initialLink) {
+        processDeepLinkUrl(initialLink);
+      }
+    }
+
+    // 3. Android warm-start deep link (onNewIntent)
+    if (typeof window !== 'undefined') {
+      window.__handleDeepLink = (deepLinkUri) => {
+        processDeepLinkUrl(deepLinkUri);
+      };
+    }
   }, [classes]);
 
   const handleTestSound = async () => {
@@ -513,17 +686,35 @@ export default function App() {
 
     // Live Class tab security & routing:
     if (tabId === 'live' || tabId === 'live-classes') {
-      const hasTeacherToken = typeof localStorage !== 'undefined' && Boolean(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token'));
+      const hasTeacherToken = typeof localStorage !== 'undefined' && Boolean(
+        localStorage.getItem('nithya_admin_token') || 
+        localStorage.getItem('nithya_teacher_token') || 
+        localStorage.getItem('nithya_trainer_token')
+      );
       const isTrainer = hasTeacherToken && user?.role === 'trainer';
-      setCurrentTab('live');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (!isTrainer) {
-        const rawSession = loadStorage('nithya_student_session', null);
-        const isValid = rawSession && rawSession.name && rawSession.phone && rawSession.phone.replace(/\D/g, '').length >= 10 && !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram'].includes(rawSession.name);
-        if (!isValid) {
-          setShowStudentJoinModal(true);
-        }
+      if (isTrainer) {
+        setCurrentTab('live');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
       }
+
+      // Check if student has valid session from an invitation link
+      const rawSession = loadStorage('nithya_student_session', null);
+      const isValid = rawSession && rawSession.name && rawSession.phone && rawSession.phone.replace(/\D/g, '').length >= 10 && !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram'].includes(rawSession.name);
+      if (isValid) {
+        setCurrentTab('live');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // General public visitor: live class creation is teacher-only in Admin Portal
+      showToast(
+        lang === 'ta' ? 'அட்மின் & பயிற்றுநர் பகுதி' : 'Instructor Access Required',
+        lang === 'ta' ? 'நேரலை வகுப்பைத் தொடங்க அட்மின் போர்ட்டலில் பதிவு/உள்நுழையவும்.' : 'Please sign in to the Admin Portal to create or host live classes.',
+        'info'
+      );
+      setCurrentTab('admin');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -803,11 +994,28 @@ export default function App() {
                 </button>
                 <div className="h-4 w-px bg-subtle hidden sm:block"></div>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
-                  🛡️ {lang === 'ta' ? 'நிர்வாகி கட்டுப்பாட்டு அறை' : 'Instructor & Admin Portal'}
+                  🛡️ {lang === 'ta' ? 'பயிற்றுநர் & நிர்வாகி பகுதி' : 'Instructor & Admin Portal'}
                 </span>
               </div>
               <AdminPortalSection
+                theme={theme}
+                setTheme={setTheme}
+                onAuthSuccess={(trainer) => {
+                  setUser(prev => ({
+                    ...prev,
+                    name: trainer?.name || 'NITHYA Master',
+                    email: trainer?.email || prev.email,
+                    role: 'trainer',
+                    isInstructor: true
+                  }));
+                }}
                 onLaunchInstructorStudio={(cls) => {
+                  setUser(prev => ({
+                    ...prev,
+                    role: 'trainer',
+                    isInstructor: true,
+                    name: cls?.instructor || 'NITHYA Master'
+                  }));
                   if (cls) setActiveClass(cls);
                   handleTabChange('live');
                 }}
@@ -831,7 +1039,7 @@ export default function App() {
                   <div className="h-4 w-px bg-white/20 hidden sm:block"></div>
                   <div className="flex items-center gap-2">
                     <span className="live-indicator-dot animate-pulse"></span>
-                    <span className="font-black text-sm tracking-wide text-white">
+                    <span className="live-studio-heading-title font-black text-sm sm:text-base tracking-wide text-white">
                       {lang === 'ta' ? 'நேரலை யோகா வகுப்பறை' : 'Live Yoga Studio'}
                     </span>
                     <span className="badge-private-hd">HD WebRTC</span>
@@ -839,7 +1047,7 @@ export default function App() {
                 </div>
 
                 <div className="flex items-center gap-2 ml-auto">
-                  <span className="text-xs text-white/70 font-semibold hidden sm:inline">
+                  <span className="studio-class-label text-xs text-[#E2D9F3] font-bold hidden sm:inline">
                     {lang === 'ta' ? 'வகுப்பு:' : 'Class:'}
                   </span>
                   <select
@@ -872,6 +1080,7 @@ export default function App() {
                   handleTabChange('home');
                 }}
                 onRecordAttendance={handleRecordAttendance}
+                onNavigateAdmin={() => handleTabChange('admin')}
                 lang={lang}
               />
             </main>
@@ -975,6 +1184,8 @@ export default function App() {
               <ProfileSection
                 user={user}
                 onUpdateUser={handleUpdateUser}
+                onNavigateAdmin={() => handleTabChange('admin')}
+                onNavigateHome={() => handleTabChange('home')}
                 showToast={showToast}
                 lang={lang}
               />
@@ -1096,18 +1307,92 @@ export default function App() {
                   />
                 </div>
 
-                {/* Col 2: Live Class Studio */}
+                {/* Col 2: Student-facing Live Class & Mindful Habits Showcase with 7-Chakra Visual Asset */}
                 <div className="grid-col col-live">
-                  <LiveClassStudio
-                    activeClass={activeClass}
-                    user={user}
-                    showToast={showToast}
-                    onLeaveClass={() => showToast(lang === 'ta' ? 'அமர்வு முடிந்தது' : 'Session Ended', lang === 'ta' ? 'நீங்கள் அமர்விலிருந்து வெளியேறினீர்கள்' : 'You left the live session', 'info')}
-                    onRecordAttendance={handleRecordAttendance}
-                    onScheduleClass={handleScheduleClass}
-                    onOpenFullStudio={() => handleTabChange('live')}
-                    lang={lang}
-                  />
+                  <div className="glass-card p-6 rounded-3xl flex flex-col justify-between h-full border border-purple-500/20 bg-gradient-to-br from-indigo-950/40 via-purple-950/30 to-violet-900/20 shadow-xl backdrop-blur-md relative overflow-hidden">
+                    <div className="relative z-10">
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-violet-600/20 text-violet-300 border border-violet-500/30 flex items-center gap-1.5">
+                          🧘‍♀️ {activeClass?.status === 'live' ? (lang === 'ta' ? 'நேரலை யோகா வகுப்பு' : 'Live Yoga Stream') : (lang === 'ta' ? 'அடுத்த யோகா வகுப்பு' : 'Upcoming Yoga Class')}
+                        </span>
+                        <span className="text-xs text-muted font-medium flex items-center gap-1">
+                          <span className={`w-2 h-2 rounded-full ${activeClass?.status === 'live' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
+                          {activeClass?.status === 'live' 
+                            ? (lang === 'ta' ? 'இப்போது நேரலை' : 'Live Now') 
+                            : (lang === 'ta' ? 'திட்டமிடப்பட்டது' : 'Scheduled')}
+                        </span>
+                      </div>
+
+                      {/* Featured 7-Chakra Visual Artwork */}
+                      <div className="flex items-center gap-4 mb-4 p-3 rounded-2xl bg-purple-900/20 border border-purple-500/15">
+                        <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-purple-950/60 border border-purple-500/30 flex items-center justify-center p-1">
+                          <img 
+                            src="assets/premium-yoga/chakra-moon-hero.svg" 
+                            alt="Nithya Yoga 7 Chakras Moon" 
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                        <div>
+                          <h4 className="text-sm font-bold text-heading m-0 leading-tight">
+                            {activeClass?.title || activeClass?.name || 'Hatha Yoga & Prana Flow'}
+                          </h4>
+                          <span className="text-xs text-primary font-semibold block mt-1">
+                            👤 {activeClass?.instructor || 'NITHYA Master'}
+                          </span>
+                          <span className="text-[11px] text-muted block mt-0.5">
+                            ⏱️ {activeClass?.duration_minutes || activeClass?.duration || 60} {lang === 'ta' ? 'நிமிடங்கள்' : 'Minutes'} • 1080p HD
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="text-xs text-muted leading-relaxed mb-4">
+                        {lang === 'ta'
+                          ? 'ஆசனங்கள், பிராணாயாம மூச்சுப் பயிற்சி மற்றும் சக்ரா தியானம் ஆகியவற்றில் இணையுங்கள்.'
+                          : 'Experience balanced asanas, guided pranayama breathing, and peaceful chakra meditation.'}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col gap-2 mt-2 relative z-10">
+                      {activeClass?.status === 'live' ? (
+                        <button
+                          type="button"
+                          className="btn-hero-primary w-full py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 shadow-lg shadow-emerald-600/25 animate-pulse"
+                          onClick={() => handleJoinLive(activeClass)}
+                        >
+                          <Play size={14} fill="currentColor" />
+                          <span>{lang === 'ta' ? 'நேரலை வகுப்பில் இணையவும் (Join Live)' : 'Join Live Class'}</span>
+                        </button>
+                      ) : (
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            className="btn-hero-primary flex-1 py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5"
+                            onClick={() => handleTabChange('yoga')}
+                          >
+                            <span>🧘‍♀️</span>
+                            <span>{lang === 'ta' ? 'யோகா விவரங்கள்' : 'Yoga Details'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="py-2.5 px-3 rounded-xl bg-purple-900/50 hover:bg-purple-800 text-purple-200 text-xs font-bold border border-purple-500/30 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                            onClick={() => handleTabChange('reminders')}
+                            title={lang === 'ta' ? 'ரிமைண்டர் அமை' : 'Set Class Reminder'}
+                          >
+                            <span>⏰</span>
+                            <span>{lang === 'ta' ? 'ரிமைண்டர்' : 'Reminder'}</span>
+                          </button>
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        className="w-full py-2 text-xs font-semibold text-muted hover:text-heading transition-colors"
+                        onClick={() => handleTabChange('admin')}
+                      >
+                        🛡️ {lang === 'ta' ? 'பயிற்றுநரா? அட்மின் போர்ட்டலில் நுழைய' : 'Instructor? Enter Admin Portal'} ➔
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
               {/* Col 3: Quick Add Reminder (Top) + Breathing Orb (Middle) + Relaxation Zone (Bottom) */}
@@ -1141,6 +1426,8 @@ export default function App() {
                 <ProfileSection
                   user={user}
                   onUpdateUser={handleUpdateUser}
+                  onNavigateAdmin={() => handleTabChange('admin')}
+                  onNavigateHome={() => handleTabChange('home')}
                   showToast={showToast}
                   lang={lang}
                 />
@@ -1157,12 +1444,14 @@ export default function App() {
         </div>
       </div>
 
-      {/* Floating Safe-Area Bottom Nav on Mobile */}
-      <MobileBottomNav 
-        currentTab={currentTab} 
-        setCurrentTab={handleTabChange} 
-        lang={lang} 
-      />
+      {/* Floating Safe-Area Bottom Nav on Mobile (hidden during Live Studio / Class to avoid covering WebRTC call controls) */}
+      {currentTab !== 'live' && currentTab !== 'live-classes' && (
+        <MobileBottomNav 
+          currentTab={currentTab} 
+          setCurrentTab={handleTabChange} 
+          lang={lang} 
+        />
+      )}
 
       {/* Edit / Add Reminder Modal */}
       <ReminderModal
@@ -1250,5 +1539,51 @@ export default function App() {
         onDismiss={handleDismissToast} 
       />
     </div>
+  );
+}
+
+export default function App() {
+  const [theme, setTheme] = useState(() => loadStorage('nithya_theme', 'light'));
+  const [lang, setLang] = useState(() => loadStorage('nithya_lang', 'en'));
+
+  useEffect(() => {
+    saveStorage('nithya_theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    saveStorage('nithya_lang', lang);
+    document.documentElement.setAttribute('data-lang', lang);
+  }, [lang]);
+
+  return (
+    <HashRouter>
+      <Routes>
+        <Route path="/teacher/register" element={<TeacherRegisterRoute lang={lang} />} />
+        <Route path="/teacher/login" element={<TeacherLoginRoute lang={lang} />} />
+        <Route path="/teacher/dashboard" element={<TeacherDashboardRoute lang={lang} />} />
+        <Route path="/teacher/live/:sessionId" element={<TeacherLiveStudioRoute lang={lang} />} />
+        <Route path="/teacher/live" element={<Navigate to="/teacher/dashboard" replace />} />
+        <Route path="/teacher" element={<Navigate to="/teacher/dashboard" replace />} />
+
+        <Route path="/student/join/:sessionId" element={<StudentJoinRoute lang={lang} />} />
+        <Route path="/student/join" element={<Navigate to="/" replace />} />
+        <Route path="/student/live/:sessionId" element={<StudentLiveStudioRoute lang={lang} />} />
+        <Route path="/student/live" element={<Navigate to="/" replace />} />
+        <Route path="/student" element={<Navigate to="/" replace />} />
+
+        <Route
+          path="*"
+          element={
+            <MainPublicApp
+              lang={lang}
+              setLang={setLang}
+              theme={theme}
+              setTheme={setTheme}
+            />
+          }
+        />
+      </Routes>
+    </HashRouter>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Room,
   RoomEvent,
@@ -38,7 +39,9 @@ import {
   Download,
   FlipHorizontal,
   SwitchCamera,
-  Trash2
+  Trash2,
+  ArrowRight,
+  X
 } from 'lucide-react';
 import { audioEngine } from '../utils/audioEngine';
 import { ThreeDLotus, ThreeDBell, ThreeDHeart } from './ThreeDIcons';
@@ -55,6 +58,7 @@ function ParticipantTile({
   isLocalMicOn = true,
   isLocalVideoOn = true,
   isMirrored = true,
+  videoFitMode = 'contain',
   lang = 'en',
   onPin
 }) {
@@ -115,11 +119,16 @@ function ParticipantTile({
     const el = videoRef.current;
     if (!el) return;
 
-    // Enforce inline playback and muted state to eliminate Android Chromium tap-to-play overlay
+    // Enforce inline playback. ONLY mute local stream to prevent echo; NEVER mute remote participant!
     el.muted = Boolean(isLocal);
     el.defaultMuted = Boolean(isLocal);
     el.playsInline = true;
     try {
+      if (isLocal) {
+        el.setAttribute('muted', '');
+      } else {
+        el.removeAttribute('muted');
+      }
       el.setAttribute('playsinline', '');
       el.setAttribute('webkit-playsinline', 'true');
       el.setAttribute('x5-playsinline', 'true');
@@ -135,25 +144,41 @@ function ParticipantTile({
     } else if (participant?.stream) {
       el.srcObject = participant.stream;
       el.play().catch(() => {});
-      const vTrack = participant.stream.getVideoTracks()[0];
-      const aTrack = participant.stream.getAudioTracks()[0];
-      setHasVideo(Boolean(vTrack && vTrack.enabled));
-      setHasAudio(Boolean(aTrack && aTrack.enabled));
+      const checkTracks = () => {
+        const vTrack = participant.stream.getVideoTracks()[0];
+        const aTrack = participant.stream.getAudioTracks()[0];
+        setHasVideo(Boolean(vTrack && vTrack.enabled && vTrack.readyState !== 'ended'));
+        setHasAudio(Boolean(aTrack && aTrack.enabled && aTrack.readyState !== 'ended'));
+      };
+      checkTracks();
+      participant.stream.addEventListener('addtrack', checkTracks);
+      participant.stream.addEventListener('removetrack', checkTracks);
+      return () => {
+        try {
+          participant.stream.removeEventListener('addtrack', checkTracks);
+          participant.stream.removeEventListener('removetrack', checkTracks);
+        } catch (_) {}
+      };
     }
   }, [videoTrack, participant?.stream, isLocalVideoOn, isLocal]);
 
   // Attach audio for remote participants to DOM
   useEffect(() => {
     const el = audioRef.current;
-    if (el && audioTrack && !isLocal) {
-      audioTrack.attach(el);
-      return () => {
-        try {
-          audioTrack.detach(el);
-        } catch (e) {}
-      };
+    if (el && !isLocal) {
+      if (audioTrack) {
+        audioTrack.attach(el);
+        return () => {
+          try {
+            audioTrack.detach(el);
+          } catch (e) {}
+        };
+      } else if (participant?.stream) {
+        el.srcObject = participant.stream;
+        el.play().catch(() => {});
+      }
     }
-  }, [audioTrack, isLocal]);
+  }, [audioTrack, participant?.stream, isLocal]);
 
   // Meta info from metadata JSON
   let meta = {};
@@ -165,8 +190,18 @@ function ParticipantTile({
   const displayName = participant.name || participant.displayName || participant.identity || (isLocal ? (lang === 'ta' ? 'நீங்கள்' : 'You') : (lang === 'ta' ? 'மாணவர்' : 'Student'));
   const initial = displayName.charAt(0).toUpperCase();
 
-  const effectiveHasVideo = isLocal ? isLocalVideoOn : (hasVideo || Boolean(participant?.stream?.getVideoTracks()[0]?.enabled));
-  const effectiveHasAudio = isLocal ? isLocalMicOn : (hasAudio || Boolean(participant?.stream?.getAudioTracks()[0]?.enabled));
+  const hasVideoTracks = Boolean(
+    participant?.stream &&
+    participant.stream.getVideoTracks().length > 0 &&
+    participant.stream.getVideoTracks().some(t => t.enabled !== false && t.readyState !== 'ended')
+  );
+
+  const effectiveHasVideo = isLocal
+    ? (isLocalVideoOn && Boolean(videoTrack || hasVideoTracks || participant?.stream))
+    : (Boolean(videoTrack) || hasVideoTracks || hasVideo || Boolean(participant?.stream?.getVideoTracks()?.some(t => t.enabled !== false)));
+  const effectiveHasAudio = isLocal
+    ? isLocalMicOn
+    : (hasAudio || Boolean(participant?.stream?.getAudioTracks()?.some(t => t.enabled !== false)));
 
   return (
     <div
@@ -181,15 +216,26 @@ function ParticipantTile({
         playsInline
         webkit-playsinline="true"
         x5-playsinline="true"
-        muted={isLocal} // Avoid local echo
+        muted={Boolean(isLocal)}
         className={`participant-video-stream ${effectiveHasVideo ? 'visible' : 'hidden'} ${isLocal && isMirrored ? 'is-mirrored' : ''}`}
-        style={{ display: effectiveHasVideo ? 'block' : 'none' }}
+        style={{
+          display: effectiveHasVideo ? 'block' : 'none',
+          objectFit: videoFitMode || 'contain',
+          width: '100%',
+          height: '100%',
+          background: '#0B0819'
+        }}
+        onClick={(e) => {
+          if (e.target && typeof e.target.play === 'function') {
+            e.target.play().catch(() => {});
+          }
+        }}
       />
 
       {/* Hidden audio element for remote stream */}
       {!isLocal && <audio ref={audioRef} autoPlay />}
 
-      {/* Avatar Fallback when camera is off */}
+      {/* Google Meet Avatar Fallback when camera is off */}
       {!effectiveHasVideo && (
         <div className="participant-avatar-fallback">
           <div className="participant-ambient-orbit-bg" aria-hidden="true"></div>
@@ -199,47 +245,31 @@ function ParticipantTile({
           </div>
           <span className="avatar-fallback-name">{displayName}</span>
           <span className="avatar-status-pill">
-            {isLocal ? (lang === 'ta' ? 'கேமரா முடக்கப்பட்டுள்ளது' : 'Camera Off') : (lang === 'ta' ? 'ஆடியோவில் மட்டும்' : 'Audio Only')}
+            {isLocal ? (lang === 'ta' ? 'கேமரா ஆஃப்' : 'Camera Off') : (lang === 'ta' ? 'கேமரா ஆஃப் (ஆடியோ)' : 'Camera Off (Audio)')}
           </span>
         </div>
       )}
 
-      {/* Top Badges */}
-      <div className="tile-top-overlay">
-        {isInstructor && (
-          <span className="role-tag instructor-badge">
-            <Crown size={12} />
-            <span>{lang === 'ta' ? 'பயிற்றுநர்' : 'Instructor'}</span>
-          </span>
-        )}
-        {isLocal && (
-          <span className="role-tag local-badge">
-            <span>{lang === 'ta' ? 'நீங்கள்' : 'You'}</span>
-          </span>
-        )}
-      </div>
-
-      {/* Bottom Name & Audio status bar */}
-      <div className="tile-bottom-overlay">
-        <span className="participant-label-name">
-          {displayName}
-        </span>
-        <div className="participant-media-status-icons">
-          {effectiveHasAudio ? (
-            <span className={`status-icon-pill ${isSpeaking ? 'active-speaking' : 'audio-on'}`} title="Mic on">
-              <Mic size={12} />
-            </span>
-          ) : (
-            <span className="status-icon-pill audio-muted" title="Mic muted">
-              <MicOff size={12} />
-            </span>
-          )}
-          {!effectiveHasVideo && (
-            <span className="status-icon-pill video-muted" title="Camera off">
-              <VideoOff size={12} />
-            </span>
-          )}
+      {/* Google Meet Top-Right Red Mic Muted Badge */}
+      {!effectiveHasAudio && (
+        <div 
+          className="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#EA4335] flex items-center justify-center text-white shadow-lg z-20 pointer-events-none"
+          title={lang === 'ta' ? 'மைக் மியூட் செய்யப்பட்டுள்ளது' : 'Microphone is muted'}
+        >
+          <MicOff size={13} />
         </div>
+      )}
+
+      {/* Google Meet Bottom-Left Translucent Participant Name Pill */}
+      <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/10 flex items-center gap-1.5 text-white text-xs font-semibold z-20 shadow-lg pointer-events-none">
+        {isInstructor && <Crown size={12} className="text-amber-400 shrink-0" />}
+        <span className="truncate max-w-[130px] sm:max-w-[200px]">{displayName}</span>
+        {isLocal && <span className="text-[10px] text-white/70">({lang === 'ta' ? 'நீங்கள்' : 'You'})</span>}
+        {isInstructor && (
+          <span className="px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-200 text-[9px] font-bold uppercase tracking-wider">
+            Host
+          </span>
+        )}
       </div>
 
       {/* Active speaker breathing aura */}
@@ -251,8 +281,11 @@ function ParticipantTile({
 export default function LiveYogaClassRoom({
   activeClass,
   user,
+  sessionId,
+  isTeacherMode,
   onLeaveClass,
   onRecordAttendance,
+  onNavigateAdmin,
   lang = 'en'
 }) {
   const [room, setRoom] = useState(null);
@@ -302,51 +335,137 @@ export default function LiveYogaClassRoom({
   const [backendActiveCount, setBackendActiveCount] = useState(0);
   const [backendStudentCount, setBackendStudentCount] = useState(0);
 
-  // Role: Teacher if authenticated token or trainer role; Student otherwise (strict role separation)
-  const [isInstructorRole, setIsInstructorRole] = useState(() => {
+  // Active unique room session ID & Share Modal state
+  const [activeRoomSessionId, setActiveRoomSessionId] = useState(() => {
+    if (sessionId) return sessionId;
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('join') === 'student' || params.get('role') === 'student' || Boolean(params.get('invite'))) {
+      const liveParam = params.get('live') || params.get('room');
+      if (liveParam) return liveParam;
+    } catch (_) {}
+    return activeClass?.id || 'live-session';
+  });
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [sessionStage, setSessionStage] = useState('idle'); // 'idle' | 'ready' | 'connecting' | 'live' | 'ended'
+  const [isMediaLoading, setIsMediaLoading] = useState(false);
+  const [mediaErrorMsg, setMediaErrorMsg] = useState('');
+
+  // Detect mobile web browser to provide Smart App Handoff option
+  const isMobileWebBrowser = typeof window !== 'undefined' && 
+    !window.AndroidNativeUpdater && 
+    window.location.protocol !== 'capacitor:' && 
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
+  const handleLaunchNativeApp = () => {
+    const classId = activeRoomSessionId || activeClass?.id || 'live-session';
+    const intentUrl = `intent://sarath2003-sketch.github.io/nithya-yoga/?live=${encodeURIComponent(classId)}&join=student#Intent;scheme=https;package=com.nithya.yoga;end`;
+    const customScheme = `nithyayoga://live?id=${encodeURIComponent(classId)}&join=student`;
+    try {
+      window.location.href = customScheme;
+      setTimeout(() => {
+        window.location.href = intentUrl;
+      }, 400);
+    } catch (_) {
+      window.location.href = intentUrl;
+    }
+  };
+
+  // Hardware-aware Lobby Mic & Video Toggles
+  const handleLobbyToggleMic = async () => {
+    setMediaErrorMsg('');
+    if (isMicOn) {
+      setIsMicOn(false);
+      return;
+    }
+    setIsMediaLoading(true);
+    try {
+      if (!navigator?.mediaDevices?.getUserMedia) {
+        throw new Error(lang === 'ta' ? 'உங்கள் உலாவியில் மைக் ஆதரிக்கப்படவில்லை' : 'Audio capture not supported in this browser');
+      }
+      const testStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      testStream.getTracks().forEach(t => t.stop());
+      setIsMicOn(true);
+      setMediaErrorMsg('');
+    } catch (err) {
+      setIsMicOn(false);
+      if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+        setMediaErrorMsg(lang === 'ta' 
+          ? 'மைக் அணுகல் மறுக்கப்பட்டது. உங்கள் உலாவி அமைப்புகளில் மைக்கை அனுமதிக்கவும்.' 
+          : 'Microphone permission denied. Please allow microphone access in browser settings.');
+      } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+        setMediaErrorMsg(lang === 'ta' 
+          ? 'மைக் சாதனம் எதுவும் கண்டறியப்படவில்லை.' 
+          : 'No microphone found on this device.');
+      } else {
+        setMediaErrorMsg(err.message || (lang === 'ta' ? 'மைக்கை இயக்குவதில் பிழை ஏற்பட்டது' : 'Failed to enable microphone'));
+      }
+    } finally {
+      setIsMediaLoading(false);
+    }
+  };
+
+  const handleLobbyToggleVideo = async () => {
+    setMediaErrorMsg('');
+    if (isVideoOn) {
+      setIsVideoOn(false);
+      return;
+    }
+    setIsMediaLoading(true);
+    try {
+      if (!navigator?.mediaDevices?.getUserMedia) {
+        throw new Error(lang === 'ta' ? 'உங்கள் உலாவியில் கேமரா ஆதரிக்கப்படவில்லை' : 'Video capture not supported in this browser');
+      }
+      const testStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      testStream.getTracks().forEach(t => t.stop());
+      setIsVideoOn(true);
+      setMediaErrorMsg('');
+    } catch (err) {
+      setIsVideoOn(false);
+      if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+        setMediaErrorMsg(lang === 'ta' 
+          ? 'கேமரா அணுகல் மறுக்கப்பட்டது. உங்கள் உலாவி அமைப்புகளில் கேமராவை அனுமதிக்கவும்.' 
+          : 'Camera permission denied. Please allow camera access in browser settings.');
+      } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+        setMediaErrorMsg(lang === 'ta' 
+          ? 'கேமரா சாதனம் எதுவும் கண்டறியப்படவில்லை.' 
+          : 'No camera found on this device.');
+      } else {
+        setMediaErrorMsg(err.message || (lang === 'ta' ? 'கேமராவை இயக்குவதில் பிழை ஏற்பட்டது' : 'Failed to enable camera'));
+      }
+    } finally {
+      setIsMediaLoading(false);
+    }
+  };
+
+  // Role: Teacher if authenticated token or trainer role; Student otherwise (strict role separation)
+  const checkIsInstructor = () => {
+    if (isTeacherMode === false) return false;
+    try {
+      const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      if (params && (params.get('join') === 'student' || params.get('role') === 'student' || Boolean(params.get('invite')))) {
         return false;
       }
-      const activeRole = localStorage.getItem('nithya_active_role');
+      const activeRole = typeof localStorage !== 'undefined' ? localStorage.getItem('nithya_active_role') : null;
       if (activeRole === 'student') return false;
-      const studentSession = localStorage.getItem('nithya_student_session');
-      if (studentSession) return false;
-      const hasTeacherToken = Boolean(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token'));
-      return Boolean(hasTeacherToken && user?.role === 'trainer');
+      const studentSession = typeof localStorage !== 'undefined' ? localStorage.getItem('nithya_student_session') : null;
+      if (studentSession && activeRole !== 'instructor') return false;
+      const hasTeacherToken = typeof localStorage !== 'undefined' && Boolean(localStorage.getItem('nithya_teacher_token') || localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token'));
+      return Boolean(hasTeacherToken && (activeRole === 'instructor' || user?.role === 'trainer' || user?.isInstructor || isTeacherMode));
     } catch (_) {}
     return false;
-  });
+  };
 
-  const handleToggleRole = () => {
-    if (isInstructorRole) {
-      setIsInstructorRole(false);
-      try {
-        localStorage.setItem('nithya_active_role', 'student');
-      } catch (_) {}
-    } else {
-      const hasTeacherToken = Boolean(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token'));
-      if (hasTeacherToken) {
-        setIsInstructorRole(true);
-        try {
-          localStorage.setItem('nithya_active_role', 'instructor');
-        } catch (_) {}
-      } else {
-        const pin = prompt(lang === 'ta' ? 'நித்யா மாஸ்டர் கடவுச்சொல்லை உள்ளிடவும்:' : 'Enter NITHYA Master / Trainer Passcode:');
-        if (pin === 'nithya2026' || pin === 'admin123' || pin === 'master') {
-          try {
-            localStorage.setItem('nithya_trainer_token', 'nithya_master_active');
-            localStorage.setItem('nithya_active_role', 'instructor');
-            localStorage.removeItem('nithya_student_session');
-          } catch (_) {}
-          setIsInstructorRole(true);
-          alert(lang === 'ta' ? '👑 நித்யா மாஸ்டர் பயன்முறை செயல்படுத்தப்பட்டது!' : '👑 NITHYA Master Mode activated!');
-        } else if (pin !== null) {
-          alert(lang === 'ta' ? 'தவறான கடவுச்சொல்! நீங்கள் மாணவராக மட்டுமே தொடரலாம்.' : 'Invalid passcode. Access restricted to students.');
-        }
-      }
-    }
+  const [isInstructorRole, setIsInstructorRole] = useState(checkIsInstructor);
+
+  useEffect(() => {
+    setIsInstructorRole(checkIsInstructor());
+  }, [user]);
+
+  const handleSwitchToStudentView = () => {
+    setIsInstructorRole(false);
+    try {
+      localStorage.setItem('nithya_active_role', 'student');
+    } catch (_) {}
   };
   const [classEndedNotice, setClassEndedNotice] = useState(false);
   const [handAlertMsg, setHandAlertMsg] = useState('');
@@ -393,15 +512,22 @@ export default function LiveYogaClassRoom({
   // PeerJS Multi-Device WebRTC Live Video & Data Streams
   const [teacherStream, setTeacherStream] = useState(null);
   const [remoteStreams, setRemoteStreams] = useState({});
+  const [remoteMediaStates, setRemoteMediaStates] = useState({});
   const peerInstanceRef = useRef(null);
   const activeConnsRef = useRef([]);
+  const activeCallsRef = useRef([]);
+  const currentCallRef = useRef(null);
+  const localStreamRef = useRef(null);
+  localStreamRef.current = localStream;
+  const [videoFitMode, setVideoFitMode] = useState('contain'); // 'contain' for full-body uncropped posture | 'cover' for cropped fill
 
   // Class session timer
   const [sessionSeconds, setSessionSeconds] = useState(0);
   const [hasAttendanceRecorded, setHasAttendanceRecorded] = useState(false);
 
-  // In-room LiveKit WebRTC Data Chat
+  // In-room LiveKit WebRTC Data Chat & Sidebar Tab
   const [showChat, setShowChat] = useState(false);
+  const [activeSidebarTab, setActiveSidebarTab] = useState('participants');
   const [isRecording, setIsRecording] = useState(false);
   const [showAsanaGuide, setShowAsanaGuide] = useState(false);
   const [showToolMenu, setShowToolMenu] = useState(false);
@@ -510,9 +636,8 @@ export default function LiveYogaClassRoom({
 
   // Multi-Device PeerJS WebRTC Video & Data Signaling (Connects Phone & PC across the internet)
   useEffect(() => {
-    if (!localStream) return;
-
-    const classIdClean = String(activeClass?.id || 'cls-1').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const effectiveClassId = activeRoomSessionId || activeClass?.id || 'cls-1';
+    const classIdClean = String(effectiveClassId).toLowerCase().replace(/[^a-z0-9]/g, '');
     const trainerPeerId = `nithya-yoga-live-${classIdClean}-trainer`;
     const rawStudentInfo = loadStorage('nithya_student_session', null);
     const cleanPhone = (rawStudentInfo?.phone || user?.phone || '').replace(/\D/g, '') || Math.floor(Math.random() * 899999 + 100000);
@@ -567,7 +692,15 @@ export default function LiveYogaClassRoom({
             });
 
             conn.on('data', (data) => {
-              if (data?.type === 'chat' && data.text) {
+              if (data?.type === 'media_state') {
+                setRemoteMediaStates(prev => ({
+                  ...prev,
+                  [data.identity || 'instructor-lead']: {
+                    isVideoOn: data.isVideoOn,
+                    isMicOn: data.isMicOn
+                  }
+                }));
+              } else if (data?.type === 'chat' && data.text) {
                 setChatMessages(prev => [
                   ...prev,
                   {
@@ -583,28 +716,46 @@ export default function LiveYogaClassRoom({
               }
             });
 
-            // 2. Media Call: Call Instructor with student's localStream
-            const call = peer.call(trainerPeerId, localStream, {
-              metadata: { name: studentName, phone: cleanPhone }
-            });
+            // 2. Media Call: Call Instructor with student's localStream (Only if not already connecting/active)
+            const streamToSend = localStreamRef.current || localStream;
+            if (streamToSend && !currentCallRef.current) {
+              try {
+                const call = peer.call(trainerPeerId, streamToSend, {
+                  metadata: { name: studentName, phone: cleanPhone }
+                });
 
-            if (call) {
-              call.on('stream', (incomingTeacherStream) => {
-                setTeacherStream(incomingTeacherStream);
-                setTeacherOnline(true);
-              });
+                if (call) {
+                  currentCallRef.current = call;
+                  activeCallsRef.current = [call];
 
-              call.on('close', () => {
-                setTeacherStream(null);
-              });
+                  call.on('stream', (incomingTeacherStream) => {
+                    setTeacherStream(incomingTeacherStream);
+                    setTeacherOnline(true);
+                    setConnectionState('connected');
+                  });
 
-              call.on('error', () => {});
+                  call.on('close', () => {
+                    setTeacherStream(null);
+                    currentCallRef.current = null;
+                  });
+
+                  call.on('error', (err) => {
+                    console.warn('[WebRTC PeerJS] Call error note:', err);
+                    currentCallRef.current = null;
+                  });
+                }
+              } catch (e) {
+                console.warn('[WebRTC PeerJS] Peer call exception:', e);
+                currentCallRef.current = null;
+              }
             }
           };
 
           connectToTrainer();
+
+          // Resilient reconnection check: only reconnects if disconnected (never triggers duplicate renegotiations)
           const retryTimer = setInterval(() => {
-            if (!teacherStream) {
+            if (!currentCallRef.current && !teacherStream) {
               connectToTrainer();
             }
           }, 6000);
@@ -616,7 +767,9 @@ export default function LiveYogaClassRoom({
       if (isInstructorRole) {
         // Teacher: Listen for student calls
         peer.on('call', (call) => {
-          call.answer(localStream); // Answer with teacher's camera/mic stream!
+          activeCallsRef.current.push(call);
+          const streamToSend = localStreamRef.current || localStream;
+          call.answer(streamToSend); // Answer with teacher's camera/mic stream!
 
           call.on('stream', (studentStream) => {
             const name = call.metadata?.name || 'Student';
@@ -639,6 +792,7 @@ export default function LiveYogaClassRoom({
                 name,
                 phone,
                 role: 'student',
+                stream: studentStream,
                 joinedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
               };
               const updated = [studentObj, ...prev.filter(s => s.phone !== phone && s.identity !== call.peer)];
@@ -654,6 +808,7 @@ export default function LiveYogaClassRoom({
               return copy;
             });
             setConnectedStudentsList(prev => prev.filter(s => s.identity !== call.peer && s.id !== call.peer));
+            activeCallsRef.current = activeCallsRef.current.filter(c => c !== call);
           });
         });
 
@@ -662,7 +817,15 @@ export default function LiveYogaClassRoom({
           activeConnsRef.current.push(conn);
 
           conn.on('data', (data) => {
-            if (data?.type === 'student_joined' && data.student) {
+            if (data?.type === 'media_state') {
+              setRemoteMediaStates(prev => ({
+                ...prev,
+                [data.identity || conn.peer]: {
+                  isVideoOn: data.isVideoOn,
+                  isMicOn: data.isMicOn
+                }
+              }));
+            } else if (data?.type === 'student_joined' && data.student) {
               setConnectedStudentsList(prev => {
                 const updated = [
                   data.student,
@@ -706,7 +869,29 @@ export default function LiveYogaClassRoom({
         try { peer.destroy(); } catch (_) {}
       }
     };
-  }, [localStream, isInstructorRole, activeClass?.id]);
+  }, [isInstructorRole, activeClass?.id, activeRoomSessionId]);
+
+  // Clean up all local media hardware tracks when leaving or unmounting the Live Class
+  useEffect(() => {
+    return () => {
+      if (localStreamRef.current) {
+        try {
+          localStreamRef.current.getTracks().forEach(track => {
+            track.stop();
+            track.enabled = false;
+          });
+        } catch (_) {}
+      }
+      if (activeCallsRef.current) {
+        activeCallsRef.current.forEach(c => {
+          try { c.close(); } catch (_) {}
+        });
+      }
+      if (peerInstanceRef.current) {
+        try { peerInstanceRef.current.destroy(); } catch (_) {}
+      }
+    };
+  }, []);
 
   // Ensure active class is marked 'live' on backend when instructor enters room
   useEffect(() => {
@@ -826,11 +1011,16 @@ export default function LiveYogaClassRoom({
   }, [activeClass?.id, isInstructorRole, user]);
 
   // Connect to Live Room (LiveKit server if available, otherwise Resilient NITHYA WebRTC Studio)
-  const connectToRoom = useCallback(async () => {
+  const connectToRoom = useCallback(async (customRoomId) => {
     setConnectionState('connecting');
     setErrorMessage('');
 
-    const roomName = (activeClass?.room_name || activeClass?.roomName || (activeClass?.id ? (activeClass.id.startsWith('nithya-') ? activeClass.id : `nithya-${activeClass.id}`) : 'nithya-live-studio')).toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+    const effectiveId = customRoomId || activeRoomSessionId || activeClass?.id || 'live-session';
+    if (customRoomId && customRoomId !== activeRoomSessionId) {
+      setActiveRoomSessionId(customRoomId);
+    }
+
+    const roomName = (effectiveId.startsWith('nithya-') ? effectiveId : `nithya-${effectiveId}`).toLowerCase().replace(/[^a-z0-9_-]/g, '-');
     const studentInfo = loadStorage('nithya_student_session', null);
     const participantName = (isInstructorRole 
       ? 'NITHYA Master' 
@@ -872,6 +1062,7 @@ export default function LiveYogaClassRoom({
 
           liveRoom.on(RoomEvent.Connected, () => {
             setConnectionState('connected');
+            setSessionStage('live');
             setStudioMode('livekit');
             setParticipants(Array.from(liveRoom.remoteParticipants.values()));
 
@@ -887,6 +1078,7 @@ export default function LiveYogaClassRoom({
 
           liveRoom.on(RoomEvent.Disconnected, () => {
             setConnectionState('disconnected');
+            setSessionStage('ended');
             setParticipants([]);
           });
 
@@ -897,6 +1089,7 @@ export default function LiveYogaClassRoom({
 
           liveRoom.on(RoomEvent.Reconnected, () => {
             setConnectionState('connected');
+            setSessionStage('live');
           });
 
           liveRoom.on(RoomEvent.ParticipantConnected, () => {
@@ -970,6 +1163,7 @@ export default function LiveYogaClassRoom({
         setLocalStream(stream);
         setStudioMode('webrtc');
         setConnectionState('connected');
+        setSessionStage('live');
 
         // Register participant in live roster
         if (!isInstructorRole) {
@@ -997,10 +1191,25 @@ export default function LiveYogaClassRoom({
       } catch (fallbackErr) {
         console.error('Studio startup error:', fallbackErr);
         setConnectionState('error');
+        setSessionStage('idle');
         setErrorMessage(fallbackErr.message || 'Could not start yoga studio.');
       }
     }
-  }, [activeClass, user, isInstructorRole, isMicOn, isVideoOn]);
+  }, [activeClass, user, isInstructorRole, isMicOn, isVideoOn, activeRoomSessionId]);
+
+  // Seamless Auto-connect into room if entering from StudentJoinPage or authenticated live session
+  useEffect(() => {
+    let studentSession = null;
+    try {
+      studentSession = JSON.parse(localStorage.getItem('nithya_student_session') || '{}');
+    } catch (_) {}
+
+    const shouldAutoConnect = studentSession?.autoConnect || (!isInstructorRole && sessionId);
+    if (shouldAutoConnect && connectionState === 'idle') {
+      const targetRoom = activeRoomSessionId || sessionId || activeClass?.id || 'cls-1';
+      connectToRoom(targetRoom);
+    }
+  }, [sessionId, isInstructorRole, connectionState, activeRoomSessionId, connectToRoom]);
 
   // Clean up on unmount
   useEffect(() => {
@@ -1016,33 +1225,157 @@ export default function LiveYogaClassRoom({
   // Handle Mute/Unmute Mic
   const handleToggleMic = async () => {
     const nextState = !isMicOn;
-    if (localStream) {
-      localStream.getAudioTracks().forEach(track => { track.enabled = nextState; });
-    }
+    setIsMicOn(nextState);
+
     if (room?.localParticipant) {
       try {
         await room.localParticipant.setMicrophoneEnabled(nextState);
       } catch (e) {
-        console.error('Mic toggle error:', e);
+        console.warn('LiveKit Mic toggle error:', e);
       }
     }
-    setIsMicOn(nextState);
+
+    const currentStream = localStreamRef.current || localStream;
+    if (nextState) {
+      const audioTracks = currentStream ? currentStream.getAudioTracks() : [];
+      const hasLiveTrack = audioTracks.some(t => t.readyState === 'live');
+      if (hasLiveTrack) {
+        audioTracks.forEach(track => { track.enabled = true; });
+        if (currentStream) {
+          const freshStream = new MediaStream([
+            ...currentStream.getVideoTracks(),
+            ...audioTracks
+          ]);
+          localStreamRef.current = freshStream;
+          setLocalStream(freshStream);
+        }
+      } else if (navigator.mediaDevices?.getUserMedia) {
+        try {
+          const micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+          const newAudioTrack = micStream.getAudioTracks()[0];
+          if (newAudioTrack) {
+            const freshStream = new MediaStream([
+              ...(currentStream ? currentStream.getVideoTracks() : []),
+              newAudioTrack
+            ]);
+            localStreamRef.current = freshStream;
+            setLocalStream(freshStream);
+
+            activeCallsRef.current.forEach(call => {
+              if (call?.peerConnection) {
+                const sender = call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'audio');
+                if (sender) {
+                  sender.replaceTrack(newAudioTrack).catch(() => {});
+                } else {
+                  try { call.peerConnection.addTrack(newAudioTrack, freshStream); } catch (_) {}
+                }
+              }
+            });
+          }
+        } catch (err) {
+          console.warn('Mic acquisition error:', err);
+          setIsMicOn(false);
+        }
+      }
+    } else {
+      if (currentStream) {
+        currentStream.getAudioTracks().forEach(track => { track.enabled = false; });
+      }
+    }
+
+    // Broadcast audio state to peer connections
+    activeConnsRef.current.forEach(conn => {
+      try {
+        conn.send({
+          type: 'media_state',
+          identity: isInstructorRole ? 'instructor-lead' : (user?.phone || 'student'),
+          isVideoOn: isVideoOn,
+          isMicOn: nextState
+        });
+      } catch (_) {}
+    });
   };
 
   // Handle Turn On/Off Camera
   const handleToggleVideo = async () => {
     const nextState = !isVideoOn;
-    if (localStream) {
-      localStream.getVideoTracks().forEach(track => { track.enabled = nextState; });
-    }
+    setIsVideoOn(nextState);
+
     if (room?.localParticipant) {
       try {
         await room.localParticipant.setCameraEnabled(nextState, { facingMode: cameraFacing });
       } catch (e) {
-        console.error('Video toggle error:', e);
+        console.warn('LiveKit Video toggle error:', e);
       }
     }
-    setIsVideoOn(nextState);
+
+    const currentStream = localStreamRef.current || localStream;
+    if (nextState) {
+      const videoTracks = currentStream ? currentStream.getVideoTracks() : [];
+      const hasLiveTrack = videoTracks.some(t => t.readyState === 'live');
+      if (hasLiveTrack) {
+        videoTracks.forEach(track => { track.enabled = true; });
+        if (currentStream) {
+          const freshStream = new MediaStream([
+            ...videoTracks,
+            ...currentStream.getAudioTracks()
+          ]);
+          localStreamRef.current = freshStream;
+          setLocalStream(freshStream);
+        }
+      } else if (navigator.mediaDevices?.getUserMedia) {
+        try {
+          const camStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              width: { ideal: 1280 },
+              height: { ideal: 720 },
+              facingMode: { ideal: cameraFacing }
+            },
+            audio: false
+          });
+          const newVideoTrack = camStream.getVideoTracks()[0];
+          if (newVideoTrack) {
+            const freshStream = new MediaStream([
+              newVideoTrack,
+              ...(currentStream ? currentStream.getAudioTracks() : [])
+            ]);
+            localStreamRef.current = freshStream;
+            setLocalStream(freshStream);
+
+            activeCallsRef.current.forEach(call => {
+              if (call?.peerConnection) {
+                const sender = call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+                if (sender) {
+                  sender.replaceTrack(newVideoTrack).catch(() => {});
+                } else {
+                  try { call.peerConnection.addTrack(newVideoTrack, freshStream); } catch (_) {}
+                }
+              }
+            });
+          }
+        } catch (err) {
+          console.warn('Camera acquisition error:', err);
+          setIsVideoOn(false);
+          setErrorMessage(lang === 'ta' ? 'கேமராவை ஆன் செய்ய முடியவில்லை. அனுமதியைச் சரிபார்க்கவும்.' : 'Could not turn on camera. Please check permissions.');
+        }
+      }
+    } else {
+      if (currentStream) {
+        currentStream.getVideoTracks().forEach(track => { track.enabled = false; });
+      }
+    }
+
+    // Broadcast video state to peer connections
+    activeConnsRef.current.forEach(conn => {
+      try {
+        conn.send({
+          type: 'media_state',
+          identity: isInstructorRole ? 'instructor-lead' : (user?.phone || 'student'),
+          isVideoOn: nextState,
+          isMicOn: isMicOn
+        });
+      } catch (_) {}
+    });
   };
 
   // Toggle Camera Mirroring (கண்ணாடி வியூ: ஆன்/ஆஃப் - Natural Studio Reflection)
@@ -1076,10 +1409,11 @@ export default function LiveYogaClassRoom({
       }
     }
 
-    // 2. If using WebRTC fallback localStream
-    if (localStream) {
+    // Use fallback capture only when LiveKit is not managing the camera.
+    // Avoid acquiring the same camera through two paths, which can cause preview flicker.
+    if (!room?.localParticipant && localStream) {
       try {
-        localStream.getVideoTracks().forEach(t => t.stop());
+        const oldTracks = localStream.getVideoTracks();
         if (isVideoOn && navigator.mediaDevices?.getUserMedia) {
           const newStream = await navigator.mediaDevices.getUserMedia({
             video: {
@@ -1091,14 +1425,19 @@ export default function LiveYogaClassRoom({
           });
           const newVTrack = newStream.getVideoTracks()[0];
           if (newVTrack) {
-            const oldVTrack = localStream.getVideoTracks()[0];
-            if (oldVTrack) localStream.removeTrack(oldVTrack);
+            oldTracks.forEach(track => {
+              localStream.removeTrack(track);
+              track.stop();
+            });
             localStream.addTrack(newVTrack);
             setLocalStream(new MediaStream(localStream.getTracks()));
           }
+        } else if (!isVideoOn) {
+          oldTracks.forEach(track => track.stop());
         }
       } catch (err) {
         console.warn('[WebRTC] Switch camera fallback error:', err);
+        setErrorMessage(lang === 'ta' ? 'கேமராவை மாற்ற முடியவில்லை. அனுமதியைச் சரிபார்க்கவும்.' : 'Could not switch camera. Please check camera permissions.');
       }
     }
   };
@@ -1291,6 +1630,7 @@ export default function LiveYogaClassRoom({
     setLocalStream(null);
     setScreenStream(null);
     setConnectionState('disconnected');
+    setSessionStage('ended');
     if (onLeaveClass) onLeaveClass();
   };
 
@@ -1443,34 +1783,101 @@ export default function LiveYogaClassRoom({
     } catch (_) {}
   }, [sessionSeconds, connectionState, isInstructorRole, activeClass, user]);
 
-  // Generate shareable live class link (uses production URL with student parameter)
+  // Generate shareable live class link (uses production URL with student parameter and unique session ID)
   const getShareableClassLink = () => {
-    const classId = activeClass?.id || 'cls-1';
+    const classId = activeRoomSessionId || activeClass?.id || 'live-session';
     return getProductionLiveUrl(classId, { join: 'student' });
   };
 
-  // Phase 4: Copy link with feedback
-  const handleCopyShareLink = () => {
-    const url = getShareableClassLink();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(() => {
-        setCopiedLink(true);
-        setTimeout(() => setCopiedLink(false), 2500);
-      }).catch(() => {
-        prompt('Copy class link:', url);
-      });
-    } else {
-      prompt('Copy class link:', url);
+  // Phase 4: Create a brand new unique session room and show share modal
+  const handleStartNewClassSession = () => {
+    if (!isInstructorRole) {
+      if (onNavigateAdmin) onNavigateAdmin();
+      return;
+    }
+    const uniqueRoomId = `room-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
+    setActiveRoomSessionId(uniqueRoomId);
+    setSessionStage('ready');
+    setShowShareModal(true);
+  };
+
+  useEffect(() => {
+    if (showShareModal && typeof document !== 'undefined') {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+  }, [showShareModal]);
+
+  const handleContinueToClassroom = () => {
+    setShowShareModal(false);
+    setSessionStage('connecting');
+    if (connectionState !== 'connected' && connectionState !== 'connecting') {
+      connectToRoom(activeRoomSessionId);
     }
   };
 
-  // Phase 4: Share via WhatsApp
+  // Phase 4: Copy link with feedback
+  const handleCopyShareLink = async () => {
+    const url = getShareableClassLink();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        setCopiedLink(true);
+        setTimeout(() => setCopiedLink(false), 2500);
+        return;
+      }
+    } catch (_) {}
+    try {
+      const input = document.createElement('textarea');
+      input.value = url;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.focus();
+      input.select();
+      const successful = document.execCommand('copy');
+      document.body.removeChild(input);
+      if (successful) {
+        setCopiedLink(true);
+        setTimeout(() => setCopiedLink(false), 2500);
+        return;
+      }
+    } catch (_) {}
+    prompt(lang === 'ta' ? 'நேரலை வகுப்பு லிங்க்:' : 'Live Class Link:', url);
+  };
+
+  // Phase 4: Share via WhatsApp (includes web link and direct app deep link)
   const handleWhatsAppShare = () => {
     const url = getShareableClassLink();
+    const classId = activeRoomSessionId || activeClass?.id || 'live-session';
+    const appLaunchScheme = `nithyayoga://live?id=${encodeURIComponent(classId)}&join=student`;
     const title = activeClass?.title || activeClass?.name || 'Hatha Yoga Flow';
     const instructor = activeClass?.instructor || 'NITHYA Master';
-    const text = `🧘 *Join Live Yoga Class with NITHYA Yoga Studio*\n\nClass: *${title}*\nInstructor: *${instructor}*\n\nTap here to register and enter the live yoga room:\n${url}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    const text = lang === 'ta'
+      ? `🧘 *நித்யா யோகா நேரலை வகுப்பிற்கு உங்களை அன்புடன் அழைக்கிறோம்!*\n\nவகுப்பு: *${title}*\nபயிற்றுநர்: *${instructor}*\n\n🌐 *நேரலை வகுப்பில் இணைய லிங்க் (Web & App):*\n${url}\n\n📲 *ஆப் வைத்திருப்பவர்கள் நேரடியாகத் திறக்க:*\n${appLaunchScheme}`
+      : `🧘 *Join Live Yoga Class with NITHYA Yoga Studio*\n\nClass: *${title}*\nInstructor: *${instructor}*\n\n🌐 *Tap to Join Live Class (Web & App):*\n${url}\n\n📲 *Direct App Launch (If App Installed):*\n${appLaunchScheme}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleNativeShare = async () => {
+    const url = getShareableClassLink();
+    const title = activeClass?.title || activeClass?.name || 'Hatha Yoga Flow';
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `NITHYA Yoga: ${title}`,
+          text: lang === 'ta' ? `🧘 நித்யா யோகா நேரலை வகுப்பில் இணையுங்கள்:` : `🧘 Join NITHYA Yoga Live Class:`,
+          url
+        });
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+      }
+    }
+    handleCopyShareLink();
   };
 
   // Phase 10 Test 12: Network drop & reconnect simulation
@@ -1582,7 +1989,7 @@ export default function LiveYogaClassRoom({
             role: 'student',
             phone: s.phone,
             joinedAt: s.joinedAt,
-            stream: remoteObj ? remoteObj.stream : null,
+            stream: remoteObj ? remoteObj.stream : (s.stream || null),
             isLocal: false,
             isInstructor: false
           };
@@ -1606,35 +2013,47 @@ export default function LiveYogaClassRoom({
             ? [localWebrtcParticipant, ...instructorPeer, ...simulatedPeers.filter(p => p.name !== localWebrtcParticipant.name)] 
             : [...instructorPeer, localWebrtcParticipant, ...simulatedPeers]));
 
-  const spotlightParticipant = isInstructorRole
-    ? localWebrtcParticipant
-    : (spotlightParticipantId
-        ? allParticipants.find(p => p.identity === spotlightParticipantId)
-        : (allParticipants.find(p => p.isInstructor) || allParticipants[0]));
+  // Interactive Google Meet Spotlight:
+  // 1. If user clicked/tapped a participant, spotlight that participant on the main stage.
+  // 2. Otherwise default:
+  //    - For Student: Teacher is on main stage.
+  //    - For Instructor: Student (if present with stream) is on main stage, or local instructor.
+  let spotlightParticipant = null;
+  if (spotlightParticipantId) {
+    spotlightParticipant = allParticipants.find(p => p?.identity === spotlightParticipantId || p?.id === spotlightParticipantId);
+  }
+  if (!spotlightParticipant) {
+    if (isInstructorRole) {
+      const remoteStudent = allParticipants.find(p => !p?.isLocal && p?.role !== 'instructor' && p?.stream);
+      spotlightParticipant = remoteStudent || localWebrtcParticipant;
+    } else {
+      const leadInstructor = allParticipants.find(p => p?.isInstructor || p?.role === 'instructor' || p?.identity === 'instructor-lead');
+      spotlightParticipant = leadInstructor || allParticipants[0] || localWebrtcParticipant;
+    }
+  }
 
-  const otherParticipants = isInstructorRole
-    ? allParticipants.filter(p => 
-        p && 
-        p.identity !== spotlightParticipant?.identity && 
-        p.name !== spotlightParticipant?.name && 
-        p.role !== 'instructor' && 
-        !p.isInstructor && 
-        !String(p.identity || '').startsWith('instructor') && 
-        !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram', 'NITHYA Master', 'Yoga Member', 'Yoga Student', 'Student'].includes(p.name) &&
-        (p.isLocal || (p.phone && String(p.phone).replace(/\D/g, '').length >= 10))
-      )
-    : allParticipants.filter(p => p?.identity !== spotlightParticipant?.identity);
+  // Other non-spotlighted participants
+  const otherParticipants = allParticipants.filter(p => p && p.identity !== spotlightParticipant?.identity && p.name !== spotlightParticipant?.name);
 
   // Student count calculation: strictly genuine students only, excluding instructor
-  const realStudentsList = connectedStudentsList.filter(s => 
-    s && 
-    s.role !== 'instructor' && 
-    !String(s.identity || '').startsWith('instructor') && 
-    s.identity !== 'instructor-lead' && 
-    s.identity !== 'instructor-local' &&
-    !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram', 'NITHYA Master', 'Yoga Member', 'Yoga Student', 'Student'].includes(s.name) &&
-    Boolean(s.phone && String(s.phone).replace(/\D/g, '').length >= 10)
-  );
+  const realStudentsList = connectedStudentsList
+    .filter(s => 
+      s && 
+      s.role !== 'instructor' && 
+      !String(s.identity || '').startsWith('instructor') && 
+      s.identity !== 'instructor-lead' && 
+      s.identity !== 'instructor-local' &&
+      !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram', 'NITHYA Master', 'Yoga Member', 'Yoga Student', 'Student'].includes(s.name) &&
+      Boolean(s.phone && String(s.phone).replace(/\D/g, '').length >= 10)
+    )
+    .map(s => {
+      const remoteObj = Object.values(remoteStreams).find(r => r && (r.phone === s.phone || r.identity === s.identity || r.name === s.name));
+      return {
+        ...s,
+        identity: s.identity || s.id || s.phone || s.name,
+        stream: remoteObj ? remoteObj.stream : (s.stream || null)
+      };
+    });
 
   const currentStudentCount = isInstructorRole
     ? realStudentsList.length
@@ -1642,6 +2061,354 @@ export default function LiveYogaClassRoom({
 
   return (
     <div className={`livekit-yoga-studio-container ${isFullscreen ? 'fullscreen-mode' : ''}`} ref={containerRef}>
+      {/* 2-Step Share Modal — Exact Match to User's 3D Celestial Glass Prototype */}
+      {showShareModal && (typeof document !== 'undefined' && document.body ? createPortal(
+        <div className="live-share-modal-overlay" onClick={() => setShowShareModal(false)}>
+          <div className="user-live-ready-viewport live-share-modal-card" onClick={e => e.stopPropagation()}>
+            {/* Header: Brand + 3D Chakra Meditating Hero */}
+            <header className="user-live-ready-header">
+              <div className="user-live-brand-col">
+                <div className="user-live-brand-title-row">
+                  <span className="user-live-logo-icon">❀</span>
+                  <h1 className="user-live-brand-title">Nithya</h1>
+                </div>
+                <p className="user-live-brand-tagline">Breathe · Balance · Be You</p>
+              </div>
+              <div className="user-live-hero-avatar-wrap">
+                <img
+                  src="assets/images/chakra-meditation.jpg"
+                  alt="Nithya 7 Chakras Yoga Meditation Visual"
+                  className="user-live-chakra-avatar-img"
+                />
+              </div>
+            </header>
+
+            {/* Card 1: Ready Card */}
+            <section className="user-glass-card user-ready-card modal-header-row" id="readyCard">
+              <div className="user-broadcast-box modal-header-icon-box">
+                <Radio size={36} className="text-white animate-pulse" />
+              </div>
+
+              <div className="user-ready-content modal-header-title-wrap">
+                <h2 className="user-ready-title modal-title" title="Live Class Link Ready!">
+                  🎉 Live Class Link<br />
+                  <span>Ready!</span>
+                  {/* Live Class Link Ready! */}
+                </h2>
+                <p className="user-ready-desc modal-subtitle">Share the invitation with your students.</p>
+              </div>
+
+              <button
+                type="button"
+                className="user-close-btn modal-close-btn"
+                onClick={() => {
+                  setShowShareModal(false);
+                  setSessionStage('idle');
+                }}
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </section>
+
+            {/* Card 2: Main Class Card */}
+            <section className="user-glass-card user-class-card">
+              <div className="user-class-info-row modal-class-info-card">
+                <div className="user-class-image-box">
+                  <img
+                    src="assets/images/chakra-meditation.jpg"
+                    alt="Yoga Class 3D Visual"
+                  />
+                </div>
+
+                <div className="user-class-meta-col modal-class-info-meta">
+                  <p className="user-class-eyebrow modal-info-label">YOGA CLASS</p>
+                  <h3 className="user-class-headline modal-class-title">{activeClass?.title || activeClass?.name || 'Hatha Yoga'}</h3>
+                  <p className="user-class-instructor modal-instructor-text">
+                    Instructor:<br />
+                    <strong>{activeClass?.instructor || 'NITHYA Master'}</strong>
+                  </p>
+                </div>
+
+                <div className="modal-badge-container">
+                  <span className={`user-status-badge modal-status-badge ${(sessionStage === 'live' || connectionState === 'connected') ? 'badge-live' : 'badge-ready'}`}>
+                    {(sessionStage === 'live' || connectionState === 'connected') ? (
+                      <>
+                        <span className="modal-pulse-dot"></span>
+                        LIVE
+                      </>
+                    ) : (
+                      '● READY'
+                    )}
+                  </span>
+                </div>
+              </div>
+
+              {/* Unique Live Invite Link Section */}
+              <section className="user-link-section modal-invite-section">
+                <p className="user-link-title modal-invite-label">🔗 Unique Live Invite Link:</p>
+
+                <div className="user-link-box modal-invite-field-box">
+                  <span className="user-invite-url-text modal-invite-url-scroll select-all font-mono" id="inviteLink">
+                    {getShareableClassLink()}
+                  </span>
+
+                  <button
+                    type="button"
+                    className="user-copy-icon-btn modal-copy-field-btn"
+                    onClick={handleCopyShareLink}
+                    aria-label="Copy invite link"
+                    title="Copy Link"
+                  >
+                    {copiedLink ? <Check size={18} className="text-emerald-300" /> : <Copy size={18} />}
+                  </button>
+                </div>
+                {copiedLink && (
+                  <div className="modal-copy-toast mt-2 text-xs font-bold text-emerald-400">
+                    ✓ {lang === 'ta' ? 'லிங்க் வெற்றிகரமாக நகலெடுக்கப்பட்டது!' : 'Invite link copied successfully!'}
+                  </div>
+                )}
+              </section>
+
+              {/* Action Buttons Matching User Prototype */}
+              <div className="modal-actions-grid">
+                {/* 1. WhatsApp Button */}
+                <button
+                  type="button"
+                  className="user-action-btn user-btn-whatsapp modal-action-btn btn-whatsapp"
+                  onClick={handleWhatsAppShare}
+                  id="whatsappBtn"
+                >
+                  <div className="flex items-center justify-between w-full">
+                    <div className="user-btn-label-cluster">
+                      <span className="text-lg">☎</span>
+                      <span>Share with Students on WhatsApp</span>
+                    </div>
+                    <ArrowRight size={18} />
+                  </div>
+                </button>
+
+                {/* 2 & 3. Small Action Buttons Grid */}
+                <div className="user-small-actions-row modal-action-btn-row">
+                  <button
+                    type="button"
+                    className="user-action-btn user-btn-secondary modal-action-btn btn-secondary-pill"
+                    onClick={handleCopyShareLink}
+                    id="copyBtn"
+                  >
+                    {copiedLink ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
+                    <span>{copiedLink ? 'Copied!' : 'Copy Link'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="user-action-btn user-btn-secondary modal-action-btn btn-secondary-pill"
+                    onClick={handleNativeShare}
+                    id="shareBtn"
+                  >
+                    <Share2 size={16} />
+                    <span>Share Link</span>
+                  </button>
+                </div>
+
+                {/* 4. Continue to Live Classroom Large Button */}
+                <button
+                  type="button"
+                  className="user-action-btn user-btn-continue modal-action-btn btn-continue-primary"
+                  onClick={handleContinueToClassroom}
+                  id="continueBtn"
+                >
+                  <div className="flex items-center justify-between w-full">
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl">🚀</span>
+                      <div className="text-left leading-snug">
+                        <div>Continue to Live</div>
+                        <div>Classroom</div>
+                      </div>
+                    </div>
+                    <ArrowRight size={22} />
+                  </div>
+                </button>
+              </div>
+
+              {/* Floating 3D Glowing Petals matching the image */}
+              <span className="user-floating-petal user-petal-1" aria-hidden="true">🌸</span>
+              <span className="user-floating-petal user-petal-2" aria-hidden="true">🌸</span>
+              <span className="user-floating-petal user-petal-3" aria-hidden="true">🌸</span>
+              <span className="user-floating-petal user-petal-4" aria-hidden="true">🌸</span>
+            </section>
+          </div>
+        </div>,
+        document.body
+      ) : (
+        <div className="live-share-modal-overlay" onClick={() => setShowShareModal(false)}>
+          <div className="user-live-ready-viewport live-share-modal-card" onClick={e => e.stopPropagation()}>
+            <header className="user-live-ready-header">
+              <div className="user-live-brand-col">
+                <div className="user-live-brand-title-row">
+                  <span className="user-live-logo-icon">❀</span>
+                  <h1 className="user-live-brand-title">Nithya</h1>
+                </div>
+                <p className="user-live-brand-tagline">Breathe · Balance · Be You</p>
+              </div>
+              <div className="user-live-hero-avatar-wrap">
+                <img
+                  src="assets/images/chakra-meditation.jpg"
+                  alt="Nithya 7 Chakras Yoga Meditation Visual"
+                  className="user-live-chakra-avatar-img"
+                />
+              </div>
+            </header>
+
+            <section className="user-glass-card user-ready-card modal-header-row" id="readyCard">
+              <div className="user-broadcast-box modal-header-icon-box">
+                <Radio size={36} className="text-white animate-pulse" />
+              </div>
+
+              <div className="user-ready-content modal-header-title-wrap">
+                <h2 className="user-ready-title modal-title" title="Live Class Link Ready!">
+                  🎉 Live Class Link<br />
+                  <span>Ready!</span>
+                </h2>
+                <p className="user-ready-desc modal-subtitle">Share the invitation with your students.</p>
+              </div>
+
+              <button
+                type="button"
+                className="user-close-btn modal-close-btn"
+                onClick={() => {
+                  setShowShareModal(false);
+                  setSessionStage('idle');
+                }}
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </section>
+
+            <section className="user-glass-card user-class-card">
+              <div className="user-class-info-row modal-class-info-card">
+                <div className="user-class-image-box">
+                  <img
+                    src="assets/images/chakra-meditation.jpg"
+                    alt="Yoga Class 3D Visual"
+                  />
+                </div>
+
+                <div className="user-class-meta-col modal-class-info-meta">
+                  <p className="user-class-eyebrow modal-info-label">YOGA CLASS</p>
+                  <h3 className="user-class-headline modal-class-title">{activeClass?.title || activeClass?.name || 'Hatha Yoga'}</h3>
+                  <p className="user-class-instructor modal-instructor-text">
+                    Instructor:<br />
+                    <strong>{activeClass?.instructor || 'NITHYA Master'}</strong>
+                  </p>
+                </div>
+
+                <div className="modal-badge-container">
+                  <span className={`user-status-badge modal-status-badge ${(sessionStage === 'live' || connectionState === 'connected') ? 'badge-live' : 'badge-ready'}`}>
+                    {(sessionStage === 'live' || connectionState === 'connected') ? (
+                      <>
+                        <span className="modal-pulse-dot"></span>
+                        LIVE
+                      </>
+                    ) : (
+                      '● READY'
+                    )}
+                  </span>
+                </div>
+              </div>
+
+              <section className="user-link-section modal-invite-section">
+                <p className="user-link-title modal-invite-label">🔗 Unique Live Invite Link:</p>
+
+                <div className="user-link-box modal-invite-field-box">
+                  <span className="user-invite-url-text modal-invite-url-scroll select-all font-mono" id="inviteLink">
+                    {getShareableClassLink()}
+                  </span>
+
+                  <button
+                    type="button"
+                    className="user-copy-icon-btn modal-copy-field-btn"
+                    onClick={handleCopyShareLink}
+                    aria-label="Copy invite link"
+                    title="Copy Link"
+                  >
+                    {copiedLink ? <Check size={18} className="text-emerald-300" /> : <Copy size={18} />}
+                  </button>
+                </div>
+                {copiedLink && (
+                  <div className="modal-copy-toast mt-2 text-xs font-bold text-emerald-400">
+                    ✓ {lang === 'ta' ? 'லிங்க் வெற்றிகரமாக நகலெடுக்கப்பட்டது!' : 'Invite link copied successfully!'}
+                  </div>
+                )}
+              </section>
+
+              <div className="modal-actions-grid">
+                <button
+                  type="button"
+                  className="user-action-btn user-btn-whatsapp modal-action-btn btn-whatsapp"
+                  onClick={handleWhatsAppShare}
+                  id="whatsappBtn"
+                >
+                  <div className="flex items-center justify-between w-full">
+                    <div className="user-btn-label-cluster">
+                      <span className="text-lg">☎</span>
+                      <span>Share with Students on WhatsApp</span>
+                    </div>
+                    <ArrowRight size={18} />
+                  </div>
+                </button>
+
+                <div className="user-small-actions-row modal-action-btn-row">
+                  <button
+                    type="button"
+                    className="user-action-btn user-btn-secondary modal-action-btn btn-secondary-pill"
+                    onClick={handleCopyShareLink}
+                    id="copyBtn"
+                  >
+                    {copiedLink ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
+                    <span>{copiedLink ? 'Copied!' : 'Copy Link'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="user-action-btn user-btn-secondary modal-action-btn btn-secondary-pill"
+                    onClick={handleNativeShare}
+                    id="shareBtn"
+                  >
+                    <Share2 size={16} />
+                    <span>Share Link</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className="user-action-btn user-btn-continue modal-action-btn btn-continue-primary"
+                  onClick={handleContinueToClassroom}
+                  id="continueBtn"
+                >
+                  <div className="flex items-center justify-between w-full">
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl">🚀</span>
+                      <div className="text-left leading-snug">
+                        <div>Continue to Live</div>
+                        <div>Classroom</div>
+                      </div>
+                    </div>
+                    <ArrowRight size={22} />
+                  </div>
+                </button>
+              </div>
+
+              <span className="user-floating-petal user-petal-1" aria-hidden="true">🌸</span>
+              <span className="user-floating-petal user-petal-2" aria-hidden="true">🌸</span>
+              <span className="user-floating-petal user-petal-3" aria-hidden="true">🌸</span>
+              <span className="user-floating-petal user-petal-4" aria-hidden="true">🌸</span>
+            </section>
+          </div>
+        </div>
+      ))}
+
       {/* Floating Hand Raise Notification */}
       {handAlertMsg && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-full shadow-2xl backdrop-blur flex items-center gap-2 animate-bounce border border-amber-200">
@@ -1650,153 +2417,189 @@ export default function LiveYogaClassRoom({
         </div>
       )}
 
-      {/* State 1: IDLE / NOT CONNECTED (Lobby View) */}
+      {/* State 1: IDLE / NOT CONNECTED (Clean & Uncluttered Pre-Join Lobby) */}
       {connectionState === 'idle' && (
-        <div className="livekit-lobby-card p-6 md:p-10 max-w-2xl mx-auto my-6 text-center bg-white rounded-3xl border border-[#EAE3F2] shadow-xl">
+        <div className="livekit-lobby-card p-6 md:p-10 max-w-2xl mx-auto my-6 text-center rounded-3xl border shadow-xl">
           <div className="lobby-artwork-wrap flex justify-center mb-4">
             <ThreeDLotus size={64} />
           </div>
 
-          <h3 className="lobby-headline font-bold text-2xl text-[#29233D] mb-2 font-['Poppins']">
-            {lang === 'ta' ? 'நேரலை யோகா வகுப்பறை' : 'Live Yoga & Asanas Flow'}
-          </h3>
-          <p className="lobby-subtext text-sm text-[#777184] mb-6 max-w-md mx-auto">
-            {lang === 'ta'
-              ? 'உயர்தர வீடியோ மற்றும் ஆடியோவுடன் உங்கள் பயிற்றுநர் மற்றும் வகுப்புத் தோழர்களுடன் நேரடியாக இணையுங்கள்.'
-              : 'Interactive low-latency WebRTC live stream with certified instructor NITHYA Master.'}
-          </p>
-
-          {/* Role Radio Picker */}
-          <div className="lobby-role-selector grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-            <button
-              type="button"
-              className={`p-3.5 rounded-2xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
-                isInstructorRole
-                  ? 'border-[#9B7AE8] bg-[#F8F5FF] shadow-sm'
-                  : 'border-[#EAE3F2] bg-white hover:border-[#9B7AE8]/40'
-              }`}
-              onClick={() => {
-                setIsInstructorRole(true);
-                try {
-                  localStorage.setItem('nithya_active_role', 'instructor');
-                  localStorage.removeItem('nithya_student_session');
-                  localStorage.setItem('nithya_trainer_token', 'nithya_master_active');
-                } catch (_) {}
-              }}
-            >
-              <Crown size={22} className="text-amber-500 shrink-0" />
-              <div>
-                <strong className="block text-xs font-bold text-[#29233D]">
-                  {lang === 'ta' ? '👑 நித்யா மாஸ்டர்' : '👑 Host (Trainer)'}
-                </strong>
-                <span className="text-[11px] text-[#777184]">
-                  {lang === 'ta' ? 'வகுப்பைத் தொடங்குங்கள்' : 'Broadcast camera & guide'}
-                </span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className={`p-3.5 rounded-2xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
-                !isInstructorRole
-                  ? 'border-[#9B7AE8] bg-[#F8F5FF] shadow-sm'
-                  : 'border-[#EAE3F2] bg-white hover:border-[#9B7AE8]/40'
-              }`}
-              onClick={() => {
-                setIsInstructorRole(false);
-                try {
-                  localStorage.setItem('nithya_active_role', 'student');
-                } catch (_) {}
-              }}
-            >
-              <Users size={22} className="text-indigo-500 shrink-0" />
-              <div>
-                <strong className="block text-xs font-bold text-[#29233D]">
-                  {lang === 'ta' ? '👥 மாணவர் முறை' : '👥 Student Practitioner'}
-                </strong>
-                <span className="text-[11px] text-[#777184]">
-                  {lang === 'ta' ? 'பயிற்சியில் இணைக' : 'Join class & follow guidance'}
-                </span>
-              </div>
-            </button>
-          </div>
-
-          {/* Quick Media Check */}
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <button
-              type="button"
-              className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold cursor-pointer transition-all ${
-                isMicOn ? 'bg-[#EAF7EE] border-[#C3EBCF] text-[#10B981]' : 'bg-[#FFF1F0] border-[#FFD8D6] text-[#EF4444]'
-              }`}
-              onClick={() => setIsMicOn(!isMicOn)}
-            >
-              {isMicOn ? <Mic size={15} /> : <MicOff size={15} />}
-              <span>{isMicOn ? (lang === 'ta' ? 'மைக் ஆன்' : 'Mic On') : (lang === 'ta' ? 'மைக் ஆஃப்' : 'Mic Muted')}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold cursor-pointer transition-all ${
-                isVideoOn ? 'bg-[#EAF7EE] border-[#C3EBCF] text-[#10B981]' : 'bg-[#FFF1F0] border-[#FFD8D6] text-[#EF4444]'
-              }`}
-              onClick={() => setIsVideoOn(!isVideoOn)}
-            >
-              {isVideoOn ? <VideoIcon size={15} /> : <VideoOff size={15} />}
-              <span>{isVideoOn ? (lang === 'ta' ? 'கேமரா ஆன்' : 'Camera On') : (lang === 'ta' ? 'கேமரா ஆஃப்' : 'Camera Off')}</span>
-            </button>
-          </div>
-
-          <div className="mb-4">
-            <button
-              type="button"
-              className="btn-join-studio ya-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#9B7AE8] to-[#7C3AED] text-white font-bold text-sm shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 cursor-pointer flex items-center justify-center gap-2"
-              onClick={connectToRoom}
-            >
-              <Radio size={18} />
-              <span>{lang === 'ta' ? 'லைவ் வகுப்பில் இணைக' : 'Enter Live Yoga Room'}</span>
-            </button>
-          </div>
-
-          {/* Share Live Link Box */}
-          <div className="mt-4 p-3.5 bg-[#F8F5FF] rounded-2xl border border-[#EAE3F2] text-left">
-            <span className="block text-xs font-bold text-[#29233D] mb-1">
-              {lang === 'ta' ? '🔗 நேரலை வகுப்பு அழைப்பு லிங்க்:' : '🔗 Class Invite Link:'}
-            </span>
-            <div className="p-2 bg-white rounded-xl border border-[#EAE3F2] text-[11px] text-[#777184] truncate mb-2 select-all font-mono">
-              {getShareableClassLink()}
-            </div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <button
-                type="button"
-                className="px-3 py-1.5 rounded-full bg-[#9B7AE8] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                onClick={handleCopyShareLink}
+          {/* Media Permission Warning Banner if device or permission error */}
+          {mediaErrorMsg && (
+            <div className="flex items-center gap-2 p-3.5 mb-5 rounded-2xl bg-rose-950/60 border border-rose-500/50 text-rose-200 text-xs text-left max-w-md mx-auto shadow-lg animate-fadeIn">
+              <AlertCircle size={18} className="shrink-0 text-rose-400" />
+              <span className="flex-1 font-medium">{mediaErrorMsg}</span>
+              <button 
+                type="button" 
+                onClick={() => setMediaErrorMsg('')}
+                className="text-rose-400 hover:text-white p-1 cursor-pointer transition-colors"
+                aria-label="Dismiss error"
               >
-                {copiedLink ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copiedLink ? 'Copied!' : 'Copy Live Link'}</span>
-              </button>
-              <button
-                type="button"
-                className="px-3 py-1.5 rounded-full bg-[#10B981] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                onClick={handleWhatsAppShare}
-              >
-                <Share2 size={13} />
-                <span>Share WhatsApp</span>
+                <X size={14} />
               </button>
             </div>
-          </div>
+          )}
+
+          {isInstructorRole ? (
+            /* Instructor / Master Host View */
+            <div className="instructor-lobby-content">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-950/70 text-violet-200 text-xs font-bold mb-3 border border-violet-800/50">
+                <Crown size={14} className="text-amber-400" />
+                <span>{lang === 'ta' ? 'நித்யா மாஸ்டர் - நேரலை கட்டுப்பாட்டு மையம்' : 'NITHYA Master - Host Studio'}</span>
+              </div>
+
+              <h3 className="lobby-headline font-bold text-2xl text-white mb-2 font-['Poppins']">
+                {activeClass?.title || activeClass?.name || (lang === 'ta' ? 'ஹட யோகா ஃப்ளோ & ஆசனங்கள்' : 'Hatha Yoga Flow & Alignment')}
+              </h3>
+              <p className="lobby-subtext text-xs sm:text-sm text-[#C5BCDC] mb-6 max-w-md mx-auto leading-relaxed">
+                {lang === 'ta'
+                  ? 'புதிய நேரலை வகுப்பைத் தொடங்க கீழே உள்ள பட்டனை அழுத்தவும். உங்களுக்கான புதிய தனித்துவமான லிங்க் உடனடியாக உருவாக்கப்பட்டு மாணவர்களுக்கு பகிர தயாராகும்.'
+                  : 'Start a fresh live session with a unique student invite link. Check your camera and microphone below before going live.'}
+              </p>
+
+              {/* Hardware-Aware Media Check Toggles */}
+              <div className="flex items-center justify-center gap-3 mb-6 flex-wrap">
+                <button
+                  type="button"
+                  className={`media-check-btn ${isMicOn ? 'active' : 'muted'}`}
+                  onClick={handleLobbyToggleMic}
+                  disabled={isMediaLoading}
+                  aria-label={isMicOn ? 'Turn Microphone Off' : 'Turn Microphone On'}
+                >
+                  {isMediaLoading ? <RefreshCw size={15} className="animate-spin text-purple-400" /> : isMicOn ? <Mic size={15} /> : <MicOff size={15} />}
+                  <span>{isMediaLoading ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...') : isMicOn ? (lang === 'ta' ? 'மைக் ஆன்' : 'Mic On') : (lang === 'ta' ? 'மைக் ஆஃப்' : 'Mic Off')}</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`media-check-btn ${isVideoOn ? 'active' : 'muted'}`}
+                  onClick={handleLobbyToggleVideo}
+                  disabled={isMediaLoading}
+                  aria-label={isVideoOn ? 'Turn Camera Off' : 'Turn Camera On'}
+                >
+                  {isMediaLoading ? <RefreshCw size={15} className="animate-spin text-purple-400" /> : isVideoOn ? <VideoIcon size={15} /> : <VideoOff size={15} />}
+                  <span>{isMediaLoading ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...') : isVideoOn ? (lang === 'ta' ? 'கேமரா ஆன்' : 'Camera On') : (lang === 'ta' ? 'கேமரா ஆஃப்' : 'Camera Off')}</span>
+                </button>
+              </div>
+
+              {/* Step 1 Primary Action: Create Room & Show Share Modal */}
+              <div className="mb-4">
+                <button
+                  type="button"
+                  className="btn-join-studio ya-btn w-full py-4 rounded-2xl bg-gradient-to-r from-[#9B7AE8] to-[#7C3AED] text-white font-black text-sm sm:text-base shadow-xl shadow-purple-500/30 hover:shadow-purple-500/50 hover:scale-[1.01] active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2.5 transition-all"
+                  onClick={handleStartNewClassSession}
+                >
+                  <Radio size={20} className="animate-pulse" />
+                  <span>{lang === 'ta' ? '✨ புதிய ரூம் உருவாக்கி தொடங்கு (Create & Start Class)' : '✨ Create Live Room & Start Class'}</span>
+                  <ArrowRight size={18} />
+                </button>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={handleSwitchToStudentView}
+                  className="text-xs text-[#C5BCDC] hover:text-white underline cursor-pointer inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>{lang === 'ta' ? 'மாணவர் பார்வையில் சோதிக்க வேண்டுமா? மாணவர் முறைக்கு மாறு' : 'Preview as Student View'}</span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            /* Student Practitioner Pre-Join View */
+            <div className="student-lobby-content">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/70 text-indigo-200 text-xs font-bold mb-3 border border-indigo-800/50">
+                <Users size={14} className="text-indigo-400" />
+                <span>{lang === 'ta' ? 'மாணவர் நேரலை யோகா வகுப்பறை' : 'Live Yoga Practitioner Session'}</span>
+              </div>
+
+              <h3 className="lobby-headline font-bold text-2xl text-white mb-2 font-['Poppins']">
+                {activeClass?.title || activeClass?.name || (lang === 'ta' ? 'ஹட யோகா ஃப்ளோ & ஆசனங்கள்' : 'Hatha Yoga Flow & Alignment')}
+              </h3>
+              <p className="lobby-subtext text-xs sm:text-sm text-[#C5BCDC] mb-6 max-w-md mx-auto leading-relaxed">
+                {lang === 'ta'
+                  ? `பயிற்றுநர் ${activeClass?.instructor || 'நித்யா மாஸ்டர்'} அவர்களின் வழிகாட்டுதலில் நேரலை வகுப்பில் இணையுங்கள். உங்கள் கேமரா மற்றும் மைக்கை கீழே சரிபார்க்கவும்.`
+                  : `Join certified master ${activeClass?.instructor || 'NITHYA Master'} in live yoga practice. Check your media settings below.`}
+              </p>
+
+              {/* Hardware-Aware Media Check Toggles */}
+              <div className="flex items-center justify-center gap-3 mb-6 flex-wrap">
+                <button
+                  type="button"
+                  className={`media-check-btn ${isMicOn ? 'active' : 'muted'}`}
+                  onClick={handleLobbyToggleMic}
+                  disabled={isMediaLoading}
+                  aria-label={isMicOn ? 'Turn Microphone Off' : 'Turn Microphone On'}
+                >
+                  {isMediaLoading ? <RefreshCw size={15} className="animate-spin text-purple-400" /> : isMicOn ? <Mic size={15} /> : <MicOff size={15} />}
+                  <span>{isMediaLoading ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...') : isMicOn ? (lang === 'ta' ? 'மைக் ஆன்' : 'Mic On') : (lang === 'ta' ? 'மைக் ஆஃப்' : 'Mic Muted')}</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`media-check-btn ${isVideoOn ? 'active' : 'muted'}`}
+                  onClick={handleLobbyToggleVideo}
+                  disabled={isMediaLoading}
+                  aria-label={isVideoOn ? 'Turn Camera Off' : 'Turn Camera On'}
+                >
+                  {isMediaLoading ? <RefreshCw size={15} className="animate-spin text-purple-400" /> : isVideoOn ? <VideoIcon size={15} /> : <VideoOff size={15} />}
+                  <span>{isMediaLoading ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...') : isVideoOn ? (lang === 'ta' ? 'கேமரா ஆன்' : 'Camera On') : (lang === 'ta' ? 'கேமரா ஆஃப்' : 'Camera Off')}</span>
+                </button>
+              </div>
+
+              {/* Primary Action Button: Enter Yoga Room */}
+              <div className="mb-4">
+                <button
+                  type="button"
+                  className="btn-join-studio ya-btn w-full py-4 rounded-2xl bg-gradient-to-r from-[#9B7AE8] to-[#7C3AED] text-white font-black text-sm sm:text-base shadow-xl shadow-purple-500/30 hover:shadow-purple-500/50 hover:scale-[1.01] active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 transition-all"
+                  onClick={() => connectToRoom(activeRoomSessionId)}
+                >
+                  <Radio size={20} />
+                  <span>{lang === 'ta' ? '🚀 நேரலை வகுப்பில் இணைக (Enter Live Class)' : '🚀 Enter Live Yoga Room'}</span>
+                  <ArrowRight size={18} />
+                </button>
+              </div>
+
+              {/* Instructor Portal Entry Link for Instructors */}
+              <div className="pt-3 border-t border-white/10 mt-4 text-center">
+                <p className="text-xs text-[#C5BCDC] mb-2">
+                  {lang === 'ta' 
+                    ? 'நீங்கள் பயிற்றுநரா? புதிய நேரலை ரூம் உருவாக்க மற்றும் வகுப்பைத் தொடங்க அட்மின் போர்ட்டலில் உள்நுழையவும்.'
+                    : 'Are you an instructor? Sign in to the Admin Portal to create and host live classes.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onNavigateAdmin) {
+                      onNavigateAdmin();
+                    } else {
+                      try {
+                        localStorage.setItem('nithya_active_tab', 'admin');
+                        window.location.reload();
+                      } catch (_) {}
+                    }
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-950/70 hover:bg-violet-900 border border-violet-500/40 text-violet-200 hover:text-white text-xs font-semibold cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <Crown size={14} className="text-amber-400" />
+                  <span>{lang === 'ta' ? '👩‍🏫 பயிற்றுநர் / அட்மின் உள்நுழைவு ➡️' : '👩‍🏫 Instructor / Admin Sign In ➡️'}</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
       {/* State 2: CONNECTING / LOADING */}
       {connectionState === 'connecting' && (
-        <div className="livekit-loading-state p-12 text-center max-w-md mx-auto my-12 bg-white rounded-3xl border border-[#EAE3F2] shadow-xl">
+        <div className="livekit-loading-state p-12 text-center max-w-md mx-auto my-12 bg-gradient-to-b from-[#1E153E] to-[#120D27] text-white rounded-3xl border border-violet-500/30 shadow-2xl">
           <div className="spinner-lotus-wrap flex justify-center mb-4">
             <ThreeDLotus size={56} />
           </div>
-          <h4 className="loading-title font-bold text-lg text-[#29233D] mb-2 font-['Poppins']">
+          <h4 className="loading-title font-bold text-lg text-white mb-2 font-['Poppins']">
             {lang === 'ta' ? 'யோகா ஸ்டுடியோவுடன் இணைகிறது...' : 'Connecting to Live Studio...'}
           </h4>
-          <p className="loading-sub text-xs text-[#777184]">
+          <p className="loading-sub text-xs text-[#C5BCDC]">
             {lang === 'ta' ? 'பாதுகாப்பான வீடியோ பரிமாற்றம் தொடங்குகிறது...' : 'Negotiating secure WebRTC channels & connecting live feed...'}
           </p>
         </div>
@@ -1804,20 +2607,20 @@ export default function LiveYogaClassRoom({
 
       {/* State 3: ERROR STATE */}
       {connectionState === 'error' && (
-        <div className="livekit-error-state p-8 text-center max-w-md mx-auto my-12 bg-white rounded-3xl border border-rose-200 shadow-xl">
-          <AlertCircle size={42} className="error-icon text-rose-500 mx-auto mb-3" />
-          <h4 className="error-heading font-bold text-lg text-[#29233D] mb-2">
+        <div className="livekit-error-state p-8 text-center max-w-md mx-auto my-12 bg-gradient-to-b from-[#1E153E] to-[#120D27] text-white rounded-3xl border border-rose-500/40 shadow-2xl">
+          <AlertCircle size={42} className="error-icon text-rose-400 mx-auto mb-3" />
+          <h4 className="error-heading font-bold text-lg text-white mb-2">
             {lang === 'ta' ? 'இணைப்பு தோல்வி' : 'Connection Failed'}
           </h4>
-          <p className="error-detail-text text-xs text-[#777184] mb-6">{errorMessage}</p>
+          <p className="error-detail-text text-xs text-[#C5BCDC] mb-6">{errorMessage || (lang === 'ta' ? 'மீண்டும் முயற்சிக்கவும் அல்லது வகுப்பறை அமைப்புகளை சரிபார்க்கவும்.' : 'Please verify camera permissions or retry.')}</p>
           <div className="flex justify-center gap-3">
             <button
               type="button"
-              className="px-4 py-2 rounded-xl bg-[#9B7AE8] text-white font-bold text-xs cursor-pointer flex items-center gap-2"
-              onClick={connectToRoom}
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#9B7AE8] to-[#7C3AED] text-white font-bold text-xs cursor-pointer flex items-center gap-2 shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all"
+              onClick={() => connectToRoom(activeRoomSessionId)}
             >
               <RefreshCw size={14} />
-              <span>Retry</span>
+              <span>{lang === 'ta' ? 'மீண்டும் முயற்சி செய்' : 'Retry Connection'}</span>
             </button>
           </div>
         </div>
@@ -1826,6 +2629,26 @@ export default function LiveYogaClassRoom({
       {/* State 4: CONNECTED VIDEO ROOM (Figma Frame 2955 Design) */}
       {connectionState === 'connected' && (
         <div className="figma-live-classroom-container">
+          {/* Smart App Handoff Banner for Mobile Web Users */}
+          {isMobileWebBrowser && (
+            <div className="mobile-web-app-handoff-banner flex items-center justify-between p-2.5 px-3 rounded-xl bg-violet-950/90 border border-violet-500/40 text-xs mb-3 text-violet-100 shadow-lg">
+              <div className="flex items-center gap-2">
+                <span className="text-base">📲</span>
+                <div>
+                  <p className="font-bold text-white text-[12px]">{lang === 'ta' ? 'நித்யா யோகா ஆப் உள்ளதா?' : 'Have the NITHYA Yoga App?'}</p>
+                  <p className="text-[10px] text-violet-300">{lang === 'ta' ? 'ஆப்பில் தடையின்றி வீடியோவில் இணையலாம்' : 'Open in app for full native experience'}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleLaunchNativeApp}
+                className="px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold rounded-lg text-[11px] shadow-sm transition-all cursor-pointer whitespace-nowrap"
+              >
+                {lang === 'ta' ? 'ஆப்பில் திறக்க' : 'Open App'}
+              </button>
+            </div>
+          )}
+
           {/* Header Bar matching Figma Frame 2955 */}
           <div className="figma-live-class-header">
             <div className="figma-header-title-col">
@@ -1853,11 +2676,24 @@ export default function LiveYogaClassRoom({
             </div>
 
             <div className="figma-header-controls-col">
-              {/* Time remaining chip matching Figma Frame 2955 */}
+              {/* Live Session Elapsed Time */}
               <div className="figma-time-remaining-card">
-                <span>{lang === 'ta' ? 'மீதமுள்ள நேரம்:' : 'Time remaining:'}</span>
-                <span className="time-val">⏱ {formatTimer(Math.max(0, 7200 - sessionSeconds))}</span>
+                <span>{lang === 'ta' ? 'வகுப்பு நேரம்:' : 'Duration:'}</span>
+                <span className="time-val">⏱ {formatTimer(sessionSeconds)}</span>
               </div>
+
+              {/* Share Live Link Button for Teacher */}
+              {isInstructorRole && (
+                <button
+                  type="button"
+                  className="figma-share-link-pill-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#9B7AE8] to-[#7C3AED] text-white font-bold text-xs shadow-md shadow-purple-500/20 hover:shadow-purple-500/35 cursor-pointer shrink-0"
+                  onClick={() => setShowShareModal(true)}
+                  title={lang === 'ta' ? 'மாணவர்களுடன் லிங்க் பகிர்க' : 'Share Link with Students'}
+                >
+                  <Share2 size={13} />
+                  <span>{lang === 'ta' ? 'மாணவர்களுக்கு பகிர்' : 'Share Link'}</span>
+                </button>
+              )}
 
               {/* Attendance Progress Pill */}
               <div
@@ -1921,6 +2757,7 @@ export default function LiveYogaClassRoom({
                       isLocalMicOn={isMicOn}
                       isLocalVideoOn={isVideoOn}
                       isMirrored={isMirrored}
+                      videoFitMode={videoFitMode}
                       lang={lang}
                     />
                   ) : (
@@ -1940,12 +2777,49 @@ export default function LiveYogaClassRoom({
                     </div>
                   )}
 
-                  {/* Instructor Name Tag Overlay at Bottom-Left */}
+                  {/* Spotlight Name Tag Overlay at Bottom-Left */}
                   <div className="figma-stage-name-badge">
                     <span>👤</span>
-                    <span>{activeClass?.instructor || 'NITHYA Master'}</span>
-                    <span className="figma-badge-role-tag">Host</span>
+                    <span>{spotlightParticipant?.name || (spotlightParticipant?.isInstructor ? 'NITHYA Master' : 'Student')}</span>
+                    {spotlightParticipant?.isInstructor && <span className="figma-badge-role-tag">Host</span>}
+                    {spotlightParticipant?.isLocal && <span className="figma-badge-role-tag" style={{ background: 'rgba(124, 58, 237, 0.4)' }}>You</span>}
+                    <span className="text-[10px] text-purple-300/80 ml-1 font-mono">📌 Spotlight</span>
                   </div>
+
+                  {/* 1-on-1 Floating Picture-in-Picture (PIP) Card: Tapping it swaps to big stage */}
+                  {otherParticipants.length === 1 && (
+                    <div
+                      className="figma-pip-floating-tile"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSpotlightParticipantId(otherParticipants[0].identity);
+                      }}
+                      onDoubleClick={(e) => {
+                        e.stopPropagation();
+                        setSpotlightParticipantId(otherParticipants[0].identity);
+                      }}
+                      title={lang === 'ta' ? `${otherParticipants[0].name} திரையை பெரிதாக்க தட்டவும்` : `Click to swap ${otherParticipants[0].name} to Main Stage`}
+                    >
+                      <div className="figma-pip-swap-badge">
+                        <RefreshCw size={10} />
+                        <span>{lang === 'ta' ? 'மாற்ற தட்டவும்' : 'Tap to Swap'}</span>
+                      </div>
+                      <ParticipantTile
+                        participant={otherParticipants[0]}
+                        isLocal={Boolean(otherParticipants[0].isLocal)}
+                        isSpotlight={false}
+                        isSpeaking={activeSpeakers.includes(otherParticipants[0].identity)}
+                        isLocalMicOn={isMicOn}
+                        isLocalVideoOn={isVideoOn}
+                        isMirrored={isMirrored}
+                        videoFitMode={videoFitMode}
+                        lang={lang}
+                      />
+                      <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 flex items-center gap-1 text-white text-[10px] font-semibold z-20 pointer-events-none">
+                        <span>👤 {otherParticipants[0].name || (otherParticipants[0].isLocal ? (lang === 'ta' ? 'நீங்கள்' : 'You') : 'Participant')}</span>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Floating Glassy Dock Centered at Bottom of Video */}
                   <div className="figma-stage-floating-dock">
@@ -1967,6 +2841,16 @@ export default function LiveYogaClassRoom({
                       title={isVideoOn ? 'Turn Off Camera' : 'Turn On Camera'}
                     >
                       {isVideoOn ? <VideoIcon size={18} /> : <VideoOff size={18} />}
+                    </button>
+
+                    {/* Quick Camera Switch (Front / Rear for Yoga practice) */}
+                    <button
+                      type="button"
+                      className="figma-dock-round-btn"
+                      onClick={handleSwitchCamera}
+                      title={cameraFacing === 'user' ? 'Switch to Rear Camera' : 'Switch to Front Camera'}
+                    >
+                      <SwitchCamera size={18} />
                     </button>
 
                     {/* Red End Call Button */}
@@ -2004,6 +2888,52 @@ export default function LiveYogaClassRoom({
                       </button>
                     )}
 
+                    {/* Video Sizing & Cropping Mode Toggle (Contain Full Body vs Cover Fill) */}
+                    <button
+                      type="button"
+                      className={`figma-dock-round-btn ${videoFitMode === 'cover' ? 'btn-active' : ''}`}
+                      onClick={() => setVideoFitMode(prev => prev === 'contain' ? 'cover' : 'contain')}
+                      title={videoFitMode === 'contain' ? (lang === 'ta' ? 'முழு உடல் தோற்றம் (Uncropped)' : 'Full View (Uncropped)') : (lang === 'ta' ? 'திரை நிரப்புதல் (Fill)' : 'Fill Screen')}
+                    >
+                      {videoFitMode === 'contain' ? <Maximize2 size={18} /> : <Minimize2 size={18} />}
+                    </button>
+
+                    {/* Participants Roster Drawer Toggle */}
+                    <button
+                      type="button"
+                      className={`figma-dock-round-btn ${showParticipantsDrawer ? 'btn-active' : ''}`}
+                      onClick={() => {
+                        setShowParticipantsDrawer(prev => !prev);
+                        setActiveSidebarTab('participants');
+                      }}
+                      title={lang === 'ta' ? `மாணவர்கள் (${currentStudentCount})` : `Students (${currentStudentCount})`}
+                    >
+                      <Users size={18} />
+                    </button>
+
+                    {/* Live Chat Drawer Toggle */}
+                    <button
+                      type="button"
+                      className={`figma-dock-round-btn ${showChatDrawer ? 'btn-active' : ''}`}
+                      onClick={() => {
+                        setShowChatDrawer(prev => !prev);
+                        setActiveSidebarTab('chat');
+                      }}
+                      title={lang === 'ta' ? 'சாட்' : 'Chat'}
+                    >
+                      <MessageSquare size={18} />
+                    </button>
+
+                    {/* Share Link Button */}
+                    <button
+                      type="button"
+                      className="figma-dock-round-btn"
+                      onClick={() => setShowShareModal(true)}
+                      title={lang === 'ta' ? 'இணைப்பு பகிர்' : 'Share Invite Link'}
+                    >
+                      <Share2 size={18} />
+                    </button>
+
                     {/* Settings / Extra Tools */}
                     <button
                       type="button"
@@ -2039,7 +2969,7 @@ export default function LiveYogaClassRoom({
                     </button>
                   </div>
 
-                  {/* Tool Menu Dropdown */}
+                  {/* Tool Menu Dropdown (Luxury Dark Purple) */}
                   {showToolMenu && (
                     <div
                       style={{
@@ -2047,11 +2977,11 @@ export default function LiveYogaClassRoom({
                         bottom: '72px',
                         left: '50%',
                         transform: 'translateX(-50%)',
-                        background: '#FFFFFF',
-                        border: '1px solid #EAE3F2',
+                        background: '#1C143B',
+                        border: '1.5px solid rgba(167, 139, 250, 0.3)',
                         borderRadius: '16px',
                         padding: '8px',
-                        boxShadow: '0 12px 32px rgba(100, 80, 160, 0.2)',
+                        boxShadow: '0 16px 40px rgba(0, 0, 0, 0.7)',
                         zIndex: 50,
                         display: 'flex',
                         flexDirection: 'column',
@@ -2065,11 +2995,11 @@ export default function LiveYogaClassRoom({
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px',
-                          padding: '8px 12px',
-                          borderRadius: '8px',
+                          padding: '10px 14px',
+                          borderRadius: '10px',
                           border: 'none',
-                          background: 'transparent',
-                          color: '#29233D',
+                          background: 'rgba(255, 255, 255, 0.05)',
+                          color: '#FFFFFF',
                           fontSize: '12px',
                           fontWeight: 600,
                           cursor: 'pointer',
@@ -2080,7 +3010,7 @@ export default function LiveYogaClassRoom({
                           setShowToolMenu(false);
                         }}
                       >
-                        <SwitchCamera size={15} className="text-violet-500" />
+                        <SwitchCamera size={15} className="text-purple-400" />
                         <span>{cameraFacing === 'user' ? 'Switch to Rear Camera' : 'Switch to Front Camera'}</span>
                       </button>
 
@@ -2090,11 +3020,11 @@ export default function LiveYogaClassRoom({
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px',
-                          padding: '8px 12px',
-                          borderRadius: '8px',
+                          padding: '10px 14px',
+                          borderRadius: '10px',
                           border: 'none',
-                          background: 'transparent',
-                          color: '#29233D',
+                          background: 'rgba(255, 255, 255, 0.05)',
+                          color: '#FFFFFF',
                           fontSize: '12px',
                           fontWeight: 600,
                           cursor: 'pointer',
@@ -2105,7 +3035,7 @@ export default function LiveYogaClassRoom({
                           setShowToolMenu(false);
                         }}
                       >
-                        <FlipHorizontal size={15} className="text-violet-500" />
+                        <FlipHorizontal size={15} className="text-purple-400" />
                         <span>{isMirrored ? 'Disable Mirror View' : 'Enable Natural Mirror'}</span>
                       </button>
 
@@ -2116,11 +3046,11 @@ export default function LiveYogaClassRoom({
                             display: 'flex',
                             alignItems: 'center',
                             gap: '8px',
-                            padding: '8px 12px',
-                            borderRadius: '8px',
+                            padding: '10px 14px',
+                            borderRadius: '10px',
                             border: 'none',
-                            background: 'transparent',
-                            color: '#29233D',
+                            background: 'rgba(255, 255, 255, 0.05)',
+                            color: '#FFFFFF',
                             fontSize: '12px',
                             fontWeight: 600,
                             cursor: 'pointer',
@@ -2131,7 +3061,7 @@ export default function LiveYogaClassRoom({
                             setShowToolMenu(false);
                           }}
                         >
-                          <Settings size={15} className="text-violet-500" />
+                          <Settings size={15} className="text-purple-400" />
                           <span>Server Credentials</span>
                         </button>
                       )}
@@ -2140,296 +3070,74 @@ export default function LiveYogaClassRoom({
                 </div>
               </div>
 
-              {/* Row of 3 Participant Video Tiles (underneath teacher video) */}
-              <div className="figma-participant-tiles-grid">
-                {isInstructorRole ? (
-                  /* Instructor Mode: 3 Student Slots (Real students or clean waiting slots) */
-                  <>
-                    {/* Slot 1 */}
-                    {realStudentsList[0] ? (
-                      <div className="figma-student-tile">
-                        {realStudentsList[0].stream ? (
-                          <video
-                            ref={el => {
-                              if (el && realStudentsList[0].stream) {
-                                el.srcObject = realStudentsList[0].stream;
-                                el.playsInline = true;
-                                el.play().catch(() => {});
-                              }
-                            }}
-                            autoPlay
-                            playsInline
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
-                        ) : (
-                          <div className="participant-avatar-fallback">
-                            <div className="avatar-circle" style={{ width: 44, height: 44, fontSize: 16, background: 'linear-gradient(135deg, #0284C7, #0369A1)' }}>
-                              <span>{(realStudentsList[0].name || 'S').charAt(0).toUpperCase()}</span>
-                            </div>
-                            <span className="avatar-fallback-name" style={{ fontSize: 11 }}>
-                              {realStudentsList[0].name}
-                            </span>
-                          </div>
-                        )}
-                        <div className="figma-student-tile-overlay-bottom">
-                          <span>👤 {realStudentsList[0].name}</span>
-                          <span className="status-icon-pill active-speaking" style={{ width: 18, height: 18 }}>
-                            <Mic size={10} />
-                          </span>
-                        </div>
+              {/* Multi-Participant Filmstrip (When 2+ other participants exist) */}
+              {otherParticipants.length > 1 && (
+                <div className="figma-participant-tiles-grid" style={{ marginTop: '12px' }}>
+                  {otherParticipants.map((p, idx) => (
+                    <div
+                      key={p.identity || `tile-${idx}`}
+                      className="figma-student-tile relative overflow-hidden rounded-2xl bg-[#130E2E] border border-purple-500/30 cursor-pointer hover:border-purple-400 transition-all hover:scale-[1.01]"
+                      style={{ minHeight: '180px', aspectRatio: '4/3', width: '100%' }}
+                      onClick={() => setSpotlightParticipantId(p.identity)}
+                      onDoubleClick={() => setSpotlightParticipantId(p.identity)}
+                      title={lang === 'ta' ? `${p.name} திரையை பெரிதாக்க தட்டவும்` : `Click to spotlight ${p.name}`}
+                    >
+                      <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 text-purple-200 text-[10px] font-bold z-20 flex items-center gap-1 border border-white/10">
+                        <Maximize2 size={10} />
+                        <span>Spotlight</span>
                       </div>
-                    ) : (
-                      <div className="figma-student-tile figma-empty-waiting-slot">
-                        <div className="figma-empty-waiting-content">
-                          <div className="figma-empty-waiting-icon">1</div>
-                          <span className="figma-empty-waiting-title">
-                            {lang === 'ta' ? 'மாணவர் இடம் 1' : 'Student Slot 1'}
-                          </span>
-                          <span className="figma-empty-waiting-desc">
-                            {lang === 'ta' ? 'இணைப்புக்காக காத்திருக்கிறது...' : 'Waiting to join...'}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Slot 2 */}
-                    {realStudentsList[1] ? (
-                      <div className="figma-student-tile">
-                        {realStudentsList[1].stream ? (
-                          <video
-                            ref={el => {
-                              if (el && realStudentsList[1].stream) {
-                                el.srcObject = realStudentsList[1].stream;
-                                el.playsInline = true;
-                                el.play().catch(() => {});
-                              }
-                            }}
-                            autoPlay
-                            playsInline
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
-                        ) : (
-                          <div className="participant-avatar-fallback">
-                            <div className="avatar-circle" style={{ width: 44, height: 44, fontSize: 16, background: 'linear-gradient(135deg, #7C3AED, #4F46E5)' }}>
-                              <span>{(realStudentsList[1].name || 'S').charAt(0).toUpperCase()}</span>
-                            </div>
-                            <span className="avatar-fallback-name" style={{ fontSize: 11 }}>
-                              {realStudentsList[1].name}
-                            </span>
-                          </div>
-                        )}
-                        <div className="figma-student-tile-overlay-bottom">
-                          <span>👤 {realStudentsList[1].name}</span>
-                          <span className="status-icon-pill active-speaking" style={{ width: 18, height: 18 }}>
-                            <Mic size={10} />
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="figma-student-tile figma-empty-waiting-slot">
-                        <div className="figma-empty-waiting-content">
-                          <div className="figma-empty-waiting-icon">2</div>
-                          <span className="figma-empty-waiting-title">
-                            {lang === 'ta' ? 'மாணவர் இடம் 2' : 'Student Slot 2'}
-                          </span>
-                          <span className="figma-empty-waiting-desc">
-                            {lang === 'ta' ? 'இணைப்புக்காக காத்திருக்கிறது...' : 'Waiting to join...'}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Slot 3 */}
-                    {realStudentsList[2] ? (
-                      <div className="figma-student-tile">
-                        {realStudentsList[2].stream ? (
-                          <video
-                            ref={el => {
-                              if (el && realStudentsList[2].stream) {
-                                el.srcObject = realStudentsList[2].stream;
-                                el.playsInline = true;
-                                el.play().catch(() => {});
-                              }
-                            }}
-                            autoPlay
-                            playsInline
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
-                        ) : (
-                          <div className="participant-avatar-fallback">
-                            <div className="avatar-circle" style={{ width: 44, height: 44, fontSize: 16, background: 'linear-gradient(135deg, #DB2777, #9D174D)' }}>
-                              <span>{(realStudentsList[2].name || 'S').charAt(0).toUpperCase()}</span>
-                            </div>
-                            <span className="avatar-fallback-name" style={{ fontSize: 11 }}>
-                              {realStudentsList[2].name}
-                            </span>
-                          </div>
-                        )}
-                        <div className="figma-student-tile-overlay-bottom">
-                          <span>👤 {realStudentsList[2].name}</span>
-                          <span className="status-icon-pill active-speaking" style={{ width: 18, height: 18 }}>
-                            <Mic size={10} />
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="figma-student-tile figma-empty-waiting-slot">
-                        <div className="figma-empty-waiting-content">
-                          <div className="figma-empty-waiting-icon">3</div>
-                          <span className="figma-empty-waiting-title">
-                            {lang === 'ta' ? 'மாணவர் இடம் 3' : 'Student Slot 3'}
-                          </span>
-                          <span className="figma-empty-waiting-desc">
-                            {lang === 'ta' ? 'இணைப்புக்காக காத்திருக்கிறது...' : 'Waiting to join...'}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  /* Student Mode: Tile 1 is You, Tile 2 & 3 are other real classmates */
-                  <>
-                    {/* Tile 1: You */}
-                    <div className="figma-student-tile is-active-speaker">
-                      {localStream && isVideoOn ? (
-                        <video
-                          ref={el => {
-                            if (el && localStream) {
-                              el.srcObject = localStream;
-                              el.muted = true;
-                              el.playsInline = true;
-                              el.play().catch(() => {});
-                            }
-                          }}
-                          autoPlay
-                          playsInline
-                          muted
-                          className={`participant-video-stream ${isMirrored ? 'is-mirrored' : ''}`}
-                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        />
-                      ) : (
-                        <div className="participant-avatar-fallback">
-                          <div className="avatar-circle" style={{ width: 44, height: 44, fontSize: 16 }}>
-                            <span>{(user?.name || 'Y').charAt(0).toUpperCase()}</span>
-                          </div>
-                          <span className="avatar-fallback-name" style={{ fontSize: 11 }}>
-                            {user?.name || (lang === 'ta' ? 'நீங்கள்' : 'You')}
-                          </span>
-                        </div>
-                      )}
-                      <div className="figma-student-tile-overlay-bottom">
-                        <span>👤 {lang === 'ta' ? 'நீங்கள்' : 'You'}</span>
-                        <span className={`status-icon-pill ${isMicOn ? 'active-speaking' : 'audio-muted'}`} style={{ width: 18, height: 18 }}>
-                          {isMicOn ? <Mic size={10} /> : <MicOff size={10} />}
-                        </span>
+                      <ParticipantTile
+                        participant={p}
+                        isLocal={Boolean(p.isLocal)}
+                        isSpotlight={false}
+                        isSpeaking={activeSpeakers.includes(p.identity)}
+                        isLocalMicOn={isMicOn}
+                        isLocalVideoOn={isVideoOn}
+                        isMirrored={isMirrored}
+                        videoFitMode={videoFitMode}
+                        lang={lang}
+                      />
+                      <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/10 flex items-center gap-1.5 text-white text-xs font-semibold z-10 shadow-lg pointer-events-none">
+                        <span>👤 {p.name || (p.isLocal ? (lang === 'ta' ? 'நீங்கள்' : 'You') : 'Student')}</span>
                       </div>
                     </div>
+                  ))}
+                </div>
+              )}
 
-                    {/* Tile 2: Classmate 1 */}
-                    {realStudentsList[0] ? (
-                      <div className="figma-student-tile">
-                        {realStudentsList[0].stream ? (
-                          <video
-                            ref={el => {
-                              if (el && realStudentsList[0].stream) {
-                                el.srcObject = realStudentsList[0].stream;
-                                el.playsInline = true;
-                                el.play().catch(() => {});
-                              }
-                            }}
-                            autoPlay
-                            playsInline
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
-                        ) : (
-                          <div className="participant-avatar-fallback">
-                            <div className="avatar-circle" style={{ width: 44, height: 44, fontSize: 16, background: 'linear-gradient(135deg, #0284C7, #0369A1)' }}>
-                              <span>{(realStudentsList[0].name || 'S').charAt(0).toUpperCase()}</span>
-                            </div>
-                            <span className="avatar-fallback-name" style={{ fontSize: 11 }}>
-                              {realStudentsList[0].name}
-                            </span>
-                          </div>
-                        )}
-                        <div className="figma-student-tile-overlay-bottom">
-                          <span>👤 {realStudentsList[0].name}</span>
-                          <span className="status-icon-pill active-speaking" style={{ width: 18, height: 18 }}>
-                            <Mic size={10} />
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="figma-student-tile figma-empty-waiting-slot">
-                        <div className="figma-empty-waiting-content">
-                          <div className="figma-empty-waiting-icon">1</div>
-                          <span className="figma-empty-waiting-title">
-                            {lang === 'ta' ? 'வகுப்புத் தோழர் இடம் 1' : 'Classmate Slot 1'}
-                          </span>
-                          <span className="figma-empty-waiting-desc">
-                            {lang === 'ta' ? 'இணைப்புக்காக காத்திருக்கிறது...' : 'Waiting to join...'}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Tile 3: Classmate 2 */}
-                    {realStudentsList[1] ? (
-                      <div className="figma-student-tile">
-                        {realStudentsList[1].stream ? (
-                          <video
-                            ref={el => {
-                              if (el && realStudentsList[1].stream) {
-                                el.srcObject = realStudentsList[1].stream;
-                                el.playsInline = true;
-                                el.play().catch(() => {});
-                              }
-                            }}
-                            autoPlay
-                            playsInline
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
-                        ) : (
-                          <div className="participant-avatar-fallback">
-                            <div className="avatar-circle" style={{ width: 44, height: 44, fontSize: 16, background: 'linear-gradient(135deg, #DB2777, #9D174D)' }}>
-                              <span>{(realStudentsList[1].name || 'S').charAt(0).toUpperCase()}</span>
-                            </div>
-                            <span className="avatar-fallback-name" style={{ fontSize: 11 }}>
-                              {realStudentsList[1].name}
-                            </span>
-                          </div>
-                        )}
-                        <div className="figma-student-tile-overlay-bottom">
-                          <span>👤 {realStudentsList[1].name}</span>
-                          <span className="status-icon-pill active-speaking" style={{ width: 18, height: 18 }}>
-                            <Mic size={10} />
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="figma-student-tile figma-empty-waiting-slot">
-                        <div className="figma-empty-waiting-content">
-                          <div className="figma-empty-waiting-icon">2</div>
-                          <span className="figma-empty-waiting-title">
-                            {lang === 'ta' ? 'வகுப்புத் தோழர் இடம் 2' : 'Classmate Slot 2'}
-                          </span>
-                          <span className="figma-empty-waiting-desc">
-                            {lang === 'ta' ? 'இணைப்புக்காக காத்திருக்கிறது...' : 'Waiting to join...'}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
+              {/* Waiting Slot for Instructor when no students have joined yet */}
+              {isInstructorRole && otherParticipants.length === 0 && (
+                <div className="figma-student-tile figma-empty-waiting-slot" style={{ minHeight: '140px', width: '100%', marginTop: '12px', borderRadius: '18px' }}>
+                  <div className="figma-empty-waiting-content p-4 text-center flex flex-col items-center justify-center">
+                    <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-300">
+                      <Radio size={18} className="animate-pulse" />
+                    </div>
+                    <span className="figma-empty-waiting-title text-xs font-bold text-white block mb-0.5">
+                      {lang === 'ta' ? 'மாணவர் இணைப்புக்காக காத்திருக்கிறது...' : 'Waiting for Students to Join...'}
+                    </span>
+                    <span className="figma-empty-waiting-desc text-[11px] text-purple-300/70 block mb-3 max-w-sm">
+                      {lang === 'ta' ? 'நேரலை வகுப்பில் இணைய உங்கள் மாணவர்களுக்கு இந்த லிங்கை அனுப்பவும்' : 'Invite your students with this live studio access link'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowShareModal(true)}
+                      className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-purple-600/30 cursor-pointer hover:from-purple-500 hover:to-indigo-500 transition-all inline-flex items-center gap-2"
+                    >
+                      <Share2 size={13} />
+                      <span>{lang === 'ta' ? 'மாணவர்களுக்கு லிங்க் பகிர்' : 'Share Student Invite Link'}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* Control Actions Toolbar Bar */}
               <div className="figma-actions-toolbar">
                 <button
                   type="button"
-                  className="figma-toolbar-action-btn"
+                  className={`figma-toolbar-action-btn ${showParticipantsDrawer ? 'is-active' : ''}`}
                   onClick={() => {
-                    const el = document.getElementById('figma-participants-roster');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    setShowParticipantsDrawer(prev => !prev);
+                    setActiveSidebarTab('participants');
                   }}
                 >
                   <Users size={15} className="text-violet-500" />
@@ -2480,82 +3188,59 @@ export default function LiveYogaClassRoom({
                   <span>⋯ More</span>
                 </button>
               </div>
-
-              {/* Bottom 3 Meeting Cards matching Figma Frame 2955 */}
-              <div className="figma-meeting-cards-grid">
-                {/* Card 1: Meeting Room */}
-                <div className="figma-meeting-card">
-                  <div className="figma-meeting-card-head">
-                    <h4 className="figma-card-title">Meeting Room</h4>
-                    <span className="figma-card-date">
-                      📅 {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                    </span>
-                  </div>
-                  <div className="figma-avatar-stack-row">
-                    <div className="figma-avatar-stack">
-                      <span className="figma-stack-avatar" style={{ background: '#F59E0B' }} title={activeClass?.instructor || 'Host'}>👑</span>
-                      {realStudentsList.slice(0, 3).map((st, i) => (
-                        <span key={st.phone || i} className="figma-stack-avatar" style={{ background: ['#8B5CF6', '#0EA5E9', '#10B981'][i % 3] }} title={st.name}>
-                          {(st.name || 'S').charAt(0).toUpperCase()}
-                        </span>
-                      ))}
-                      {realStudentsList.length > 3 && (
-                        <span className="figma-stack-avatar figma-stack-more">+{realStudentsList.length - 3}</span>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      className="figma-btn-create-meeting"
-                      onClick={handleCopyShareLink}
-                    >
-                      + Create Meeting
-                    </button>
-                  </div>
-                </div>
-
-                {/* Card 2: Weekly Meetings */}
-                <div className="figma-meeting-card">
-                  <div className="figma-meeting-card-head">
-                    <h4 className="figma-card-title">Weekly Meetings</h4>
-                    <span className="figma-card-date">📅 Every Morning 06:00 AM</span>
-                  </div>
-                  <div className="figma-avatar-stack-row">
-                    <div className="figma-avatar-stack">
-                      <span className="figma-stack-avatar" style={{ background: '#7C3AED' }} title="Nithya Yoga">🧘‍♀️</span>
-                      <span className="figma-stack-avatar" style={{ background: '#F59E0B' }} title="Master Class">👑</span>
-                    </div>
-                    <span className="figma-waiting-badge">
-                      {lang === 'ta' ? 'காலை 06:00 AM' : 'Daily 06:00 AM'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Card 3: Gradient Purple Course Card */}
-                <div className="figma-promo-course-card">
-                  <div className="figma-promo-top">
-                    <span className="figma-promo-badge">🎓 43 Courses</span>
-                  </div>
-                  <h4 className="figma-promo-title">Elevate your yoga practice</h4>
-                  <p className="figma-promo-sub">Guided Asanas &amp; Pranayama Modules</p>
-                  <button
-                    type="button"
-                    className="figma-promo-btn"
-                    onClick={() => {
-                      if (typeof window !== 'undefined') {
-                        window.location.hash = '#classes';
-                      }
-                    }}
-                  >
-                    Add Course
-                  </button>
-                </div>
-              </div>
             </div>
 
-            {/* Right Column (Meeting Participants & Chats Cards) */}
-            <div className="figma-right-sidebar-column">
-              {/* Card 1: Meeting Participants (${currentStudentCount}) */}
-              <div className="figma-participants-roster-card" id="figma-participants-roster">
+            {/* Right Column (Slide-over Participants & Chats Drawer) */}
+            {(showParticipantsDrawer || showChatDrawer) && (
+              <div className="figma-right-sidebar-column">
+                <div className="flex items-center justify-between pb-2 mb-2 border-b border-purple-500/20">
+                  <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                    {activeSidebarTab === 'participants' ? <Users size={14} className="text-purple-400" /> : <MessageSquare size={14} className="text-purple-400" />}
+                    {activeSidebarTab === 'participants' ? (lang === 'ta' ? `மாணவர்கள் (${currentStudentCount})` : `Students (${currentStudentCount})`) : (lang === 'ta' ? 'நேரலை சாட்' : 'Live Chat')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowParticipantsDrawer(false);
+                      setShowChatDrawer(false);
+                    }}
+                    className="p-1 rounded-lg text-purple-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    title="Close Drawer"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              {/* Tab Selector: Participants (Default) / Chats */}
+              <div className="flex items-center gap-1.5 p-1 bg-[#1C143B] border border-violet-500/20 rounded-2xl mb-3">
+                <button
+                  type="button"
+                  className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                    activeSidebarTab === 'participants'
+                      ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-md'
+                      : 'text-[#C5BCDC] hover:text-white'
+                  }`}
+                  onClick={() => setActiveSidebarTab('participants')}
+                >
+                  <Users size={13} />
+                  <span>{lang === 'ta' ? `மாணவர்கள் (${currentStudentCount})` : `Students (${currentStudentCount})`}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                    activeSidebarTab === 'chat'
+                      ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-md'
+                      : 'text-[#C5BCDC] hover:text-white'
+                  }`}
+                  onClick={() => setActiveSidebarTab('chat')}
+                >
+                  <MessageSquare size={13} />
+                  <span>{lang === 'ta' ? 'சாட் (விருப்பத்தேர்வு)' : 'Chats'}</span>
+                </button>
+              </div>
+
+              {activeSidebarTab === 'participants' ? (
+                /* Card 1: Meeting Participants (${currentStudentCount}) */
+                <div className="figma-participants-roster-card" id="figma-participants-roster">
                 <div className="figma-roster-header">
                   <div className="figma-roster-title-wrap">
                     <h3 className="figma-roster-heading">Meeting Participants</h3>
@@ -2655,10 +3340,10 @@ export default function LiveYogaClassRoom({
                   {realStudentsList.length === 0 && (
                     <div className="figma-roster-empty-notice" style={{ padding: '24px 16px', textAlign: 'center' }}>
                       <div style={{ fontSize: '1.8rem', marginBottom: '8px' }}>🧘‍♀️</div>
-                      <div style={{ fontWeight: 600, fontSize: '0.86rem', color: 'var(--heading, #29233D)', marginBottom: '4px' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#FFFFFF', marginBottom: '4px' }}>
                         {lang === 'ta' ? 'மாணவர்கள் யாரும் இன்னும் இணையவில்லை (0)' : 'No students joined yet (0)'}
                       </div>
-                      <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--subtle, #777184)', lineHeight: 1.4 }}>
+                      <p style={{ margin: 0, fontSize: '0.76rem', color: '#C5BCDC', lineHeight: 1.4 }}>
                         {lang === 'ta'
                           ? 'மாணவர்கள் லிங்க்கைப் பயன்படுத்தி அல்லது மொபைல் எண் மூலம் இணைந்ததும் இங்கு தோன்றுவர்.'
                           : 'Students will appear here live once they register and join the room.'}
@@ -2667,8 +3352,8 @@ export default function LiveYogaClassRoom({
                   )}
                 </div>
               </div>
-
-              {/* Card 2: Chats */}
+            ) : (
+              /* Card 2: Chats */
               <div className="figma-chats-card">
                 <div className="figma-chats-header">
                   <h3 className="figma-chats-heading">Chats</h3>
@@ -2710,7 +3395,9 @@ export default function LiveYogaClassRoom({
                   </button>
                 </form>
               </div>
-            </div>
+            )}
+              </div>
+            )}
           </div>
         </div>
       )}

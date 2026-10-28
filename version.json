@@ -1,12 +1,12 @@
 {
-  "version": "1.4.0",
-  "versionCode": 7,
-  "releaseDate": "2026-10-23",
-  "size": "28 MB",
-  "title": "NITHYA Yoga v1.4.0 (Build 7) Release",
-  "titleTa": "நித்யா யோகா v1.4.0 நேரலை & ஆப் மேம்பாடுகள்",
-  "notes": "Official Nithya Yoga logo restored, interactive yoga class curriculum guide, direct card shortcuts, high-contrast Live Studio, and instant update sync.",
-  "notesTa": "அதிகாரப்பூர்வ லோகோ புதுப்பித்தல், யோகா வகுப்பு முழு பாடத்திட்டம், நேரடி கார்டு குறுக்குவழிகள், மேம்பட்ட நேரலை ஸ்டுடியோ மற்றும் உடனடி அப்டேட் வசதி.",
+  "version": "1.7.0",
+  "versionCode": 11,
+  "releaseDate": "2026-10-25",
+  "size": "24 MB",
+  "title": "NITHYA Yoga v1.7.0 Admin Portal & Public Separation",
+  "titleTa": "நித்யா யோகா v1.7.0 அட்மின் பதிவு/உள்நுழைவு & பப்ளிக் நேரலை தனிப்பிரிவு",
+  "notes": "Distinct public student view and secure admin portal. Instructors can register with Gmail and password, login securely, launch live classes, and share unique room links, while students enter via public join.",
+  "notesTa": "பொது மாணவர் பகுதி மற்றும் பயிற்றுநர் அட்மின் பகுதி தனித்தனியாக பிரிக்கப்பட்டுள்ளது. பயிற்றுநர்கள் ஜிமெயில் மூலம் கணக்கு உருவாக்கி உள்நுழைந்து புதிய நேரலை வகுப்பைத் தொடங்கலாம்; மாணவர்கள் பப்ளிக் வியூ மூலம் எளிய முறையில் இணையலாம்.",
   "updateType": "ota_sync",
   "apkUrl": "https://sarath2003-sketch.github.io/nithya-yoga/NITHYA-Yoga-v1.0.apk"
 }

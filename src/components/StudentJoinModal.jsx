@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, User, Phone, Radio, ShieldCheck, Sparkles, CheckCircle2, AlertCircle, Clock, RefreshCw, Check, Download } from 'lucide-react';
 import { ThreeDLotus } from './ThreeDIcons';
+import { FloatingInput } from './FloatingInput';
 import { audioEngine } from '../utils/audioEngine';
 import { apiFetch } from '../utils/api';
 
@@ -77,9 +78,7 @@ export default function StudentJoinModal({
     try {
       localStorage.setItem('nithya_student_name', cleanName);
       localStorage.setItem('nithya_student_phone', cleanPhone);
-      // Ensure student does not have trainer privileges
-      localStorage.removeItem('nithya_admin_token');
-      localStorage.removeItem('nithya_trainer_token');
+      sessionStorage.setItem('nithya_current_role', 'student');
 
       const studentSession = {
         name: cleanName,
@@ -167,6 +166,33 @@ export default function StudentJoinModal({
     }
   };
 
+  const handleJoinConfirmed = () => {
+    const cleanName = (name || '').trim();
+    const cleanPhone = (phone || '').replace(/[^\d+]/g, '');
+    const session = {
+      name: cleanName || 'Student',
+      phone: cleanPhone || '9876543210',
+      role: 'student',
+      joinedAt: new Date().toISOString()
+    };
+    onJoin(session);
+  };
+
+  const handleLaunchApp = () => {
+    const classId = activeClass?.id || 'cls-1';
+    const intentUrl = `intent://sarath2003-sketch.github.io/nithya-yoga/?live=${encodeURIComponent(classId)}&join=student#Intent;scheme=https;package=com.nithya.yoga;end`;
+    const customSchemeUrl = `nithyayoga://live?id=${encodeURIComponent(classId)}&join=student`;
+
+    try {
+      window.location.href = customSchemeUrl;
+      setTimeout(() => {
+        window.location.href = intentUrl;
+      }, 400);
+    } catch (_) {
+      window.location.href = intentUrl;
+    }
+  };
+
   return (
     <div className="modal-backdrop-scrim ya-reveal" onClick={onClose}>
       <div className="modal-bottom-sheet max-w-md mx-auto" onClick={(e) => e.stopPropagation()}>
@@ -223,45 +249,36 @@ export default function StudentJoinModal({
             </div>
 
             {/* Field 1: Name */}
-            <div className="form-field-unit flex flex-col gap-1">
-              <label className="text-xs font-semibold text-heading flex items-center gap-1.5">
-                <User size={13} className="text-primary" />
-                <span>{lang === 'ta' ? 'மாணவர் முழுப் பெயர் (Student Name):' : 'Student Full Name:'}</span>
-                <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                className="ya-input w-full text-xs p-2.5 rounded-xl border border-subtle bg-card text-heading focus:border-primary outline-none"
-                placeholder={lang === 'ta' ? 'உங்கள் பெயர் (எ.கா. சரத்)' : 'Your Name (e.g. Sarath)'}
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value);
-                  if (error) setError('');
-                }}
-                required
-                autoFocus
-              />
-            </div>
+            <FloatingInput
+              id="student-modal-name"
+              label={lang === 'ta' ? 'மாணவர் முழுப் பெயர் (Student Name)' : 'Student Full Name'}
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (error) setError('');
+              }}
+              icon={<User size={15} />}
+              placeholder="e.g. Sarath Santhosh"
+              required
+              autoFocus
+              className="w-full"
+            />
 
             {/* Field 2: Mobile Number */}
-            <div className="form-field-unit flex flex-col gap-1">
-              <label className="text-xs font-semibold text-heading flex items-center gap-1.5">
-                <Phone size={13} className="text-primary" />
-                <span>{lang === 'ta' ? 'மொபைல் எண் (Mobile Number):' : 'Mobile Number:'}</span>
-                <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="tel"
-                className="ya-input w-full text-xs p-2.5 rounded-xl border border-subtle bg-card text-heading focus:border-primary outline-none"
-                placeholder={lang === 'ta' ? 'எ.கா. 9876543210' : 'e.g. 9876543210'}
-                value={phone}
-                onChange={(e) => {
-                  setPhone(e.target.value);
-                  if (error) setError('');
-                }}
-                required
-              />
-            </div>
+            <FloatingInput
+              id="student-modal-phone"
+              type="tel"
+              label={lang === 'ta' ? 'மொபைல் எண் (Mobile Number)' : 'Mobile Phone Number'}
+              value={phone}
+              onChange={(e) => {
+                setPhone(e.target.value);
+                if (error) setError('');
+              }}
+              icon={<Phone size={15} />}
+              placeholder="9876543210"
+              required
+              className="w-full"
+            />
 
             {/* Attendance Notice */}
             <div className="p-2.5 bg-subtle/80 rounded-xl text-[11px] text-muted flex items-start gap-2 border border-subtle">
@@ -301,19 +318,29 @@ export default function StudentJoinModal({
               </button>
             </div>
 
-            {/* Direct App APK Download banner for mobile users */}
-            <div className="pt-2 border-t border-subtle/50 text-center">
-              <span className="text-[11px] text-muted block mb-1">
-                {lang === 'ta' ? 'ஆண்ட்ராய்டு மொபைலில் ஆப்பாகப் பயன்படுத்த விரும்புகிறீர்களா?' : 'Prefer using the Android mobile app?'}
+            {/* Smart App Handoff / Direct APK Download */}
+            <div className="pt-2 border-t border-subtle/50 text-center flex flex-col gap-1.5">
+              <span className="text-[11px] text-muted block">
+                {lang === 'ta' ? 'மொபைலில் ஆப் பயன்படுத்த விரும்புகிறீர்களா?' : 'Prefer using the Android mobile app?'}
               </span>
-              <a
-                href="https://sarath2003-sketch.github.io/nithya-yoga/NITHYA-Yoga-v1.0.apk"
-                download="NITHYA-Yoga-v1.0.apk"
-                className="w-full py-2 px-3 rounded-xl border border-primary/30 bg-primary/5 text-primary text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-primary/10 transition-all"
-              >
-                <Download size={13} />
-                <span>{lang === 'ta' ? '📲 NITHYA Yoga ஆப் (APK) டவுன்லோட்' : '📲 Download NITHYA Yoga App (APK)'}</span>
-              </a>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={handleLaunchApp}
+                  className="w-1/2 py-2 px-2 rounded-xl border border-primary/40 bg-primary/10 text-primary text-xs font-bold flex items-center justify-center gap-1 hover:bg-primary/20 transition-all cursor-pointer"
+                >
+                  <span>📲</span>
+                  <span>{lang === 'ta' ? 'ஆப்பில் திறக்க' : 'Open in App'}</span>
+                </button>
+                <a
+                  href="https://sarath2003-sketch.github.io/nithya-yoga/NITHYA-Yoga-v1.0.apk"
+                  download="NITHYA-Yoga-v1.0.apk"
+                  className="w-1/2 py-2 px-2 rounded-xl border border-subtle bg-subtle/40 text-heading text-xs font-semibold flex items-center justify-center gap-1 hover:bg-subtle/70 transition-all"
+                >
+                  <Download size={12} />
+                  <span>{lang === 'ta' ? 'APK டவுன்லோட்' : 'Download APK'}</span>
+                </a>
+              </div>
             </div>
           </form>
         ) : classStatus === 'ended' ? (

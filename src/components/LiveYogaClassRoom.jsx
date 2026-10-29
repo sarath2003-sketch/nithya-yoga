@@ -312,6 +312,7 @@ export default function LiveYogaClassRoom({
   const [spotlightParticipantId, setSpotlightParticipantId] = useState(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showParticipantsDrawer, setShowParticipantsDrawer] = useState(false);
+  const [showChatDrawer, setShowChatDrawer] = useState(false);
 
   // Tab & Session identity
   const tabIdRef = useRef((() => {

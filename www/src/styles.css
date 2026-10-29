@@ -10614,12 +10614,16 @@ button:active,
   background: rgba(124, 58, 237, 0.07) !important;
   border: 1px solid rgba(124, 58, 237, 0.16) !important;
   border-radius: 20px !important;
-  padding: 6px !important;
+  padding: 5px !important;
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
   overflow-x: auto !important;
   scrollbar-width: none !important;
+  -webkit-overflow-scrolling: touch !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-behavior: smooth !important;
+  max-width: 100% !important;
 }
 
 .trainer-tabs-dock::-webkit-scrollbar {
@@ -10627,11 +10631,11 @@ button:active,
 }
 
 .trainer-tab-btn {
-  flex: 1 !important;
-  min-width: 140px !important;
-  padding: 10px 14px !important;
-  border-radius: 15px !important;
-  font-size: 12px !important;
+  flex: 0 0 auto !important;
+  min-width: auto !important;
+  padding: 8px 14px !important;
+  border-radius: 9999px !important;
+  font-size: 11.5px !important;
   font-weight: 700 !important;
   color: var(--text-sub, #62468F) !important;
   background: transparent !important;
@@ -10639,10 +10643,12 @@ button:active,
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 6px !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
   white-space: nowrap !important;
+  scroll-snap-align: start !important;
+  user-select: none !important;
 }
 
 .trainer-tab-btn:hover {
@@ -10650,10 +10656,14 @@ button:active,
   color: var(--text-heading, #29233D) !important;
 }
 
+.trainer-tab-btn:active {
+  transform: scale(0.96) !important;
+}
+
 .trainer-tab-btn.active {
   background: #7C3AED !important;
   color: #FFFFFF !important;
-  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35) !important;
 }
 
 /* 5. Schedule & Create Live Class Form Card */
@@ -11107,4 +11117,153 @@ button:active,
 [data-theme="dark"] .trainer-invite-url-text {
   color: #DDD6FE !important;
 }
+
+/* ==========================================================================
+   MOBILE SCREEN-OUT PREVENTION & EMIL KOWALSKI MOTION POLISH
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 0. Header Tool Buttons: Hide text label on mobile so icons never overlap */
+  .theme-cycle-btn span {
+    display: none !important;
+  }
+
+  /* 1. Toast Tray: Centered at top, never covered or pushed off-screen */
+  .toast-floating-tray {
+    top: calc(env(safe-area-inset-top, 12px) + 8px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 380px !important;
+    z-index: 99999 !important;
+  }
+
+  .toast-notification-unit {
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    font-size: 12px !important;
+  }
+
+  /* 2. Trainer Broadcast Hero Card: Mobile Ergonomics */
+  .trainer-broadcast-card {
+    padding: 22px 18px !important;
+    border-radius: 22px !important;
+    gap: 16px !important;
+  }
+
+  .trainer-broadcast-title {
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+  }
+
+  .trainer-broadcast-desc {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .trainer-live-privilege-badge {
+    font-size: 10px !important;
+    padding: 3px 10px !important;
+  }
+
+  /* 3. Academy Stats Grid: Clean 2-column mobile cards */
+  .trainer-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .trainer-kpi-card {
+    padding: 14px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .trainer-kpi-val {
+    font-size: 19px !important;
+  }
+
+  .trainer-kpi-label {
+    font-size: 11px !important;
+  }
+
+  /* 4. Trainer Form Card & Stacking */
+  .trainer-form-card {
+    padding: 18px 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .trainer-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .trainer-field-group {
+    grid-column: span 1 !important;
+  }
+
+  /* 5. Mobile Bottom Nav - Zero Text Truncation & Perfect Glass Dock */
+  .mobile-bottom-nav-container {
+    padding: 0 10px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .pill-highlight-dock,
+  .mobile-bottom-nav-dock {
+    max-width: 410px !important;
+    padding: 4px 6px !important;
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.2), 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .pill-nav-btn,
+  .mobile-dock-item,
+  .mobile-nav-btn {
+    padding: 4px 2px !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+
+  .pill-nav-label,
+  .dock-label-text,
+  .mobile-nav-label {
+    font-size: 10.5px !important;
+    font-weight: 650 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    max-width: none !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  /* 6. Live Classroom Video Stage: Responsive Containment & Controls */
+  .figma-video-viewport-wrapper {
+    min-height: 240px !important;
+    max-height: 52vh !important;
+    aspect-ratio: 16 / 9 !important;
+    width: 100% !important;
+  }
+
+  .figma-video-viewport-wrapper video {
+    object-fit: contain !important;
+  }
+
+  .figma-stage-floating-dock {
+    bottom: 12px !important;
+    gap: 8px !important;
+    padding: 8px 14px !important;
+    background: rgba(12, 16, 39, 0.88) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+  }
+}
+
+/* Micro-Interaction Tap Feedback (Emil Kowalski Philosophy) */
+.pill-nav-btn:active,
+.mobile-nav-btn:active,
+.trainer-tab-btn:active,
+.figma-dock-round-btn:active,
+.ya-btn:active,
+button.btn-live-flow-primary:active {
+  transform: scale(0.96) !important;
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
 

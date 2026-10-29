@@ -46042,10 +46042,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/components/MobileBottomNav.jsx
   function MobileBottomNav({ currentTab, setCurrentTab, lang = "en" }) {
     const bottomItems = [
-      { id: "home", labelEn: "Public Portal", labelTa: "\u0BAA\u0BCA\u0BA4\u0BC1\u0BAA\u0BCD\u0BAA\u0B95\u0BC1\u0BA4\u0BBF", icon: House },
+      { id: "home", labelEn: "Home", labelTa: "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BC1", icon: House },
       { id: "reminders", labelEn: "Reminders", labelTa: "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD", icon: BellRing },
-      { id: "yoga", labelEn: "Yoga Classes", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE", icon: Flower2 },
-      { id: "admin", labelEn: "Admin Portal", labelTa: "\u0B85\u0B9F\u0BCD\u0BAE\u0BBF\u0BA9\u0BCD \u0BAA\u0BCB\u0BB0\u0BCD\u0B9F\u0BB2\u0BCD", icon: ShieldCheck },
+      { id: "yoga", labelEn: "Classes", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE", icon: Flower2 },
+      { id: "admin", labelEn: "Trainer", labelTa: "\u0BA8\u0BBF\u0BB0\u0BCD\u0BB5\u0BBE\u0B95\u0BAE\u0BCD", icon: ShieldCheck },
       { id: "profile", labelEn: "Profile", labelTa: "\u0B9A\u0BC1\u0BAF\u0BB5\u0BBF\u0BB5\u0BB0\u0BAE\u0BCD", icon: User }
     ];
     return /* @__PURE__ */ import_react56.default.createElement("nav", { className: "mobile-bottom-nav-container mobile-bottom-nav", "aria-label": "Mobile Bottom Navigation" }, /* @__PURE__ */ import_react56.default.createElement("div", { className: "mobile-bottom-nav-dock pill-highlight-dock" }, bottomItems.map((item) => {
@@ -82963,6 +82963,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [spotlightParticipantId, setSpotlightParticipantId] = (0, import_react58.useState)(null);
     const [isFullscreen, setIsFullscreen] = (0, import_react58.useState)(false);
     const [showParticipantsDrawer, setShowParticipantsDrawer] = (0, import_react58.useState)(false);
+    const [showChatDrawer, setShowChatDrawer] = (0, import_react58.useState)(false);
     const tabIdRef = (0, import_react58.useRef)((() => {
       let t = null;
       try {
@@ -86832,7 +86833,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("classes")
       },
       /* @__PURE__ */ import_react61.default.createElement(Calendar, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD & \u0B85\u0BB4\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1" : "Live Classes")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Classes")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86841,7 +86842,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("attendance")
       },
       /* @__PURE__ */ import_react61.default.createElement(Users, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BB0\u0BC1\u0B95\u0BC8\u0BAA\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BC1" : "Attendance Analytics")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BB0\u0BC1\u0B95\u0BC8" : "Attendance")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86850,7 +86851,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("checklist")
       },
       /* @__PURE__ */ import_react61.default.createElement(ListChecks, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB \u0B9A\u0BCB\u0BA4\u0BA9\u0BC8" : "Studio Checklist")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0B9A\u0BCB\u0BA4\u0BA9\u0BC8" : "Checklist")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86859,7 +86860,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("curriculum")
       },
       /* @__PURE__ */ import_react61.default.createElement(Sun, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD" : "Asana Curriculum")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD" : "Curriculum")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86868,7 +86869,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("themes")
       },
       /* @__PURE__ */ import_react61.default.createElement(Palette, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB \u0BA4\u0BC0\u0BAE\u0BCD\u0B95\u0BB3\u0BCD" : "Studio Themes")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BA4\u0BC0\u0BAE\u0BCD\u0B95\u0BB3\u0BCD" : "Themes")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86877,7 +86878,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("notes")
       },
       /* @__PURE__ */ import_react61.default.createElement(FileText, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Yoga Notes & PDF")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Notes")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86886,7 +86887,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("videos")
       },
       /* @__PURE__ */ import_react61.default.createElement(Video, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB\u0B95\u0BCD\u0B95\u0BB3\u0BCD" : "Yoga Videos")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB\u0B95\u0BCD\u0B95\u0BB3\u0BCD" : "Videos")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {

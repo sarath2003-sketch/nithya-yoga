@@ -1640,7 +1640,7 @@ export default function AdminPortalSection({
           onClick={() => setActiveTab('classes')}
         >
           <Calendar size={14} />
-          <span>{lang === 'ta' ? 'வகுப்புகள் & அழைப்பு' : 'Live Classes'}</span>
+          <span>{lang === 'ta' ? 'வகுப்புகள்' : 'Classes'}</span>
         </button>
 
         <button
@@ -1649,7 +1649,7 @@ export default function AdminPortalSection({
           onClick={() => setActiveTab('attendance')}
         >
           <Users size={14} />
-          <span>{lang === 'ta' ? 'வருகைப் பதிவு' : 'Attendance Analytics'}</span>
+          <span>{lang === 'ta' ? 'வருகை' : 'Attendance'}</span>
         </button>
 
         <button
@@ -1658,7 +1658,7 @@ export default function AdminPortalSection({
           onClick={() => setActiveTab('checklist')}
         >
           <ListChecks size={14} />
-          <span>{lang === 'ta' ? 'ஸ்டுடியோ சோதனை' : 'Studio Checklist'}</span>
+          <span>{lang === 'ta' ? 'சோதனை' : 'Checklist'}</span>
         </button>
 
         <button
@@ -1667,7 +1667,7 @@ export default function AdminPortalSection({
           onClick={() => setActiveTab('curriculum')}
         >
           <Sun size={14} />
-          <span>{lang === 'ta' ? 'யோகா பாடத்திட்டம்' : 'Asana Curriculum'}</span>
+          <span>{lang === 'ta' ? 'பாடத்திட்டம்' : 'Curriculum'}</span>
         </button>
 
         <button
@@ -1676,7 +1676,7 @@ export default function AdminPortalSection({
           onClick={() => setActiveTab('themes')}
         >
           <Palette size={14} />
-          <span>{lang === 'ta' ? 'ஸ்டுடியோ தீம்கள்' : 'Studio Themes'}</span>
+          <span>{lang === 'ta' ? 'தீம்கள்' : 'Themes'}</span>
         </button>
 
         <button
@@ -1685,7 +1685,7 @@ export default function AdminPortalSection({
           onClick={() => setActiveTab('notes')}
         >
           <FileText size={14} />
-          <span>{lang === 'ta' ? 'யோகா குறிப்புகள்' : 'Yoga Notes & PDF'}</span>
+          <span>{lang === 'ta' ? 'குறிப்புகள்' : 'Notes'}</span>
         </button>
 
         <button
@@ -1694,7 +1694,7 @@ export default function AdminPortalSection({
           onClick={() => setActiveTab('videos')}
         >
           <Video size={14} />
-          <span>{lang === 'ta' ? 'வீடியோக்கள்' : 'Yoga Videos'}</span>
+          <span>{lang === 'ta' ? 'வீடியோக்கள்' : 'Videos'}</span>
         </button>
 
         <button

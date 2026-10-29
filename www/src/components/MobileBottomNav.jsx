@@ -14,10 +14,10 @@ import { Home, Flower2, BellRing, User, ShieldCheck } from 'lucide-react';
  */
 export default function MobileBottomNav({ currentTab, setCurrentTab, lang = 'en' }) {
   const bottomItems = [
-    { id: 'home', labelEn: 'Public Portal', labelTa: 'பொதுப்பகுதி', icon: Home },
+    { id: 'home', labelEn: 'Home', labelTa: 'முகப்பு', icon: Home },
     { id: 'reminders', labelEn: 'Reminders', labelTa: 'நினைவூட்டல்', icon: BellRing },
-    { id: 'yoga', labelEn: 'Yoga Classes', labelTa: 'யோகா', icon: Flower2 },
-    { id: 'admin', labelEn: 'Admin Portal', labelTa: 'அட்மின் போர்டல்', icon: ShieldCheck },
+    { id: 'yoga', labelEn: 'Classes', labelTa: 'யோகா', icon: Flower2 },
+    { id: 'admin', labelEn: 'Trainer', labelTa: 'நிர்வாகம்', icon: ShieldCheck },
     { id: 'profile', labelEn: 'Profile', labelTa: 'சுயவிவரம்', icon: User }
   ];
 

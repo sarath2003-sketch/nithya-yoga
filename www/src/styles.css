@@ -10731,6 +10731,7 @@ button:active,
 
 .trainer-input-styled {
   width: 100% !important;
+  box-sizing: border-box !important;
   height: 48px !important;
   padding: 0 16px 0 42px !important;
   border-radius: 14px !important;

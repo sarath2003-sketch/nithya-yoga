@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Calendar, 
   Check, 
@@ -7,7 +7,8 @@ import {
   Edit3,
   Volume2,
   Sparkles,
-  Bell
+  Bell,
+  Search
 } from 'lucide-react';
 import { 
   ThreeDWater, 
@@ -24,12 +25,15 @@ export default function SmartCareTimeline({
   reminders,
   onToggleComplete,
   onToggleEnable,
+  onSnoozeReminder,
   onDeleteReminder,
   onEditReminder,
   onTestSystemNotification,
   onShowAll,
   lang = 'en'
 }) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeFilter, setActiveFilter] = useState('all'); // 'all' (Recent) | 'today' | 'upcoming'
   const defaultCareCards = [
     {
       id: 'rem-yoga-1',
@@ -115,26 +119,42 @@ export default function SmartCareTimeline({
     audioEngine.playSoundByName(sound || 'Soft Bell');
   };
 
+  const filteredCards = allCards.filter(card => {
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      const matchTitle = (card.title || '').toLowerCase().includes(q) || (card.titleTa || '').toLowerCase().includes(q);
+      const matchCat = (card.category || '').toLowerCase().includes(q);
+      const matchTime = (card.time || '').toLowerCase().includes(q);
+      const matchDesc = (card.message || '').toLowerCase().includes(q) || (card.messageTa || '').toLowerCase().includes(q);
+      if (!matchTitle && !matchCat && !matchTime && !matchDesc) return false;
+    }
+    if (activeFilter === 'upcoming') {
+      return !card.completed && card.enabled !== false;
+    }
+    return true;
+  });
+
   return (
     <section className="dashboard-section today-reminders-section">
-      <div className="section-title-bar flex justify-between items-center mb-3">
-        <div className="flex items-center gap-2">
+      {/* Responsive Header Layout: Stack on Mobile, Clean Flex on Desktop */}
+      <div className="section-title-bar flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 mb-3.5">
+        <div className="flex items-center gap-2.5">
           <ThreeDBell size={28} />
           <div>
             <h3 className="section-heading-with-icon m-0 font-bold text-base">
               <span>{lang === 'ta' ? 'இன்றைய ஸ்மார்ட் நினைவூட்டல்கள்' : "Today's Smart Reminders"}</span>
             </h3>
-            <span className="text-xs text-muted">
+            <span className="text-xs text-muted block">
               {lang === 'ta' ? 'உங்கள் தினசரி ஆரோக்கிய வழக்கத்தைக் கண்காணிக்கவும்' : 'Mindful reminders with 3D audio chimes'}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           {onTestSystemNotification && (
             <button
               type="button"
-              className="test-system-notif-btn modern-pill-action text-xs font-semibold px-3 py-1.5 rounded-full bg-violet-500/10 hover:bg-violet-500/20 text-violet-600 dark:text-violet-300 border border-violet-500/30 cursor-pointer flex items-center gap-1.5 transition-all shadow-sm"
+              className="test-system-notif-btn modern-pill-action text-xs font-semibold px-3 py-1.5 rounded-full bg-violet-500/10 hover:bg-violet-500/20 text-violet-600 dark:text-violet-300 border border-violet-500/30 cursor-pointer flex items-center gap-1.5 transition-all shadow-sm shrink-0"
               onClick={onTestSystemNotification}
               title={lang === 'ta' ? 'மொபைல் திரை மற்றும் ஸ்டேட்டஸ் பாரில் தோன்றும் அறிவிப்பை உடனே சோதிக்க' : 'Test system notification outside app'}
             >
@@ -145,7 +165,7 @@ export default function SmartCareTimeline({
 
           <button 
             type="button" 
-            className="link-view-all modern-pill-action text-xs font-semibold px-3 py-1.5 rounded-full bg-subtle hover-accent cursor-pointer flex items-center gap-1" 
+            className="link-view-all modern-pill-action text-xs font-semibold px-3 py-1.5 rounded-full bg-subtle hover-accent cursor-pointer flex items-center gap-1 shrink-0" 
             onClick={onShowAll}
           >
             <span>{lang === 'ta' ? 'அனைத்தும் பார்க்க' : 'Manage All'}</span>
@@ -154,99 +174,169 @@ export default function SmartCareTimeline({
         </div>
       </div>
 
-      {/* 5 Cards Row with 3D Badges */}
-      <div className="reminders-carousel-row">
-        {allCards.map((card) => (
-          <div 
-            key={card.id} 
-            className={`reminder-pastel-card modern-3d-card ${card.themeClass} ${card.completed ? 'is-completed' : ''} ${card.enabled === false ? 'opacity-60 grayscale-[0.2]' : ''}`}
-            onClick={() => onToggleComplete && onToggleComplete(card.id)}
-            role="button"
-            tabIndex={0}
-            title={lang === 'ta' ? 'முடிந்தது என மாற்ற கிளிக் செய்யவும்' : 'Click to toggle done / undo'}
-          >
-            <div className="card-top-header-flex flex items-center justify-between w-full mb-1">
-              {/* 3D Animated Icon Badge */}
-              <div className="card-3d-badge-container">
-                {get3DBadge(card.category)}
-              </div>
+      {/* Search & Filter Bar (Matching Reference Image 1) */}
+      <div className="reminders-controls-bar flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 mb-3.5">
+        {/* Search Input */}
+        <div className="relative flex-1 max-w-sm">
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
+          <input
+            type="text"
+            placeholder={lang === 'ta' ? 'நினைவூட்டலைத் தேடுக...' : 'Search Reminder...'}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-subtle bg-card text-heading placeholder:text-muted focus:outline-none focus:border-primary transition-colors box-border"
+          />
+        </div>
 
-              {/* Modern Action Cluster */}
-              <div className="card-action-mini-cluster flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-                <button
-                  type="button"
-                  className="card-mini-action-btn ya-icon-btn"
-                  onClick={(e) => handlePlayCardSound(e, card.sound)}
-                  title={`Chime sound: ${card.sound || 'Soft Bell'}`}
-                >
-                  <Volume2 size={13} />
-                </button>
-                {onToggleEnable && (
-                  <button
-                    type="button"
-                    className={`card-mini-action-btn ya-icon-btn ${card.enabled === false ? 'opacity-40 text-muted' : 'text-primary'}`}
-                    onClick={() => onToggleEnable(card.id)}
-                    title={card.enabled === false ? (lang === 'ta' ? 'இயக்குக' : 'Enable reminder') : (lang === 'ta' ? 'இடைநிறுத்துக' : 'Pause reminder')}
-                  >
-                    <Bell size={13} />
-                  </button>
-                )}
-                {onEditReminder && (
+        {/* Filter Chips: Recent | Today | Upcoming */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+          {[
+            { id: 'all', label: lang === 'ta' ? 'சமீபத்தியவை' : 'Recent' },
+            { id: 'today', label: lang === 'ta' ? 'இன்று' : 'Today' },
+            { id: 'upcoming', label: lang === 'ta' ? 'வரவிருக்கும்' : 'Upcoming' }
+          ].map((pill) => (
+            <button
+              key={pill.id}
+              type="button"
+              onClick={() => setActiveFilter(pill.id)}
+              className={`px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 border ${
+                activeFilter === pill.id
+                  ? 'bg-primary text-white border-primary shadow-sm'
+                  : 'bg-subtle text-muted hover:text-heading border-transparent'
+              }`}
+            >
+              {pill.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Cards Row with 3D Badges & Quick Action Buttons */}
+      <div className="reminders-carousel-row">
+        {filteredCards.length === 0 ? (
+          <div className="p-6 text-center text-xs text-muted col-span-full border border-dashed border-subtle rounded-2xl bg-card">
+            {lang === 'ta' ? 'பொருந்தும் நினைவூட்டல்கள் எதுவும் இல்லை.' : 'No reminders matching your search.'}
+          </div>
+        ) : (
+          filteredCards.map((card) => (
+            <div 
+              key={card.id} 
+              className={`reminder-pastel-card modern-3d-card ${card.themeClass} ${card.completed ? 'is-completed' : ''} ${card.enabled === false ? 'opacity-60 grayscale-[0.2]' : ''}`}
+              onClick={() => onToggleComplete && onToggleComplete(card.id)}
+              role="button"
+              tabIndex={0}
+              title={lang === 'ta' ? 'முடிந்தது என மாற்ற கிளிக் செய்யவும்' : 'Click to toggle done / undo'}
+            >
+              <div className="card-top-header-flex flex items-center justify-between w-full mb-1">
+                {/* 3D Animated Icon Badge */}
+                <div className="card-3d-badge-container">
+                  {get3DBadge(card.category)}
+                </div>
+
+                {/* Modern Action Cluster */}
+                <div className="card-action-mini-cluster flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                   <button
                     type="button"
                     className="card-mini-action-btn ya-icon-btn"
-                    onClick={() => onEditReminder(card)}
-                    title="Edit reminder"
+                    onClick={(e) => handlePlayCardSound(e, card.sound)}
+                    title={`Chime sound: ${card.sound || 'Soft Bell'}`}
                   >
-                    <Edit3 size={13} />
+                    <Volume2 size={13} />
                   </button>
-                )}
-                {onDeleteReminder && (
+                  {onToggleEnable && (
+                    <button
+                      type="button"
+                      className={`card-mini-action-btn ya-icon-btn ${card.enabled === false ? 'opacity-40 text-muted' : 'text-primary'}`}
+                      onClick={() => onToggleEnable(card.id)}
+                      title={card.enabled === false ? (lang === 'ta' ? 'இயக்குக' : 'Enable reminder') : (lang === 'ta' ? 'இடைநிறுத்துக' : 'Pause reminder')}
+                    >
+                      <Bell size={13} />
+                    </button>
+                  )}
+                  {onEditReminder && (
+                    <button
+                      type="button"
+                      className="card-mini-action-btn ya-icon-btn"
+                      onClick={() => onEditReminder(card)}
+                      title="Edit reminder"
+                    >
+                      <Edit3 size={13} />
+                    </button>
+                  )}
+                  {onDeleteReminder && (
+                    <button
+                      type="button"
+                      className="card-mini-action-btn ya-icon-btn hover-red"
+                      onClick={() => onDeleteReminder(card.id)}
+                      title="Delete reminder"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="card-inner-info mt-1">
+                <h4 className="care-card-title text-sm font-bold m-0">
+                  {lang === 'ta' && card.titleTa ? card.titleTa : card.title}
+                </h4>
+                
+                <div className="care-card-time-row flex items-center gap-2 my-1">
+                  <span className="care-time-text font-bold text-xs">{card.time}</span>
+                  {card.enabled === false ? (
+                    <span className="care-sound-badge text-[10px] px-1.5 py-0.5 rounded-full font-semibold">
+                      {lang === 'ta' ? 'இடைநிறுத்தப்பட்டது' : 'Paused'}
+                    </span>
+                  ) : card.sound ? (
+                    <span className="care-sound-badge text-[10px] px-1.5 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                      <KitBell size={10} />
+                      <span>{card.sound}</span>
+                    </span>
+                  ) : null}
+                </div>
+
+                <p className="care-card-quote-text text-xs m-0 line-clamp-2">
+                  {lang === 'ta' && card.messageTa ? card.messageTa : card.message}
+                </p>
+              </div>
+
+              {/* Bottom Card Actions: Remind in 10 & Mark as Done (Reference Image 1) */}
+              <div className="card-bottom-quick-actions flex items-center justify-between gap-1.5 mt-2 pt-2 border-t border-black/5 dark:border-white/5" onClick={(e) => e.stopPropagation()}>
+                {onSnoozeReminder && (
                   <button
                     type="button"
-                    className="card-mini-action-btn ya-icon-btn hover-red"
-                    onClick={() => onDeleteReminder(card.id)}
-                    title="Delete reminder"
+                    className="card-mini-action-btn text-[10px] font-medium px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-primary/20 text-muted hover:text-primary flex items-center gap-1 transition-colors cursor-pointer"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSnoozeReminder(card.id, 10);
+                    }}
+                    title={lang === 'ta' ? '10 நிமிடங்களுக்கு ஒத்திவைக்கவும்' : 'Remind me in 10 minutes'}
                   >
-                    <Trash2 size={13} />
+                    <Clock size={10} />
+                    <span>{lang === 'ta' ? '10 நிமிடம்' : 'Remind in 10'}</span>
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  className={`card-mini-action-btn text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1 cursor-pointer transition-all border ${
+                    card.completed 
+                      ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/40' 
+                      : 'bg-black/5 dark:bg-white/10 text-heading hover:bg-emerald-500/10 hover:text-emerald-600 border-transparent'
+                  }`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleComplete && onToggleComplete(card.id);
+                  }}
+                  title={lang === 'ta' ? 'முடிந்தது என மாற்ற' : 'Toggle Done status'}
+                >
+                  <Check size={10} strokeWidth={card.completed ? 3 : 2} />
+                  <span>{card.completed ? (lang === 'ta' ? 'முடிந்தது ✓' : 'Done ✓') : (lang === 'ta' ? 'முடிந்தது' : 'Mark Done')}</span>
+                </button>
               </div>
             </div>
-
-            <div className="card-inner-info mt-1">
-              <h4 className="care-card-title text-sm font-bold m-0">
-                {lang === 'ta' && card.titleTa ? card.titleTa : card.title}
-              </h4>
-              
-              <div className="care-card-time-row flex items-center gap-2 my-1">
-                <span className="care-time-text font-bold text-xs">{card.time}</span>
-                {card.enabled === false ? (
-                  <span className="care-sound-badge text-[10px] px-1.5 py-0.5 rounded-full font-semibold">
-                    {lang === 'ta' ? 'இடைநிறுத்தப்பட்டது' : 'Paused'}
-                  </span>
-                ) : card.sound ? (
-                  <span className="care-sound-badge text-[10px] px-1.5 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
-                    <KitBell size={10} />
-                    <span>{card.sound}</span>
-                  </span>
-                ) : null}
-              </div>
-
-              <p className="care-card-quote-text text-xs m-0 line-clamp-2">
-                {lang === 'ta' && card.messageTa ? card.messageTa : card.message}
-              </p>
-            </div>
-
-            {/* Completed Badge */}
-            {card.completed && (
-              <div className="completed-check-tag flex items-center gap-1">
-                <Check size={12} strokeWidth={3} />
-                <span>Done</span>
-              </div>
-            )}
-          </div>
-        ))}
+          ))
+        )}
       </div>
 
       {/* Browser Timers vs Background Notifications Explanation Hint */}

@@ -778,6 +778,32 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
     }));
   };
 
+  const handleSnoozeReminder = (id, minutes = 10) => {
+    setReminders(prev => prev.map(r => {
+      if (r.id !== id) return r;
+      const now = new Date();
+      now.setMinutes(now.getMinutes() + minutes);
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      const newTime = `${String(h).padStart(2, '0')}:${m} ${ampm}`;
+      return { 
+        ...r, 
+        time: newTime, 
+        rawTime: `${String(now.getHours()).padStart(2, '0')}:${m}`, 
+        completed: false,
+        enabled: true 
+      };
+    }));
+    audioEngine.playSoftBell();
+    showToast(
+      lang === 'ta' ? '10 நிமிடங்களுக்கு ஒத்திவைக்கப்பட்டது ⏰' : 'Remind me in 10 mins set ⏰',
+      lang === 'ta' ? 'நினைவூட்டல் நேரம் புதுப்பிக்கப்பட்டது' : 'Reminder rescheduled',
+      'info'
+    );
+  };
+
   const handleDeleteReminder = (id) => {
     setReminders(prev => prev.filter(r => r.id !== id));
     showToast(
@@ -1145,6 +1171,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                   reminders={reminders}
                   onToggleComplete={handleToggleComplete}
                   onToggleEnable={handleToggleEnable}
+                  onSnoozeReminder={handleSnoozeReminder}
                   onDeleteReminder={handleDeleteReminder}
                   onEditReminder={handleEditReminder}
                   onTestSystemNotification={handleTestSystemNotification}
@@ -1287,6 +1314,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                 reminders={reminders}
                 onToggleComplete={handleToggleComplete}
                 onToggleEnable={handleToggleEnable}
+                onSnoozeReminder={handleSnoozeReminder}
                 onDeleteReminder={handleDeleteReminder}
                 onEditReminder={handleEditReminder}
                 onTestSystemNotification={handleTestSystemNotification}
@@ -1309,43 +1337,55 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
 
                 {/* Col 2: Student-facing Live Class & Mindful Habits Showcase with 7-Chakra Visual Asset */}
                 <div className="grid-col col-live">
-                  <div className="glass-card p-6 rounded-3xl flex flex-col justify-between h-full border border-purple-500/20 bg-gradient-to-br from-indigo-950/40 via-purple-950/30 to-violet-900/20 shadow-xl backdrop-blur-md relative overflow-hidden">
+                  <div className="glass-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl flex flex-col justify-between h-full border border-purple-500/20 bg-gradient-to-br from-indigo-950/40 via-purple-950/30 to-violet-900/20 shadow-xl backdrop-blur-md relative overflow-hidden">
                     <div className="relative z-10">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-violet-600/20 text-violet-300 border border-violet-500/30 flex items-center gap-1.5">
+                      {/* Section 4 Fix: Header & Status clearly separated to prevent 'Upcoming Yoga ClassScheduled' collision */}
+                      <div className="flex items-center justify-between flex-wrap gap-2 mb-4 pb-2.5 border-b border-purple-500/20">
+                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-violet-600/25 text-violet-200 border border-violet-500/40 flex items-center gap-1.5 shadow-sm shrink-0">
                           🧘‍♀️ {activeClass?.status === 'live' ? (lang === 'ta' ? 'நேரலை யோகா வகுப்பு' : 'Live Yoga Stream') : (lang === 'ta' ? 'அடுத்த யோகா வகுப்பு' : 'Upcoming Yoga Class')}
                         </span>
-                        <span className="text-xs text-muted font-medium flex items-center gap-1">
-                          <span className={`w-2 h-2 rounded-full ${activeClass?.status === 'live' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
-                          {activeClass?.status === 'live' 
-                            ? (lang === 'ta' ? 'இப்போது நேரலை' : 'Live Now') 
-                            : (lang === 'ta' ? 'திட்டமிடப்பட்டது' : 'Scheduled')}
+                        <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1.5 border shrink-0 ${
+                          activeClass?.status === 'live' 
+                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' 
+                            : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                        }`}>
+                          <span className={`w-2 h-2 rounded-full shrink-0 ${activeClass?.status === 'live' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
+                          <span>
+                            {activeClass?.status === 'live' 
+                              ? (lang === 'ta' ? 'இப்போது நேரலை' : 'Live Now') 
+                              : (lang === 'ta' ? 'திட்டமிடப்பட்டது' : 'Scheduled')}
+                          </span>
                         </span>
                       </div>
 
                       {/* Featured 7-Chakra Visual Artwork */}
-                      <div className="flex items-center gap-4 mb-4 p-3 rounded-2xl bg-purple-900/20 border border-purple-500/15">
-                        <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-purple-950/60 border border-purple-500/30 flex items-center justify-center p-1">
+                      <div className="flex items-center gap-3.5 mb-3.5 p-3 rounded-2xl bg-purple-900/30 border border-purple-500/20">
+                        <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden shrink-0 bg-purple-950/80 border border-purple-500/30 flex items-center justify-center p-1.5 shadow-inner">
                           <img 
                             src="assets/premium-yoga/chakra-moon-hero.svg" 
                             alt="Nithya Yoga 7 Chakras Moon" 
                             className="w-full h-full object-contain"
                           />
                         </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-heading m-0 leading-tight">
+                        <div className="min-w-0 flex-1">
+                          <h4 className="text-sm font-bold text-heading m-0 leading-tight truncate">
                             {activeClass?.title || activeClass?.name || 'Hatha Yoga & Prana Flow'}
                           </h4>
-                          <span className="text-xs text-primary font-semibold block mt-1">
+                          <span className="text-xs text-primary font-semibold block mt-1 truncate">
                             👤 {activeClass?.instructor || 'NITHYA Master'}
                           </span>
-                          <span className="text-[11px] text-muted block mt-0.5">
-                            ⏱️ {activeClass?.duration_minutes || activeClass?.duration || 60} {lang === 'ta' ? 'நிமிடங்கள்' : 'Minutes'} • 1080p HD
-                          </span>
+                          <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                            <span className="text-[11px] text-muted inline-flex items-center gap-1 font-medium">
+                              ⏱️ {activeClass?.duration_minutes || activeClass?.duration || 60} {lang === 'ta' ? 'நிமிடங்கள்' : 'Minutes'}
+                            </span>
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 whitespace-nowrap">
+                              1080p HD
+                            </span>
+                          </div>
                         </div>
                       </div>
 
-                      <p className="text-xs text-muted leading-relaxed mb-4">
+                      <p className="text-xs text-muted leading-relaxed mb-4 line-clamp-2">
                         {lang === 'ta'
                           ? 'ஆசனங்கள், பிராணாயாம மூச்சுப் பயிற்சி மற்றும் சக்ரா தியானம் ஆகியவற்றில் இணையுங்கள்.'
                           : 'Experience balanced asanas, guided pranayama breathing, and peaceful chakra meditation.'}

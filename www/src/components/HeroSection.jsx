@@ -65,19 +65,19 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* Right: Featured Chakra Moon Vector Artwork + Preserved Test Elements */}
+        {/* Right: Featured Chakra Meditation Artwork with Glowing Halo */}
         <div className="welcome-banner-art-wrap hero-right-visual-wrapper">
           <div className="chakra-moon-hero-frame">
             <div className="chakra-hero-halo-ring" aria-hidden="true"></div>
             <img 
-              src="assets/premium-yoga/chakra-moon-hero.svg" 
-              alt="Nithya Yoga 7 Chakras Moon Meditation" 
+              src="assets/images/nithya-7-chakras-meditation.jpg" 
+              alt="Nithya Yoga 7 Chakras Lotus Meditation" 
               className="chakra-moon-hero-img" 
             />
           </div>
           {/* Preserved cross-device test element */}
           <img 
-            src="assets/images/chakra-meditation.jpg" 
+            src="assets/images/nithya-7-chakras-meditation.jpg" 
             alt="Nithya Yoga 7 Chakras Meditation Visual" 
             className="hero-chakra-visual-img" 
             style={{ display: 'none' }}

@@ -1358,31 +1358,41 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                         </span>
                       </div>
 
-                      {/* Featured 7-Chakra Visual Artwork */}
-                      <div className="flex items-center gap-3.5 mb-3.5 p-3 rounded-2xl bg-purple-900/30 border border-purple-500/20">
-                        <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden shrink-0 bg-purple-950/80 border border-purple-500/30 flex items-center justify-center p-1.5 shadow-inner">
+                      {/* Featured 7-Chakra Lotus Meditation Artwork (User Requested Photographic Masterpiece) */}
+                      <div className="relative rounded-2xl overflow-hidden mb-3.5 border border-purple-500/30 bg-purple-950/60 shadow-lg group">
+                        <div className="w-full h-48 sm:h-56 relative overflow-hidden">
                           <img 
-                            src="assets/premium-yoga/chakra-moon-hero.svg" 
-                            alt="Nithya Yoga 7 Chakras Moon" 
-                            className="w-full h-full object-contain"
+                            src="assets/images/nithya-7-chakras-meditation.jpg" 
+                            alt="Nithya Yoga 7 Chakras Lotus Meditation" 
+                            className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                           />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <h4 className="text-sm font-bold text-heading m-0 leading-tight truncate">
-                            {activeClass?.title || activeClass?.name || 'Hatha Yoga & Prana Flow'}
-                          </h4>
-                          <span className="text-xs text-primary font-semibold block mt-1 truncate">
-                            👤 {activeClass?.instructor || 'NITHYA Master'}
-                          </span>
-                          <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                            <span className="text-[11px] text-muted inline-flex items-center gap-1 font-medium">
-                              ⏱️ {activeClass?.duration_minutes || activeClass?.duration || 60} {lang === 'ta' ? 'நிமிடங்கள்' : 'Minutes'}
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#130E2E]/90 via-transparent to-transparent pointer-events-none"></div>
+                          
+                          {/* Ambient Glowing Chakra Badge Overlay */}
+                          <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
+                            <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-black/60 backdrop-blur-md text-amber-300 border border-amber-400/30 flex items-center gap-1 shadow-sm">
+                              ✨ 7 Chakras Alignment
                             </span>
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 whitespace-nowrap">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-violet-600/70 backdrop-blur-md text-white border border-violet-400/40 shadow-sm">
                               1080p HD
                             </span>
                           </div>
                         </div>
+                      </div>
+
+                      {/* Class Title & Details */}
+                      <div className="mb-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <h4 className="text-base font-bold text-heading m-0 leading-tight truncate">
+                            {activeClass?.title || activeClass?.name || 'Hatha Yoga & Prana Flow'}
+                          </h4>
+                          <span className="text-xs text-muted font-medium shrink-0">
+                            ⏱️ {activeClass?.duration_minutes || activeClass?.duration || 60} {lang === 'ta' ? 'நிமி' : 'Mins'}
+                          </span>
+                        </div>
+                        <span className="text-xs text-primary font-semibold block mt-1">
+                          👤 {activeClass?.instructor || 'NITHYA Master'}
+                        </span>
                       </div>
 
                       <p className="text-xs text-muted leading-relaxed mb-4 line-clamp-2">

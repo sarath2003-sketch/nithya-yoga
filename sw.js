@@ -31,6 +31,8 @@ const PRECACHE_URLS = [
   './assets/icons/icon-maskable.png',
   './assets/images/logo.png',
   './assets/images/chakra-meditation.jpg',
+  './assets/premium-yoga/chakra-glowing-hero.jpg',
+  './assets/premium-yoga/chakra-moon-hero.svg',
   './assets/screenshots/screenshot-desktop.png',
   './assets/screenshots/screenshot-mobile.png'
 ];

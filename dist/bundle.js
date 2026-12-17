@@ -84771,7 +84771,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return t;
     })());
     const [courseName, setCourseName] = (0, import_react58.useState)(() => activeClass?.courseName || activeClass?.course_name || "Morning Yoga Flow");
-    const [teacherOnline, setTeacherOnline] = (0, import_react58.useState)(true);
+    const [teacherOnline, setTeacherOnline] = (0, import_react58.useState)(Boolean(isTeacherMode));
+    const [connectedHostName, setConnectedHostName] = (0, import_react58.useState)("");
     const [teacherGraceRemaining, setTeacherGraceRemaining] = (0, import_react58.useState)(null);
     const [backendActiveCount, setBackendActiveCount] = (0, import_react58.useState)(0);
     const [backendStudentCount, setBackendStudentCount] = (0, import_react58.useState)(0);
@@ -84860,6 +84861,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     };
     const checkIsInstructor = () => {
+      if (isTeacherMode === true) return true;
       if (isTeacherMode === false) return false;
       try {
         const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
@@ -84867,6 +84869,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           return false;
         }
         const activeRole = typeof localStorage !== "undefined" ? localStorage.getItem("nithya_active_role") : null;
+        const savedAcc = getCurrentAccount();
+        if (savedAcc && activeRole !== "student") {
+          return true;
+        }
         if (activeRole === "student") return false;
         const studentSession = typeof localStorage !== "undefined" ? localStorage.getItem("nithya_student_session") : null;
         if (studentSession && activeRole !== "instructor") return false;
@@ -84896,7 +84902,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         const stored = JSON.parse(localStorage.getItem("nithya_live_participants") || "[]");
         const filtered = stored.filter((p2) => (p2.phone || "").replace(/\D/g, "") !== cleanP);
         localStorage.setItem("nithya_live_participants", JSON.stringify(filtered));
-        setSimulatedPeers(filtered);
+        setConnectedStudentsList(filtered);
       } catch (_2) {
       }
       try {
@@ -84911,7 +84917,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       try {
         localStorage.setItem("nithya_live_participants", JSON.stringify([]));
         localStorage.setItem("nithya_attendance_logs", JSON.stringify([]));
-        setSimulatedPeers([]);
+        setConnectedStudentsList([]);
       } catch (_2) {
       }
     };
@@ -84997,6 +85003,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           bc.onmessage = (event) => {
             const msg = event.data;
             if (!msg) return;
+            const msgClassId = msg.classId || msg.sessionId;
+            const currentRoomId = activeRoomSessionId || activeClass?.id;
+            if (msgClassId && currentRoomId && msgClassId !== currentRoomId) return;
             if (msg.type === "student_joined" && msg.student) {
               setConnectedStudentsList((prev) => {
                 const updated = [msg.student, ...prev.filter((p2) => p2.phone !== msg.student.phone && p2.name !== msg.student.name)];
@@ -85158,7 +85167,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         activeConnsRef.current.forEach((c) => {
           try {
             if (c && c.open) {
-              c.send({ type: "room_peers_sync", peers: peersList });
+              c.send({
+                type: "room_peers_sync",
+                peers: peersList,
+                hostName: myName
+              });
             }
           } catch (_2) {
           }
@@ -85224,7 +85237,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   });
                 });
                 conn.on("data", (data2) => {
-                  if (data2?.type === "room_peers_sync" && Array.isArray(data2.peers)) {
+                  if (data2?.type === "host_info" && data2.name) {
+                    setConnectedHostName(data2.name);
+                    setTeacherOnline(true);
+                  } else if (data2?.type === "room_peers_sync" && Array.isArray(data2.peers)) {
+                    if (data2.hostName) {
+                      setConnectedHostName(data2.hostName);
+                      setTeacherOnline(true);
+                    }
                     const others = data2.peers.filter((p2) => p2.identity !== id3);
                     setConnectedStudentsList(others.map((o2) => ({
                       ...o2,
@@ -85286,6 +85306,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         if (isInstructorRole) {
           peer.on("connection", (conn) => {
             activeConnsRef.current.push(conn);
+            conn.on("open", () => {
+              try {
+                conn.send({ type: "host_info", name: myName });
+              } catch (_2) {
+              }
+            });
             conn.on("data", (data2) => {
               if (data2?.type === "media_state") {
                 const ident = data2.identity || conn.peer;
@@ -85395,33 +85421,38 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       };
     }, []);
     (0, import_react58.useEffect)(() => {
-      if (isInstructorRole && activeClass?.id) {
+      const effectiveRoom = activeRoomSessionId || activeClass?.id;
+      if (isInstructorRole && effectiveRoom) {
         try {
           localStorage.removeItem("nithya_live_participants");
         } catch (_2) {
         }
         setConnectedStudentsList([]);
         setBackendStudentCount(0);
-        const trainerToken = localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_trainer_token") || "nithya_master_active";
-        apiFetch2(`/api/trainer/classes/${activeClass.id}/start`, {
-          method: "POST",
-          headers: { "Authorization": `Bearer ${trainerToken}` }
-        }).catch(() => {
-        });
+        const trainerToken = localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_trainer_token") || "";
+        if (trainerToken && !trainerToken.startsWith("nithya_acct_")) {
+          apiFetch2(`/api/trainer/classes/${effectiveRoom}/start`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${trainerToken}` }
+          }).catch(() => {
+          });
+        }
       }
-    }, [isInstructorRole, activeClass?.id]);
+    }, [isInstructorRole, activeClass?.id, activeRoomSessionId]);
     (0, import_react58.useEffect)(() => {
       if (connectionState !== "connected") return;
-      const classId = activeClass?.id || "cls-1";
+      const classId = activeRoomSessionId || activeClass?.id || "cls-1";
       const rawStudentInfo = loadStorage("nithya_student_session", null);
       const isValidStudent = rawStudentInfo && rawStudentInfo.name && rawStudentInfo.phone && rawStudentInfo.phone.replace(/\D/g, "").length >= 10 && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram"].includes(rawStudentInfo.name);
       const studentInfo = isValidStudent ? rawStudentInfo : null;
+      const isStaticHost = typeof window !== "undefined" && window.location.hostname.includes("github.io") && !getApiBaseUrl();
+      if (isStaticHost) return;
       if (!isInstructorRole && !studentInfo) {
         return;
       }
       const currentTabId = tabIdRef.current;
       const participantId = isInstructorRole ? "instructor-primary" : studentInfo.phone.replace(/\D/g, "");
-      const name = isInstructorRole ? activeClass?.instructor || "NITHYA Master" : studentInfo.name;
+      const name = isInstructorRole ? user2?.name && user2.name !== "Yoga Student" ? user2.name : activeClass?.instructor || "NITHYA Master" : studentInfo.name;
       const role = isInstructorRole ? "instructor" : "student";
       const sendHeartbeat = async () => {
         try {
@@ -85472,10 +85503,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       sendHeartbeat();
       const interval = setInterval(sendHeartbeat, 8e3);
       return () => clearInterval(interval);
-    }, [connectionState, activeClass?.id, isInstructorRole, user2]);
+    }, [connectionState, activeClass?.id, activeRoomSessionId, isInstructorRole, user2]);
     (0, import_react58.useEffect)(() => {
       const handleUnload = () => {
-        const classId = activeClass?.id || "cls-1";
+        const isStaticHost = typeof window !== "undefined" && window.location.hostname.includes("github.io") && !getApiBaseUrl();
+        if (isStaticHost) return;
+        const classId = activeRoomSessionId || activeClass?.id || "cls-1";
         const studentInfo = loadStorage("nithya_student_session", null);
         const currentTabId = tabIdRef.current;
         const participantId = isInstructorRole ? "instructor-primary" : studentInfo?.phone || user2?.phone || `student-${currentTabId}`;
@@ -85503,7 +85536,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       const roomName = (effectiveId.startsWith("nithya-") ? effectiveId : `nithya-${effectiveId}`).toLowerCase().replace(/[^a-z0-9_-]/g, "-");
       const studentInfo = loadStorage("nithya_student_session", null);
-      const participantName2 = (isInstructorRole ? "NITHYA Master" : studentInfo?.name || (user2?.name && user2.name !== "Kavitha Ram" && user2.name !== "Yoga Practitioner" && user2.name !== "NITHYA Master" ? user2.name : "Yoga Student")).trim();
+      const activeAcc = getCurrentAccount();
+      const participantName2 = (isInstructorRole ? user2?.name && user2.name !== "Yoga Student" ? user2.name : activeAcc?.name || activeClass?.instructor || "NITHYA Master" : studentInfo?.name || activeAcc?.name || (user2?.name && user2.name !== "Kavitha Ram" && user2.name !== "Yoga Practitioner" && user2.name !== "NITHYA Master" ? user2.name : "Yoga Student")).trim();
       let connectedViaLiveKit = false;
       const hasBackend = Boolean(getApiBaseUrl()) || typeof window !== "undefined" && window.location.hostname === "localhost";
       if (hasBackend) {
@@ -86245,7 +86279,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         if (onNavigateAdmin) onNavigateAdmin();
         return;
       }
-      const uniqueRoomId = `room-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
+      const existingExplicit = sessionId && sessionId !== "live-session" && sessionId !== "cls-1" ? sessionId : activeRoomSessionId && activeRoomSessionId !== "live-session" && activeRoomSessionId !== "cls-1" ? activeRoomSessionId : null;
+      const uniqueRoomId = existingExplicit || `room-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
       setActiveRoomSessionId(uniqueRoomId);
       setSessionStage("ready");
       setShowShareModal(true);
@@ -86408,19 +86443,56 @@ ${appLaunchScheme}`;
       }
     };
     const studentInfoForPresence = loadStorage("nithya_student_session", null);
+    const currentAcctForPresence = getCurrentAccount();
+    const localPhoneRaw = isInstructorRole ? user2?.phone || currentAcctForPresence?.phone || "" : studentInfoForPresence?.phone || user2?.phone || currentAcctForPresence?.phone || "";
+    const localPhoneDigits = String(localPhoneRaw).replace(/\D/g, "");
+    const localDisplayName = isInstructorRole ? user2?.name && user2.name !== "Yoga Student" ? user2.name : currentAcctForPresence?.name || "NITHYA Master" : studentInfoForPresence?.name || currentAcctForPresence?.name || (user2?.name && user2.name !== "Kavitha Ram" && user2.name !== "Yoga Practitioner" && user2.name !== "NITHYA Master" ? user2.name : "Yoga Student");
     const localWebrtcParticipant = {
-      identity: isInstructorRole ? "instructor-local" : studentInfoForPresence?.phone || user2?.id || "student-local",
-      name: isInstructorRole ? user2?.name && user2.name !== "Yoga Student" ? user2.name : "NITHYA Master" : studentInfoForPresence?.name || (user2?.name && user2.name !== "Kavitha Ram" && user2.name !== "Yoga Practitioner" && user2.name !== "NITHYA Master" ? user2.name : "Yoga Student"),
+      identity: isInstructorRole ? "instructor-local" : myPeerIdRef.current || localPhoneDigits || user2?.id || "student-local",
+      name: localDisplayName,
       role: isInstructorRole ? "instructor" : "student",
-      phone: studentInfoForPresence?.phone || user2?.phone || "",
+      phone: localPhoneRaw,
       stream: localStream,
       isLocal: true,
       isInstructor: isInstructorRole
     };
-    const simulatedPeers = !room && connectedStudentsList && connectedStudentsList.length > 0 ? connectedStudentsList.filter(
-      (s) => s && s.role !== "instructor" && !String(s.identity || "").startsWith("instructor") && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "Yoga Member", "Yoga Student", "Student", "NITHYA Master"].includes(s.name) && (Boolean(s.phone && String(s.phone).replace(/\D/g, "").length >= 6) || Boolean(s.identity))
+    const blockedDemoNames = ["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "NITHYA Master", "Yoga Member", "Yoga Student", "Student", "Yoga Teacher"];
+    const isSameAsLocalUser = (candidate) => {
+      if (!candidate) return true;
+      const candPhone = String(candidate.phone || "").replace(/\D/g, "");
+      if (localPhoneDigits.length >= 6 && candPhone && candPhone === localPhoneDigits) return true;
+      if (myPeerIdRef.current && (candidate.identity === myPeerIdRef.current || candidate.id === myPeerIdRef.current)) return true;
+      if (candidate.identity === localWebrtcParticipant.identity) return true;
+      if (!isInstructorRole && candidate.name && candidate.name.trim() === localDisplayName.trim() && (!candPhone || candPhone === localPhoneDigits)) return true;
+      return false;
+    };
+    const remoteStudentPeers = Object.values(remoteStreams || {}).filter(
+      (r) => r && r.role !== "instructor" && !String(r.identity || "").endsWith("-trainer") && !isSameAsLocalUser(r) && !blockedDemoNames.includes(r.name)
+    );
+    const mergedStudentRaw = [...connectedStudentsList];
+    remoteStudentPeers.forEach((rp) => {
+      const rpPhone = String(rp.phone || "").replace(/\D/g, "");
+      const exists = mergedStudentRaw.some(
+        (s) => s && (s.identity === rp.identity || s.id === rp.identity || rpPhone.length >= 6 && String(s.phone || "").replace(/\D/g, "") === rpPhone)
+      );
+      if (!exists) {
+        mergedStudentRaw.push({
+          id: rp.identity,
+          identity: rp.identity,
+          name: rp.name || "Participant",
+          phone: rp.phone || "",
+          role: "student",
+          stream: rp.stream || null
+        });
+      }
+    });
+    const simulatedPeers = !room && mergedStudentRaw.length > 0 ? mergedStudentRaw.filter(
+      (s) => s && s.role !== "instructor" && !String(s.identity || "").startsWith("instructor") && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "Yoga Member", "Yoga Student", "Student", "NITHYA Master"].includes(s.name) && !blockedDemoNames.includes(s.name) && !isSameAsLocalUser(s) && (Boolean(s.phone && String(s.phone).replace(/\D/g, "").length >= 6) || Boolean(s.identity))
     ).map((s) => {
-      const remoteObj = Object.values(remoteStreams).find((r) => r && (r.identity === s.identity || s.phone && r.phone === s.phone || r.name === s.name));
+      const sPhone = String(s.phone || "").replace(/\D/g, "");
+      const remoteObj = Object.values(remoteStreams).find(
+        (r) => r && (r.identity === s.identity || sPhone.length >= 6 && String(r.phone || "").replace(/\D/g, "") === sPhone || r.name === s.name)
+      );
       return {
         identity: s.identity || s.id || s.phone || s.name,
         name: s.name,
@@ -86432,15 +86504,19 @@ ${appLaunchScheme}`;
         isInstructor: false
       };
     }) : [];
-    const instructorPeer = !isInstructorRole ? [{
-      identity: "instructor-lead",
-      name: activeClass?.instructor || "NITHYA Master (Leader)",
+    const remoteHostEntry = Object.values(remoteStreams || {}).find(
+      (r) => r && (r.role === "instructor" || String(r.identity || "").endsWith("-trainer"))
+    );
+    const isHostActuallyConnected = Boolean(isInstructorRole || teacherStream || remoteHostEntry || teacherOnline);
+    const instructorPeer = !isInstructorRole && isHostActuallyConnected ? [{
+      identity: remoteHostEntry?.identity || "instructor-lead",
+      name: connectedHostName || (remoteHostEntry?.name && remoteHostEntry.name !== "Host" ? remoteHostEntry.name : "") || activeClass?.instructor || "Host",
       role: "instructor",
       isInstructor: true,
       isLocal: false,
-      stream: teacherStream || null
+      stream: teacherStream || remoteHostEntry?.stream || null
     }] : [];
-    const allParticipants = room ? [room.localParticipant, ...participants.filter((p2) => p2 && p2.role !== "instructor" && !String(p2.identity || "").startsWith("instructor") && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram"].includes(p2.name))] : isInstructorRole ? localStream ? [localWebrtcParticipant, ...simulatedPeers.filter((p2) => p2.name !== localWebrtcParticipant.name)] : [localWebrtcParticipant, ...simulatedPeers] : localStream ? [localWebrtcParticipant, ...instructorPeer, ...simulatedPeers.filter((p2) => p2.name !== localWebrtcParticipant.name)] : [...instructorPeer, localWebrtcParticipant, ...simulatedPeers];
+    const allParticipants = room ? [room.localParticipant, ...participants.filter((p2) => p2 && p2.role !== "instructor" && !String(p2.identity || "").startsWith("instructor") && !blockedDemoNames.includes(p2.name))] : isInstructorRole ? [localWebrtcParticipant, ...simulatedPeers] : [...instructorPeer, localWebrtcParticipant, ...simulatedPeers];
     let spotlightParticipant = null;
     if (spotlightParticipantId) {
       spotlightParticipant = allParticipants.find((p2) => p2?.identity === spotlightParticipantId || p2?.id === spotlightParticipantId);
@@ -86450,22 +86526,24 @@ ${appLaunchScheme}`;
         const remoteStudent = allParticipants.find((p2) => !p2?.isLocal && p2?.role !== "instructor" && p2?.stream);
         spotlightParticipant = remoteStudent || localWebrtcParticipant;
       } else {
-        const leadInstructor = allParticipants.find((p2) => p2?.isInstructor || p2?.role === "instructor" || p2?.identity === "instructor-lead");
-        spotlightParticipant = leadInstructor || allParticipants[0] || localWebrtcParticipant;
+        const leadInstructor = allParticipants.find((p2) => !p2?.isLocal && (p2?.isInstructor || p2?.role === "instructor"));
+        const firstRemotePeer = allParticipants.find((p2) => !p2?.isLocal);
+        spotlightParticipant = leadInstructor || firstRemotePeer || localWebrtcParticipant;
       }
     }
-    const otherParticipants = allParticipants.filter((p2) => p2 && p2.identity !== spotlightParticipant?.identity && p2.name !== spotlightParticipant?.name);
-    const realStudentsList = connectedStudentsList.filter(
-      (s) => s && s.role !== "instructor" && !String(s.identity || "").startsWith("instructor") && s.identity !== "instructor-lead" && s.identity !== "instructor-local" && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "NITHYA Master", "Yoga Member", "Yoga Student", "Student"].includes(s.name) && Boolean(s.phone && String(s.phone).replace(/\D/g, "").length >= 10)
+    const otherParticipants = allParticipants.filter((p2) => p2 && p2.identity !== spotlightParticipant?.identity);
+    const realStudentsList = mergedStudentRaw.filter(
+      (s) => s && s.role !== "instructor" && !String(s.identity || "").startsWith("instructor") && s.identity !== "instructor-lead" && s.identity !== "instructor-local" && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "NITHYA Master", "Yoga Member", "Yoga Student", "Student"].includes(s.name) && !blockedDemoNames.includes(s.name) && Boolean(s.phone && String(s.phone).replace(/\D/g, "").length >= 10 || String(s.identity || "").includes("-peer-"))
     ).map((s) => {
-      const remoteObj = Object.values(remoteStreams).find((r) => r && (r.phone === s.phone || r.identity === s.identity || r.name === s.name));
+      const sPhone = String(s.phone || "").replace(/\D/g, "");
+      const remoteObj = Object.values(remoteStreams).find((r) => r && (sPhone.length >= 6 && String(r.phone || "").replace(/\D/g, "") === sPhone || r.identity === s.identity || r.name === s.name));
       return {
         ...s,
         identity: s.identity || s.id || s.phone || s.name,
         stream: remoteObj ? remoteObj.stream : s.stream || null
       };
     });
-    const currentStudentCount = isInstructorRole ? realStudentsList.length : Math.max(1, realStudentsList.length);
+    const currentStudentCount = isInstructorRole ? realStudentsList.length : realStudentsList.some((s) => isSameAsLocalUser(s)) ? realStudentsList.length : realStudentsList.length + 1;
     return /* @__PURE__ */ import_react58.default.createElement("div", { className: `livekit-yoga-studio-container ${isFullscreen ? "fullscreen-mode" : ""}`, ref: containerRef }, showShareModal && (typeof document !== "undefined" && document.body ? (0, import_react_dom2.createPortal)(
       /* @__PURE__ */ import_react58.default.createElement("div", { className: "live-share-modal-overlay", onClick: () => setShowShareModal(false) }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "user-live-ready-viewport live-share-modal-card", onClick: (e2) => e2.stopPropagation() }, /* @__PURE__ */ import_react58.default.createElement("header", { className: "user-live-ready-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "user-live-brand-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "user-live-brand-title-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "user-live-logo-icon" }, "\u2740"), /* @__PURE__ */ import_react58.default.createElement("h1", { className: "user-live-brand-title" }, "Nithya")), /* @__PURE__ */ import_react58.default.createElement("p", { className: "user-live-brand-tagline" }, "Breathe \xB7 Balance \xB7 Be You")), /* @__PURE__ */ import_react58.default.createElement("div", { className: "user-live-hero-avatar-wrap" }, /* @__PURE__ */ import_react58.default.createElement(
         "img",
@@ -86663,7 +86741,17 @@ ${appLaunchScheme}`;
         {
           type: "button",
           onClick: handleSwitchToStudentView,
-          className: "text-xs text-[#C5BCDC] hover:text-white underline cursor-pointer inline-flex items-center gap-1 transition-colors"
+          style: {
+            background: "transparent",
+            border: "none",
+            color: "#CBD5E1",
+            fontSize: "12px",
+            textDecoration: "underline",
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "4px"
+          }
         },
         /* @__PURE__ */ import_react58.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAA\u0BBE\u0BB0\u0BCD\u0BB5\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0B9A\u0BCB\u0BA4\u0BBF\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BBE? \u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAE\u0BC1\u0BB1\u0BC8\u0B95\u0BCD\u0B95\u0BC1 \u0BAE\u0BBE\u0BB1\u0BC1" : "Preview as Student View")
       )))
@@ -86738,7 +86826,7 @@ ${appLaunchScheme}`;
         className: "px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold rounded-lg text-[11px] shadow-sm transition-all cursor-pointer whitespace-nowrap"
       },
       lang === "ta" ? "\u0B86\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0BA4\u0BBF\u0BB1\u0B95\u0BCD\u0B95" : "Open App"
-    )), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-live-class-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-title-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-badge-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-live-indicator" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-live-pulse-dot" }), "LIVE"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-course-tag" }, courseName || activeClass?.courseName || activeClass?.course_name || "Live Yoga & Asanas Flow")), /* @__PURE__ */ import_react58.default.createElement("h2", { className: "figma-class-main-title" }, activeClass?.title || activeClass?.name || "Hatha Yoga Flow & Alignment"), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-instructor-pill" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-instructor-avatar-mini" }, /* @__PURE__ */ import_react58.default.createElement("span", null, "\u{1F451}")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-instructor-name" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD:" : "Instructor:", " ", /* @__PURE__ */ import_react58.default.createElement("strong", null, activeClass?.instructor || "NITHYA Master")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-role-chip" }, isInstructorRole ? "Host (You)" : "Certified Master"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-controls-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-time-remaining-card" }, /* @__PURE__ */ import_react58.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD:" : "Duration:"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "time-val" }, "\u23F1 ", formatTimer(sessionSeconds))), isInstructorRole && /* @__PURE__ */ import_react58.default.createElement(
+    )), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-live-class-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-title-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-badge-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-live-indicator" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-live-pulse-dot" }), "LIVE"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-course-tag" }, courseName || activeClass?.courseName || activeClass?.course_name || "Live Yoga & Asanas Flow")), /* @__PURE__ */ import_react58.default.createElement("h2", { className: "figma-class-main-title" }, activeClass?.title || activeClass?.name || "Hatha Yoga Flow & Alignment"), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-instructor-pill" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-instructor-avatar-mini" }, /* @__PURE__ */ import_react58.default.createElement("span", null, "\u{1F451}")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-instructor-name" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD:" : "Instructor:", " ", /* @__PURE__ */ import_react58.default.createElement("strong", null, connectedHostName || (isInstructorRole ? localDisplayName : activeClass?.instructor || "NITHYA Master"))), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-role-chip" }, isInstructorRole ? "Host (You)" : "Certified Master"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-controls-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-time-remaining-card" }, /* @__PURE__ */ import_react58.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD:" : "Duration:"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "time-val" }, "\u23F1 ", formatTimer(sessionSeconds))), isInstructorRole && /* @__PURE__ */ import_react58.default.createElement(
       "button",
       {
         type: "button",
@@ -87167,7 +87255,7 @@ ${appLaunchScheme}`;
       /* @__PURE__ */ import_react58.default.createElement("span", null, lang === "ta" ? "\u0B9A\u0BBE\u0B9F\u0BCD (\u0BB5\u0BBF\u0BB0\u0BC1\u0BAA\u0BCD\u0BAA\u0BA4\u0BCD\u0BA4\u0BC7\u0BB0\u0BCD\u0BB5\u0BC1)" : "Chats")
     )), activeSidebarTab === "participants" ? (
       /* Card 1: Meeting Participants (${currentStudentCount}) */
-      /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participants-roster-card", id: "figma-participants-roster" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-title-wrap" }, /* @__PURE__ */ import_react58.default.createElement("h3", { className: "figma-roster-heading" }, "Meeting Participants"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-roster-count-badge" }, currentStudentCount)), /* @__PURE__ */ import_react58.default.createElement("button", { type: "button", className: "figma-dots-btn" }, "\u22EF")), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-list" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#F59E0B", color: "#FFF" } }, "\u{1F451}"), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-name-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, activeClass?.instructor || "NITHYA Master"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-host-tag" }, "Host")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), "Lead Instructor"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 })))), !isInstructorRole && /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#7C3AED", color: "#FFF" } }, (user2?.name || "Y").charAt(0).toUpperCase()), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-name-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, user2?.name || (lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "You")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-host-tag", style: { background: "rgba(124, 58, 237, 0.1)", color: "#7C3AED" } }, "You")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0B89\u0BB3\u0BCD\u0BB3\u0BC0\u0BB0\u0BCD\u0B95\u0BB3\u0BCD" : "Active Practitioner"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: `figma-media-pill ${isMicOn ? "active" : "muted"}` }, isMicOn ? /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 }) : /* @__PURE__ */ import_react58.default.createElement(MicOff, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: `figma-media-pill ${isVideoOn ? "active" : "muted"}` }, isVideoOn ? /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 }) : /* @__PURE__ */ import_react58.default.createElement(VideoOff, { size: 13 })))), realStudentsList.length > 0 ? realStudentsList.filter((st) => isInstructorRole || st.phone !== user2?.phone).map((st, idx) => /* @__PURE__ */ import_react58.default.createElement("div", { key: st.phone || idx, className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#8B5CF6", color: "#FFF" } }, (st.name || "S").charAt(0).toUpperCase()), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, st.name || "Student"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), st.phone ? `+91 ${st.phone.slice(-4).padStart(st.phone.length, "\u2022")}` : "Online"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 })), isInstructorRole && /* @__PURE__ */ import_react58.default.createElement(
+      /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participants-roster-card", id: "figma-participants-roster" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-title-wrap" }, /* @__PURE__ */ import_react58.default.createElement("h3", { className: "figma-roster-heading" }, "Meeting Participants"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-roster-count-badge" }, currentStudentCount)), /* @__PURE__ */ import_react58.default.createElement("button", { type: "button", className: "figma-dots-btn" }, "\u22EF")), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-list" }, isHostActuallyConnected && /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#F59E0B", color: "#FFF" } }, "\u{1F451}"), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-name-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, remoteHostEntry?.name || (isInstructorRole ? localDisplayName : activeClass?.instructor || "Host")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-host-tag" }, "Host")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), "Lead Instructor"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 })))), !isInstructorRole && /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#7C3AED", color: "#FFF" } }, (user2?.name || "Y").charAt(0).toUpperCase()), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-name-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, user2?.name || (lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "You")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-host-tag", style: { background: "rgba(124, 58, 237, 0.1)", color: "#7C3AED" } }, "You")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0B89\u0BB3\u0BCD\u0BB3\u0BC0\u0BB0\u0BCD\u0B95\u0BB3\u0BCD" : "Active Practitioner"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: `figma-media-pill ${isMicOn ? "active" : "muted"}` }, isMicOn ? /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 }) : /* @__PURE__ */ import_react58.default.createElement(MicOff, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: `figma-media-pill ${isVideoOn ? "active" : "muted"}` }, isVideoOn ? /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 }) : /* @__PURE__ */ import_react58.default.createElement(VideoOff, { size: 13 })))), realStudentsList.length > 0 ? realStudentsList.filter((st) => isInstructorRole || !isSameAsLocalUser(st)).map((st, idx) => /* @__PURE__ */ import_react58.default.createElement("div", { key: st.phone || idx, className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#8B5CF6", color: "#FFF" } }, (st.name || "S").charAt(0).toUpperCase()), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, st.name || "Student"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), st.phone ? `+91 ${st.phone.slice(-4).padStart(st.phone.length, "\u2022")}` : "Online"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 })), isInstructorRole && /* @__PURE__ */ import_react58.default.createElement(
         "button",
         {
           type: "button",
@@ -87355,6 +87443,7 @@ Verified WebRTC Attendance Session`;
       init_ThreeDIcons();
       init_api();
       init_storage();
+      init_accounts();
       init_bundler();
     }
   });
@@ -88004,6 +88093,7 @@ Verified WebRTC Attendance Session`;
           });
         } catch (createErr) {
           const classId = `cls-${Date.now()}`;
+          const accName = getCurrentAccount()?.name;
           data2 = {
             id: classId,
             title: newTitle.trim(),
@@ -88011,7 +88101,7 @@ Verified WebRTC Attendance Session`;
             duration_minutes: Number(newDuration) || 60,
             room_name: `room-${classId}`,
             status: "scheduled",
-            instructor: "NITHYA Master"
+            instructor: accName || "NITHYA Master"
           };
           try {
             const localClasses = JSON.parse(localStorage.getItem("nithya_local_classes") || "[]");
@@ -91646,11 +91736,31 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     const [classData, setClassData] = (0, import_react72.useState)(null);
     (0, import_react72.useEffect)(() => {
       let isMounted = true;
+      const loadCachedSession = () => {
+        try {
+          const list1 = JSON.parse(localStorage.getItem("nithya_classes") || "[]");
+          const list2 = JSON.parse(localStorage.getItem("nithya_local_classes") || "[]");
+          const match = [...list1, ...list2].find((c) => c && c.id === sessionId);
+          if (match && isMounted) {
+            setClassData(match);
+          }
+        } catch (_2) {
+        }
+      };
       async function verifyAndLoad() {
         const token = localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_admin_token");
-        if (!token) {
+        const localAcc = getCurrentAccount();
+        if (!token && !localAcc) {
           if (isMounted) {
             navigate("/teacher/login");
+          }
+          return;
+        }
+        if (localAcc && (!token || token.startsWith("nithya_acct_"))) {
+          if (isMounted) {
+            setTeacher(localAcc);
+            loadCachedSession();
+            setIsVerifying(false);
           }
           return;
         }
@@ -91663,21 +91773,30 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
           if (!verifyRes || !verifyRes.ok || !verifyRes.user) {
             throw new Error("Teacher authorization rejected.");
           }
-          setTeacher(verifyRes.user);
+          setTeacher(localAcc ? { ...verifyRes.user, phone: localAcc.phone || verifyRes.user.phone, proofId: localAcc.proofId } : verifyRes.user);
           try {
             const sessRes = await apiFetch2(`/api/live/session/${encodeURIComponent(sessionId)}`);
             if (isMounted && sessRes && sessRes.class) {
               setClassData(sessRes.class);
+            } else {
+              loadCachedSession();
             }
           } catch (_2) {
+            loadCachedSession();
           }
           setIsVerifying(false);
         } catch (err) {
-          console.warn("Teacher live access denied:", err);
+          console.warn("Teacher live authorization note:", err);
           if (isMounted) {
+            if (localAcc) {
+              setTeacher(localAcc);
+              loadCachedSession();
+              setIsVerifying(false);
+              return;
+            }
             localStorage.removeItem("nithya_teacher_token");
             localStorage.removeItem("nithya_admin_token");
-            setAuthError(lang === "ta" ? "\u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0BAE\u0BB1\u0BC1\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1. \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD." : "Unauthorized. Please log in as a teacher.");
+            setAuthError(lang === "ta" ? "\u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0BAE\u0BB1\u0BC1\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1. \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD." : "Unauthorized. Please log in to your account.");
             setIsVerifying(false);
             setTimeout(() => navigate("/teacher/login"), 1200);
           }
@@ -91689,16 +91808,47 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       };
     }, [sessionId, navigate, lang]);
     if (isVerifying) {
-      return /* @__PURE__ */ import_react72.default.createElement("div", { className: "min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4" }, /* @__PURE__ */ import_react72.default.createElement(RefreshCw, { size: 36, className: "text-purple-400 animate-spin mb-4" }), /* @__PURE__ */ import_react72.default.createElement("h3", { className: "text-base font-bold text-purple-200" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Verifying Teacher Authorization on Server..."), /* @__PURE__ */ import_react72.default.createElement("p", { className: "text-xs text-purple-300/50 mt-1" }, "Host Studio Security Guard"));
+      return /* @__PURE__ */ import_react72.default.createElement("div", { style: {
+        minHeight: "100vh",
+        background: "#080C1A",
+        color: "#F8FAFC",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "20px",
+        textAlign: "center"
+      } }, /* @__PURE__ */ import_react72.default.createElement(RefreshCw, { size: 36, style: { color: "#A78BFA", marginBottom: "14px" } }), /* @__PURE__ */ import_react72.default.createElement("h3", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: "#EDE9FE" } }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B85\u0BB1\u0BC8 \u0BA4\u0BBF\u0BB1\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Preparing Host Live Studio..."), /* @__PURE__ */ import_react72.default.createElement("p", { style: { margin: "6px 0 0", fontSize: "12px", color: "#94A3B8" } }, "NITHYA Studio Verification"));
     }
     if (authError) {
-      return /* @__PURE__ */ import_react72.default.createElement("div", { className: "min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4" }, /* @__PURE__ */ import_react72.default.createElement(ShieldAlert, { size: 44, className: "text-rose-400 mb-3" }), /* @__PURE__ */ import_react72.default.createElement("h3", { className: "text-lg font-bold text-rose-300 mb-2" }, authError), /* @__PURE__ */ import_react72.default.createElement(
+      return /* @__PURE__ */ import_react72.default.createElement("div", { style: {
+        minHeight: "100vh",
+        background: "#080C1A",
+        color: "#F8FAFC",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "20px",
+        textAlign: "center"
+      } }, /* @__PURE__ */ import_react72.default.createElement(ShieldAlert, { size: 44, style: { color: "#FB7185", marginBottom: "12px" } }), /* @__PURE__ */ import_react72.default.createElement("h3", { style: { margin: "0 0 10px", fontSize: "18px", fontWeight: 700, color: "#FDA4AF" } }, authError), /* @__PURE__ */ import_react72.default.createElement(
         "button",
         {
+          type: "button",
           onClick: () => navigate("/teacher/login"),
-          className: "mt-4 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white"
+          style: {
+            marginTop: "12px",
+            padding: "10px 20px",
+            borderRadius: "12px",
+            border: "none",
+            background: "linear-gradient(135deg, #7C3AED, #4F46E5)",
+            color: "#FFFFFF",
+            fontWeight: 700,
+            fontSize: "14px",
+            cursor: "pointer"
+          }
         },
-        lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BC1" : "Go to Teacher Login"
+        lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BC1" : "Go to Account Sign In"
       ));
     }
     const activeClass = classData || {
@@ -91714,6 +91864,8 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       ...DEFAULT_USER,
       name: teacher?.name || "NITHYA Master",
       email: teacher?.email || "master@nithyayoga.com",
+      phone: teacher?.phone || "",
+      proofId: teacher?.proofId || "",
       role: "trainer",
       isInstructor: true
     };
@@ -91749,6 +91901,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       init_LiveYogaClassRoom();
       init_api();
       init_storage();
+      init_accounts();
     }
   });
 
@@ -91792,6 +91945,13 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         } catch (err) {
           console.warn("Live session lookup error:", err);
           if (isMounted) {
+            try {
+              const list1 = JSON.parse(localStorage.getItem("nithya_classes") || "[]");
+              const list2 = JSON.parse(localStorage.getItem("nithya_local_classes") || "[]");
+              const cached = [...list1, ...list2].find((c) => c && c.id === sessionId);
+              if (cached) setSessionData(cached);
+            } catch (_2) {
+            }
             setIsLoading(false);
           }
         }
@@ -91802,7 +91962,17 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       };
     }, [sessionId, navigate]);
     if (isLoading) {
-      return /* @__PURE__ */ import_react73.default.createElement("div", { className: "min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4" }, /* @__PURE__ */ import_react73.default.createElement(RefreshCw, { size: 36, className: "text-purple-400 animate-spin mb-4" }), /* @__PURE__ */ import_react73.default.createElement("h3", { className: "text-base font-bold text-purple-200" }, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BB1\u0BC8\u0BAF\u0BC1\u0B9F\u0BA9\u0BCD \u0B87\u0BA3\u0BC8\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Connecting to Live Yoga Classroom..."), /* @__PURE__ */ import_react73.default.createElement("p", { className: "text-xs text-purple-300/50 mt-1" }, "NITHYA Yoga Live Stream"));
+      return /* @__PURE__ */ import_react73.default.createElement("div", { style: {
+        minHeight: "100vh",
+        background: "#080C1A",
+        color: "#F8FAFC",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "20px",
+        textAlign: "center"
+      } }, /* @__PURE__ */ import_react73.default.createElement(RefreshCw, { size: 36, style: { color: "#A78BFA", marginBottom: "14px" } }), /* @__PURE__ */ import_react73.default.createElement("h3", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: "#EDE9FE" } }, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BB1\u0BC8\u0BAF\u0BC1\u0B9F\u0BA9\u0BCD \u0B87\u0BA3\u0BC8\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Connecting to Live Yoga Classroom..."), /* @__PURE__ */ import_react73.default.createElement("p", { style: { margin: "6px 0 0", fontSize: "12px", color: "#94A3B8" } }, "NITHYA Yoga Live Stream"));
     }
     const activeClass = sessionData || {
       id: sessionId,
@@ -91966,6 +92136,15 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         const hasTeacherToken = typeof localStorage !== "undefined" && Boolean(
           localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_trainer_token")
         );
+        const savedAccount = getCurrentAccount();
+        if (savedAccount && !isStudentQuery) {
+          return {
+            ...DEFAULT_USER,
+            ...savedAccount,
+            role: savedAccount.role || "trainer",
+            isInstructor: true
+          };
+        }
         if (isStudentQuery || activeRole === "student" || !hasTeacherToken && studentSession2) {
           if (studentSession2) {
             return {
@@ -91981,15 +92160,6 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
             name: "Yoga Student",
             role: "student",
             isInstructor: false
-          };
-        }
-        const savedAccount = getCurrentAccount();
-        if (savedAccount && activeRole !== "student") {
-          return {
-            ...DEFAULT_USER,
-            ...savedAccount,
-            role: savedAccount.role || "trainer",
-            isInstructor: true
           };
         }
         if (hasTeacherToken && activeRole !== "student") {
@@ -92595,8 +92765,20 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     const handleJoinLive = (cls) => {
       if (cls) setActiveClass(cls);
       const savedAccount = getCurrentAccount();
-      const hasTeacherToken = Boolean(localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_trainer_token"));
-      if (savedAccount || hasTeacherToken && user2?.role === "trainer") {
+      const hasTeacherToken = Boolean(
+        localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_trainer_token")
+      );
+      if (savedAccount) {
+        setUser((prev) => ({
+          ...prev,
+          ...savedAccount,
+          role: savedAccount.role || "trainer",
+          isInstructor: true
+        }));
+        localStorage.setItem("nithya_active_role", "instructor");
+        setCurrentTab("live");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (hasTeacherToken && user2?.role === "trainer") {
         setCurrentTab("live");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
@@ -93205,10 +93387,68 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       var import_react75 = __toESM(require_react());
       var import_client = __toESM(require_client());
       init_App();
+      var AppErrorBoundary = class extends import_react75.default.Component {
+        constructor(props) {
+          super(props);
+          this.state = { hasError: false, errorMsg: "" };
+        }
+        static getDerivedStateFromError(error) {
+          return { hasError: true, errorMsg: error?.message || "Unexpected error rendering view." };
+        }
+        componentDidCatch(error, info) {
+          console.error("Nithya App UI ErrorBoundary:", error, info);
+        }
+        render() {
+          if (this.state.hasError) {
+            return /* @__PURE__ */ import_react75.default.createElement("div", { style: {
+              minHeight: "100vh",
+              background: "linear-gradient(155deg, #070A17 0%, #0D1128 100%)",
+              color: "#F8FAFC",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "24px",
+              textAlign: "center",
+              fontFamily: "'Poppins', 'Inter', sans-serif"
+            } }, /* @__PURE__ */ import_react75.default.createElement("div", { style: {
+              maxWidth: "420px",
+              width: "100%",
+              padding: "24px",
+              borderRadius: "20px",
+              background: "rgba(19, 17, 46, 0.92)",
+              border: "1px solid rgba(167, 139, 250, 0.3)"
+            } }, /* @__PURE__ */ import_react75.default.createElement("h2", { style: { margin: "0 0 8px", fontSize: "18px", fontWeight: 800 } }, "NITHYA Studio Recovery"), /* @__PURE__ */ import_react75.default.createElement("p", { style: { margin: "0 0 16px", fontSize: "12.5px", color: "#CBD5E1", lineHeight: 1.5 } }, this.state.errorMsg), /* @__PURE__ */ import_react75.default.createElement("div", { style: { display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" } }, /* @__PURE__ */ import_react75.default.createElement(
+              "button",
+              {
+                type: "button",
+                onClick: () => {
+                  window.location.hash = "#/";
+                  window.location.reload();
+                },
+                style: {
+                  padding: "10px 16px",
+                  borderRadius: "12px",
+                  border: "none",
+                  background: "linear-gradient(135deg, #7C3AED, #4F46E5)",
+                  color: "#FFFFFF",
+                  fontWeight: 700,
+                  fontSize: "13px",
+                  cursor: "pointer"
+                }
+              },
+              "Back to Home & Reload"
+            ))));
+          }
+          return this.props.children;
+        }
+      };
       var container = document.getElementById("root");
       if (container) {
         const root = (0, import_client.createRoot)(container);
-        root.render(/* @__PURE__ */ import_react75.default.createElement(App, null));
+        root.render(
+          /* @__PURE__ */ import_react75.default.createElement(AppErrorBoundary, null, /* @__PURE__ */ import_react75.default.createElement(App, null))
+        );
       }
     }
   });

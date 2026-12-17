@@ -595,6 +595,7 @@ export default function AdminPortalSection({
       } catch (createErr) {
         // Resilient fallback for GitHub Pages and offline client mode
         const classId = `cls-${Date.now()}`;
+        const accName = getCurrentAccount()?.name;
         data = {
           id: classId,
           title: newTitle.trim(),
@@ -602,7 +603,7 @@ export default function AdminPortalSection({
           duration_minutes: Number(newDuration) || 60,
           room_name: `room-${classId}`,
           status: 'scheduled',
-          instructor: 'NITHYA Master'
+          instructor: accName || 'NITHYA Master'
         };
         try {
           const localClasses = JSON.parse(localStorage.getItem('nithya_local_classes') || '[]');

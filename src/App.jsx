@@ -178,6 +178,17 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
         localStorage.getItem('nithya_trainer_token')
       );
       
+      // If user has a verified signed-in account and is not in explicit student invite URL, keep account session active
+      const savedAccount = getCurrentAccount();
+      if (savedAccount && !isStudentQuery) {
+        return {
+          ...DEFAULT_USER,
+          ...savedAccount,
+          role: savedAccount.role || 'trainer',
+          isInstructor: true
+        };
+      }
+
       // If arriving via live link or explicitly in student mode, strictly initialize as student
       if (isStudentQuery || activeRole === 'student' || (!hasTeacherToken && studentSession)) {
         if (studentSession) {
@@ -194,17 +205,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           name: 'Yoga Student',
           role: 'student',
           isInstructor: false
-        };
-      }
-
-      // If user has verified account or teacher credentials and is not in explicit student invite mode
-      const savedAccount = getCurrentAccount();
-      if (savedAccount && activeRole !== 'student') {
-        return {
-          ...DEFAULT_USER,
-          ...savedAccount,
-          role: savedAccount.role || 'trainer',
-          isInstructor: true
         };
       }
 
@@ -925,8 +925,22 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
   const handleJoinLive = (cls) => {
     if (cls) setActiveClass(cls);
     const savedAccount = getCurrentAccount();
-    const hasTeacherToken = Boolean(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token'));
-    if (savedAccount || (hasTeacherToken && user?.role === 'trainer')) {
+    const hasTeacherToken = Boolean(
+      localStorage.getItem('nithya_admin_token') ||
+      localStorage.getItem('nithya_teacher_token') ||
+      localStorage.getItem('nithya_trainer_token')
+    );
+    if (savedAccount) {
+      setUser(prev => ({
+        ...prev,
+        ...savedAccount,
+        role: savedAccount.role || 'trainer',
+        isInstructor: true
+      }));
+      localStorage.setItem('nithya_active_role', 'instructor');
+      setCurrentTab('live');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (hasTeacherToken && user?.role === 'trainer') {
       setCurrentTab('live');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {

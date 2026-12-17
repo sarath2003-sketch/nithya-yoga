@@ -37,13 +37,12 @@ export default function StudentLiveStudioRoute({ lang = 'en' }) {
 
       setStudentSession(storedStudent);
 
-      // 2. Verify session status on backend
+      // 2. Verify session status on backend (or fall back to local cache on GitHub Pages)
       try {
         const res = await apiFetch(`/api/live/session/${encodeURIComponent(sessionId)}`);
         if (isMounted) {
           if (res && res.exists && res.class) {
             if (res.status === 'ended' || res.ended) {
-              // Redirect to join page which shows "Class Ended" notice
               navigate(`/student/join/${encodeURIComponent(sessionId)}`);
               return;
             }
@@ -54,6 +53,12 @@ export default function StudentLiveStudioRoute({ lang = 'en' }) {
       } catch (err) {
         console.warn('Live session lookup error:', err);
         if (isMounted) {
+          try {
+            const list1 = JSON.parse(localStorage.getItem('nithya_classes') || '[]');
+            const list2 = JSON.parse(localStorage.getItem('nithya_local_classes') || '[]');
+            const cached = [...list1, ...list2].find(c => c && c.id === sessionId);
+            if (cached) setSessionData(cached);
+          } catch (_) {}
           setIsLoading(false);
         }
       }
@@ -65,12 +70,15 @@ export default function StudentLiveStudioRoute({ lang = 'en' }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4">
-        <RefreshCw size={36} className="text-purple-400 animate-spin mb-4" />
-        <h3 className="text-base font-bold text-purple-200">
+      <div style={{
+        minHeight: '100vh', background: '#080C1A', color: '#F8FAFC',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px', textAlign: 'center'
+      }}>
+        <RefreshCw size={36} style={{ color: '#A78BFA', marginBottom: '14px' }} />
+        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#EDE9FE' }}>
           {lang === 'ta' ? 'வகுப்பறையுடன் இணைக்கப்படுகிறது...' : 'Connecting to Live Yoga Classroom...'}
         </h3>
-        <p className="text-xs text-purple-300/50 mt-1">NITHYA Yoga Live Stream</p>
+        <p style={{ margin: '6px 0 0', fontSize: '12px', color: '#94A3B8' }}>NITHYA Yoga Live Stream</p>
       </div>
     );
   }

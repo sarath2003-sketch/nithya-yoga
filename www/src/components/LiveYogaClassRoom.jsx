@@ -47,6 +47,7 @@ import { audioEngine } from '../utils/audioEngine';
 import { ThreeDLotus, ThreeDBell, ThreeDHeart } from './ThreeDIcons';
 import { apiFetch, getApiBaseUrl, setApiBaseUrl, getProductionLiveUrl } from '../utils/api';
 import { loadStorage, saveStorage } from '../utils/storage';
+import { getCurrentAccount } from '../utils/accounts';
 import { Peer } from 'peerjs';
 
 // Single Participant Video Tile with real track attachment
@@ -369,7 +370,8 @@ export default function LiveYogaClassRoom({
 
   // Course Name & Backend Session Status
   const [courseName, setCourseName] = useState(() => activeClass?.courseName || activeClass?.course_name || 'Morning Yoga Flow');
-  const [teacherOnline, setTeacherOnline] = useState(true);
+  const [teacherOnline, setTeacherOnline] = useState(Boolean(isTeacherMode));
+  const [connectedHostName, setConnectedHostName] = useState('');
   const [teacherGraceRemaining, setTeacherGraceRemaining] = useState(null);
   const [backendActiveCount, setBackendActiveCount] = useState(0);
   const [backendStudentCount, setBackendStudentCount] = useState(0);
@@ -478,6 +480,7 @@ export default function LiveYogaClassRoom({
 
   // Role: Teacher if authenticated token or trainer role; Student otherwise (strict role separation)
   const checkIsInstructor = () => {
+    if (isTeacherMode === true) return true;
     if (isTeacherMode === false) return false;
     try {
       const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
@@ -485,6 +488,10 @@ export default function LiveYogaClassRoom({
         return false;
       }
       const activeRole = typeof localStorage !== 'undefined' ? localStorage.getItem('nithya_active_role') : null;
+      const savedAcc = getCurrentAccount();
+      if (savedAcc && activeRole !== 'student') {
+        return true;
+      }
       if (activeRole === 'student') return false;
       const studentSession = typeof localStorage !== 'undefined' ? localStorage.getItem('nithya_student_session') : null;
       if (studentSession && activeRole !== 'instructor') return false;
@@ -516,7 +523,7 @@ export default function LiveYogaClassRoom({
       const stored = JSON.parse(localStorage.getItem('nithya_live_participants') || '[]');
       const filtered = stored.filter(p => (p.phone || '').replace(/\D/g, '') !== cleanP);
       localStorage.setItem('nithya_live_participants', JSON.stringify(filtered));
-      setSimulatedPeers(filtered);
+      setConnectedStudentsList(filtered);
     } catch (_) {}
     try {
       const logs = JSON.parse(localStorage.getItem('nithya_attendance_logs') || '[]');
@@ -530,7 +537,7 @@ export default function LiveYogaClassRoom({
     try {
       localStorage.setItem('nithya_live_participants', JSON.stringify([]));
       localStorage.setItem('nithya_attendance_logs', JSON.stringify([]));
-      setSimulatedPeers([]);
+      setConnectedStudentsList([]);
     } catch (_) {}
   };
 
@@ -637,6 +644,9 @@ export default function LiveYogaClassRoom({
         bc.onmessage = (event) => {
           const msg = event.data;
           if (!msg) return;
+          const msgClassId = msg.classId || msg.sessionId;
+          const currentRoomId = activeRoomSessionId || activeClass?.id;
+          if (msgClassId && currentRoomId && msgClassId !== currentRoomId) return;
 
           if (msg.type === 'student_joined' && msg.student) {
             setConnectedStudentsList(prev => {
@@ -816,7 +826,11 @@ export default function LiveYogaClassRoom({
       activeConnsRef.current.forEach(c => {
         try {
           if (c && c.open) {
-            c.send({ type: 'room_peers_sync', peers: peersList });
+            c.send({
+              type: 'room_peers_sync',
+              peers: peersList,
+              hostName: myName
+            });
           }
         } catch (_) {}
       });
@@ -886,7 +900,14 @@ export default function LiveYogaClassRoom({
               });
 
               conn.on('data', (data) => {
-                if (data?.type === 'room_peers_sync' && Array.isArray(data.peers)) {
+                if (data?.type === 'host_info' && data.name) {
+                  setConnectedHostName(data.name);
+                  setTeacherOnline(true);
+                } else if (data?.type === 'room_peers_sync' && Array.isArray(data.peers)) {
+                  if (data.hostName) {
+                    setConnectedHostName(data.hostName);
+                    setTeacherOnline(true);
+                  }
                   const others = data.peers.filter(p => p.identity !== id);
                   setConnectedStudentsList(others.map(o => ({
                     ...o,
@@ -957,6 +978,11 @@ export default function LiveYogaClassRoom({
         // Host: Listen for participant data connections and maintain shared room roster
         peer.on('connection', (conn) => {
           activeConnsRef.current.push(conn);
+          conn.on('open', () => {
+            try {
+              conn.send({ type: 'host_info', name: myName });
+            } catch (_) {}
+          });
 
           conn.on('data', (data) => {
             if (data?.type === 'media_state') {
@@ -1065,28 +1091,35 @@ export default function LiveYogaClassRoom({
 
   // Ensure active class is marked 'live' on backend when instructor enters room
   useEffect(() => {
-    if (isInstructorRole && activeClass?.id) {
+    const effectiveRoom = activeRoomSessionId || activeClass?.id;
+    if (isInstructorRole && effectiveRoom) {
       try {
         localStorage.removeItem('nithya_live_participants');
       } catch (_) {}
       setConnectedStudentsList([]);
       setBackendStudentCount(0);
-      const trainerToken = localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token') || 'nithya_master_active';
-      apiFetch(`/api/trainer/classes/${activeClass.id}/start`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${trainerToken}` }
-      }).catch(() => {});
+      const trainerToken = localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token') || localStorage.getItem('nithya_trainer_token') || '';
+      if (trainerToken && !trainerToken.startsWith('nithya_acct_')) {
+        apiFetch(`/api/trainer/classes/${effectiveRoom}/start`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${trainerToken}` }
+        }).catch(() => {});
+      }
     }
-  }, [isInstructorRole, activeClass?.id]);
+  }, [isInstructorRole, activeClass?.id, activeRoomSessionId]);
 
   // Heartbeat & 10-Minute Disconnect Handling loop
   useEffect(() => {
     if (connectionState !== 'connected') return;
 
-    const classId = activeClass?.id || 'cls-1';
+    const classId = activeRoomSessionId || activeClass?.id || 'cls-1';
     const rawStudentInfo = loadStorage('nithya_student_session', null);
     const isValidStudent = rawStudentInfo && rawStudentInfo.name && rawStudentInfo.phone && rawStudentInfo.phone.replace(/\D/g, '').length >= 10 && !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram'].includes(rawStudentInfo.name);
     const studentInfo = isValidStudent ? rawStudentInfo : null;
+
+    // Skip heartbeat on pure static GitHub Pages host unless custom backend URL is set
+    const isStaticHost = typeof window !== 'undefined' && window.location.hostname.includes('github.io') && !getApiBaseUrl();
+    if (isStaticHost) return;
 
     // Strict validation: Unregistered visitors must never heartbeat or count as active student
     if (!isInstructorRole && !studentInfo) {
@@ -1098,7 +1131,7 @@ export default function LiveYogaClassRoom({
       ? 'instructor-primary' 
       : studentInfo.phone.replace(/\D/g, '');
     const name = isInstructorRole 
-      ? (activeClass?.instructor || 'NITHYA Master') 
+      ? (user?.name && user.name !== 'Yoga Student' ? user.name : (activeClass?.instructor || 'NITHYA Master')) 
       : studentInfo.name;
     const role = isInstructorRole ? 'instructor' : 'student';
 
@@ -1154,12 +1187,14 @@ export default function LiveYogaClassRoom({
     sendHeartbeat();
     const interval = setInterval(sendHeartbeat, 8000);
     return () => clearInterval(interval);
-  }, [connectionState, activeClass?.id, isInstructorRole, user]);
+  }, [connectionState, activeClass?.id, activeRoomSessionId, isInstructorRole, user]);
 
   // Page Unload / Visibility Beacon (10-minute grace period trigger)
   useEffect(() => {
     const handleUnload = () => {
-      const classId = activeClass?.id || 'cls-1';
+      const isStaticHost = typeof window !== 'undefined' && window.location.hostname.includes('github.io') && !getApiBaseUrl();
+      if (isStaticHost) return;
+      const classId = activeRoomSessionId || activeClass?.id || 'cls-1';
       const studentInfo = loadStorage('nithya_student_session', null);
       const currentTabId = tabIdRef.current;
       const participantId = isInstructorRole ? 'instructor-primary' : (studentInfo?.phone || user?.phone || `student-${currentTabId}`);
@@ -1192,9 +1227,10 @@ export default function LiveYogaClassRoom({
 
     const roomName = (effectiveId.startsWith('nithya-') ? effectiveId : `nithya-${effectiveId}`).toLowerCase().replace(/[^a-z0-9_-]/g, '-');
     const studentInfo = loadStorage('nithya_student_session', null);
-    const participantName = (isInstructorRole 
-      ? 'NITHYA Master' 
-      : (studentInfo?.name || (user?.name && user.name !== 'Kavitha Ram' && user.name !== 'Yoga Practitioner' && user.name !== 'NITHYA Master' ? user.name : 'Yoga Student'))).trim();
+    const activeAcc = getCurrentAccount();
+    const participantName = (isInstructorRole
+      ? (user?.name && user.name !== 'Yoga Student' ? user.name : (activeAcc?.name || activeClass?.instructor || 'NITHYA Master'))
+      : (studentInfo?.name || activeAcc?.name || (user?.name && user.name !== 'Kavitha Ram' && user.name !== 'Yoga Practitioner' && user.name !== 'NITHYA Master' ? user.name : 'Yoga Student'))).trim();
 
     let connectedViaLiveKit = false;
     const hasBackend = Boolean(getApiBaseUrl()) || (typeof window !== 'undefined' && window.location.hostname === 'localhost');
@@ -1982,13 +2018,18 @@ export default function LiveYogaClassRoom({
     return getProductionLiveUrl(classId, { join: 'student' });
   };
 
-  // Phase 4: Create a brand new unique session room and show share modal
+  // Phase 4: Preserve existing scheduled session ID so Host and Student links match cleanly; create unique ID only for ad-hoc studio launch
   const handleStartNewClassSession = () => {
     if (!isInstructorRole) {
       if (onNavigateAdmin) onNavigateAdmin();
       return;
     }
-    const uniqueRoomId = `room-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
+    const existingExplicit = sessionId && sessionId !== 'live-session' && sessionId !== 'cls-1'
+      ? sessionId
+      : (activeRoomSessionId && activeRoomSessionId !== 'live-session' && activeRoomSessionId !== 'cls-1'
+          ? activeRoomSessionId
+          : null);
+    const uniqueRoomId = existingExplicit || `room-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
     setActiveRoomSessionId(uniqueRoomId);
     setSessionStage('ready');
     setShowShareModal(true);
@@ -2153,29 +2194,78 @@ export default function LiveYogaClassRoom({
 
   // Determine spotlighted participant & resilient local presence
   const studentInfoForPresence = loadStorage('nithya_student_session', null);
+  const currentAcctForPresence = getCurrentAccount();
+  const localPhoneRaw = isInstructorRole
+    ? (user?.phone || currentAcctForPresence?.phone || '')
+    : (studentInfoForPresence?.phone || user?.phone || currentAcctForPresence?.phone || '');
+  const localPhoneDigits = String(localPhoneRaw).replace(/\D/g, '');
+  const localDisplayName = isInstructorRole
+    ? (user?.name && user.name !== 'Yoga Student' ? user.name : (currentAcctForPresence?.name || 'NITHYA Master'))
+    : (studentInfoForPresence?.name || currentAcctForPresence?.name || (user?.name && user.name !== 'Kavitha Ram' && user.name !== 'Yoga Practitioner' && user.name !== 'NITHYA Master' ? user.name : 'Yoga Student'));
+
   const localWebrtcParticipant = {
-    identity: isInstructorRole ? 'instructor-local' : (studentInfoForPresence?.phone || user?.id || 'student-local'),
-    name: isInstructorRole 
-      ? (user?.name && user.name !== 'Yoga Student' ? user.name : 'NITHYA Master')
-      : (studentInfoForPresence?.name || (user?.name && user.name !== 'Kavitha Ram' && user.name !== 'Yoga Practitioner' && user.name !== 'NITHYA Master' ? user.name : 'Yoga Student')),
+    identity: isInstructorRole ? 'instructor-local' : (myPeerIdRef.current || localPhoneDigits || user?.id || 'student-local'),
+    name: localDisplayName,
     role: isInstructorRole ? 'instructor' : 'student',
-    phone: studentInfoForPresence?.phone || user?.phone || '',
+    phone: localPhoneRaw,
     stream: localStream,
     isLocal: true,
     isInstructor: isInstructorRole
   };
 
-  const simulatedPeers = (!room && connectedStudentsList && connectedStudentsList.length > 0)
-    ? connectedStudentsList
-        .filter(s => 
-          s && 
-          s.role !== 'instructor' && 
-          !String(s.identity || '').startsWith('instructor') && 
+  const blockedDemoNames = ['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram', 'NITHYA Master', 'Yoga Member', 'Yoga Student', 'Student', 'Yoga Teacher'];
+  const isSameAsLocalUser = (candidate) => {
+    if (!candidate) return true;
+    const candPhone = String(candidate.phone || '').replace(/\D/g, '');
+    if (localPhoneDigits.length >= 6 && candPhone && candPhone === localPhoneDigits) return true;
+    if (myPeerIdRef.current && (candidate.identity === myPeerIdRef.current || candidate.id === myPeerIdRef.current)) return true;
+    if (candidate.identity === localWebrtcParticipant.identity) return true;
+    if (!isInstructorRole && candidate.name && candidate.name.trim() === localDisplayName.trim() && (!candPhone || candPhone === localPhoneDigits)) return true;
+    return false;
+  };
+
+  const remoteStudentPeers = Object.values(remoteStreams || {}).filter(r =>
+    r &&
+    r.role !== 'instructor' &&
+    !String(r.identity || '').endsWith('-trainer') &&
+    !isSameAsLocalUser(r) &&
+    !blockedDemoNames.includes(r.name)
+  );
+
+  const mergedStudentRaw = [...connectedStudentsList];
+  remoteStudentPeers.forEach(rp => {
+    const rpPhone = String(rp.phone || '').replace(/\D/g, '');
+    const exists = mergedStudentRaw.some(s =>
+      s && (s.identity === rp.identity || s.id === rp.identity || (rpPhone.length >= 6 && String(s.phone || '').replace(/\D/g, '') === rpPhone))
+    );
+    if (!exists) {
+      mergedStudentRaw.push({
+        id: rp.identity,
+        identity: rp.identity,
+        name: rp.name || 'Participant',
+        phone: rp.phone || '',
+        role: 'student',
+        stream: rp.stream || null
+      });
+    }
+  });
+
+  const simulatedPeers = (!room && mergedStudentRaw.length > 0)
+    ? mergedStudentRaw
+        .filter(s =>
+          s &&
+          s.role !== 'instructor' &&
+          !String(s.identity || '').startsWith('instructor') &&
           !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram', 'Yoga Member', 'Yoga Student', 'Student', 'NITHYA Master'].includes(s.name) &&
+          !blockedDemoNames.includes(s.name) &&
+          !isSameAsLocalUser(s) &&
           (Boolean(s.phone && String(s.phone).replace(/\D/g, '').length >= 6) || Boolean(s.identity))
         )
         .map(s => {
-          const remoteObj = Object.values(remoteStreams).find(r => r && (r.identity === s.identity || (s.phone && r.phone === s.phone) || r.name === s.name));
+          const sPhone = String(s.phone || '').replace(/\D/g, '');
+          const remoteObj = Object.values(remoteStreams).find(r =>
+            r && (r.identity === s.identity || (sPhone.length >= 6 && String(r.phone || '').replace(/\D/g, '') === sPhone) || r.name === s.name)
+          );
           return {
             identity: s.identity || s.id || s.phone || s.name,
             name: s.name,
@@ -2189,22 +2279,25 @@ export default function LiveYogaClassRoom({
         })
     : [];
 
-  const instructorPeer = !isInstructorRole ? [{
-    identity: 'instructor-lead',
-    name: activeClass?.instructor || 'NITHYA Master (Leader)',
+  const remoteHostEntry = Object.values(remoteStreams || {}).find(r =>
+    r && (r.role === 'instructor' || String(r.identity || '').endsWith('-trainer'))
+  );
+  const isHostActuallyConnected = Boolean(isInstructorRole || teacherStream || remoteHostEntry || teacherOnline);
+
+  const instructorPeer = (!isInstructorRole && isHostActuallyConnected) ? [{
+    identity: remoteHostEntry?.identity || 'instructor-lead',
+    name: connectedHostName || (remoteHostEntry?.name && remoteHostEntry.name !== 'Host' ? remoteHostEntry.name : '') || activeClass?.instructor || 'Host',
     role: 'instructor',
     isInstructor: true,
     isLocal: false,
-    stream: teacherStream || null
+    stream: teacherStream || remoteHostEntry?.stream || null
   }] : [];
 
   const allParticipants = room
-    ? [room.localParticipant, ...participants.filter(p => p && p.role !== 'instructor' && !String(p.identity || '').startsWith('instructor') && !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram'].includes(p.name))]
+    ? [room.localParticipant, ...participants.filter(p => p && p.role !== 'instructor' && !String(p.identity || '').startsWith('instructor') && !blockedDemoNames.includes(p.name))]
     : (isInstructorRole
-        ? (localStream ? [localWebrtcParticipant, ...simulatedPeers.filter(p => p.name !== localWebrtcParticipant.name)] : [localWebrtcParticipant, ...simulatedPeers])
-        : (localStream 
-            ? [localWebrtcParticipant, ...instructorPeer, ...simulatedPeers.filter(p => p.name !== localWebrtcParticipant.name)] 
-            : [...instructorPeer, localWebrtcParticipant, ...simulatedPeers]));
+        ? [localWebrtcParticipant, ...simulatedPeers]
+        : [...instructorPeer, localWebrtcParticipant, ...simulatedPeers]);
 
   // Interactive Google Meet Spotlight:
   // 1. If user clicked/tapped a participant, spotlight that participant on the main stage.
@@ -2220,27 +2313,30 @@ export default function LiveYogaClassRoom({
       const remoteStudent = allParticipants.find(p => !p?.isLocal && p?.role !== 'instructor' && p?.stream);
       spotlightParticipant = remoteStudent || localWebrtcParticipant;
     } else {
-      const leadInstructor = allParticipants.find(p => p?.isInstructor || p?.role === 'instructor' || p?.identity === 'instructor-lead');
-      spotlightParticipant = leadInstructor || allParticipants[0] || localWebrtcParticipant;
+      const leadInstructor = allParticipants.find(p => !p?.isLocal && (p?.isInstructor || p?.role === 'instructor'));
+      const firstRemotePeer = allParticipants.find(p => !p?.isLocal);
+      spotlightParticipant = leadInstructor || firstRemotePeer || localWebrtcParticipant;
     }
   }
 
   // Other non-spotlighted participants
-  const otherParticipants = allParticipants.filter(p => p && p.identity !== spotlightParticipant?.identity && p.name !== spotlightParticipant?.name);
+  const otherParticipants = allParticipants.filter(p => p && p.identity !== spotlightParticipant?.identity);
 
-  // Student count calculation: strictly genuine students only, excluding instructor
-  const realStudentsList = connectedStudentsList
-    .filter(s => 
-      s && 
-      s.role !== 'instructor' && 
-      !String(s.identity || '').startsWith('instructor') && 
-      s.identity !== 'instructor-lead' && 
+  // Student count calculation: strictly genuine connected students only
+  const realStudentsList = mergedStudentRaw
+    .filter(s =>
+      s &&
+      s.role !== 'instructor' &&
+      !String(s.identity || '').startsWith('instructor') &&
+      s.identity !== 'instructor-lead' &&
       s.identity !== 'instructor-local' &&
       !['Yoga Practitioner', 'Yoga Practice', 'Practitioner', 'Kavitha Ram', 'NITHYA Master', 'Yoga Member', 'Yoga Student', 'Student'].includes(s.name) &&
-      Boolean(s.phone && String(s.phone).replace(/\D/g, '').length >= 10)
+      !blockedDemoNames.includes(s.name) &&
+      Boolean((s.phone && String(s.phone).replace(/\D/g, '').length >= 10) || String(s.identity || '').includes('-peer-'))
     )
     .map(s => {
-      const remoteObj = Object.values(remoteStreams).find(r => r && (r.phone === s.phone || r.identity === s.identity || r.name === s.name));
+      const sPhone = String(s.phone || '').replace(/\D/g, '');
+      const remoteObj = Object.values(remoteStreams).find(r => r && ((sPhone.length >= 6 && String(r.phone || '').replace(/\D/g, '') === sPhone) || r.identity === s.identity || r.name === s.name));
       return {
         ...s,
         identity: s.identity || s.id || s.phone || s.name,
@@ -2250,7 +2346,7 @@ export default function LiveYogaClassRoom({
 
   const currentStudentCount = isInstructorRole
     ? realStudentsList.length
-    : Math.max(1, realStudentsList.length);
+    : (realStudentsList.some(s => isSameAsLocalUser(s)) ? realStudentsList.length : realStudentsList.length + 1);
 
   return (
     <div className={`livekit-yoga-studio-container ${isFullscreen ? 'fullscreen-mode' : ''}`} ref={containerRef}>
@@ -2692,7 +2788,11 @@ export default function LiveYogaClassRoom({
                 <button
                   type="button"
                   onClick={handleSwitchToStudentView}
-                  className="text-xs text-[#C5BCDC] hover:text-white underline cursor-pointer inline-flex items-center gap-1 transition-colors"
+                  style={{
+                    background: 'transparent', border: 'none', color: '#CBD5E1',
+                    fontSize: '12px', textDecoration: 'underline', cursor: 'pointer',
+                    display: 'inline-flex', alignItems: 'center', gap: '4px'
+                  }}
                 >
                   <span>{lang === 'ta' ? 'மாணவர் பார்வையில் சோதிக்க வேண்டுமா? மாணவர் முறைக்கு மாறு' : 'Preview as Student View'}</span>
                 </button>
@@ -2862,7 +2962,7 @@ export default function LiveYogaClassRoom({
                   <span>👑</span>
                 </div>
                 <span className="figma-instructor-name">
-                  {lang === 'ta' ? 'பயிற்றுநர்:' : 'Instructor:'} <strong>{activeClass?.instructor || 'NITHYA Master'}</strong>
+                  {lang === 'ta' ? 'பயிற்றுநர்:' : 'Instructor:'} <strong>{connectedHostName || (isInstructorRole ? localDisplayName : (activeClass?.instructor || 'NITHYA Master'))}</strong>
                 </span>
                 <span className="figma-role-chip">{isInstructorRole ? 'Host (You)' : 'Certified Master'}</span>
               </div>
@@ -3440,26 +3540,28 @@ export default function LiveYogaClassRoom({
                 </div>
 
                 <div className="figma-roster-list">
-                  {/* Host Row */}
-                  <div className="figma-participant-item">
-                    <div className="figma-item-left">
-                      <div className="figma-item-avatar" style={{ background: '#F59E0B', color: '#FFF' }}>👑</div>
-                      <div className="figma-item-info">
-                        <div className="figma-item-name-row">
-                          <span className="figma-item-name">{activeClass?.instructor || 'NITHYA Master'}</span>
-                          <span className="figma-host-tag">Host</span>
+                  {/* Host Row (Shown only when Host is actually in the room) */}
+                  {isHostActuallyConnected && (
+                    <div className="figma-participant-item">
+                      <div className="figma-item-left">
+                        <div className="figma-item-avatar" style={{ background: '#F59E0B', color: '#FFF' }}>👑</div>
+                        <div className="figma-item-info">
+                          <div className="figma-item-name-row">
+                            <span className="figma-item-name">{remoteHostEntry?.name || (isInstructorRole ? localDisplayName : (activeClass?.instructor || 'Host'))}</span>
+                            <span className="figma-host-tag">Host</span>
+                          </div>
+                          <span className="figma-item-status">
+                            <span className="figma-status-green-dot"></span>
+                            Lead Instructor
+                          </span>
                         </div>
-                        <span className="figma-item-status">
-                          <span className="figma-status-green-dot"></span>
-                          Lead Instructor
-                        </span>
+                      </div>
+                      <div className="figma-item-media-status">
+                        <span className="figma-media-pill active"><Mic size={13} /></span>
+                        <span className="figma-media-pill active"><VideoIcon size={13} /></span>
                       </div>
                     </div>
-                    <div className="figma-item-media-status">
-                      <span className="figma-media-pill active"><Mic size={13} /></span>
-                      <span className="figma-media-pill active"><VideoIcon size={13} /></span>
-                    </div>
-                  </div>
+                  )}
 
                   {/* For Students: Show You in Roster */}
                   {!isInstructorRole && (
@@ -3493,7 +3595,7 @@ export default function LiveYogaClassRoom({
                   {/* Connected Students List */}
                   {realStudentsList.length > 0 ? (
                     realStudentsList
-                      .filter(st => isInstructorRole || st.phone !== user?.phone)
+                      .filter(st => isInstructorRole || !isSameAsLocalUser(st))
                       .map((st, idx) => (
                         <div key={st.phone || idx} className="figma-participant-item">
                           <div className="figma-item-left">

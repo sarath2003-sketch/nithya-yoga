@@ -119,20 +119,33 @@ public class MainActivity extends BridgeActivity {
 
     private void createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(
-                NOTIFICATION_CHANNEL_ID,
-                "NITHYA Yoga Reminders",
-                NotificationManager.IMPORTANCE_HIGH
-            );
-            channel.setDescription("Daily yoga class reminders and live announcements");
-            channel.enableLights(true);
-            channel.setLightColor(Color.MAGENTA);
-            channel.enableVibration(true);
-            channel.setVibrationPattern(new long[]{0, 400, 200, 400});
-            channel.setLockscreenVisibility(NotificationCompat.VISIBILITY_PUBLIC);
-
             NotificationManager manager = getSystemService(NotificationManager.class);
-            if (manager != null) {
+            if (manager == null) return;
+
+            String[] channelIds = new String[]{ NOTIFICATION_CHANNEL_ID, "nithya_yoga_reminders" };
+            Uri defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+            if (defaultSoundUri == null) {
+                defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+            }
+
+            for (String channelId : channelIds) {
+                NotificationChannel channel = new NotificationChannel(
+                    channelId,
+                    "NITHYA Yoga Reminders",
+                    NotificationManager.IMPORTANCE_HIGH
+                );
+                channel.setDescription("Daily yoga class reminders, recurring alarms, and live announcements");
+                channel.enableLights(true);
+                channel.setLightColor(Color.MAGENTA);
+                channel.enableVibration(true);
+                channel.setVibrationPattern(new long[]{0, 400, 200, 400});
+                channel.setLockscreenVisibility(NotificationCompat.VISIBILITY_PUBLIC);
+                if (defaultSoundUri != null) {
+                    channel.setSound(defaultSoundUri, new android.media.AudioAttributes.Builder()
+                        .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+                        .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build());
+                }
                 manager.createNotificationChannel(channel);
             }
         }

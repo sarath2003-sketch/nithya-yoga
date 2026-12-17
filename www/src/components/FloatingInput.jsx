@@ -24,6 +24,7 @@ export function FloatingInput({
   const hasValue = Boolean(currentValue !== undefined && currentValue !== null && String(currentValue).length > 0);
 
   const isFloating = focused || hasValue;
+  const { placeholder: rawPlaceholder, ...restProps } = props;
 
   return (
     <div
@@ -98,8 +99,8 @@ export function FloatingInput({
             fontFamily: 'inherit'
           }}
           className="admin-auth-input"
-          placeholder=""
-          {...props}
+          placeholder={isFloating ? (rawPlaceholder || '') : ''}
+          {...restProps}
         />
 
         {rightElement && (

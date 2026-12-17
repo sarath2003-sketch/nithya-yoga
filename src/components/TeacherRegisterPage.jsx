@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { User, Mail, Phone, Lock, Eye, EyeOff, ShieldCheck, ArrowRight, ArrowLeft, RefreshCw, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { apiFetch } from '../utils/api';
+import { registerUserAccount } from '../utils/accounts';
 
 export default function TeacherRegisterPage({ onRegisterSuccess, onNavigate, lang = 'en' }) {
   const [name, setName] = useState('');
@@ -55,49 +55,28 @@ export default function TeacherRegisterPage({ onRegisterSuccess, onNavigate, lan
     setIsLoading(true);
 
     try {
-      // 2. Call backend registration endpoint
-      const data = await apiFetch('/api/admin/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: cleanName,
-          email: cleanEmail,
-          phone: cleanPhone,
-          password: cleanPassword
-        })
+      const result = await registerUserAccount({
+        name: cleanName,
+        email: cleanEmail,
+        phone: cleanPhone,
+        password: cleanPassword
       });
 
-      if (!data || !data.token) {
-        throw new Error(data?.error || (lang === 'ta' ? 'பதிவு தோல்வியடைந்தது.' : 'Registration failed.'));
-      }
-
-      // 3. Verify server-side that token works
-      const verifyRes = await apiFetch('/api/teacher/verify', {
-        method: 'GET',
-        headers: { 'Authorization': `Bearer ${data.token}` }
-      });
-
-      if (!verifyRes || !verifyRes.ok || !verifyRes.user) {
-        throw new Error(lang === 'ta' ? 'பயிற்றுநர் அனுமதி சரிபார்ப்பு தோல்வியடைந்தது.' : 'Failed to verify teacher authorization token.');
-      }
-
-      // 4. Store ONLY the signed token (never store passwords in localStorage!)
-      localStorage.setItem('nithya_teacher_token', data.token);
-      localStorage.setItem('nithya_admin_token', data.token);
-      localStorage.setItem('nithya_active_role', 'instructor');
-      localStorage.removeItem('nithya_student_session');
-
-      setSuccessMessage(lang === 'ta' ? 'பயிற்றுநர் கணக்கு வெற்றிகரமாக உருவாக்கப்பட்டது! வழிநடத்தப்படுகிறது...' : 'Teacher account created successfully! Redirecting...');
+      setSuccessMessage(
+        lang === 'ta'
+          ? `கணக்கு உருவாக்கப்பட்டது! Proof ID: ${result.user.proofId} — வீடியோ கால் ஸ்டுடியோ திறக்கிறது...`
+          : `Account created! Proof ID: ${result.user.proofId} — Opening Live Video Call Studio...`
+      );
 
       setTimeout(() => {
         if (onRegisterSuccess) {
-          onRegisterSuccess(verifyRes.user);
+          onRegisterSuccess(result.user);
         } else if (onNavigate) {
           onNavigate('/teacher/dashboard');
         }
-      }, 700);
+      }, 650);
     } catch (err) {
-      console.error('Teacher registration error:', err);
+      console.error('Account registration error:', err);
       setErrorMessage(err.message || (lang === 'ta' ? 'பதிவு செய்வதில் பிழை ஏற்பட்டது.' : 'Registration failed.'));
     } finally {
       setIsLoading(false);

@@ -94,25 +94,25 @@ export default function StudentLiveStudioRoute({ lang = 'en' }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#05051B] text-white">
+    <div className="studio-route-shell">
       {/* Student Studio Header */}
-      <div className="bg-[#120E2C] border-b border-purple-500/20 px-4 py-3 flex items-center justify-between">
+      <div className="studio-route-topbar">
         <button
           onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-xs font-semibold text-purple-300 hover:text-white transition-colors cursor-pointer"
+          className="studio-route-back-btn"
         >
           <ArrowLeft size={16} />
           <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
         </button>
-        <div className="flex items-center gap-2">
-          <Radio size={14} className="text-emerald-400 animate-pulse" />
-          <span className="text-xs font-bold text-purple-200">
+        <div className="student-join-badge">
+          <Radio size={14} style={{ color: '#34D399' }} />
+          <span>
             {lang === 'ta' ? 'நேரலை யோகா வகுப்பு (மாணவர் பகுதி)' : 'Live Yoga Classroom (Student)'}
           </span>
         </div>
       </div>
 
-      <div className="p-2 sm:p-4 max-w-7xl mx-auto">
+      <div style={{ padding: '10px 12px', maxWidth: '1320px', margin: '0 auto' }}>
         <LiveYogaClassRoom
           activeClass={activeClass}
           user={user}

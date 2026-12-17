@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Calendar, 
   Check, 
@@ -8,7 +8,9 @@ import {
   Volume2,
   Sparkles,
   Bell,
-  Search
+  Search,
+  Repeat,
+  ShieldCheck
 } from 'lucide-react';
 import { 
   ThreeDWater, 
@@ -20,6 +22,12 @@ import {
   KitBell
 } from './ThreeDIcons';
 import { audioEngine } from '../utils/audioEngine';
+import {
+  isReminderCompletedForDate,
+  getLocalDateStr,
+  checkReminderPermissionsStatus,
+  openExactAlarmPermissionSettings
+} from '../utils/notificationScheduler';
 
 export default function SmartCareTimeline({
   reminders,
@@ -34,6 +42,17 @@ export default function SmartCareTimeline({
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('all'); // 'all' (Recent) | 'today' | 'upcoming'
+  const [permState, setPermState] = useState({ notifications: 'granted', exactAlarm: 'granted', isNative: false });
+
+  useEffect(() => {
+    checkReminderPermissionsStatus().then(setPermState).catch(() => {});
+  }, []);
+
+  const handleEnableAlarmPermissions = async () => {
+    await openExactAlarmPermissionSettings();
+    const updated = await checkReminderPermissionsStatus().catch(() => permState);
+    setPermState(updated);
+  };
   const defaultCareCards = [
     {
       id: 'rem-yoga-1',
@@ -92,15 +111,15 @@ export default function SmartCareTimeline({
     }
   ];
 
+  const todayStr = getLocalDateStr();
+  const themeClasses = ['care-card-purple', 'care-card-cyan', 'care-card-yellow', 'care-card-green', 'care-card-pink'];
   const allCards = reminders && reminders.length > 0 
-    ? reminders.slice(0, 5).map((r, idx) => ({
+    ? reminders.map((r, idx) => ({
         ...r,
-        themeClass: idx === 0 ? 'care-card-purple'
-                  : idx === 1 ? 'care-card-cyan'
-                  : idx === 2 ? 'care-card-yellow'
-                  : idx === 3 ? 'care-card-green' : 'care-card-pink'
+        isDoneToday: isReminderCompletedForDate(r, todayStr),
+        themeClass: themeClasses[idx % themeClasses.length]
       }))
-    : defaultCareCards;
+    : defaultCareCards.map(c => ({ ...c, isDoneToday: false }));
 
   const get3DBadge = (category) => {
     switch (category) {
@@ -129,7 +148,10 @@ export default function SmartCareTimeline({
       if (!matchTitle && !matchCat && !matchTime && !matchDesc) return false;
     }
     if (activeFilter === 'upcoming') {
-      return !card.completed && card.enabled !== false;
+      return !card.isDoneToday && card.enabled !== false;
+    }
+    if (activeFilter === 'today') {
+      return (card.repeat || 'Daily') !== 'Once' || card.date === todayStr;
     }
     return true;
   });
@@ -221,11 +243,11 @@ export default function SmartCareTimeline({
           filteredCards.map((card) => (
             <div 
               key={card.id} 
-              className={`reminder-pastel-card modern-3d-card ${card.themeClass} ${card.completed ? 'is-completed' : ''} ${card.enabled === false ? 'opacity-60 grayscale-[0.2]' : ''}`}
+              className={`reminder-pastel-card modern-3d-card ${card.themeClass} ${card.isDoneToday ? 'is-completed' : ''} ${card.enabled === false ? 'opacity-60 grayscale-[0.2]' : ''}`}
               onClick={() => onToggleComplete && onToggleComplete(card.id)}
               role="button"
               tabIndex={0}
-              title={lang === 'ta' ? 'முடிந்தது என மாற்ற கிளிக் செய்யவும்' : 'Click to toggle done / undo'}
+              title={lang === 'ta' ? 'இன்று முடிந்தது என மாற்ற கிளிக் செய்யவும்' : 'Click to toggle done today'}
             >
               <div className="card-top-header-flex flex items-center justify-between w-full mb-1">
                 {/* 3D Animated Icon Badge */}
@@ -281,8 +303,26 @@ export default function SmartCareTimeline({
                   {lang === 'ta' && card.titleTa ? card.titleTa : card.title}
                 </h4>
                 
-                <div className="care-card-time-row flex items-center gap-2 my-1">
+                <div className="care-card-time-row flex items-center gap-1.5 my-1 flex-wrap">
                   <span className="care-time-text font-bold text-xs">{card.time}</span>
+                  <span className="reminder-repeat-pill">
+                    {(card.repeat || 'Daily') === 'Once' ? (
+                      <>
+                        <Calendar size={9} />
+                        <span>{lang === 'ta' ? 'ஒரு முறை' : 'One Time'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Repeat size={9} />
+                        <span>
+                          {card.repeat === 'Weekdays' ? (lang === 'ta' ? 'வார நாட்கள்' : 'Weekdays')
+                            : card.repeat === 'Weekends' ? (lang === 'ta' ? 'வார இறுதி' : 'Weekends')
+                            : card.repeat === 'Weekly' ? (lang === 'ta' ? 'வாரந்தோறும்' : 'Weekly')
+                            : (lang === 'ta' ? 'தினமும்' : 'Everyday')}
+                        </span>
+                      </>
+                    )}
+                  </span>
                   {card.enabled === false ? (
                     <span className="care-sound-badge text-[10px] px-1.5 py-0.5 rounded-full font-semibold">
                       {lang === 'ta' ? 'இடைநிறுத்தப்பட்டது' : 'Paused'}
@@ -320,7 +360,7 @@ export default function SmartCareTimeline({
                 <button
                   type="button"
                   className={`card-mini-action-btn text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1 cursor-pointer transition-all border ${
-                    card.completed 
+                    card.isDoneToday 
                       ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/40' 
                       : 'bg-black/5 dark:bg-white/10 text-heading hover:bg-emerald-500/10 hover:text-emerald-600 border-transparent'
                   }`}
@@ -328,10 +368,10 @@ export default function SmartCareTimeline({
                     e.stopPropagation();
                     onToggleComplete && onToggleComplete(card.id);
                   }}
-                  title={lang === 'ta' ? 'முடிந்தது என மாற்ற' : 'Toggle Done status'}
+                  title={lang === 'ta' ? 'இன்று முடிந்தது என மாற்ற' : 'Toggle Done status'}
                 >
-                  <Check size={10} strokeWidth={card.completed ? 3 : 2} />
-                  <span>{card.completed ? (lang === 'ta' ? 'முடிந்தது ✓' : 'Done ✓') : (lang === 'ta' ? 'முடிந்தது' : 'Mark Done')}</span>
+                  <Check size={10} strokeWidth={card.isDoneToday ? 3 : 2} />
+                  <span>{card.isDoneToday ? (lang === 'ta' ? 'முடிந்தது ✓' : 'Done ✓') : (lang === 'ta' ? 'முடிந்தது' : 'Mark Done')}</span>
                 </button>
               </div>
             </div>
@@ -339,12 +379,33 @@ export default function SmartCareTimeline({
         )}
       </div>
 
+      {/* Alarm / Background Notification Permission Banner */}
+      {(permState.notifications !== 'granted' || permState.exactAlarm !== 'granted') && (
+        <div className="reminder-perm-banner">
+          <div className="flex items-center gap-2 text-heading">
+            <ShieldCheck size={16} className="text-amber-500 shrink-0" />
+            <span>
+              {lang === 'ta'
+                ? 'ஆப் திறக்காமல் அலாரம் போல அறிவிப்புகள் வர நோட்டிபிகேஷன் அனுமதியை இயக்கவும்.'
+                : 'Enable exact alarm & notification permission so reminders ring automatically outside the app.'}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={handleEnableAlarmPermissions}
+            className="reminder-perm-btn"
+          >
+            {lang === 'ta' ? 'அனுமதி இயக்கு 🔔' : 'Enable Alarms 🔔'}
+          </button>
+        </div>
+      )}
+
       {/* Browser Timers vs Background Notifications Explanation Hint */}
       <div className="reminder-info-hint-banner p-2.5 rounded-xl bg-subtle text-[11px] text-muted flex items-center justify-between mt-2 border border-subtle">
         <span>
           💡 {lang === 'ta' 
-            ? 'உலவி நினைவூட்டல்கள் பக்கம் இயங்கும்போது துல்லியமாக ஒலிக்கும். உலவி மூடப்பட்டிருக்கும் போதும் அறிவிப்புகள் வர இந்த தளத்தை PWA அல்லது APK ஆக நிறுவிக்கொள்ளலாம்.'
-            : 'Browser timers chime accurately while the app is open. For alerts when browser is closed, install NITHYA as a PWA / Android APK.'}
+            ? 'தினசரி (Everyday) நினைவூட்டல்களை ஒருமுறை அமைத்தால் போதும் — தானாக தினமும் ஒலிக்கும். மொபைலில் ஆப் மூடியிருந்தாலும் அலாரம் போல வர ஆண்ட்ராய்டு APK / அலாரம் அனுமதியை இயக்கவும்.'
+            : 'Everyday reminders stay set permanently once saved. In the Android APK with alarm permission, notifications fire at the exact time even when closed.'}
         </span>
       </div>
     </section>

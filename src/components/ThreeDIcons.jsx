@@ -470,3 +470,32 @@ export function Stat3DFlame({ size = 32, className = '' }) {
     </svg>
   );
 }
+
+// 3D Violet-Indigo Video Studio Camera Icon (Group Live Call)
+export function ThreeDVideoCall({ size = 34, className = '' }) {
+  return (
+    <div className={`three-d-badge video-3d ya-icon-badge ${className}`} style={{ width: size, height: size }}>
+      <svg viewBox="0 0 32 32" className="three-d-svg">
+        <defs>
+          <linearGradient id="vidKitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#A78BFA" />
+            <stop offset="50%" stopColor="#7C3AED" />
+            <stop offset="100%" stopColor="#4338CA" />
+          </linearGradient>
+          <linearGradient id="vidGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
+          <filter id="vidGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="3.5" floodColor="#7C3AED" floodOpacity="0.45" />
+          </filter>
+        </defs>
+        <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#vidKitGrad)" filter="url(#vidGlow)" />
+        <path d="M4 4 H28 V13 Q16 16 4 13 Z" fill="url(#vidGloss)" rx="9" opacity="0.32" />
+        <rect x="6.5" y="10.5" width="13" height="11" rx="3" fill="#FFFFFF" fillOpacity="0.95" />
+        <path d="M20.5 13.5 L25.5 10.8 V21.2 L20.5 18.5 Z" fill="#FFFFFF" fillOpacity="0.92" />
+        <circle cx="10.5" cy="14" r="1.5" fill="#7C3AED" />
+      </svg>
+    </div>
+  );
+}

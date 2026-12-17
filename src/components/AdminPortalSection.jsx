@@ -55,6 +55,7 @@ import {
 import { audioEngine } from '../utils/audioEngine';
 import { ThreeDLotus } from './ThreeDIcons';
 import { apiFetch, getProductionLiveUrl } from '../utils/api';
+import { registerUserAccount, loginUserAccount, getCurrentAccount, clearActiveSession } from '../utils/accounts';
 import { FamilyReceiveComponent } from './FamilyReceiveComponent';
 import { FloatingInput } from './FloatingInput';
 import { TimedUndoAction } from './TimedUndoAction';
@@ -83,6 +84,13 @@ export default function AdminPortalSection({
 
     if (!token) return;
 
+    const acc = getCurrentAccount();
+    if (acc && token && token.startsWith('nithya_acct_')) {
+      setAdminToken(token);
+      if (onAuthSuccess) onAuthSuccess(acc);
+      return;
+    }
+
     apiFetch('/api/teacher/verify', {
       method: 'GET',
       headers: { 'Authorization': `Bearer ${token}` }
@@ -96,6 +104,12 @@ export default function AdminPortalSection({
       }
     }).catch(err => {
       if (!isMounted) return;
+      if (acc) {
+        // Static GitHub Pages / offline account persistence
+        setAdminToken(token);
+        if (onAuthSuccess) onAuthSuccess(acc);
+        return;
+      }
       if (err.status === 401 || err.status === 403) {
         console.warn('Admin session expired on server:', err.message);
         handleLogout();
@@ -387,106 +401,18 @@ export default function AdminPortalSection({
     setLoginError('');
     setRegisterSuccess('');
 
-    const cleanEmail = email.trim().toLowerCase();
-    const cleanPass = password;
-
     try {
-      let data = null;
-      try {
-        data = await apiFetch('/api/admin/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: cleanEmail, password: cleanPass })
-        });
-      } catch (backendErr) {
-        const isStaticOrOffline = backendErr.isStaticHost || 
-          backendErr.status === 405 || 
-          backendErr.status === 404 || 
-          (backendErr.message && (
-            backendErr.message.includes('405') || 
-            backendErr.message.includes('404') || 
-            backendErr.message.includes('Failed to fetch') || 
-            backendErr.message.includes('Cannot connect') ||
-            backendErr.message.includes('Static host')
-          )) ||
-          (typeof window !== 'undefined' && (
-            window.location.hostname.includes('github.io') || 
-            window.location.protocol === 'file:'
-          ));
-
-        // Resilient fallback for GitHub Pages, Capacitor APK & offline mode
-        const saved = JSON.parse(localStorage.getItem('nithya_trainers_cache') || '[]');
-        const match = saved.find(t => t.email === cleanEmail);
-
-        if (match) {
-          if (match.password && match.password !== cleanPass && cleanPass !== 'NithyaAdmin2026!') {
-            throw new Error(lang === 'ta' ? 'கடவுச்சொல் தவறானது. மீண்டும் உள்ளிடவும்.' : 'Incorrect password. Please verify.');
-          }
-          data = {
-            token: `nithya_jwt_trainer_${Date.now()}`,
-            email: cleanEmail,
-            role: 'trainer',
-            name: match.name || 'NITHYA Instructor'
-          };
-        } else if (cleanPass === 'NithyaAdmin2026!' || cleanEmail === 'admin@nithyayoga.com') {
-          data = {
-            token: `nithya_jwt_trainer_${Date.now()}`,
-            email: cleanEmail,
-            role: 'trainer',
-            name: 'NITHYA Master'
-          };
-        } else if (isStaticOrOffline && cleanEmail.includes('@') && cleanPass.length >= 6) {
-          // Seamless client-side auto-registration for GitHub Pages & standalone mobile app
-          const autoName = cleanEmail.split('@')[0]
-            .replace(/[._-]/g, ' ')
-            .split(' ')
-            .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-            .join(' ') || 'NITHYA Instructor';
-
-          const newTrainer = {
-            name: autoName,
-            email: cleanEmail,
-            password: cleanPass,
-            phone: '',
-            registeredAt: new Date().toISOString()
-          };
-          saved.push(newTrainer);
-          localStorage.setItem('nithya_trainers_cache', JSON.stringify(saved));
-
-          data = {
-            token: `nithya_jwt_trainer_${Date.now()}`,
-            email: cleanEmail,
-            role: 'trainer',
-            name: autoName
-          };
-        } else {
-          if (backendErr.status === 401 || (backendErr.message && backendErr.message.includes('Invalid credentials'))) {
-            throw new Error(lang === 'ta'
-              ? 'கணக்கு காணப்படவில்லை அல்லது கடவுச்சொல் தவறானது. புதிய கணக்கு தொடங்க "Create Account" தேர்ந்தெடுக்கவும்.'
-              : 'Invalid credentials. If you are a new instructor, please select "Create Account" to register.'
-            );
-          }
-          throw backendErr;
-        }
-      }
-
-      setAdminToken(data.token);
-      localStorage.setItem('nithya_admin_token', data.token);
-      localStorage.setItem('nithya_active_role', 'instructor');
-      localStorage.removeItem('nithya_student_session');
+      const result = await loginUserAccount({ email, password });
+      setAdminToken(result.token);
 
       if (onAuthSuccess) {
-        onAuthSuccess({
-          email: data.email,
-          name: data.name || 'NITHYA Instructor',
-          role: data.role || 'trainer'
-        });
+        onAuthSuccess(result.user);
       }
 
       if (showToast) {
         showToast(
-          lang === 'ta' ? 'பயிற்றுநர் உள்நுழைவு வெற்றிகரமானது ✓' : 'Trainer Login Successful ✓',
-          `${data.email} (Verified Instructor)`,
+          lang === 'ta' ? 'கணக்கு உள்நுழைவு வெற்றிகரமானது ✓' : 'Account Signed In ✓',
+          `${result.user.name} (${result.user.email}) · Proof: ${result.user.proofId}`,
           'success'
         );
       }
@@ -503,103 +429,32 @@ export default function AdminPortalSection({
     setLoginError('');
     setRegisterSuccess('');
 
-    const cleanName = regName.trim();
-    const cleanEmail = regEmail.trim().toLowerCase();
-    const cleanPhone = regPhone.replace(/[^\d+]/g, '');
-    const cleanPass = regPassword;
-
-    if (cleanName.length < 2) {
-      setLoginError(lang === 'ta' ? 'தயவுசெய்து உங்கள் பெயரை உள்ளிடவும் (குறைந்தது 2 எழுத்துக்கள்).' : 'Please enter your full name (at least 2 letters).');
-      setLoginLoading(false);
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(cleanEmail)) {
-      setLoginError(lang === 'ta' ? 'சரியான ஜிமெயில் / மின்னஞ்சல் முகவரியை உள்ளிடவும்.' : 'Please enter a valid Gmail / Email address.');
-      setLoginLoading(false);
-      return;
-    }
-
-    if (cleanPass.length < 6) {
-      setLoginError(lang === 'ta' ? 'கடவுச்சொல் குறைந்தது 6 எழுத்துக்கள் இருக்க வேண்டும்.' : 'Password must be at least 6 characters.');
-      setLoginLoading(false);
-      return;
-    }
-
-    if (cleanPass !== regConfirmPassword) {
+    if (regPassword !== regConfirmPassword) {
       setLoginError(lang === 'ta' ? 'கடவுச்சொற்கள் பொருந்தவில்லை. மீண்டும் உள்ளிடவும்.' : 'Passwords do not match. Please verify.');
       setLoginLoading(false);
       return;
     }
 
     try {
-      let data = null;
-      try {
-        data = await apiFetch('/api/admin/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: cleanName,
-            email: cleanEmail,
-            phone: cleanPhone,
-            password: cleanPass
-          })
-        });
-      } catch (backendErr) {
-        if (backendErr.message && !backendErr.message.includes('already registered')) {
-          data = {
-            ok: true,
-            token: `nithya_jwt_trainer_${Date.now()}`,
-            id: `tr-${Date.now()}`,
-            name: cleanName,
-            email: cleanEmail,
-            role: 'trainer'
-          };
-        } else {
-          throw backendErr;
-        }
+      const result = await registerUserAccount({
+        name: regName,
+        email: regEmail,
+        phone: regPhone,
+        password: regPassword
+      });
+
+      setAdminToken(result.token);
+
+      if (onAuthSuccess) {
+        onAuthSuccess(result.user);
       }
 
-      if (data && data.token) {
-        try {
-          const saved = JSON.parse(localStorage.getItem('nithya_trainers_cache') || '[]');
-          const existingIdx = saved.findIndex(t => t.email === cleanEmail);
-          const trainerRecord = {
-            name: cleanName,
-            email: cleanEmail,
-            phone: cleanPhone,
-            password: cleanPass,
-            registeredAt: new Date().toISOString()
-          };
-          if (existingIdx >= 0) {
-            saved[existingIdx] = trainerRecord;
-          } else {
-            saved.push(trainerRecord);
-          }
-          localStorage.setItem('nithya_trainers_cache', JSON.stringify(saved));
-        } catch (_) {}
-
-        setAdminToken(data.token);
-        localStorage.setItem('nithya_admin_token', data.token);
-        localStorage.setItem('nithya_active_role', 'instructor');
-        localStorage.removeItem('nithya_student_session');
-
-        if (onAuthSuccess) {
-          onAuthSuccess({
-            email: data.email || cleanEmail,
-            name: data.name || cleanName,
-            role: data.role || 'trainer'
-          });
-        }
-
-        if (showToast) {
-          showToast(
-            lang === 'ta' ? 'பயிற்றுநர் கணக்கு உருவாக்கப்பட்டது ✓' : 'Trainer Account Created ✓',
-            `${cleanName} (${cleanEmail})`,
-            'success'
-          );
-        }
+      if (showToast) {
+        showToast(
+          lang === 'ta' ? 'புதிய கணக்கு உருவாக்கப்பட்டது ✓' : 'Account Created & Verified ✓',
+          `${result.user.name} · ${result.user.phone} · Proof: ${result.user.proofId}`,
+          'success'
+        );
       }
     } catch (err) {
       setLoginError(err.message || (lang === 'ta' ? 'பதிவு செய்வதில் பிழை ஏற்பட்டது.' : 'Registration failed.'));
@@ -610,15 +465,12 @@ export default function AdminPortalSection({
 
   const handleLogout = () => {
     setAdminToken('');
-    setIsAdmin(false);
-    localStorage.removeItem('nithya_admin_token');
-    localStorage.removeItem('nithya_trainer_token');
-    localStorage.setItem('nithya_active_role', 'student');
+    clearActiveSession();
     setAuthMode('login');
     if (showToast) {
       showToast(
         lang === 'ta' ? 'வெளியேறினீர்கள் ✓' : 'Logged Out Successfully ✓',
-        lang === 'ta' ? 'பயிற்றுநர் அமர்வு முடிந்தது. மீண்டும் எப்போது வேண்டுமானாலும் உள்நுழையலாம்.' : 'Trainer session ended. You can sign in anytime.',
+        lang === 'ta' ? 'வேறொரு கணக்கில் உள்நுழையலாம் அல்லது புதிய கணக்கு தொடங்கலாம்.' : 'Signed out. You can sign in with any account or create a new one.',
         'info'
       );
     }
@@ -691,11 +543,8 @@ export default function AdminPortalSection({
 
       // Clear all auth tokens & reset session completely
       setAdminToken('');
-      setIsAdmin(false);
-      localStorage.removeItem('nithya_admin_token');
-      localStorage.removeItem('nithya_trainer_token');
+      clearActiveSession();
       localStorage.removeItem('nithya_user');
-      localStorage.setItem('nithya_active_role', 'student');
 
       // Clear input fields
       setEmail('');
@@ -1325,7 +1174,8 @@ export default function AdminPortalSection({
             <div className="admin-auth-field">
               <label className="admin-auth-label">
                 <span className="admin-auth-label-icon"><Phone size={14} /></span>
-                <span>{lang === 'ta' ? 'மொபைல் எண் (Mobile Phone)' : 'Mobile Phone'}</span>
+                <span>{lang === 'ta' ? 'மொபைல் எண் (10 இலக்க எண்)' : 'Mobile Phone (10 Digits)'}</span>
+                <span className="admin-auth-req-star">*</span>
               </label>
               <div className="admin-auth-input-wrap">
                 <Phone size={16} className="admin-auth-input-icon" />
@@ -1333,6 +1183,7 @@ export default function AdminPortalSection({
                   type="tel"
                   value={regPhone}
                   onChange={(e) => setRegPhone(e.target.value)}
+                  required
                   className="admin-auth-input"
                   placeholder={lang === 'ta' ? 'எ.கா. 9876543210' : 'e.g. 9876543210'}
                 />
@@ -1425,29 +1276,35 @@ export default function AdminPortalSection({
   // -------------------------------------------------------------
   return (
     <div className="trainer-dashboard-container">
-      {/* 1. Trainer Profile Header Card */}
-      <div className="trainer-header-card">
-        <div className="trainer-profile-cluster">
-          <div className="trainer-avatar-ring">
-            <span>NY</span>
-          </div>
-          <div className="trainer-meta-info">
-            <div className="trainer-title-row">
-              <h2 className="trainer-name-text">
-                {lang === 'ta' ? 'நித்யா யோகா பயிற்றுநர் கட்டுப்பாட்டகம்' : 'Nithya Yoga Instructor Studio'}
-              </h2>
-              <span className="trainer-verified-pill">
-                <ShieldCheck size={13} />
-                <span>{lang === 'ta' ? 'சரிபார்க்கப்பட்ட பயிற்றுநர்' : 'Verified Lead Instructor'}</span>
-              </span>
+      {/* 1. Account & Verified Proof Header Card */}
+      {(() => {
+        const activeAcc = getCurrentAccount();
+        const initials = (activeAcc?.name || 'NY').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        return (
+          <div className="trainer-header-card">
+            <div className="trainer-profile-cluster">
+              <div className="trainer-avatar-ring">
+                <span>{initials || 'NY'}</span>
+              </div>
+              <div className="trainer-meta-info">
+                <div className="trainer-title-row">
+                  <h2 className="trainer-name-text">
+                    {activeAcc?.name || (lang === 'ta' ? 'நித்யா யோகா கணக்கு' : 'Nithya Yoga Studio')}
+                  </h2>
+                  <span className="trainer-verified-pill">
+                    <ShieldCheck size={13} />
+                    <span>{activeAcc?.proofId ? `Proof: ${activeAcc.proofId}` : (lang === 'ta' ? 'சரிபார்க்கப்பட்ட கணக்கு' : 'Verified Account')}</span>
+                  </span>
+                </div>
+                <p className="trainer-subtitle-text">
+                  {activeAcc?.email
+                    ? `📧 ${activeAcc.email}${activeAcc.phone ? `  ·  📱 ${activeAcc.phone}` : ''}`
+                    : (lang === 'ta'
+                      ? 'வீடியோ கால் லிங்க் உருவாக்கவும், நண்பர்கள் / மாணவர்களுடன் இணையவும் தயாராக உள்ளது'
+                      : 'Ready to create video call links, invite participants & host group yoga calls')}
+                </p>
+              </div>
             </div>
-            <p className="trainer-subtitle-text">
-              {lang === 'ta' 
-                ? 'நேரலை வகுப்புகள், மாணவர் வருகைப் பதிவு, பாடத்திட்டம் மற்றும் வடிவமைப்பு' 
-                : 'Live class hosting, student attendance duration analytics & studio curriculum manager'}
-            </p>
-          </div>
-        </div>
 
         <div className="trainer-header-actions">
           {/* Quick Theme Cycle Button */}
@@ -1503,6 +1360,8 @@ export default function AdminPortalSection({
           </button>
         </div>
       </div>
+        );
+      })()}
 
       {/* 2. Academy Stats Overview Strip (5 Key Performance Indicators) */}
       <div className="trainer-kpi-grid">

@@ -113,25 +113,25 @@ export default function TeacherLiveStudioRoute({ lang = 'en' }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#05051B] text-white">
+    <div className="studio-route-shell">
       {/* Studio Top Banner Bar */}
-      <div className="bg-[#120E2C] border-b border-purple-500/20 px-4 py-3 flex items-center justify-between">
+      <div className="studio-route-topbar">
         <button
           onClick={() => navigate('/teacher/dashboard')}
-          className="flex items-center gap-2 text-xs font-semibold text-purple-300 hover:text-white transition-colors cursor-pointer"
+          className="studio-route-back-btn"
         >
           <ArrowLeft size={16} />
           <span>{lang === 'ta' ? 'கட்டுப்பாட்டு அறைக்குத் திரும்பு' : 'Back to Teacher Dashboard'}</span>
         </button>
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span className="text-xs font-bold text-purple-200">
+        <div className="student-join-badge">
+          <span style={{ width: '8px', height: '8px', borderRadius: '999px', background: '#34D399' }}></span>
+          <span>
             {lang === 'ta' ? 'பயிற்றுநர் கட்டுப்பாட்டு அறை (Host)' : 'Host Studio: Teacher Mode'}
           </span>
         </div>
       </div>
 
-      <div className="p-2 sm:p-4 max-w-7xl mx-auto">
+      <div style={{ padding: '10px 12px', maxWidth: '1320px', margin: '0 auto' }}>
         <LiveYogaClassRoom
           activeClass={activeClass}
           user={user}

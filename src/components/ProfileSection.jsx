@@ -28,6 +28,7 @@ import { TimedUndoAction } from './TimedUndoAction';
 import { FloatingInput } from './FloatingInput';
 import { apiFetch } from '../utils/api';
 import { DEFAULT_USER } from '../utils/storage';
+import { getCurrentAccount, clearActiveSession } from '../utils/accounts';
 
 export default function ProfileSection({ 
   user, 
@@ -77,9 +78,13 @@ export default function ProfileSection({
     }
   };
 
+  const currentAccount = getCurrentAccount();
+
   const [formData, setFormData] = useState({
-    name: user?.name || (user?.role === 'trainer' ? 'NITHYA Master' : 'Yoga Student'),
-    email: user?.email || 'student@nithyayoga.com',
+    name: currentAccount?.name || user?.name || (user?.role === 'trainer' ? 'NITHYA Master' : 'Yoga Student'),
+    email: currentAccount?.email || user?.email || 'student@nithyayoga.com',
+    phone: currentAccount?.phone || user?.phone || '',
+    proofId: currentAccount?.proofId || user?.proofId || '',
     age: user?.age || 28,
     goal: user?.goal || 'Better Health & Peace',
     joined: user?.joined || 'Oct 1, 2026',
@@ -222,15 +227,11 @@ export default function ProfileSection({
 
   // Log Out and Redirect to Home Page
   const handleLogout = () => {
+    clearActiveSession();
     try {
-      localStorage.removeItem('nithya_admin_token');
-      localStorage.removeItem('nithya_teacher_token');
-      localStorage.removeItem('nithya_auth_token');
       localStorage.removeItem('nithya_member');
-      localStorage.removeItem('nithya_student_session');
       localStorage.removeItem('nithya_trainer_id');
       localStorage.removeItem('nithya_trainer_profile');
-      localStorage.setItem('nithya_active_role', 'student');
       localStorage.setItem('nithya_active_tab', 'home');
     } catch (_) {}
 
@@ -793,7 +794,7 @@ export default function ProfileSection({
         ) : (
           /* Profile Details & Quote Box Flex Row (Personal Info) */
           <div className="profile-content-split">
-            {/* Left: Info Key-Values */}
+            {/* Left: Info Key-Values & Verified Proof */}
             <div className="profile-details-list">
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'பெயர்:' : 'Name:'}</span>
@@ -801,9 +802,26 @@ export default function ProfileSection({
               </div>
 
               <div className="detail-field-row">
-                <span className="field-key-label">{lang === 'ta' ? 'மின்னஞ்சல்:' : 'Email:'}</span>
+                <span className="field-key-label">{lang === 'ta' ? 'ஜிமெயில்:' : 'Gmail / Email:'}</span>
                 <span className="field-val-text email-val">{formData.email}</span>
               </div>
+
+              <div className="detail-field-row">
+                <span className="field-key-label">{lang === 'ta' ? 'மொபைல் எண்:' : 'Mobile No:'}</span>
+                <span className="field-val-text font-mono">
+                  {formData.phone || (lang === 'ta' ? 'பதிவு செய்யப்படவில்லை' : 'Not linked yet')}
+                </span>
+              </div>
+
+              {formData.proofId && (
+                <div className="detail-field-row">
+                  <span className="field-key-label">{lang === 'ta' ? 'கணக்கு சான்று (Proof):' : 'Account Proof ID:'}</span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 font-mono text-[11px] font-bold">
+                    <ShieldCheck size={12} />
+                    {formData.proofId}
+                  </span>
+                </div>
+              )}
 
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'வயது:' : 'Age:'}</span>

@@ -1,24 +1,16 @@
 import React from 'react';
-import { Home, Flower2, BellRing, User, ShieldCheck } from 'lucide-react';
+import { Home, Flower2, BellRing, CircleUserRound, Video } from 'lucide-react';
 
 /**
- * Mobile Bottom Navigation — Design 05 (Pill Highlight)
- * 
- * Features:
- * - Public Portal and Admin Portal separation as per user request
- * - Live Class creation removed from public bottom navigation
- * - Reminders prominently displayed
- * - Rounded pill-style container floating above system navigation bar
- * - Dedicated pill highlight background on the active tab
- * - Bilingual labels (English / Tamil)
+ * Mobile Bottom Navigation — Design 05 (Pill Highlight + Modern Duotone Icons)
  */
 export default function MobileBottomNav({ currentTab, setCurrentTab, lang = 'en' }) {
   const bottomItems = [
     { id: 'home', labelEn: 'Home', labelTa: 'முகப்பு', icon: Home },
-    { id: 'reminders', labelEn: 'Reminders', labelTa: 'நினைவூட்டல்', icon: BellRing },
+    { id: 'reminders', labelEn: 'Alarms', labelTa: 'அலாரம்', icon: BellRing },
+    { id: 'live', labelEn: 'Video Call', labelTa: 'வீடியோ கால்', icon: Video },
     { id: 'yoga', labelEn: 'Classes', labelTa: 'யோகா', icon: Flower2 },
-    { id: 'admin', labelEn: 'Trainer', labelTa: 'நிர்வாகம்', icon: ShieldCheck },
-    { id: 'profile', labelEn: 'Profile', labelTa: 'சுயவிவரம்', icon: User }
+    { id: 'admin', labelEn: 'Account', labelTa: 'கணக்கு', icon: CircleUserRound }
   ];
 
   return (
@@ -28,7 +20,8 @@ export default function MobileBottomNav({ currentTab, setCurrentTab, lang = 'en'
           const Icon = item.icon;
           const isActive = currentTab === item.id || 
             (item.id === 'yoga' && (currentTab === 'classes' || currentTab === 'yoga-classes')) ||
-            (item.id === 'admin' && currentTab === 'admin');
+            (item.id === 'live' && (currentTab === 'live' || currentTab === 'live-classes')) ||
+            (item.id === 'admin' && (currentTab === 'admin' || currentTab === 'profile'));
           
           return (
             <button
@@ -43,7 +36,7 @@ export default function MobileBottomNav({ currentTab, setCurrentTab, lang = 'en'
               {isActive && <span className="pill-highlight-capsule" />}
               
               <div className="pill-nav-icon-wrap icon-glow-container">
-                <Icon size={19} className="pill-nav-icon" />
+                <Icon size={19} strokeWidth={isActive ? 2.4 : 1.9} className="pill-nav-icon" />
               </div>
 
               <span className="pill-nav-label mobile-nav-label">

@@ -166,6 +166,12 @@ try {
 try {
   db.exec(`ALTER TABLE attendance ADD COLUMN session_date TEXT`);
 } catch (_) {}
+try {
+  db.exec(`ALTER TABLE trainers ADD COLUMN username TEXT`);
+} catch (_) {}
+try {
+  db.exec(`ALTER TABLE trainers ADD COLUMN avatar_url TEXT`);
+} catch (_) {}
 
 // Backup system initialization (SQLite snapshot & JSON persistent export)
 const backupDir = path.join(__dirname, 'data');
@@ -391,6 +397,9 @@ app.post('/api/admin/register', async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const phone = String(req.body?.phone || '').trim();
   const password = String(req.body?.password || '');
+  const rawUsername = String(req.body?.username || '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._]/g, '');
+  const username = rawUsername || email.split('@')[0].replace(/[^a-z0-9._]/g, '') || `user_${Date.now().toString(36)}`;
+  const avatar = typeof req.body?.avatar === 'string' && req.body.avatar.length < 400000 ? req.body.avatar : '';
 
   if (!email || !password) {
     return res.status(400).json({ error: 'Please provide Email and Password.' });
@@ -410,9 +419,12 @@ app.post('/api/admin/register', async (req, res) => {
   }
 
   try {
-    const existing = db.prepare('SELECT id, email FROM trainers WHERE email = ?').get(email);
+    const existing = db.prepare('SELECT id, email, username FROM trainers WHERE LOWER(email) = ? OR (username IS NOT NULL AND LOWER(username) = ?)').get(email, username);
     if (existing) {
-      return res.status(409).json({ error: 'This email is already registered. Please Sign In.' });
+      if (existing.email === email) {
+        return res.status(409).json({ error: 'This email is already registered. Please Sign In.' });
+      }
+      return res.status(409).json({ error: 'This username is already taken. Please choose another username.' });
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
@@ -420,13 +432,13 @@ app.post('/api/admin/register', async (req, res) => {
     const nowTime = new Date().toISOString();
 
     db.prepare(`
-      INSERT INTO trainers (id, name, email, phone, password_hash, role, created_at)
-      VALUES (?, ?, ?, ?, ?, 'trainer', ?)
-    `).run(trainerId, name, email, phone, passwordHash, nowTime);
+      INSERT INTO trainers (id, name, username, email, phone, avatar_url, password_hash, role, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 'trainer', ?)
+    `).run(trainerId, name, username, email, phone, avatar, passwordHash, nowTime);
 
     const jwtSecret = process.env.JWT_SECRET || 'nithya_yoga_secure_jwt_secret_key_2026_mindful_wellness_prod';
     const token = jwt.sign(
-      { id: trainerId, role: 'trainer', email, name },
+      { id: trainerId, role: 'trainer', email, name, username },
       jwtSecret,
       { expiresIn: '8h' }
     );
@@ -436,8 +448,10 @@ app.post('/api/admin/register', async (req, res) => {
       token,
       id: trainerId,
       name,
+      username,
       email,
       phone,
+      avatar,
       role: 'trainer',
       expiresIn: '8h'
     });
@@ -448,25 +462,25 @@ app.post('/api/admin/register', async (req, res) => {
 });
 
 const handleTrainerLogin = async (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
+  const identifier = String(req.body?.identifier || req.body?.email || req.body?.username || '').trim().toLowerCase().replace(/^@/, '');
   const password = String(req.body?.password || '');
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@nithyayoga.com').trim().toLowerCase();
   const passwordHash = process.env.ADMIN_PASSWORD_HASH;
 
-  if (!email || !password) {
-    return res.status(400).json({ error: 'Provide email and password.' });
+  if (!identifier || !password) {
+    return res.status(400).json({ error: 'Provide username or email and password.' });
   }
 
   const jwtSecret = process.env.JWT_SECRET || 'nithya_yoga_secure_jwt_secret_key_2026_mindful_wellness_prod';
 
-  // 1. Check registered trainers in SQLite database
+  // 1. Check registered users/trainers in SQLite database by Email OR Username
   try {
-    const trainer = db.prepare('SELECT * FROM trainers WHERE email = ?').get(email);
+    const trainer = db.prepare('SELECT * FROM trainers WHERE LOWER(email) = ? OR LOWER(username) = ?').get(identifier, identifier);
     if (trainer && trainer.password_hash) {
       const match = await bcrypt.compare(password, trainer.password_hash);
       if (match) {
         const token = jwt.sign(
-          { id: trainer.id, role: 'trainer', email: trainer.email, name: trainer.name },
+          { id: trainer.id, role: 'trainer', email: trainer.email, name: trainer.name, username: trainer.username || '' },
           jwtSecret,
           { expiresIn: '8h' }
         );
@@ -476,8 +490,10 @@ const handleTrainerLogin = async (req, res) => {
           id: trainer.id,
           role: 'trainer',
           email: trainer.email,
+          username: trainer.username || trainer.email.split('@')[0],
           name: trainer.name,
           phone: trainer.phone || '',
+          avatar: trainer.avatar_url || '',
           expiresIn: '8h'
         });
       }
@@ -487,7 +503,7 @@ const handleTrainerLogin = async (req, res) => {
   }
 
   // 2. Check default master admin
-  if (email === adminEmail) {
+  if (identifier === adminEmail) {
     let isMatch = false;
     if (passwordHash) {
       isMatch = await bcrypt.compare(password, passwordHash);

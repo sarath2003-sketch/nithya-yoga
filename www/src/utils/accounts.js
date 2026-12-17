@@ -1,5 +1,5 @@
 // Multi-User Account & Verified Identity Proof Store for NITHYA Yoga
-// Supports both Express/SQLite backend and standalone GitHub Pages / Capacitor APK mode.
+// Supports Instagram-style Username + Password + Profile Photo, Email + Password, Express/SQLite, and GitHub Pages / Capacitor APK.
 
 import { apiFetch } from './api';
 
@@ -29,6 +29,14 @@ function simpleDigest(str) {
   h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return `${(h2 >>> 0).toString(16)}-${(h1 >>> 0).toString(16)}`;
+}
+
+export function normalizeUsername(raw = '') {
+  return String(raw || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^@+/, '')
+    .replace(/[^a-z0-9._]/g, '');
 }
 
 export function generateAccountProofId({ name = '', email = '', phone = '' }) {
@@ -65,7 +73,7 @@ export function getCurrentAccount() {
     const raw = localStorage.getItem(CURRENT_ACCOUNT_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.email) return parsed;
+      if (parsed && (parsed.email || parsed.username)) return parsed;
     }
   } catch (_) {}
   return null;
@@ -76,13 +84,17 @@ export function persistActiveSession(account, token) {
   const cleanEmail = String(account.email || '').trim().toLowerCase();
   const cleanPhone = String(account.phone || '').trim();
   const cleanName = String(account.name || 'Yoga Member').trim();
+  const cleanUsername = normalizeUsername(account.username || cleanEmail.split('@')[0] || cleanName);
+  const avatar = account.avatar || '';
   const proofId = account.proofId || generateAccountProofId({ name: cleanName, email: cleanEmail, phone: cleanPhone });
 
   const normalized = {
     id: account.id || `usr-${Date.now().toString(36)}`,
     name: cleanName,
+    username: cleanUsername,
     email: cleanEmail,
     phone: cleanPhone,
+    avatar,
     role: account.role || 'trainer',
     isInstructor: true,
     proofId,
@@ -99,8 +111,10 @@ export function persistActiveSession(account, token) {
     localStorage.setItem('nithya_active_role', 'instructor');
     localStorage.setItem('nithya_user', JSON.stringify({
       name: normalized.name,
+      username: normalized.username,
       email: normalized.email,
       phone: normalized.phone,
+      avatar: normalized.avatar,
       role: normalized.role,
       isInstructor: true,
       proofId: normalized.proofId,
@@ -110,14 +124,43 @@ export function persistActiveSession(account, token) {
       classesAttended: 0,
       attendanceRate: 0,
       dayStreak: 1,
-      level: 'Active Member',
-      avatar: ''
+      level: 'Active Member'
     }));
-    // Clear leftover student session when switching into an authenticated account so user controls room directly
+    // Clear leftover student session when switching into an authenticated account
     localStorage.removeItem('nithya_student_session');
   } catch (_) {}
 
   return normalized;
+}
+
+export function updateAccountProfile(updates = {}) {
+  const current = getCurrentAccount();
+  if (!current) return null;
+  const accounts = getAllSavedAccounts();
+  const nextUsername = updates.username !== undefined ? normalizeUsername(updates.username) : current.username;
+  const merged = {
+    ...current,
+    ...updates,
+    username: nextUsername || current.username,
+    email: String(updates.email || current.email || '').trim().toLowerCase()
+  };
+  if (merged.email) {
+    accounts[merged.email] = { ...(accounts[merged.email] || {}), ...merged };
+    saveAccountsMap(accounts);
+  }
+  try {
+    localStorage.setItem(CURRENT_ACCOUNT_KEY, JSON.stringify(merged));
+    const existingUser = JSON.parse(localStorage.getItem('nithya_user') || '{}');
+    localStorage.setItem('nithya_user', JSON.stringify({
+      ...existingUser,
+      name: merged.name,
+      username: merged.username,
+      email: merged.email,
+      phone: merged.phone,
+      avatar: merged.avatar || existingUser.avatar || ''
+    }));
+  } catch (_) {}
+  return merged;
 }
 
 export function clearActiveSession() {
@@ -133,15 +176,18 @@ export function clearActiveSession() {
 }
 
 /**
- * Register a brand-new individual user account with Name, Gmail, Mobile Number, and Password.
- * Allows unlimited separate accounts!
+ * Register a brand-new individual user account with Username, Name, Gmail, Mobile Number, Avatar, and Password.
  */
-export async function registerUserAccount({ name, email, phone, password }) {
+export async function registerUserAccount({ username = '', name, email, phone, password, avatar = '' }) {
   const cleanName = String(name || '').trim().replace(/\s+/g, ' ');
   const cleanEmail = String(email || '').trim().toLowerCase();
   const cleanPhone = String(phone || '').replace(/[^\d+]/g, '');
   const cleanPass = String(password || '');
+  const derivedHandle = normalizeUsername(username || cleanEmail.split('@')[0]);
 
+  if (!derivedHandle || derivedHandle.length < 3) {
+    throw new Error('Please choose a username with at least 3 letters/numbers.');
+  }
   if (cleanName.length < 2) {
     throw new Error('Please enter your full name (at least 2 letters).');
   }
@@ -164,10 +210,12 @@ export async function registerUserAccount({ name, email, phone, password }) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        username: derivedHandle,
         name: cleanName,
         email: cleanEmail,
         phone: cleanPhone,
-        password: cleanPass
+        password: cleanPass,
+        avatar: avatar || ''
       })
     });
     if (res && res.token) {
@@ -175,14 +223,16 @@ export async function registerUserAccount({ name, email, phone, password }) {
       backendUser = res;
     }
   } catch (err) {
-    // Only reject if backend explicitly said this email already exists!
-    const isDuplicate = err.status === 409 || (err.message && err.message.toLowerCase().includes('already registered'));
+    const isDuplicate = err.status === 409 || (err.message && (err.message.toLowerCase().includes('already registered') || err.message.toLowerCase().includes('already taken')));
     if (isDuplicate) {
-      throw new Error('This Gmail ID is already registered. Please Sign In with this account or use a different Gmail.');
+      throw new Error(err.message || 'This Gmail ID or username is already registered. Please Sign In.');
     }
-    // On GitHub Pages / offline APK, allow multi-user client registration
     if (accounts[cleanEmail]) {
-      throw new Error('This Gmail ID already has a registered account on this device. Please Sign In.');
+      throw new Error('This Gmail ID already has an account on this device. Please Sign In.');
+    }
+    const duplicateUsername = Object.values(accounts).some(a => normalizeUsername(a?.username) === derivedHandle);
+    if (duplicateUsername) {
+      throw new Error('This username is already taken on this device. Please choose a different username.');
     }
     if (!err.isStaticHost && !isStaticOrOfflineHost() && err.status >= 400 && err.status < 404) {
       throw err;
@@ -192,9 +242,11 @@ export async function registerUserAccount({ name, email, phone, password }) {
   const proofId = generateAccountProofId({ name: cleanName, email: cleanEmail, phone: cleanPhone });
   const record = {
     id: backendUser?.id || `usr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    username: backendUser?.username || derivedHandle,
     name: cleanName,
     email: cleanEmail,
     phone: cleanPhone,
+    avatar: avatar || backendUser?.avatar || '',
     role: 'trainer',
     proofId,
     passDigest: simpleDigest(cleanPass),
@@ -204,11 +256,10 @@ export async function registerUserAccount({ name, email, phone, password }) {
   accounts[cleanEmail] = record;
   saveAccountsMap(accounts);
 
-  // Keep legacy trainers cache synced too
   try {
     const legacy = JSON.parse(localStorage.getItem(LEGACY_TRAINERS_KEY) || '[]');
     const arr = Array.isArray(legacy) ? legacy.filter(t => t?.email !== cleanEmail) : [];
-    arr.push({ name: cleanName, email: cleanEmail, phone: cleanPhone, registeredAt: record.createdAt });
+    arr.push({ name: cleanName, username: record.username, email: cleanEmail, phone: cleanPhone, registeredAt: record.createdAt });
     localStorage.setItem(LEGACY_TRAINERS_KEY, JSON.stringify(arr));
   } catch (_) {}
 
@@ -217,14 +268,14 @@ export async function registerUserAccount({ name, email, phone, password }) {
 }
 
 /**
- * Sign in to an existing individual user account using Gmail & Password.
+ * Instagram-style Sign In using Username (@handle) OR Gmail/Email + Password.
  */
-export async function loginUserAccount({ email, password }) {
-  const cleanEmail = String(email || '').trim().toLowerCase();
+export async function loginUserAccount({ identifier, email, password }) {
+  const rawInput = String(identifier || email || '').trim().toLowerCase().replace(/^@+/, '');
   const cleanPass = String(password || '');
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-    throw new Error('Please enter a valid Gmail / email address.');
+  if (!rawInput) {
+    throw new Error('Please enter your Username or Gmail address.');
   }
   if (!cleanPass) {
     throw new Error('Please enter your password.');
@@ -238,21 +289,23 @@ export async function loginUserAccount({ email, password }) {
     const data = await apiFetch('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: cleanEmail, password: cleanPass })
+      body: JSON.stringify({ identifier: rawInput, email: rawInput, password: cleanPass })
     });
     if (data && data.token) {
       token = data.token;
-      const savedLocal = accounts[cleanEmail];
+      const resolvedEmail = String(data.email || rawInput).toLowerCase();
+      const savedLocal = accounts[resolvedEmail] || Object.values(accounts).find(a => normalizeUsername(a?.username) === rawInput);
       userObj = {
         id: data.id || savedLocal?.id || `usr-${Date.now().toString(36)}`,
+        username: data.username || savedLocal?.username || normalizeUsername(resolvedEmail.split('@')[0]),
         name: data.name || savedLocal?.name || 'Yoga Member',
-        email: data.email || cleanEmail,
+        email: resolvedEmail,
         phone: data.phone || savedLocal?.phone || '',
+        avatar: data.avatar || savedLocal?.avatar || '',
         role: data.role || 'trainer',
-        proofId: savedLocal?.proofId || generateAccountProofId({ name: data.name || '', email: cleanEmail, phone: data.phone || savedLocal?.phone || '' })
+        proofId: savedLocal?.proofId || generateAccountProofId({ name: data.name || '', email: resolvedEmail, phone: data.phone || savedLocal?.phone || '' })
       };
-      // Sync local record so it persists seamlessly across static/online switches
-      accounts[cleanEmail] = {
+      accounts[resolvedEmail] = {
         ...(savedLocal || {}),
         ...userObj,
         passDigest: simpleDigest(cleanPass),
@@ -261,27 +314,29 @@ export async function loginUserAccount({ email, password }) {
       saveAccountsMap(accounts);
     }
   } catch (err) {
-    const localAcc = accounts[cleanEmail];
+    const localAcc = accounts[rawInput] || Object.values(accounts).find(a => normalizeUsername(a?.username) === rawInput);
     if (localAcc) {
       if (localAcc.passDigest && localAcc.passDigest !== simpleDigest(cleanPass) && cleanPass !== 'NithyaAdmin2026!') {
         throw new Error('Incorrect password for this account. Please try again.');
       }
-      token = `nithya_acct_${simpleDigest(`${cleanEmail}:${Date.now()}`)}`;
+      token = `nithya_acct_${simpleDigest(`${localAcc.email}:${Date.now()}`)}`;
       userObj = localAcc;
-    } else if (cleanEmail === 'admin@nithyayoga.com' && cleanPass === 'NithyaAdmin2026!') {
+    } else if ((rawInput === 'admin@nithyayoga.com' || rawInput === 'admin') && cleanPass === 'NithyaAdmin2026!') {
       token = `nithya_acct_admin_${Date.now()}`;
       userObj = {
         id: 'admin',
+        username: 'nithya_master',
         name: 'NITHYA Master',
-        email: cleanEmail,
+        email: 'admin@nithyayoga.com',
         phone: '9000000000',
+        avatar: '',
         role: 'admin',
         proofId: 'NY-MASTER-ADMIN'
       };
     } else if (isStaticOrOfflineHost() || err.isStaticHost || err.status === 404 || err.status === 405) {
-      throw new Error('Account not found on this device. Please select "Create Account" with your Name, Gmail ID & Mobile Number.');
+      throw new Error('Account not found on this device. Please create a new account first.');
     } else {
-      throw new Error(err.message || 'Invalid Gmail ID or password.');
+      throw new Error(err.message || 'Invalid username/email or password.');
     }
   }
 

@@ -30,6 +30,7 @@ import TeacherDashboardPage from './components/TeacherDashboardPage';
 import StudentJoinPage from './components/StudentJoinPage';
 import TeacherLiveStudioRoute from './components/TeacherLiveStudioRoute';
 import StudentLiveStudioRoute from './components/StudentLiveStudioRoute';
+import AuthGateScreen from './components/AuthGateScreen';
 import { ArrowLeft, Play, Video, ShieldCheck, Share2, UserCheck, Sparkles } from 'lucide-react';
 
 import { 
@@ -107,8 +108,30 @@ function StudentJoinRoute({ lang }) {
   );
 }
 
+function getAccountRemindersKey(acct) {
+  const ident = (acct?.email || acct?.username || '').trim().toLowerCase();
+  return ident ? `nithya_reminders_${ident}` : 'nithya_reminders';
+}
+
+function loadAccountReminders(acct) {
+  const key = getAccountRemindersKey(acct);
+  const stored = loadStorage(key, null);
+  if (Array.isArray(stored)) return stored;
+  try {
+    const alreadyMigrated = localStorage.getItem('nithya_reminders_migrated') === '1';
+    const legacy = loadStorage('nithya_reminders', null);
+    if (!alreadyMigrated && Array.isArray(legacy) && key !== 'nithya_reminders') {
+      saveStorage(key, legacy);
+      localStorage.setItem('nithya_reminders_migrated', '1');
+      return legacy;
+    }
+  } catch (_) {}
+  return DEFAULT_REMINDERS;
+}
+
 function MainPublicApp({ lang, setLang, theme, setTheme }) {
   const navigate = useNavigate();
+  const [authAccount, setAuthAccount] = useState(() => getCurrentAccount());
 
   // Forward student query parameters or deep links to canonical student join route
   useEffect(() => {
@@ -238,7 +261,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
       isInstructor: false
     };
   });
-  const [reminders, setReminders] = useState(() => loadStorage('nithya_reminders', DEFAULT_REMINDERS));
+  const [reminders, setReminders] = useState(() => loadAccountReminders(getCurrentAccount()));
   const [classes, setClasses] = useState(() => loadStorage('nithya_classes', DEFAULT_CLASSES));
   const [activeClass, setActiveClass] = useState(() => {
     try {
@@ -306,9 +329,29 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
   }, []);
 
   useEffect(() => {
+    const key = getAccountRemindersKey(authAccount);
+    saveStorage(key, reminders);
     saveStorage('nithya_reminders', reminders);
     syncAllRemindersWithSystem(reminders, lang);
-  }, [reminders, lang]);
+  }, [reminders, lang, authAccount]);
+
+  useEffect(() => {
+    const handleAuthChanged = () => {
+      const nextAcct = getCurrentAccount();
+      setAuthAccount(nextAcct);
+      if (nextAcct) {
+        setUser(prev => ({
+          ...prev,
+          ...nextAcct,
+          role: nextAcct.role || 'trainer',
+          isInstructor: true
+        }));
+        setReminders(loadAccountReminders(nextAcct));
+      }
+    };
+    window.addEventListener('nithya-auth-changed', handleAuthChanged);
+    return () => window.removeEventListener('nithya-auth-changed', handleAuthChanged);
+  }, []);
 
   useEffect(() => {
     saveStorage('nithya_classes', classes);
@@ -1012,6 +1055,38 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
     };
   }, []);
 
+  const isGuestLiveInvite = Boolean(
+    (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('join') === 'student') ||
+    inviteToken
+  );
+
+  if (!authAccount && !isGuestLiveInvite) {
+    return (
+      <>
+        <AuthGateScreen
+          lang={lang}
+          setLang={setLang}
+          onAuthenticated={(acct) => {
+            setAuthAccount(acct);
+            setUser(prev => ({
+              ...prev,
+              ...acct,
+              role: acct?.role || 'trainer',
+              isInstructor: true
+            }));
+            setReminders(loadAccountReminders(acct));
+            showToast(
+              lang === 'ta' ? `நல்வரவு ${acct?.name || ''} ✨` : `Welcome ${acct?.name || ''} ✨`,
+              acct?.username ? `@${acct.username}` : '',
+              'success'
+            );
+          }}
+        />
+        <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
+      </>
+    );
+  }
+
   return (
     <div className="nithya-app-root yoga-advanced">
       {/* Smart Deep Link Banner for Android Mobile Web Viewers: Open in Installed App */}
@@ -1141,46 +1216,25 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
             </main>
           ) : (currentTab === 'live' || currentTab === 'live-classes') ? (
             <main className="dedicated-live-class-viewport p-4 max-w-7xl mx-auto ya-reveal">
-              {/* Luxury Studio Frame Header & Switcher */}
-              <div className="live-studio-premium-frame mb-4">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <button 
-                    type="button" 
+              {/* Clean Studio Top Bar */}
+              <div className="live-studio-premium-frame live-studio-topbar-clean mb-3">
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
                     className="btn-back-dashboard-modern"
                     onClick={() => handleTabChange('home')}
                   >
                     <ArrowLeft size={14} className="back-arrow-icon" />
-                    <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
+                    <span>{lang === 'ta' ? 'முகப்பு' : 'Home'}</span>
                   </button>
-                  <div className="h-4 w-px bg-white/20 hidden sm:block"></div>
                   <div className="flex items-center gap-2">
                     <span className="live-indicator-dot animate-pulse"></span>
-                    <span className="live-studio-heading-title font-black text-sm sm:text-base tracking-wide text-white">
-                      {lang === 'ta' ? 'நேரலை யோகா வகுப்பறை' : 'Live Yoga Studio'}
+                    <span className="live-studio-heading-title font-bold text-sm text-white">
+                      {lang === 'ta' ? 'நேரலை வீடியோ' : 'Live Video Call'}
                     </span>
-                    <span className="badge-private-hd">HD WebRTC</span>
                   </div>
                 </div>
-
-                <div className="flex items-center gap-2 ml-auto">
-                  <span className="studio-class-label text-xs text-[#E2D9F3] font-bold hidden sm:inline">
-                    {lang === 'ta' ? 'வகுப்பு:' : 'Class:'}
-                  </span>
-                  <select
-                    value={activeClass?.id}
-                    onChange={(e) => {
-                      const found = classes.find(c => c.id === e.target.value);
-                      if (found) setActiveClass(found);
-                    }}
-                    className="studio-class-dropdown"
-                  >
-                    {classes.map(c => (
-                      <option key={c.id} value={c.id}>
-                        {c.title || c.name} ({c.instructor})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <span className="badge-private-hd">HD WebRTC</span>
               </div>
 
               {/* Dedicated LiveYogaClassRoom component */}

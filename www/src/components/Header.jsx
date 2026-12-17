@@ -147,7 +147,7 @@ export default function Header({
           <div className="user-greeting-meta hidden sm:flex">
             <span className="welcome-tag flex items-center gap-1">
               {user?.proofId && <ShieldCheck size={10} className="text-emerald-400" />}
-              {lang === 'ta' ? 'ஹாய்,' : 'Hi,'}
+              {user?.username ? `@${user.username}` : (lang === 'ta' ? 'ஹாய்,' : 'Hi,')}
             </span>
             <span className="user-name-bold truncate max-w-[110px]">
               {user?.name && !['Yoga Practitioner', 'Yoga Student'].includes(user.name)

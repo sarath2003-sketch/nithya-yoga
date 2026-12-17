@@ -28,7 +28,16 @@ import { TimedUndoAction } from './TimedUndoAction';
 import { FloatingInput } from './FloatingInput';
 import { apiFetch } from '../utils/api';
 import { DEFAULT_USER } from '../utils/storage';
-import { getCurrentAccount, clearActiveSession, updateAccountProfile } from '../utils/accounts';
+import {
+  getCurrentAccount,
+  clearActiveSession,
+  updateAccountProfile,
+  requestAccountOtp,
+  verifyAccountOtp,
+  resetAccountPassword,
+  getEmailJsConfig,
+  saveEmailJsConfig
+} from '../utils/accounts';
 
 export default function ProfileSection({ 
   user, 
@@ -60,6 +69,20 @@ export default function ProfileSection({
       return true;
     }
   });
+
+  // In-Settings Forgot / Reset Password via OTP + Optional EmailJS Config
+  const [showResetBox, setShowResetBox] = useState(false);
+  const [resetOtpStep, setResetOtpStep] = useState(1);
+  const [resetChannel, setResetChannel] = useState('sms');
+  const [resetOtpCode, setResetOtpCode] = useState('');
+  const [resetPreviewOtp, setResetPreviewOtp] = useState('');
+  const [resetNewPass, setResetNewPass] = useState('');
+  const [resetBusy, setResetBusy] = useState(false);
+  const [resetMsg, setResetMsg] = useState('');
+  const [resetErr, setResetErr] = useState('');
+
+  const [emailJsCfg, setEmailJsCfg] = useState(() => getEmailJsConfig() || { serviceId: '', templateId: '', publicKey: '' });
+  const [showEmailJsConfig, setShowEmailJsConfig] = useState(false);
 
   const handleToggleWifiOnly = () => {
     const next = !wifiOnly;
@@ -409,8 +432,91 @@ export default function ProfileSection({
         if (onUpdateUser) {
           onUpdateUser({ avatar: base64Img });
         }
+        if (showToast) {
+          showToast(
+            lang === 'ta' ? 'புகைப்படம் தானாக சேமிக்கப்பட்டது ✓' : 'Profile Photo Auto-Saved ✓',
+            '',
+            'success'
+          );
+        }
       };
       reader.readAsDataURL(file);
+    }
+  };
+
+  // Auto-save text edits inside Edit Profile smoothly after 600ms pause
+  React.useEffect(() => {
+    if (!isEditing) return;
+    const timer = setTimeout(() => {
+      updateAccountProfile({
+        name: formData.name,
+        username: formData.username,
+        age: formData.age,
+        goal: formData.goal
+      });
+      if (onUpdateUser) onUpdateUser(formData);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [isEditing, formData.name, formData.username, formData.age, formData.goal]);
+
+  const handleSettingsSendResetOtp = async () => {
+    setResetErr('');
+    setResetMsg('');
+    setResetBusy(true);
+    try {
+      const targetId = formData.email || formData.username || formData.phone;
+      const res = await requestAccountOtp({
+        channel: resetChannel,
+        identifier: targetId,
+        email: formData.email,
+        phone: formData.phone,
+        purpose: 'reset'
+      });
+      setResetPreviewOtp(res.previewCode || '');
+      setResetOtpStep(2);
+      setResetMsg(
+        lang === 'ta'
+          ? `OTP அனுப்பப்பட்டது: ${res.maskedTarget || targetId}`
+          : `OTP generated for ${res.maskedTarget || targetId}`
+      );
+    } catch (err) {
+      setResetErr(err.message || 'Could not send reset OTP.');
+    } finally {
+      setResetBusy(false);
+    }
+  };
+
+  const handleSettingsCompletePasswordReset = async (e) => {
+    e.preventDefault();
+    setResetErr('');
+    setResetBusy(true);
+    try {
+      const targetId = formData.email || formData.username || formData.phone;
+      const v = await verifyAccountOtp({
+        channel: resetChannel,
+        identifier: targetId,
+        purpose: 'reset',
+        code: resetOtpCode
+      });
+      await resetAccountPassword({
+        identifier: targetId,
+        channel: resetChannel,
+        otpCode: resetOtpCode,
+        otpVerificationToken: v.otpVerificationToken,
+        newPassword: resetNewPass
+      });
+      setResetMsg(lang === 'ta' ? 'கடவுச்சொல் வெற்றிகரமாக மாற்றப்பட்டது ✓' : 'Password updated securely ✓');
+      setResetOtpStep(1);
+      setResetOtpCode('');
+      setResetPreviewOtp('');
+      setResetNewPass('');
+      if (showToast) {
+        showToast(lang === 'ta' ? 'கடவுச்சொல் மாற்றப்பட்டது ✓' : 'Password Updated ✓', '', 'success');
+      }
+    } catch (err) {
+      setResetErr(err.message || 'Failed to update password.');
+    } finally {
+      setResetBusy(false);
     }
   };
 
@@ -561,25 +667,23 @@ export default function ProfileSection({
       ) : (
         /* Tab Content Switching */
         activeTab === 'Settings' ? (
-          <div className="profile-settings-view flex flex-col gap-4 p-2 w-full max-w-full overflow-hidden">
+          <div className="profile-settings-view">
             {/* App Version & In-App Updater Box */}
-            <div className="p-4 rounded-xl border border-primary/20 bg-primary/5 flex flex-col gap-3 w-full max-w-full box-border">
-              <div className="flex items-center justify-between flex-wrap gap-2 w-full">
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-bold shrink-0">
-                    🚀
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="text-xs font-black text-heading uppercase tracking-wide truncate">
+            <div className="profile-settings-box is-updater">
+              <div className="profile-settings-row-top">
+                <div className="profile-settings-brand">
+                  <div className="profile-settings-emoji-box">🚀</div>
+                  <div style={{ minWidth: 0 }}>
+                    <h4 className="profile-settings-heading">
                       {lang === 'ta' ? 'ஆப் பதிப்பு & நேரடி அப்டேட்' : 'App Version & In-App Updates'}
                     </h4>
-                    <span className="text-[11px] text-muted font-medium block truncate">
-                      {lang === 'ta' ? 'தற்போதைய பதிப்பு:' : 'Installed Version:'} <strong className="text-heading">v{CURRENT_APP_VERSION}</strong>
+                    <span className="profile-settings-sub">
+                      {lang === 'ta' ? 'தற்போதைய பதிப்பு:' : 'Installed Version:'} <strong>v{CURRENT_APP_VERSION}</strong>
                     </span>
                   </div>
                 </div>
 
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 shrink-0">
+                <span className="profile-version-badge">
                   {remoteUpdate?.version && (remoteUpdate.versionCode > CURRENT_BUILD_NUMBER || remoteUpdate.version !== CURRENT_APP_VERSION)
                     ? (lang === 'ta' ? `புதிய பதிப்பு v${remoteUpdate.version} தயார்!` : `New v${remoteUpdate.version} Ready!`)
                     : (lang === 'ta' ? 'லேட்டஸ்ட் பதிப்பு ✓' : 'Latest Release ✓')}
@@ -587,46 +691,44 @@ export default function ProfileSection({
               </div>
 
               {remoteUpdate?.notesTa && (
-                <div className="p-2.5 rounded-lg bg-card border border-subtle text-xs text-sub leading-relaxed break-words">
-                  <span className="font-bold text-heading block mb-1">
-                    {lang === 'ta' ? 'அப்டேட் குறிப்புகள்:' : 'Update Notes:'}
-                  </span>
+                <div className="profile-update-notes-card">
+                  <strong>{lang === 'ta' ? 'அப்டேட் குறிப்புகள்:' : 'Update Notes:'}</strong>{' '}
                   {lang === 'ta' ? remoteUpdate.notesTa : remoteUpdate.notes}
                 </div>
               )}
 
-              <div className="flex items-center gap-2 flex-wrap pt-1 w-full">
+              <div className="profile-update-actions-row">
                 <button
                   type="button"
-                  className="ya-btn ya-btn--soft text-xs px-3 py-2 flex items-center gap-1.5 cursor-pointer font-bold shrink-0"
+                  className="ya-btn ya-btn--soft"
                   onClick={handleCheckUpdates}
                   disabled={isCheckingUpdate}
                 >
                   <RefreshCw size={13} className={isCheckingUpdate ? 'animate-spin' : ''} />
                   <span>
-                    {isCheckingUpdate 
-                      ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...') 
-                      : (lang === 'ta' ? 'அப்டேட்களைச் சரிபார்' : 'Check for Updates')}
+                    {isCheckingUpdate
+                      ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...')
+                      : (lang === 'ta' ? 'அப்டேட் சரிபார்' : 'Check Updates')}
                   </span>
                 </button>
 
                 <button
                   type="button"
-                  className="ya-btn ya-btn--primary text-xs px-4 py-2 flex items-center gap-1.5 cursor-pointer font-black shadow-md shadow-primary/20 shrink-0"
+                  className="ya-btn ya-btn--primary"
                   onClick={handleTriggerUpdate}
                   disabled={isUpdatingApp}
                 >
                   <RefreshCw size={13} className={isUpdatingApp ? 'animate-spin' : ''} />
                   <span>
-                    {isUpdatingApp 
-                      ? (lang === 'ta' ? 'அப்டேட் ஆகிறது...' : 'Updating...') 
-                      : (lang === 'ta' ? 'அப்டேட் நவ் (Update Now)' : 'Update Now')}
+                    {isUpdatingApp
+                      ? (lang === 'ta' ? 'அப்டேட் ஆகிறது...' : 'Updating...')
+                      : (lang === 'ta' ? 'அப்டேட் நவ்' : 'Update Now')}
                   </span>
                 </button>
 
                 <button
                   type="button"
-                  className="ya-btn ya-btn--soft text-xs px-3 py-2 flex items-center gap-1.5 cursor-pointer font-bold text-violet hover:bg-subtle/70 shrink-0"
+                  className="ya-btn ya-btn--soft"
                   onClick={() => {
                     triggerApkDownload(remoteUpdate?.apkUrl);
                     if (showToast) {
@@ -646,67 +748,213 @@ export default function ProfileSection({
                 <button
                   type="button"
                   onClick={handleClearCache}
-                  className="ya-btn text-xs px-3 py-2 flex items-center gap-1.5 cursor-pointer font-bold border border-subtle bg-card text-heading hover:bg-subtle/50 shrink-0"
+                  className="ya-btn ya-btn--soft"
                 >
                   <RefreshCw size={13} />
-                  <span>{lang === 'ta' ? 'நேரலை புதுப்பித்தல்' : 'Live Sync'}</span>
+                  <span>{lang === 'ta' ? 'லைவ் சிங்க்' : 'Live Sync'}</span>
                 </button>
               </div>
             </div>
 
-            {/* Quick Actions & Cache Clear */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between">
-                <div>
-                  <strong className="text-xs text-heading block">
-                    {lang === 'ta' ? 'ஆப் கேச் (Cache) ரீசெட்' : 'Reset Web Cache'}
+            {/* Password Recovery (Forgot Password via OTP) & OTP Delivery Settings */}
+            <div className="profile-settings-box is-recovery">
+              <div className="profile-settings-row-top">
+                <div style={{ minWidth: 0 }}>
+                  <strong className="profile-settings-heading" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Key size={15} style={{ color: '#A78BFA' }} />
+                    <span>{lang === 'ta' ? 'கடவுச்சொல் மீட்பு & OTP அமைப்புகள்' : 'Forgot / Reset Password & OTP Delivery'}</span>
                   </strong>
-                  <span className="text-[11px] text-muted">
-                    {lang === 'ta' ? 'சமீபத்திய மாற்றங்களை உடனடியாகப் பெற' : 'Fetch freshest assets immediately'}
+                  <span className="profile-settings-sub">
+                    {lang === 'ta'
+                      ? 'OTP சரிபார்ப்பு மூலம் கடவுச்சொல்லை உடனே மாற்றலாம்.'
+                      : 'Reset your password via 6-digit OTP right inside Settings.'}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  className="ya-btn ya-btn--soft text-xs px-2.5 py-1.5 cursor-pointer"
-                  onClick={handleClearCache}
-                >
+                <div className="profile-update-actions-row">
+                  <button
+                    type="button"
+                    className="ya-btn ya-btn--soft"
+                    onClick={() => { setShowResetBox(prev => !prev); setResetErr(''); setResetMsg(''); }}
+                  >
+                    <Lock size={13} />
+                    <span>{showResetBox ? (lang === 'ta' ? 'மூடு' : 'Close') : (lang === 'ta' ? 'கடவுச்சொல் மாற்று' : 'Reset Password')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="ya-btn ya-btn--soft"
+                    onClick={() => setShowEmailJsConfig(prev => !prev)}
+                  >
+                    <Mail size={13} />
+                    <span>{lang === 'ta' ? 'EmailJS OTP' : 'OTP Email Gateway'}</span>
+                  </button>
+                </div>
+              </div>
+
+              {showResetBox && (
+                <div className="profile-reset-panel">
+                  {resetErr && <div className="auth-gate-error">{resetErr}</div>}
+                  {resetMsg && <div className="auth-gate-success">{resetMsg}</div>}
+                  {resetOtpStep === 1 ? (
+                    <div className="profile-update-actions-row">
+                      <button
+                        type="button"
+                        className={`auth-otp-channel-pill ${resetChannel === 'sms' ? 'active' : ''}`}
+                        onClick={() => setResetChannel('sms')}
+                      >
+                        {lang === 'ta' ? 'மொபைல் OTP' : 'Mobile OTP'}
+                      </button>
+                      <button
+                        type="button"
+                        className={`auth-otp-channel-pill ${resetChannel === 'email' ? 'active' : ''}`}
+                        onClick={() => setResetChannel('email')}
+                      >
+                        {lang === 'ta' ? 'ஜிமெயில் OTP' : 'Gmail OTP'}
+                      </button>
+                      <button
+                        type="button"
+                        className="ya-btn ya-btn--primary"
+                        onClick={handleSettingsSendResetOtp}
+                        disabled={resetBusy}
+                      >
+                        {resetBusy ? '...' : (lang === 'ta' ? 'OTP அனுப்பு' : 'Send Reset OTP')}
+                      </button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSettingsCompletePasswordReset} className="profile-reset-form">
+                      {resetPreviewOtp && (
+                        <div className="auth-otp-preview-box">
+                          <span>{lang === 'ta' ? 'சோதனை OTP குறியீடு:' : 'Preview OTP:'} <strong>{resetPreviewOtp}</strong></span>
+                          <button type="button" className="auth-otp-fill-btn" onClick={() => setResetOtpCode(resetPreviewOtp)}>
+                            Auto-Fill
+                          </button>
+                        </div>
+                      )}
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        className="profile-reset-input"
+                        placeholder={lang === 'ta' ? '6-இலக்க OTP' : 'Enter 6-digit OTP'}
+                        value={resetOtpCode}
+                        onChange={(e) => setResetOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                        required
+                      />
+                      <input
+                        type="password"
+                        className="profile-reset-input"
+                        placeholder={lang === 'ta' ? 'புதிய கடவுச்சொல் (6+ எழுத்துகள்)' : 'New password (min 6 chars)'}
+                        value={resetNewPass}
+                        onChange={(e) => setResetNewPass(e.target.value)}
+                        required
+                      />
+                      <div className="profile-update-actions-row">
+                        <button type="submit" className="ya-btn ya-btn--primary" disabled={resetBusy}>
+                          {lang === 'ta' ? 'கடவுச்சொல் சேமி' : 'Save New Password'}
+                        </button>
+                        <button type="button" className="ya-btn ya-btn--soft" onClick={() => setResetOtpStep(1)}>
+                          {lang === 'ta' ? 'பின்செல்' : 'Back'}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
+              )}
+
+              {showEmailJsConfig && (
+                <div className="profile-reset-panel">
+                  <p className="profile-settings-sub" style={{ margin: '0 0 8px' }}>
+                    {lang === 'ta'
+                      ? 'இலவச EmailJS விவரங்களைச் சேர்த்தால் உங்கள் Gmail-க்கு நேரடியாக OTP அனுப்பப்படும்.'
+                      : 'Optional: add your EmailJS Service ID, Template ID & Public Key to send live Gmail OTPs directly.'}
+                  </p>
+                  <div className="profile-emailjs-grid">
+                    <input
+                      type="text"
+                      className="profile-reset-input"
+                      placeholder="EmailJS Service ID"
+                      value={emailJsCfg.serviceId}
+                      onChange={(e) => setEmailJsCfg({ ...emailJsCfg, serviceId: e.target.value })}
+                    />
+                    <input
+                      type="text"
+                      className="profile-reset-input"
+                      placeholder="EmailJS Template ID"
+                      value={emailJsCfg.templateId}
+                      onChange={(e) => setEmailJsCfg({ ...emailJsCfg, templateId: e.target.value })}
+                    />
+                    <input
+                      type="text"
+                      className="profile-reset-input"
+                      placeholder="EmailJS Public Key"
+                      value={emailJsCfg.publicKey}
+                      onChange={(e) => setEmailJsCfg({ ...emailJsCfg, publicKey: e.target.value })}
+                    />
+                  </div>
+                  <div className="profile-update-actions-row" style={{ marginTop: '8px' }}>
+                    <button
+                      type="button"
+                      className="ya-btn ya-btn--primary"
+                      onClick={() => {
+                        saveEmailJsConfig(emailJsCfg);
+                        setShowEmailJsConfig(false);
+                        if (showToast) showToast('OTP Email Gateway Saved ✓', '', 'success');
+                      }}
+                    >
+                      {lang === 'ta' ? 'சேமி' : 'Save Gateway'}
+                    </button>
+                    <button
+                      type="button"
+                      className="ya-btn ya-btn--soft"
+                      onClick={() => {
+                        saveEmailJsConfig(null);
+                        setEmailJsCfg({ serviceId: '', templateId: '', publicKey: '' });
+                        setShowEmailJsConfig(false);
+                      }}
+                    >
+                      {lang === 'ta' ? 'நீக்கு' : 'Clear'}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Quick Actions & Cache Clear */}
+            <div className="profile-quick-actions-grid">
+              <div className="profile-quick-action-tile">
+                <div>
+                  <strong className="profile-settings-heading">{lang === 'ta' ? 'ஆப் கேச் (Cache) ரீசெட்' : 'Reset Web Cache'}</strong>
+                  <span className="profile-settings-sub">{lang === 'ta' ? 'சமீபத்திய மாற்றங்களைப் பெற' : 'Fetch freshest assets immediately'}</span>
+                </div>
+                <button type="button" className="ya-btn ya-btn--soft" onClick={handleClearCache}>
                   {lang === 'ta' ? 'ரீசெட்' : 'Clear'}
                 </button>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between">
+              <div className="profile-quick-action-tile">
                 <div>
-                  <strong className="text-xs text-heading block">
-                    {lang === 'ta' ? 'அலாரம் ஒலி சோதனை' : 'Test Reminder Sound'}
-                  </strong>
-                  <span className="text-[11px] text-muted">
-                    {lang === 'ta' ? 'அலாரம் சரியாக வேலை செய்கிறதா என சோதிக்க' : 'Check if bell chime rings clearly'}
-                  </span>
+                  <strong className="profile-settings-heading">{lang === 'ta' ? 'அலாரம் ஒலி சோதனை' : 'Test Reminder Sound'}</strong>
+                  <span className="profile-settings-sub">{lang === 'ta' ? 'அலாரம் சத்தத்தைச் சோதிக்க' : 'Check if bell chime rings'}</span>
                 </div>
-                <button
-                  type="button"
-                  className="ya-btn ya-btn--soft text-xs px-2.5 py-1.5 cursor-pointer text-primary"
-                  onClick={() => audioEngine.playAlarmChime()}
-                >
+                <button type="button" className="ya-btn ya-btn--soft" onClick={() => audioEngine.playAlarmChime()}>
                   🔔 {lang === 'ta' ? 'ஒலி எழுப்பு' : 'Play Bell'}
                 </button>
               </div>
             </div>
 
             {/* Instructor & Admin Portal Card */}
-            <div className="p-4 rounded-xl border border-violet-500/30 bg-violet-500/10 flex items-center justify-between flex-wrap gap-3">
-              <div className="min-w-0">
-                <strong className="text-xs text-heading flex items-center gap-1.5 text-violet-700 dark:text-violet-300 font-bold">
-                  <ShieldCheck size={16} className="text-violet-600 dark:text-violet-400 shrink-0" />
+            <div className="profile-settings-box is-portal">
+              <div style={{ minWidth: 0 }}>
+                <strong className="profile-settings-heading" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <ShieldCheck size={16} style={{ color: '#A78BFA' }} />
                   <span>{lang === 'ta' ? 'யோகா பயிற்றுநர் & அட்மின் போர்ட்டல்' : 'Instructor & Admin Portal'}</span>
                 </strong>
-                <span className="text-[11px] text-muted block mt-0.5">
-                  {lang === 'ta' ? 'புதிய நேரலை வகுப்பை உருவாக்க மற்றும் நிர்வகிக்க உள்நுழையவும்' : 'Sign in or register to create and host live sessions'}
+                <span className="profile-settings-sub">
+                  {lang === 'ta' ? 'புதிய நேரலை வகுப்பை உருவாக்க மற்றும் நிர்வகிக்க உள்நுழையவும்' : 'Sign in or manage live rooms & registered accounts'}
                 </span>
               </div>
               <button
                 type="button"
-                className="ya-btn ya-btn--primary text-xs px-3.5 py-2 cursor-pointer font-bold shrink-0 shadow-md shadow-violet-500/20"
+                className="ya-btn ya-btn--primary"
                 onClick={() => {
                   if (onNavigateAdmin) {
                     onNavigateAdmin();
@@ -718,30 +966,30 @@ export default function ProfileSection({
                   }
                 }}
               >
-                {lang === 'ta' ? 'அட்மின் போர்ட்டல் ➡️' : 'Open Admin Portal ➡️'}
+                {lang === 'ta' ? 'அட்மின் போர்ட்டல் →' : 'Open Admin Portal →'}
               </button>
             </div>
 
             {/* Account Management & Security Zone */}
-            <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/5 flex flex-col gap-3">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <div className="min-w-0">
-                  <strong className="text-xs text-heading flex items-center gap-1.5 text-rose-700 dark:text-rose-300 font-bold">
-                    <User size={16} className="text-rose-600 dark:text-rose-400 shrink-0" />
+            <div className="profile-settings-box is-danger">
+              <div className="profile-settings-row-top">
+                <div style={{ minWidth: 0 }}>
+                  <strong className="profile-settings-heading" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#FB7185' }}>
+                    <User size={16} />
                     <span>{lang === 'ta' ? 'கணக்கு மேலாண்மை & பாதுகாப்பு' : 'Account Management & Security'}</span>
                   </strong>
-                  <span className="text-[11px] text-muted block mt-0.5">
-                    {lang === 'ta' 
-                      ? 'கணக்கிலிருந்து வெளியேறலாம் அல்லது உங்கள் கணக்கை நிரந்தரமாக நீக்கலாம்' 
-                      : 'Sign out of your session or permanently delete your account and data'}
+                  <span className="profile-settings-sub">
+                    {lang === 'ta'
+                      ? 'கணக்கிலிருந்து வெளியேறலாம் அல்லது கணக்கை நீக்கலாம்'
+                      : 'Sign out of your session or permanently delete your account'}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="profile-update-actions-row">
                   <button
                     type="button"
                     onClick={() => setShowLogoutModal(true)}
-                    className="ya-btn ya-btn--soft text-xs px-3.5 py-2 flex items-center gap-1.5 cursor-pointer font-bold text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 border border-amber-500/30 rounded-xl transition-all"
+                    className="ya-btn ya-btn--soft"
                   >
                     <LogOut size={14} />
                     <span>{lang === 'ta' ? 'லாக் அவுட்' : 'Log Out'}</span>
@@ -755,7 +1003,7 @@ export default function ProfileSection({
                       setCountdownActive(false);
                       setShowDeleteModal(true);
                     }}
-                    className="ya-btn text-xs px-3.5 py-2 flex items-center gap-1.5 cursor-pointer font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20 rounded-xl transition-all"
+                    className="ya-btn profile-btn-danger"
                   >
                     <Trash2 size={14} />
                     <span>{lang === 'ta' ? 'கணக்கை நீக்கு' : 'Delete Account'}</span>

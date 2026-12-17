@@ -1,12 +1,12 @@
 {
-  "version": "1.7.0",
-  "versionCode": 11,
-  "releaseDate": "2026-10-25",
+  "version": "5.5.0",
+  "versionCode": 15,
+  "releaseDate": "2026-12-17",
   "size": "24 MB",
-  "title": "NITHYA Yoga v1.7.0 Admin Portal & Public Separation",
-  "titleTa": "நித்யா யோகா v1.7.0 அட்மின் பதிவு/உள்நுழைவு & பப்ளிக் நேரலை தனிப்பிரிவு",
-  "notes": "Distinct public student view and secure admin portal. Instructors can register with Gmail and password, login securely, launch live classes, and share unique room links, while students enter via public join.",
-  "notesTa": "பொது மாணவர் பகுதி மற்றும் பயிற்றுநர் அட்மின் பகுதி தனித்தனியாக பிரிக்கப்பட்டுள்ளது. பயிற்றுநர்கள் ஜிமெயில் மூலம் கணக்கு உருவாக்கி உள்நுழைந்து புதிய நேரலை வகுப்பைத் தொடங்கலாம்; மாணவர்கள் பப்ளிக் வியூ மூலம் எளிய முறையில் இணையலாம்.",
+  "title": "NITHYA Yoga v5.5.0 OTP Security, Notification Audio & Live Call Upgrade",
+  "titleTa": "நித்யா யோகா v5.5.0 OTP பாதுகாப்பு, அலாரம் ஒலி & நேரலை வீடியோ கால் மேம்பாடு",
+  "notes": "Added unique-mobile 6-digit OTP verification, new-device login OTP challenge, Forgot Password recovery, per-account private Call/Chat/Notes/Reminder history, silent/sound reminder modes with Android hardware sound fix, single-use invite link expiry, locked verified student mobile numbers, working Raise Hand alerts, and polished 3D indigo glass responsive UI.",
+  "notesTa": "ஒற்றை மொபைல் OTP சரிபார்ப்பு, புதிய சாதன OTP பாதுகாப்பு, கடவுச்சொல் மீட்பு, தனிப்பட்ட கால்/சாட்/குறிப்பு வரலாறு, ஒலி & அமைதி நினைவூட்டல்கள், இணைப்பு காலாவதி, கை உயர்த்தல் அறிவிப்பு மற்றும் மேம்படுத்தப்பட்ட வடிவமைப்பு.",
   "updateType": "ota_sync",
   "apkUrl": "https://sarath2003-sketch.github.io/nithya-yoga/NITHYA-Yoga-v1.0.apk"
 }

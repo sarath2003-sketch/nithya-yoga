@@ -1,8 +1,11 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { audioEngine } from './audioEngine';
 
 const CHANNEL_ID = 'nithya_yoga_reminders';
 const CHANNEL_NAME = 'NITHYA Yoga Reminders';
+const CHANNEL_ID_SOUND = 'nithya_yoga_reminders_sound_v2';
+const CHANNEL_ID_SILENT = 'nithya_yoga_reminders_silent';
 
 // Return YYYY-MM-DD in local device timezone
 export function getLocalDateStr(date = new Date()) {
@@ -96,7 +99,7 @@ export async function initNotificationSystem() {
 
   if (isNative) {
     try {
-      // 1. Create High-Priority Android Notification Channel (shows on lock screen, sound, vibration)
+      // 1. Create High-Priority Android Notification Channels (Legacy + v2 Sound Bell + Silent)
       await LocalNotifications.createChannel({
         id: CHANNEL_ID,
         name: CHANNEL_NAME,
@@ -105,6 +108,29 @@ export async function initNotificationSystem() {
         visibility: 1, // VISIBILITY_PUBLIC (shows on lock screen)
         sound: 'beep.wav',
         vibration: true,
+        lights: true,
+        lightColor: '#7c3aed'
+      });
+
+      await LocalNotifications.createChannel({
+        id: CHANNEL_ID_SOUND,
+        name: 'NITHYA Yoga Alarms (With Ringtone)',
+        description: 'Loud chime alerts for scheduled yoga reminders',
+        importance: 5,
+        visibility: 1,
+        sound: 'beep.wav',
+        vibration: true,
+        lights: true,
+        lightColor: '#7c3aed'
+      });
+
+      await LocalNotifications.createChannel({
+        id: CHANNEL_ID_SILENT,
+        name: 'NITHYA Yoga Alerts (Silent Banner)',
+        description: 'Silent banner-only yoga notifications without sound',
+        importance: 3,
+        visibility: 1,
+        vibration: false,
         lights: true,
         lightColor: '#7c3aed'
       });
@@ -243,13 +269,14 @@ function buildNativeEntriesForReminder(r, lang) {
     ? (r.messageTa || r.message || 'நினைவூட்டல் நேரம்! உங்கள் யோகா மற்றும் ஆரோக்கியத்தைக் கவனியுங்கள் 💜')
     : (r.message || 'Time for your healthy yoga habit! 💜');
 
+  const isSilent = Boolean(r.silent || r.sound === 'Silent' || r.sound === 'None');
   const basePayload = {
     title,
     body,
-    channelId: CHANNEL_ID,
+    channelId: isSilent ? CHANNEL_ID_SILENT : CHANNEL_ID_SOUND,
     smallIcon: 'ic_launcher',
     iconColor: '#7c3aed',
-    sound: 'beep.wav',
+    ...(isSilent ? {} : { sound: 'beep.wav' }),
     foreground: true,
     autoCancel: true,
     isExactNotification: true,
@@ -257,7 +284,8 @@ function buildNativeEntriesForReminder(r, lang) {
       reminderId: r.id,
       title: r.title,
       category: r.category,
-      repeat
+      repeat,
+      silent: isSilent
     }
   };
 
@@ -448,17 +476,28 @@ export async function syncAllRemindersWithSystem(reminders, lang = 'en') {
 export async function triggerImmediateSystemNotification(reminder, lang = 'en') {
   if (!reminder) return;
 
+  const isSilent = Boolean(reminder.silent || reminder.sound === 'Silent' || reminder.sound === 'None');
   const notifId = (Date.now() + Math.floor(Math.random() * 1000)) % 2147483640 + 1;
   const title = lang === 'ta'
-    ? `🔔 NITHYA யோகா: ${reminder.titleTa || reminder.title}`
-    : `🔔 NITHYA Yoga: ${reminder.title}`;
+    ? `${isSilent ? '🧘' : '🔔'} NITHYA யோகா: ${reminder.titleTa || reminder.title}`
+    : `${isSilent ? '🧘' : '🔔'} NITHYA Yoga: ${reminder.title}`;
 
   const body = lang === 'ta'
     ? (reminder.messageTa || reminder.message || 'நினைவூட்டல் நேரம்! 💜')
     : (reminder.message || 'Time for your healthy habit! 💜');
 
+  if (!isSilent) {
+    try {
+      if (reminder.customAudioUrl) {
+        audioEngine.playAudioFile(reminder.customAudioUrl);
+      } else {
+        audioEngine.playSoundByName(reminder.sound || 'Soft Bell');
+      }
+    } catch (_) {}
+  }
+
   // Direct Android Native JavascriptInterface Trigger (Heads-up Status Bar Popup)
-  if (typeof window !== 'undefined' && window.AndroidNativeUpdater && typeof window.AndroidNativeUpdater.showNativePopupNotification === 'function') {
+  if (!isSilent && typeof window !== 'undefined' && window.AndroidNativeUpdater && typeof window.AndroidNativeUpdater.showNativePopupNotification === 'function') {
     try {
       window.AndroidNativeUpdater.showNativePopupNotification(title, body);
     } catch (_) {}
@@ -472,16 +511,17 @@ export async function triggerImmediateSystemNotification(reminder, lang = 'en') 
             id: notifId,
             title,
             body,
-            channelId: CHANNEL_ID,
+            channelId: isSilent ? CHANNEL_ID_SILENT : CHANNEL_ID_SOUND,
             smallIcon: 'ic_launcher',
             iconColor: '#7c3aed',
-            sound: 'beep.wav',
+            ...(isSilent ? {} : { sound: 'beep.wav' }),
             schedule: {
               at: new Date(Date.now() + 200),
               allowWhileIdle: true
             },
             extra: {
-              reminderId: reminder.id
+              reminderId: reminder.id,
+              silent: isSilent
             }
           }
         ]
@@ -500,18 +540,19 @@ export async function triggerImmediateSystemNotification(reminder, lang = 'en') 
           body,
           icon: 'assets/images/logo.png',
           badge: 'assets/images/logo.png',
-          vibrate: [300, 150, 300],
+          silent: isSilent,
+          vibrate: isSilent ? undefined : [300, 150, 300],
           tag: `rem-${reminder.id}-${Date.now()}`,
           renotify: true
         });
       }).catch(() => {
         try {
-          new Notification(title, { body, icon: 'assets/images/logo.png' });
+          new Notification(title, { body, icon: 'assets/images/logo.png', silent: isSilent });
         } catch (_) {}
       });
     } else {
       try {
-        new Notification(title, { body, icon: 'assets/images/logo.png' });
+        new Notification(title, { body, icon: 'assets/images/logo.png', silent: isSilent });
       } catch (_) {}
     }
   }

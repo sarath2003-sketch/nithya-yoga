@@ -6,6 +6,7 @@ const Database = require('better-sqlite3');
 const { AccessToken } = require('livekit-server-sdk');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
+const tls = require('tls');
 const path = require('path');
 const fs = require('fs');
 
@@ -153,6 +154,44 @@ CREATE TABLE IF NOT EXISTS trainers (
   role TEXT DEFAULT 'trainer',
   created_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS otp_codes (
+  id TEXT PRIMARY KEY,
+  target TEXT NOT NULL,
+  channel TEXT NOT NULL,
+  purpose TEXT NOT NULL,
+  code_hash TEXT NOT NULL,
+  expires_at INTEGER NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  used INTEGER NOT NULL DEFAULT 0,
+  last_sent_at INTEGER NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS call_history (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  session_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'host',
+  partners_json TEXT NOT NULL DEFAULT '[]',
+  chat_json TEXT NOT NULL DEFAULT '[]',
+  duration_seconds INTEGER NOT NULL DEFAULT 0,
+  started_at TEXT NOT NULL,
+  ended_at TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_notes (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  content TEXT,
+  date TEXT,
+  tag TEXT DEFAULT 'Yoga',
+  color_class TEXT DEFAULT 'icon-orange-note',
+  created_at TEXT NOT NULL
+);
 `);
 try {
   db.exec(`ALTER TABLE live_sessions ADD COLUMN phone TEXT`);
@@ -171,6 +210,9 @@ try {
 } catch (_) {}
 try {
   db.exec(`ALTER TABLE trainers ADD COLUMN avatar_url TEXT`);
+} catch (_) {}
+try {
+  db.exec(`ALTER TABLE trainers ADD COLUMN trusted_devices TEXT DEFAULT '[]'`);
 } catch (_) {}
 
 // Backup system initialization (SQLite snapshot & JSON persistent export)
@@ -328,6 +370,199 @@ if (videosCount === 0) {
 const now = () => new Date().toISOString();
 const hash = (value) => crypto.createHash('sha256').update(value).digest('hex');
 
+const OTP_TTL_MS = 120 * 1000;
+const OTP_RESEND_COOLDOWN_MS = 30 * 1000;
+
+function normalizeOtpTarget(channel, raw = '') {
+  const s = String(raw || '').trim();
+  if (channel === 'sms') {
+    const digits = s.replace(/\D/g, '');
+    return digits.length > 10 ? digits.slice(-10) : digits;
+  }
+  return s.toLowerCase();
+}
+
+function maskOtpTarget(channel, target) {
+  if (!target) return '';
+  if (channel === 'sms') {
+    return `******${target.slice(-4)}`;
+  }
+  const [local, domain] = target.split('@');
+  if (!domain) return target;
+  return `${local.slice(0, 2)}***@${domain}`;
+}
+
+function hashOtpCode(target, purpose, code) {
+  const secret = process.env.JWT_SECRET || 'nithya_yoga_secure_jwt_secret_key_2026_mindful_wellness_prod';
+  return crypto.createHmac('sha256', secret).update(`${target}|${purpose}|${String(code).trim()}`).digest('hex');
+}
+
+function sendSmtpEmail({ host, port, user, pass, to, subject, text }) {
+  return new Promise((resolve, reject) => {
+    const socket = tls.connect({ host, port: Number(port || 465), servername: host }, () => {});
+    socket.setTimeout(8000);
+    let stage = 0;
+    let buffer = '';
+    const cmds = [
+      `EHLO nithyayoga.local\r\n`,
+      `AUTH LOGIN\r\n`,
+      `${Buffer.from(user).toString('base64')}\r\n`,
+      `${Buffer.from(pass).toString('base64')}\r\n`,
+      `MAIL FROM:<${user}>\r\n`,
+      `RCPT TO:<${to}>\r\n`,
+      `DATA\r\n`,
+      `From: NITHYA Yoga <${user}>\r\nTo: <${to}>\r\nSubject: ${subject}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n${text}\r\n.\r\n`,
+      `QUIT\r\n`
+    ];
+    socket.on('data', (chunk) => {
+      buffer += chunk.toString();
+      if (!buffer.endsWith('\n')) return;
+      const lines = buffer.trim().split('\n');
+      const lastLine = lines[lines.length - 1] || '';
+      if (/^\d{3}-/.test(lastLine)) return;
+      const code = parseInt(lastLine.slice(0, 3), 10);
+      buffer = '';
+      if (code >= 400) {
+        socket.destroy();
+        return reject(new Error(`SMTP error ${code}: ${lastLine}`));
+      }
+      if (stage < cmds.length) {
+        socket.write(cmds[stage++]);
+      } else {
+        socket.end();
+        resolve({ delivered: true, provider: 'smtp' });
+      }
+    });
+    socket.on('timeout', () => {
+      socket.destroy();
+      reject(new Error('SMTP connection timed out'));
+    });
+    socket.on('error', reject);
+  });
+}
+
+async function dispatchOtpDelivery({ channel, target, phoneRaw, code, purpose }) {
+  const label = purpose === 'reset' ? 'Password Reset' : 'Account Verification';
+  const msgText = `Your NITHYA Yoga ${label} OTP is ${code}. It is valid for 2 minutes. Never share this code with anyone.`;
+
+  if (channel === 'email') {
+    if (process.env.RESEND_API_KEY) {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: process.env.RESEND_FROM || 'NITHYA Yoga <onboarding@resend.dev>',
+          to: [target],
+          subject: `NITHYA Yoga ${label} OTP: ${code}`,
+          text: msgText
+        })
+      });
+      if (r.ok) return { deliveredVia: 'email_resend' };
+    }
+    if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+      await sendSmtpEmail({
+        host: process.env.SMTP_HOST || 'smtp.gmail.com',
+        port: process.env.SMTP_PORT || 465,
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+        to: target,
+        subject: `NITHYA Yoga ${label} OTP: ${code}`,
+        text: msgText
+      });
+      return { deliveredVia: 'email_smtp' };
+    }
+  }
+
+  if (channel === 'sms') {
+    const destPhone = String(phoneRaw || '').trim().startsWith('+')
+      ? String(phoneRaw).replace(/[^\d+]/g, '')
+      : `+91${target}`;
+    if (process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_FROM_NUMBER) {
+      const authHeader = Buffer.from(`${process.env.TWILIO_ACCOUNT_SID}:${process.env.TWILIO_AUTH_TOKEN}`).toString('base64');
+      const form = new URLSearchParams({ To: destPhone, From: process.env.TWILIO_FROM_NUMBER, Body: msgText });
+      const r = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${process.env.TWILIO_ACCOUNT_SID}/Messages.json`, {
+        method: 'POST',
+        headers: { 'Authorization': `Basic ${authHeader}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: form.toString()
+      });
+      if (r.ok) return { deliveredVia: 'sms_twilio' };
+    }
+    if (process.env.SMS_WEBHOOK_URL) {
+      const r = await fetch(process.env.SMS_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ to: destPhone, code, message: msgText, purpose })
+      });
+      if (r.ok) return { deliveredVia: 'sms_webhook' };
+    }
+  }
+
+  return { deliveredVia: 'preview' };
+}
+
+function normalizePhone10(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  return digits.length >= 10 ? digits.slice(-10) : digits;
+}
+
+function parseTrustedDevices(raw) {
+  try {
+    const parsed = JSON.parse(raw || '[]');
+    return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function findAccountByIdentifier(rawInput) {
+  const clean = String(rawInput || '').trim().toLowerCase().replace(/^@+/, '');
+  const digits = normalizePhone10(clean);
+  const direct = db.prepare('SELECT * FROM trainers WHERE LOWER(email) = ? OR LOWER(username) = ?').get(clean, clean);
+  if (direct) return direct;
+  if (digits.length === 10) {
+    const all = db.prepare('SELECT * FROM trainers WHERE phone IS NOT NULL').all();
+    return all.find(t => normalizePhone10(t.phone) === digits) || null;
+  }
+  return null;
+}
+
+function findTrainerByPhone(rawPhone) {
+  const targetPhone = normalizePhone10(rawPhone);
+  if (targetPhone.length < 10) return null;
+  const rows = db.prepare('SELECT id, name, username, email, phone FROM trainers WHERE phone IS NOT NULL').all();
+  return rows.find(t => normalizePhone10(t.phone) === targetPhone) || null;
+}
+
+function verifyStoredOtpRecord(target, purpose, rawCode) {
+  const cleanCode = String(rawCode || '').trim();
+  if (!/^\d{6}$/.test(cleanCode)) {
+    return { ok: false, status: 400, error: 'Please enter the 6-digit OTP code.' };
+  }
+  const row = db.prepare('SELECT * FROM otp_codes WHERE target = ? AND purpose = ? AND used = 0 ORDER BY last_sent_at DESC LIMIT 1').get(target, purpose);
+  if (!row) {
+    return { ok: false, status: 400, error: 'No active OTP found. Please request a new OTP.' };
+  }
+  if (Date.now() > row.expires_at) {
+    return { ok: false, status: 400, error: 'This OTP has expired. Please tap Resend OTP.' };
+  }
+  if (row.attempts >= 5) {
+    return { ok: false, status: 429, error: 'Too many invalid attempts. Please request a fresh OTP.' };
+  }
+
+  const candidateHash = hashOtpCode(target, purpose, cleanCode);
+  const match = crypto.timingSafeEqual(Buffer.from(candidateHash), Buffer.from(row.code_hash));
+  if (!match) {
+    db.prepare('UPDATE otp_codes SET attempts = attempts + 1 WHERE id = ?').run(row.id);
+    return { ok: false, status: 400, error: 'Invalid OTP code. Please check and try again.' };
+  }
+
+  db.prepare('UPDATE otp_codes SET used = 1 WHERE id = ?').run(row.id);
+  return { ok: true, channel: row.channel };
+}
+
 // Auth middleware: verifies signed JWT from Authorization header
 function auth(req, res, next) {
   const raw = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
@@ -390,8 +625,194 @@ app.get('/api/health', (req, res) => {
 });
 
 // -------------------------------------------------------------
-// 2. TRAINER & ADMIN AUTHENTICATION (Register & Login)
+// 2. TRAINER & USER AUTHENTICATION (OTP, Reset, Register, Login)
 // -------------------------------------------------------------
+app.post('/api/auth/otp/request', async (req, res) => {
+  const purpose = ['reset', 'login'].includes(req.body?.purpose) ? req.body.purpose : 'register';
+  const channel = req.body?.channel === 'sms' ? 'sms' : 'email';
+  const rawInput = String(req.body?.target || req.body?.identifier || req.body?.email || req.body?.phone || '').trim();
+
+  if (!rawInput) {
+    return res.status(400).json({ error: 'Please provide your Gmail ID or 10-digit mobile number.' });
+  }
+
+  let resolvedChannel = channel;
+  let target = '';
+  let targetPhoneRaw = req.body?.phone || rawInput;
+  let resolvedEmail = '';
+
+  if (purpose === 'reset' || purpose === 'login') {
+    const account = findAccountByIdentifier(rawInput);
+    if (!account) {
+      return res.status(404).json({ error: 'No account found with that Username, Gmail ID, or Mobile Number.' });
+    }
+    resolvedEmail = account.email;
+    targetPhoneRaw = account.phone || rawInput;
+    if (resolvedChannel === 'sms' && normalizePhone10(account.phone).length >= 10) {
+      target = normalizeOtpTarget('sms', account.phone);
+    } else if (req.body?.channel === 'email' && account.email) {
+      resolvedChannel = 'email';
+      target = normalizeOtpTarget('email', account.email);
+    } else if (normalizePhone10(account.phone).length >= 10 && purpose === 'login') {
+      resolvedChannel = 'sms';
+      target = normalizeOtpTarget('sms', account.phone);
+    } else {
+      resolvedChannel = 'email';
+      target = normalizeOtpTarget('email', account.email);
+    }
+  } else {
+    target = normalizeOtpTarget(resolvedChannel, rawInput);
+    if (resolvedChannel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) {
+      return res.status(400).json({ error: 'Please enter a valid Gmail / Email address for OTP.' });
+    }
+    if (resolvedChannel === 'sms' && target.length < 10) {
+      return res.status(400).json({ error: 'Please enter a valid 10-digit mobile number for OTP.' });
+    }
+    const emailToCheck = normalizeOtpTarget('email', req.body?.email || (resolvedChannel === 'email' ? target : ''));
+    const unameToCheck = String(req.body?.username || '').trim().toLowerCase().replace(/^@+/, '').replace(/[^a-z0-9._]/g, '');
+    const phoneToCheck = req.body?.phone || (resolvedChannel === 'sms' ? target : '');
+    if (emailToCheck || unameToCheck) {
+      const dup = db.prepare('SELECT id FROM trainers WHERE LOWER(email) = ? OR (username IS NOT NULL AND LOWER(username) = ?)').get(emailToCheck, unameToCheck);
+      if (dup) {
+        return res.status(409).json({ error: 'This Gmail ID or username already has an account. Please Sign In.' });
+      }
+    }
+    if (phoneToCheck && normalizePhone10(phoneToCheck).length === 10) {
+      const dupPhone = findTrainerByPhone(phoneToCheck);
+      if (dupPhone) {
+        return res.status(409).json({ error: 'This mobile number is already registered to another user. One mobile number allows one account.' });
+      }
+    }
+  }
+
+  const recent = db.prepare('SELECT * FROM otp_codes WHERE target = ? AND purpose = ? AND used = 0 ORDER BY last_sent_at DESC LIMIT 1').get(target, purpose);
+  const ts = Date.now();
+  if (recent && ts - recent.last_sent_at < OTP_RESEND_COOLDOWN_MS) {
+    const retryAfterSeconds = Math.max(1, Math.ceil((OTP_RESEND_COOLDOWN_MS - (ts - recent.last_sent_at)) / 1000));
+    return res.status(429).json({
+      error: `Please wait ${retryAfterSeconds}s before requesting another OTP.`,
+      retryAfterSeconds
+    });
+  }
+
+  const code = String(crypto.randomInt(100000, 1000000));
+  const expiresAt = ts + OTP_TTL_MS;
+  const resendAvailableAt = ts + OTP_RESEND_COOLDOWN_MS;
+  const id = `otp-${crypto.randomUUID().slice(0, 12)}`;
+
+  db.prepare('UPDATE otp_codes SET used = 1 WHERE target = ? AND purpose = ?').run(target, purpose);
+  db.prepare(`
+    INSERT INTO otp_codes (id, target, channel, purpose, code_hash, expires_at, attempts, used, last_sent_at, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, 0, 0, ?, ?)
+  `).run(id, target, resolvedChannel, purpose, hashOtpCode(target, purpose, code), expiresAt, ts, now());
+
+  let delivery = { deliveredVia: 'preview' };
+  try {
+    delivery = await dispatchOtpDelivery({
+      channel: resolvedChannel,
+      target,
+      phoneRaw: targetPhoneRaw,
+      code,
+      purpose
+    });
+  } catch (err) {
+    console.warn('OTP external delivery fallback note:', err.message);
+    delivery = { deliveredVia: 'preview' };
+  }
+
+  res.json({
+    ok: true,
+    channel: resolvedChannel,
+    purpose,
+    target,
+    resolvedEmail: resolvedEmail || undefined,
+    maskedTarget: maskOtpTarget(resolvedChannel, target),
+    expiresInSeconds: Math.round(OTP_TTL_MS / 1000),
+    resendCooldownSeconds: Math.round(OTP_RESEND_COOLDOWN_MS / 1000),
+    expiresAt,
+    resendAvailableAt,
+    deliveredVia: delivery.deliveredVia,
+    ...(delivery.deliveredVia === 'preview' ? { previewCode: code } : {})
+  });
+});
+
+app.post('/api/auth/otp/verify', (req, res) => {
+  const purpose = ['reset', 'login'].includes(req.body?.purpose) ? req.body.purpose : 'register';
+  const channel = req.body?.channel === 'sms' ? 'sms' : 'email';
+  const rawInput = req.body?.target || req.body?.identifier || '';
+  let target = normalizeOtpTarget(channel, rawInput);
+  if ((purpose === 'reset' || purpose === 'login') && rawInput) {
+    const acct = findAccountByIdentifier(rawInput);
+    if (acct) {
+      target = channel === 'sms' && normalizePhone10(acct.phone).length >= 10
+        ? normalizeOtpTarget('sms', acct.phone)
+        : normalizeOtpTarget('email', acct.email);
+    }
+  }
+  const code = String(req.body?.code || '').trim();
+
+  const check = verifyStoredOtpRecord(target, purpose, code);
+  if (!check.ok) {
+    return res.status(check.status).json({ error: check.error });
+  }
+
+  const jwtSecret = process.env.JWT_SECRET || 'nithya_yoga_secure_jwt_secret_key_2026_mindful_wellness_prod';
+  const otpVerificationToken = jwt.sign(
+    { otpVerified: true, target, purpose, channel: check.channel },
+    jwtSecret,
+    { expiresIn: '10m' }
+  );
+
+  res.json({ ok: true, otpVerificationToken, target, purpose });
+});
+
+app.post('/api/auth/password-reset', async (req, res) => {
+  const rawIdentifier = String(req.body?.identifier || req.body?.target || '').trim();
+  const newPassword = String(req.body?.newPassword || '');
+  const otpVerificationToken = String(req.body?.otpVerificationToken || '').trim();
+  const otpCode = String(req.body?.otpCode || '').trim();
+  const channel = req.body?.channel === 'sms' ? 'sms' : 'email';
+
+  if (!rawIdentifier || newPassword.length < 6) {
+    return res.status(400).json({ error: 'Provide your account details and a new password (at least 6 characters).' });
+  }
+
+  const account = findAccountByIdentifier(rawIdentifier);
+  if (!account) {
+    return res.status(404).json({ error: 'Account not found.' });
+  }
+
+  const jwtSecret = process.env.JWT_SECRET || 'nithya_yoga_secure_jwt_secret_key_2026_mindful_wellness_prod';
+  let verified = false;
+
+  if (otpVerificationToken) {
+    try {
+      const decoded = jwt.verify(otpVerificationToken, jwtSecret);
+      if (decoded?.otpVerified && decoded?.purpose === 'reset') {
+        verified = true;
+      }
+    } catch (_) {}
+  } else if (otpCode) {
+    const emailTarget = normalizeOtpTarget('email', account.email);
+    const smsTarget = normalizeOtpTarget('sms', account.phone || '');
+    const emailCheck = channel === 'email' ? verifyStoredOtpRecord(emailTarget, 'reset', otpCode) : { ok: false };
+    const smsCheck = !emailCheck.ok && smsTarget.length >= 10 ? verifyStoredOtpRecord(smsTarget, 'reset', otpCode) : { ok: false };
+    const resCheck = emailCheck.ok ? emailCheck : (smsCheck.ok ? smsCheck : (channel === 'sms' ? smsCheck : emailCheck));
+    if (!resCheck.ok) {
+      return res.status(resCheck.status || 400).json({ error: resCheck.error || 'Invalid or expired OTP.' });
+    }
+    verified = true;
+  }
+
+  if (!verified) {
+    return res.status(400).json({ error: 'Valid OTP verification is required to reset your password.' });
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, 10);
+  db.prepare('UPDATE trainers SET password_hash = ? WHERE id = ?').run(passwordHash, account.id);
+  res.json({ ok: true, message: 'Password updated successfully. You can now Sign In.' });
+});
+
 app.post('/api/admin/register', async (req, res) => {
   const name = String(req.body?.name || '').trim();
   const email = String(req.body?.email || '').trim().toLowerCase();
@@ -400,6 +821,21 @@ app.post('/api/admin/register', async (req, res) => {
   const rawUsername = String(req.body?.username || '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._]/g, '');
   const username = rawUsername || email.split('@')[0].replace(/[^a-z0-9._]/g, '') || `user_${Date.now().toString(36)}`;
   const avatar = typeof req.body?.avatar === 'string' && req.body.avatar.length < 400000 ? req.body.avatar : '';
+  const otpVerificationToken = String(req.body?.otpVerificationToken || '').trim();
+  const deviceId = String(req.body?.deviceId || '').trim().slice(0, 80);
+  const strictUniquePhone = Boolean(req.body?.strictUniquePhone || otpVerificationToken);
+  const jwtSecret = process.env.JWT_SECRET || 'nithya_yoga_secure_jwt_secret_key_2026_mindful_wellness_prod';
+
+  if (otpVerificationToken || process.env.REQUIRE_SERVER_OTP === 'true') {
+    try {
+      const decoded = jwt.verify(otpVerificationToken, jwtSecret);
+      if (!decoded?.otpVerified || decoded?.purpose !== 'register') {
+        return res.status(400).json({ error: 'Invalid OTP verification.' });
+      }
+    } catch (_) {
+      return res.status(400).json({ error: 'OTP verification expired or invalid. Please request a new OTP.' });
+    }
+  }
 
   if (!email || !password) {
     return res.status(400).json({ error: 'Please provide Email and Password.' });
@@ -418,6 +854,10 @@ app.post('/api/admin/register', async (req, res) => {
     return res.status(400).json({ error: 'Password must be at least 6 characters long.' });
   }
 
+  if (strictUniquePhone && normalizePhone10(phone).length < 10) {
+    return res.status(400).json({ error: 'Please enter a valid 10-digit mobile number for single-user verification.' });
+  }
+
   try {
     const existing = db.prepare('SELECT id, email, username FROM trainers WHERE LOWER(email) = ? OR (username IS NOT NULL AND LOWER(username) = ?)').get(email, username);
     if (existing) {
@@ -427,14 +867,22 @@ app.post('/api/admin/register', async (req, res) => {
       return res.status(409).json({ error: 'This username is already taken. Please choose another username.' });
     }
 
+    if (strictUniquePhone && normalizePhone10(phone).length === 10) {
+      const existingPhone = findTrainerByPhone(phone);
+      if (existingPhone) {
+        return res.status(409).json({ error: 'This mobile number is already registered to another user. One mobile number allows one account.' });
+      }
+    }
+
     const passwordHash = await bcrypt.hash(password, 10);
     const trainerId = `tr-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
     const nowTime = new Date().toISOString();
+    const initialTrusted = JSON.stringify(deviceId ? [deviceId] : []);
 
     db.prepare(`
-      INSERT INTO trainers (id, name, username, email, phone, avatar_url, password_hash, role, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, 'trainer', ?)
-    `).run(trainerId, name, username, email, phone, avatar, passwordHash, nowTime);
+      INSERT INTO trainers (id, name, username, email, phone, avatar_url, password_hash, role, trusted_devices, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 'trainer', ?, ?)
+    `).run(trainerId, name, username, email, phone, avatar, passwordHash, initialTrusted, nowTime);
 
     const jwtSecret = process.env.JWT_SECRET || 'nithya_yoga_secure_jwt_secret_key_2026_mindful_wellness_prod';
     const token = jwt.sign(
@@ -464,6 +912,9 @@ app.post('/api/admin/register', async (req, res) => {
 const handleTrainerLogin = async (req, res) => {
   const identifier = String(req.body?.identifier || req.body?.email || req.body?.username || '').trim().toLowerCase().replace(/^@/, '');
   const password = String(req.body?.password || '');
+  const deviceId = String(req.body?.deviceId || '').trim().slice(0, 80);
+  const enforceDeviceOtp = Boolean(req.body?.enforceDeviceOtp);
+  const otpVerificationToken = String(req.body?.otpVerificationToken || '').trim();
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@nithyayoga.com').trim().toLowerCase();
   const passwordHash = process.env.ADMIN_PASSWORD_HASH;
 
@@ -473,12 +924,49 @@ const handleTrainerLogin = async (req, res) => {
 
   const jwtSecret = process.env.JWT_SECRET || 'nithya_yoga_secure_jwt_secret_key_2026_mindful_wellness_prod';
 
-  // 1. Check registered users/trainers in SQLite database by Email OR Username
+  // 1. Check registered users/trainers in SQLite database by Email, Username, or Mobile Number
   try {
-    const trainer = db.prepare('SELECT * FROM trainers WHERE LOWER(email) = ? OR LOWER(username) = ?').get(identifier, identifier);
+    const trainer = findAccountByIdentifier(identifier);
     if (trainer && trainer.password_hash) {
       const match = await bcrypt.compare(password, trainer.password_hash);
       if (match) {
+        const trustedList = parseTrustedDevices(trainer.trusted_devices);
+        const isNewOrUnrecognizedDevice = enforceDeviceOtp && deviceId && !trustedList.includes(deviceId);
+        if (isNewOrUnrecognizedDevice) {
+          let otpOk = false;
+          if (otpVerificationToken) {
+            try {
+              const decoded = jwt.verify(otpVerificationToken, jwtSecret);
+              if (decoded?.otpVerified && decoded?.purpose === 'login') {
+                otpOk = true;
+              }
+            } catch (_) {}
+          }
+          if (!otpOk) {
+            const preferredChannel = normalizePhone10(trainer.phone).length >= 10 ? 'sms' : 'email';
+            const rawTarget = preferredChannel === 'sms' ? normalizePhone10(trainer.phone) : String(trainer.email || '').toLowerCase();
+            return res.status(200).json({
+              ok: false,
+              requiresDeviceOtp: true,
+              channel: preferredChannel,
+              maskedTarget: maskOtpTarget(preferredChannel, rawTarget),
+              targetPhone: trainer.phone || '',
+              targetEmail: trainer.email || '',
+              accountName: trainer.name || '',
+              message: 'New device detected. Verify the OTP sent to your registered mobile/email to sign in.'
+            });
+          }
+          // Verified via OTP on new device -> trust this device from now on
+          try {
+            const nextTrusted = Array.from(new Set([...trustedList, deviceId])).slice(-5);
+            db.prepare('UPDATE trainers SET trusted_devices = ? WHERE id = ?').run(JSON.stringify(nextTrusted), trainer.id);
+          } catch (_) {}
+        } else if (deviceId && trustedList.length === 0 && !enforceDeviceOtp) {
+          try {
+            db.prepare('UPDATE trainers SET trusted_devices = ? WHERE id = ?').run(JSON.stringify([deviceId]), trainer.id);
+          } catch (_) {}
+        }
+
         const token = jwt.sign(
           { id: trainer.id, role: 'trainer', email: trainer.email, name: trainer.name, username: trainer.username || '' },
           jwtSecret,
@@ -616,6 +1104,41 @@ app.get(['/api/teacher/verify', '/api/auth/me', '/api/admin/verify'], auth, trai
     });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+// Admin Registered Accounts Directory Endpoint (Laptop / Master Admin View)
+app.get('/api/admin/accounts', auth, (req, res) => {
+  if (req.actor?.role !== 'admin' && req.actor?.id !== 'admin') {
+    return res.status(403).json({ error: 'Master Admin access is required to view all registered accounts.' });
+  }
+  try {
+    const rows = db.prepare(`
+      SELECT id, name, username, email, phone, avatar_url, role, trusted_devices, created_at
+      FROM trainers
+      ORDER BY created_at DESC
+    `).all();
+    const accounts = rows.map(r => {
+      const devices = parseTrustedDevices(r.trusted_devices);
+      return {
+        id: r.id,
+        name: r.name,
+        username: r.username || '',
+        email: r.email,
+        phone: r.phone || '',
+        hasAvatar: Boolean(r.avatar_url),
+        role: r.role || 'trainer',
+        trustedDeviceCount: devices.length,
+        createdAt: r.created_at
+      };
+    });
+    res.json({
+      ok: true,
+      totalAccounts: accounts.length,
+      accounts
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
@@ -778,14 +1301,34 @@ const handleStartClassEndpoint = (req, res) => {
 app.put('/api/trainer/classes/:id/start', auth, trainerOnly, handleStartClassEndpoint);
 app.post('/api/trainer/classes/:id/start', auth, trainerOnly, handleStartClassEndpoint);
 
-// Trainer / Admin: End Class (marks class 'ended' and terminates room session)
+// Trainer / Admin: End Class (marks class 'ended' and terminates room session — even for ad-hoc rooms!)
 const handleEndClassEndpoint = (req, res) => {
-  const cls = db.prepare('SELECT * FROM classes WHERE id=?').get(req.params.id);
+  const targetId = String(req.params.id || '').trim();
+  const cls = db.prepare('SELECT * FROM classes WHERE id=?').get(targetId);
+  const currentTime = now();
+
   if (!cls) {
+    if (targetId.startsWith('room-') || targetId.startsWith('live-')) {
+      const roomName = targetId.startsWith('nithya-') ? targetId : `nithya-${targetId}`;
+      const ownerId = req.actor?.id || 'trainer';
+      const instructorName = req.actor?.name || 'NITHYA Master';
+      try {
+        db.prepare(`
+          INSERT INTO classes (id, title, starts_at, duration_minutes, room_name, created_at, status, trainer_id, course_name, instructor)
+          VALUES (?, 'Live Yoga Session', ?, 60, ?, ?, 'ended', ?, 'Live Yoga Session', ?)
+        `).run(targetId, currentTime, roomName, currentTime, ownerId, instructorName);
+        db.prepare("UPDATE live_sessions SET status='ended', disconnected_at=? WHERE class_id=?").run(currentTime, targetId);
+        return res.json({
+          ok: true,
+          classId: targetId,
+          status: 'ended',
+          message: 'Ad-hoc room ended and invite link expired.'
+        });
+      } catch (_) {}
+    }
     return res.status(404).json({ error: 'Class not found.' });
   }
 
-  const currentTime = now();
   db.prepare("UPDATE classes SET status='ended' WHERE id=?").run(cls.id);
   db.prepare("UPDATE live_sessions SET status='ended', disconnected_at=? WHERE class_id=?").run(currentTime, cls.id);
 
@@ -808,12 +1351,13 @@ app.post(['/api/teacher/live/create', '/api/trainer/live/create'], auth, trainer
   const roomName = `nithya-${sessionId}`;
   const currentTime = now();
   const instructorName = req.actor?.name || 'NITHYA Master';
+  const ownerId = req.actor?.id || 'admin';
 
   try {
     db.prepare(`
-      INSERT INTO classes (id, title, starts_at, duration_minutes, room_name, created_at, status, course_name, instructor)
-      VALUES (?, ?, ?, ?, ?, ?, 'live', ?, ?)
-    `).run(sessionId, title, currentTime, duration, roomName, currentTime, courseName, instructorName);
+      INSERT INTO classes (id, title, starts_at, duration_minutes, room_name, created_at, status, trainer_id, course_name, instructor)
+      VALUES (?, ?, ?, ?, ?, ?, 'live', ?, ?, ?)
+    `).run(sessionId, title, currentTime, duration, roomName, currentTime, ownerId, courseName, instructorName);
 
     db.prepare('DELETE FROM live_sessions WHERE class_id = ?').run(sessionId);
 
@@ -2025,6 +2569,90 @@ app.post('/api/livekit/config', auth, adminOnly, (req, res) => {
     configured: Boolean(process.env.LIVEKIT_URL && process.env.LIVEKIT_API_KEY && process.env.LIVEKIT_API_SECRET),
     serverUrl: process.env.LIVEKIT_URL || ''
   });
+});
+
+// -------------------------------------------------------------
+// 11. PRIVATE PER-ACCOUNT HISTORY, REMINDERS & NOTES (STRICT ISOLATION)
+// -------------------------------------------------------------
+app.get('/api/account/history', auth, trainerOnly, (req, res) => {
+  const userId = String(req.actor?.id || req.actor?.email || '');
+  if (!userId) return res.json([]);
+  const rows = db.prepare('SELECT * FROM call_history WHERE user_id = ? ORDER BY started_at DESC LIMIT 100').all(userId);
+  res.json(rows.map(r => {
+    let partners = [];
+    let chatMessages = [];
+    try { partners = JSON.parse(r.partners_json || '[]'); } catch (_) {}
+    try { chatMessages = JSON.parse(r.chat_json || '[]'); } catch (_) {}
+    return {
+      id: r.id,
+      sessionId: r.session_id,
+      title: r.title,
+      role: r.role,
+      partners,
+      chatMessages,
+      durationSeconds: r.duration_seconds || 0,
+      startedAt: r.started_at,
+      endedAt: r.ended_at
+    };
+  }));
+});
+
+app.post('/api/account/history', auth, trainerOnly, (req, res) => {
+  const userId = String(req.actor?.id || req.actor?.email || '');
+  const id = String(req.body?.id || `hist-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`);
+  const sessionId = String(req.body?.sessionId || 'live-session');
+  const title = String(req.body?.title || 'Live Yoga Session').trim();
+  const role = String(req.body?.role || 'host');
+  const partnersJson = JSON.stringify(Array.isArray(req.body?.partners) ? req.body.partners.slice(0, 30) : []);
+  const chatJson = JSON.stringify(Array.isArray(req.body?.chatMessages) ? req.body.chatMessages.slice(-80) : []);
+  const durationSeconds = Math.max(0, Number(req.body?.durationSeconds || 0));
+  const startedAt = String(req.body?.startedAt || now());
+  const endedAt = req.body?.endedAt ? String(req.body.endedAt) : now();
+
+  db.prepare(`
+    INSERT INTO call_history (id, user_id, session_id, title, role, partners_json, chat_json, duration_seconds, started_at, ended_at, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      partners_json = CASE WHEN excluded.user_id = call_history.user_id THEN excluded.partners_json ELSE call_history.partners_json END,
+      chat_json = CASE WHEN excluded.user_id = call_history.user_id THEN excluded.chat_json ELSE call_history.chat_json END,
+      duration_seconds = CASE WHEN excluded.user_id = call_history.user_id THEN excluded.duration_seconds ELSE call_history.duration_seconds END,
+      ended_at = CASE WHEN excluded.user_id = call_history.user_id THEN excluded.ended_at ELSE call_history.ended_at END
+  `).run(id, userId, sessionId, title, role, partnersJson, chatJson, durationSeconds, startedAt, endedAt, now());
+
+  res.json({ ok: true, id });
+});
+
+app.get('/api/account/notes', auth, trainerOnly, (req, res) => {
+  const userId = String(req.actor?.id || req.actor?.email || '');
+  const rows = db.prepare('SELECT id, title, content, date, tag, color_class AS colorClass, created_at FROM user_notes WHERE user_id = ? ORDER BY created_at DESC').all(userId);
+  res.json(rows);
+});
+
+app.post('/api/account/notes', auth, trainerOnly, (req, res) => {
+  const userId = String(req.actor?.id || req.actor?.email || '');
+  const id = String(req.body?.id || `note-${Date.now()}`);
+  const title = String(req.body?.title || 'Yoga Note').trim();
+  const content = String(req.body?.content || '').trim();
+  const date = String(req.body?.date || 'Today');
+  const tag = String(req.body?.tag || 'Yoga');
+  const colorClass = String(req.body?.colorClass || 'icon-orange-note');
+
+  db.prepare(`
+    INSERT INTO user_notes (id, user_id, title, content, date, tag, color_class, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      title = CASE WHEN excluded.user_id = user_notes.user_id THEN excluded.title ELSE user_notes.title END,
+      content = CASE WHEN excluded.user_id = user_notes.user_id THEN excluded.content ELSE user_notes.content END,
+      tag = CASE WHEN excluded.user_id = user_notes.user_id THEN excluded.tag ELSE user_notes.tag END
+  `).run(id, userId, title, content, date, tag, colorClass, now());
+
+  res.json({ ok: true, id });
+});
+
+app.delete('/api/account/notes/:id', auth, trainerOnly, (req, res) => {
+  const userId = String(req.actor?.id || req.actor?.email || '');
+  db.prepare('DELETE FROM user_notes WHERE id = ? AND user_id = ?').run(req.params.id, userId);
+  res.json({ ok: true });
 });
 
 // -------------------------------------------------------------

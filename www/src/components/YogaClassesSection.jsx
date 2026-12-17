@@ -3,6 +3,8 @@ import { Clock, User, ChevronRight, Sparkles, Compass, Play, Pause, RotateCcw, X
 import { ThreeDLotus } from './ThreeDIcons';
 import { audioEngine } from '../utils/audioEngine';
 import CardSplitAccordion from './CardSplitAccordion';
+import { getCurrentAccount } from '../utils/accounts';
+import { loadUserScopedData, saveUserScopedData } from '../utils/userHistory';
 
 export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'en' }) {
   const [activeTab, setActiveTab] = useState('classes'); // 'classes' | 'asanas'
@@ -158,23 +160,17 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
   const [asanaTimer, setAsanaTimer] = useState(60);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
 
-  // Favorite Asanas Toggle State with LocalStorage Persistence (Reference Image 2)
+  // Favorite Asanas Toggle State Scoped Per Signed-In Account
   const [favoriteAsanas, setFavoriteAsanas] = useState(() => {
-    try {
-      const saved = localStorage.getItem('nithya_favorite_asanas');
-      return saved ? JSON.parse(saved) : ['as-mermaid', 'as-1'];
-    } catch (_) {
-      return ['as-mermaid', 'as-1'];
-    }
+    const saved = loadUserScopedData('nithya_favorite_asanas', null, getCurrentAccount());
+    return Array.isArray(saved) ? saved : ['as-mermaid', 'as-1'];
   });
 
   const toggleFavoriteAsana = (e, id) => {
     e.stopPropagation();
     setFavoriteAsanas(prev => {
       const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
-      try {
-        localStorage.setItem('nithya_favorite_asanas', JSON.stringify(next));
-      } catch (_) {}
+      saveUserScopedData('nithya_favorite_asanas', next, getCurrentAccount());
       return next;
     });
   };
@@ -204,14 +200,14 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
 
   return (
     <div className="dashboard-card yoga-classes-card">
-      <div className="card-header-row flex items-center justify-between pb-2 border-b border-subtle">
-        <h3 className="card-title-main flex items-center gap-2 m-0 text-base font-bold">
-          <ThreeDLotus size={24} />
+      <div className="yoga-card-header-row">
+        <h3 className="yoga-card-title-main">
+          <span className="yoga-header-lotus-wrap"><ThreeDLotus size={24} /></span>
           <span>{lang === 'ta' ? 'யோகா & ஆசன வழிகாட்டி' : 'Yoga Classes & Asanas'}</span>
         </h3>
-        <button 
-          type="button" 
-          className="link-view-all text-xs font-semibold text-primary hover:underline cursor-pointer" 
+        <button
+          type="button"
+          className="yoga-view-all-btn"
           onClick={handleViewAllClick}
         >
           {lang === 'ta' ? 'அனைத்தும் பார்க்க →' : 'View All →'}
@@ -219,24 +215,24 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       </div>
 
       {/* Segmented Switch: Classes vs Daily Asanas vs Interactive Split Syllabus */}
-      <div className="yoga-view-switch-tabs flex p-1 bg-subtle rounded-xl my-2.5">
+      <div className="yoga-tabs-bar" role="tablist">
         <button
           type="button"
-          className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'classes' ? 'bg-card text-heading shadow-sm' : 'text-muted hover:text-heading'}`}
+          className={`yoga-tab-pill ${activeTab === 'classes' ? 'active' : ''}`}
           onClick={() => setActiveTab('classes')}
         >
           {lang === 'ta' ? '🧘 யோகா வகுப்புகள்' : '🧘 Yoga Classes (4)'}
         </button>
         <button
           type="button"
-          className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'asanas' ? 'bg-card text-heading shadow-sm' : 'text-muted hover:text-heading'}`}
+          className={`yoga-tab-pill ${activeTab === 'asanas' ? 'active' : ''}`}
           onClick={() => setActiveTab('asanas')}
         >
           {lang === 'ta' ? '🪷 சக்கர ஆசனங்கள்' : '🪷 Daily Asanas (5)'}
         </button>
         <button
           type="button"
-          className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'syllabus' ? 'bg-card text-heading shadow-sm' : 'text-muted hover:text-heading'}`}
+          className={`yoga-tab-pill ${activeTab === 'syllabus' ? 'active' : ''}`}
           onClick={() => setActiveTab('syllabus')}
         >
           {lang === 'ta' ? '✨ ஸ்பிளிட் சிலபஸ்' : '✨ Split Syllabus'}
@@ -247,12 +243,12 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       {activeTab === 'classes' && (
         <>
           {/* Filter Tabs */}
-          <div className="pill-filters-row flex items-center gap-1.5 mb-3 overflow-x-auto pb-1">
+          <div className="pill-filters-row">
             {filterTabs.map((tab) => (
               <button
                 key={tab}
                 type="button"
-                className={`filter-pill-btn text-xs px-2.5 py-1 rounded-full cursor-pointer transition-all ${activeFilter === tab ? 'active bg-primary text-white font-bold' : 'bg-subtle text-muted hover:text-heading'}`}
+                className={`filter-pill-btn ${activeFilter === tab ? 'active' : ''}`}
                 onClick={() => setActiveFilter(tab)}
               >
                 {tab}
@@ -261,43 +257,43 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
           </div>
 
           {/* Class Items Stack */}
-          <div className="classes-items-stack flex flex-col gap-2.5">
+          <div className="classes-items-stack">
             {filtered.map((item) => (
-              <div 
-                key={item.id} 
-                className="class-row-item flex items-center gap-3 p-2.5 rounded-xl border border-subtle bg-card hover:border-primary transition-all cursor-pointer ya-ripple"
+              <div
+                key={item.id}
+                className="class-row-item ya-ripple"
                 onClick={() => setActiveClassModal(item)}
                 title={lang === 'ta' ? 'பாடத்திட்டம் & நேரலை விவரங்களைக் காண' : 'View Curriculum & Class Details'}
               >
-                <div className="class-thumb-wrap w-14 h-14 rounded-lg overflow-hidden flex-shrink-0 bg-subtle">
-                  <img src={item.img} alt={item.title} className="class-thumb-img w-full h-full object-fit-cover" />
+                <div className="class-thumb-wrap asana-thumb-wrap">
+                  <img src={item.img} alt={item.title} className="asana-thumb-img" />
                 </div>
 
-                <div className="class-meta-center flex-1 overflow-hidden">
-                  <h4 className="class-item-title text-xs font-bold text-heading m-0 truncate">
+                <div className="class-meta-center">
+                  <h4 className="class-item-title">
                     {lang === 'ta' && item.titleTa ? item.titleTa : item.title}
                   </h4>
-                  <div className="class-item-tags flex items-center gap-1.5 text-[11px] text-muted my-0.5">
-                    <span className="tag-meta flex items-center gap-1">
-                      <Clock size={11} className="text-primary" />
+                  <div className="class-item-tags">
+                    <span className="tag-meta">
+                      <Clock size={11} />
                       <span>{item.duration}</span>
                     </span>
                     <span className="bullet-sep">•</span>
-                    <span className="tag-meta flex items-center gap-1">
-                      <User size={11} className="text-primary" />
+                    <span className="tag-meta">
+                      <User size={11} />
                       <span>{lang === 'ta' && item.levelTa ? item.levelTa : item.level}</span>
                     </span>
                     <span className="bullet-sep">•</span>
                     <span className="tag-meta">{lang === 'ta' && item.instructorTa ? item.instructorTa : item.instructor}</span>
                   </div>
-                  <p className="class-item-desc text-[11px] text-muted m-0 line-clamp-1">
+                  <p className="class-item-desc">
                     {lang === 'ta' && item.descTa ? item.descTa : item.desc}
                   </p>
                 </div>
 
                 <button
                   type="button"
-                  className="btn-curriculum-action flex items-center gap-1 text-[11px] font-bold px-3 py-1.5 rounded-full bg-primary text-white border-none cursor-pointer hover:opacity-90 active:scale-95 transition-all flex-shrink-0 shadow-sm"
+                  className="btn-curriculum-action"
                   onClick={(e) => {
                     e.stopPropagation();
                     setActiveClassModal(item);
@@ -312,57 +308,51 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
         </>
       )}
 
-      {/* VIEW B: Essential Daily Asanas with Visual Illustration & Favorite Toggle (Reference Image 2) */}
+      {/* VIEW B: Essential Daily Asanas with Uniform Crisp Thumbnail Container & Heart Toggle */}
       {activeTab === 'asanas' && (
-        <div className="daily-asanas-stack flex flex-col gap-2.5">
+        <div className="daily-asanas-stack">
           {dailyAsanas.map((as) => {
             const isFav = favoriteAsanas.includes(as.id);
             return (
-              <div 
-                key={as.id} 
-                className="asana-card-item p-3 rounded-2xl border border-subtle transition-all hover:border-primary/50 flex items-center gap-3 bg-card/70 backdrop-blur-sm cursor-pointer shadow-sm hover:shadow-md"
+              <div
+                key={as.id}
+                className="asana-card-item"
                 style={{ background: as.bgGrad }}
                 onClick={() => handlePracticeAsana(as)}
               >
-                {/* 1. Left: Pose Illustration Thumbnail in Rounded Container */}
-                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 bg-white/70 dark:bg-black/40 border border-subtle flex items-center justify-center p-1.5 shadow-inner">
-                  <img 
-                    src={as.img || 'assets/images/class-hatha.svg'} 
-                    alt={as.name} 
-                    className="w-full h-full object-contain"
+                {/* 1. Left: Fixed Square Thumbnail Container (fixes stretched/skewed SVGs) */}
+                <div className="asana-thumb-wrap">
+                  <img
+                    src={as.img || 'assets/images/class-hatha.svg'}
+                    alt={as.name}
+                    className="asana-thumb-img"
                   />
                 </div>
 
-                {/* 2. Middle: Pose Name, Sanskrit Transliteration, Chakra & Benefit */}
-                <div className="asana-info-left min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <h5 className="m-0 text-xs sm:text-sm font-bold text-heading leading-tight truncate">
-                      {lang === 'ta' ? as.nameTa : as.name}
-                    </h5>
-                  </div>
-                  <div className="text-[11px] font-semibold text-primary/90 font-mono mt-0.5 truncate">
+                {/* 2. Middle: Pose Name, Sanskrit Transliteration, Chakra & Duration */}
+                <div className="asana-info-left">
+                  <h5 className="asana-card-title">
+                    {lang === 'ta' ? as.nameTa : as.name}
+                  </h5>
+                  <div className="asana-sanskrit-line">
                     {as.sanskrit}
                   </div>
-                  <div className="flex items-center gap-2 mt-1 flex-wrap text-[10px] text-muted">
-                    <span className="font-medium text-primary">
+                  <div className="asana-meta-row">
+                    <span className="asana-chakra-text">
                       {lang === 'ta' ? as.chakraTa : as.chakra}
                     </span>
                     <span>•</span>
-                    <span className="font-bold bg-card/80 px-1.5 py-0.5 rounded border border-subtle">
+                    <span className="asana-duration-pill">
                       ⏱️ {as.duration}
                     </span>
                   </div>
                 </div>
 
                 {/* 3. Right: Heart Favorite Toggle & Practice Button */}
-                <div className="asana-action-right flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                <div className="asana-action-right" onClick={(e) => e.stopPropagation()}>
                   <button
                     type="button"
-                    className={`p-2 rounded-full border transition-all cursor-pointer ${
-                      isFav 
-                        ? 'bg-rose-500/15 border-rose-500/40 text-rose-500 shadow-sm' 
-                        : 'bg-card/70 border-subtle text-muted hover:text-rose-500'
-                    }`}
+                    className={`asana-fav-btn ${isFav ? 'is-fav' : ''}`}
                     onClick={(e) => toggleFavoriteAsana(e, as.id)}
                     title={isFav ? 'Remove from favorites' : 'Add to favorites'}
                   >
@@ -370,11 +360,11 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
                   </button>
                   <button
                     type="button"
-                    className="btn-practice-asana px-3 py-1.5 rounded-full text-xs font-bold bg-primary text-white cursor-pointer hover:opacity-90 active:scale-95 transition-all flex items-center gap-1 shadow-sm"
+                    className="btn-practice-asana"
                     onClick={() => handlePracticeAsana(as)}
                   >
-                    <Sparkles size={11} />
-                    <span className="hidden sm:inline">{lang === 'ta' ? 'பயிற்சி' : 'Practice'}</span>
+                    <Sparkles size={12} />
+                    <span>{lang === 'ta' ? 'பயிற்சி' : 'Practice'}</span>
                   </button>
                 </div>
               </div>
@@ -401,64 +391,47 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
 
       {/* MODAL 0: INTERACTIVE CLASS CURRICULUM & PRACTICE MODAL */}
       {activeClassModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm ya-modal-overlay">
-          <div className="relative w-full max-w-md p-6 rounded-2xl border border-subtle bg-card shadow-2xl ya-modal-content">
+        <div className="yoga-modal-overlay" onClick={() => setActiveClassModal(null)}>
+          <div className="yoga-modal-card" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               onClick={() => setActiveClassModal(null)}
-              className="absolute top-4 right-4 p-1 rounded-full text-muted hover:text-heading hover:bg-subtle transition-all cursor-pointer"
+              className="yoga-modal-close-btn"
+              aria-label="Close"
             >
               <X size={18} />
             </button>
 
-            {/* Modal Head */}
-            <div className="flex items-center gap-3 pb-3 border-b border-subtle">
-              <div className="w-12 h-12 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-xl flex-shrink-0">
-                🧘
-              </div>
-              <div className="overflow-hidden">
-                <h3 className="text-base font-bold text-heading m-0 truncate">
+            <div className="yoga-modal-head">
+              <div className="yoga-modal-icon-box">🧘</div>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <h3 className="yoga-modal-title">
                   {lang === 'ta' && activeClassModal.titleTa ? activeClassModal.titleTa : activeClassModal.title}
                 </h3>
-                <span className="text-xs text-muted font-medium">
+                <span className="yoga-modal-subtitle">
                   {activeClassModal.duration} • {lang === 'ta' && activeClassModal.levelTa ? activeClassModal.levelTa : activeClassModal.level} • {lang === 'ta' && activeClassModal.instructorTa ? activeClassModal.instructorTa : activeClassModal.instructor}
                 </span>
               </div>
             </div>
 
-            {/* Description */}
-            <p className="text-xs text-sub leading-relaxed my-3">
+            <p className="yoga-modal-desc">
               {lang === 'ta' && activeClassModal.descTa ? activeClassModal.descTa : activeClassModal.desc}
             </p>
 
-            {/* Detailed Curriculum Breakdown */}
-            <div className="p-3.5 rounded-xl bg-subtle border border-subtle flex flex-col gap-2.5 my-3">
-              <span className="text-xs font-black text-heading uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles size={13} className="text-primary" />
+            <div className="yoga-modal-outline-box">
+              <span className="yoga-modal-outline-title">
+                <Sparkles size={13} />
                 <span>{lang === 'ta' ? 'வகுப்பு பாடத்திட்டம் (Curriculum Outline):' : 'Class Curriculum Outline:'}</span>
               </span>
-              <ul className="text-xs text-sub space-y-1.5 m-0 pl-1 list-none">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">1.</span>
-                  <span>{lang === 'ta' ? 'சூரிய நமஸ்காரம் & மூட்டு தளர்வுப் பயிற்சிகள்' : 'Surya Namaskar & Gentle Joint Mobility Warmup'}</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">2.</span>
-                  <span>{lang === 'ta' ? 'ஆசன நிலைகள் & உடல் சமநிலை பயிற்சிகள்' : 'Core Asana Series & Balance Alignment'}</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">3.</span>
-                  <span>{lang === 'ta' ? 'பிராணாயாமம் & நாடி சுத்தி மூச்சுப் பயிற்சி' : 'Pranayama & Nadi Shodhana Breathing Flow'}</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">4.</span>
-                  <span>{lang === 'ta' ? 'சாந்தி ஆசனம் & ஆழ்ந்த தியான அமைதி' : 'Savasana Restorative Meditation & Stillness'}</span>
-                </li>
+              <ul className="yoga-modal-outline-list">
+                <li><strong>1.</strong> {lang === 'ta' ? 'சூரிய நமஸ்காரம் & மூட்டு தளர்வுப் பயிற்சிகள்' : 'Surya Namaskar & Gentle Joint Mobility Warmup'}</li>
+                <li><strong>2.</strong> {lang === 'ta' ? 'ஆசன நிலைகள் & உடல் சமநிலை பயிற்சிகள்' : 'Core Asana Series & Balance Alignment'}</li>
+                <li><strong>3.</strong> {lang === 'ta' ? 'பிராணாயாமம் & நாடி சுத்தி மூச்சுப் பயிற்சி' : 'Pranayama & Nadi Shodhana Breathing Flow'}</li>
+                <li><strong>4.</strong> {lang === 'ta' ? 'சாந்தி ஆசனம் & ஆழ்ந்த தியான அமைதி' : 'Savasana Restorative Meditation & Stillness'}</li>
               </ul>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex items-center gap-2 pt-2">
+            <div className="yoga-modal-actions">
               {Boolean(typeof localStorage !== 'undefined' && localStorage.getItem('nithya_admin_token')) ? (
                 <button
                   type="button"
@@ -467,7 +440,8 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
                     setActiveClassModal(null);
                     if (onSelectClass) onSelectClass(target);
                   }}
-                  className="ya-btn ya-btn--primary flex-1 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-primary/25"
+                  className="ya-btn ya-btn--primary"
+                  style={{ flex: 1 }}
                 >
                   <Video size={14} />
                   <span>{lang === 'ta' ? 'பயிற்றுநர் ஸ்டுடியோவில் தொடங்கவும்' : 'Launch Studio as Instructor'}</span>
@@ -491,7 +465,8 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
                       bgGrad: 'linear-gradient(135deg, rgba(168,85,247,0.1), rgba(139,92,246,0.1))'
                     });
                   }}
-                  className="ya-btn ya-btn--primary flex-1 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-primary/25"
+                  className="ya-btn ya-btn--primary"
+                  style={{ flex: 1 }}
                 >
                   <Sparkles size={14} />
                   <span>{lang === 'ta' ? 'ஆசனப் பயிற்சியைத் தொடங்கு 🪷' : 'Start Asana Practice 🪷'}</span>
@@ -501,7 +476,7 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
               <button
                 type="button"
                 onClick={() => setActiveClassModal(null)}
-                className="ya-btn ya-btn--soft px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer"
+                className="ya-btn ya-btn--soft"
               >
                 {lang === 'ta' ? 'மூடு' : 'Close'}
               </button>
@@ -512,61 +487,60 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
 
       {/* MODAL 1: INTERACTIVE ASANA PRACTICE GUIDE */}
       {activeAsanaModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm ya-modal-overlay">
-          <div className="relative w-full max-w-md p-6 rounded-2xl border border-subtle bg-card shadow-2xl ya-modal-content">
+        <div className="yoga-modal-overlay" onClick={() => { setActiveAsanaModal(null); setIsTimerRunning(false); }}>
+          <div className="yoga-modal-card" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               onClick={() => {
                 setActiveAsanaModal(null);
                 setIsTimerRunning(false);
               }}
-              className="absolute top-4 right-4 p-1 rounded-full text-muted hover:text-heading hover:bg-subtle transition-all cursor-pointer"
+              className="yoga-modal-close-btn"
+              aria-label="Close"
             >
               <X size={18} />
             </button>
 
-            <div className="text-center pb-3 border-b border-subtle">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-0.5 rounded-full inline-block mb-1">
+            <div className="yoga-asana-modal-head">
+              <span className="yoga-chakra-pill">
                 {lang === 'ta' ? activeAsanaModal.chakraTa : activeAsanaModal.chakra}
               </span>
-              <h3 className="text-base font-bold text-heading m-0">
+              <h3 className="yoga-modal-title">
                 {lang === 'ta' ? activeAsanaModal.nameTa : activeAsanaModal.name}
               </h3>
-              <p className="text-xs text-muted font-mono italic mt-0.5">
+              <p className="yoga-modal-subtitle">
                 {activeAsanaModal.sanskrit} • {activeAsanaModal.duration}
               </p>
             </div>
 
-            {/* Asana Benefit & Breathing Rhythm */}
-            <div className="my-3 p-3 rounded-xl bg-subtle border border-subtle flex flex-col gap-2">
-              <p className="text-xs text-heading font-medium m-0">
+            <div className="yoga-modal-outline-box">
+              <p style={{ margin: 0, fontSize: '12.5px', lineHeight: 1.5 }}>
                 ✨ <strong>{lang === 'ta' ? 'நன்மைகள்:' : 'Benefits:'}</strong>{' '}
                 {lang === 'ta' ? activeAsanaModal.benefitTa : activeAsanaModal.benefit}
               </p>
-              <div className="p-2 rounded-lg bg-card/60 text-[11px] text-muted flex items-center justify-between">
+              <div className="yoga-breath-cue-row">
                 <span>🌬️ {lang === 'ta' ? 'சுவாச முறை:' : 'Breath Alignment:'}</span>
-                <span className="font-semibold text-heading">
-                  {lang === 'ta' ? '4s மூச்சை உள்ளிழு • 4s நிலைநிறுத்து • 4s வெளிவிடு' : '4s Inhale • 4s Hold • 4s Exhale'}
-                </span>
+                <strong>
+                  {lang === 'ta' ? '4s உள்ளிழு • 4s நிலை • 4s வெளிவிடு' : '4s Inhale • 4s Hold • 4s Exhale'}
+                </strong>
               </div>
             </div>
 
-            {/* Practice Countdown Timer */}
-            <div className="text-center p-4 rounded-2xl bg-card border border-primary/20 flex flex-col items-center justify-center my-3">
-              <span className="text-[11px] text-muted font-bold uppercase tracking-wider">
+            <div className="yoga-asana-timer-box">
+              <span className="yoga-asana-timer-label">
                 {lang === 'ta' ? 'பயிற்சி டைமர்' : 'Posture Hold Timer'}
               </span>
-              <div className="text-3xl font-extrabold text-primary font-mono my-1">
+              <div className="yoga-asana-timer-value">
                 {String(Math.floor(asanaTimer / 60)).padStart(2, '0')}:{String(asanaTimer % 60).padStart(2, '0')}
               </div>
 
-              <div className="flex items-center gap-2 mt-2">
+              <div className="yoga-modal-actions" style={{ justifyContent: 'center' }}>
                 <button
                   type="button"
                   onClick={() => setIsTimerRunning(!isTimerRunning)}
-                  className="ya-btn ya-btn--primary px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 cursor-pointer"
+                  className="ya-btn ya-btn--primary"
                 >
-                  {isTimerRunning ? <Pause size={12} /> : <Play size={12} />}
+                  {isTimerRunning ? <Pause size={13} /> : <Play size={13} />}
                   <span>{isTimerRunning ? (lang === 'ta' ? 'நிறுத்து' : 'Pause') : (lang === 'ta' ? 'துவங்கு' : 'Start')}</span>
                 </button>
 
@@ -576,16 +550,15 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
                     setAsanaTimer(60);
                     setIsTimerRunning(false);
                   }}
-                  className="ya-btn ya-btn--soft px-2.5 py-1.5 rounded-full text-xs flex items-center gap-1 cursor-pointer"
+                  className="ya-btn ya-btn--soft"
                   title="Reset Timer"
                 >
-                  <RotateCcw size={12} />
+                  <RotateCcw size={13} />
                   <span>{lang === 'ta' ? 'மீட்டமை' : 'Reset'}</span>
                 </button>
               </div>
             </div>
 
-            {/* Join Full Live Studio Button */}
             <button
               type="button"
               onClick={() => {
@@ -594,7 +567,8 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
                 setIsTimerRunning(false);
                 if (onSelectClass) onSelectClass(targetClass);
               }}
-              className="ya-btn ya-btn--primary w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer mt-2"
+              className="ya-btn ya-btn--primary"
+              style={{ width: '100%' }}
             >
               <Video size={14} />
               <span>{lang === 'ta' ? 'நேரலை வகுப்பறையில் இணையவும்' : 'Join Full Live Yoga Studio'}</span>
@@ -605,36 +579,39 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
 
       {/* MODAL 2: ALL LESSONS & CLASSES OVERVIEW */}
       {showAllModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm ya-modal-overlay">
-          <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto p-6 rounded-2xl border border-subtle bg-card shadow-2xl ya-modal-content">
+        <div className="yoga-modal-overlay" onClick={() => setShowAllModal(false)}>
+          <div className="yoga-modal-card yoga-modal-card--wide" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               onClick={() => setShowAllModal(false)}
-              className="absolute top-4 right-4 p-1 rounded-full text-muted hover:text-heading hover:bg-subtle transition-all cursor-pointer"
+              className="yoga-modal-close-btn"
+              aria-label="Close"
             >
               <X size={18} />
             </button>
 
-            <div className="pb-3 border-b border-subtle">
-              <h3 className="text-base font-bold text-heading m-0 flex items-center gap-2">
-                <ThreeDLotus size={22} />
-                <span>{lang === 'ta' ? 'அனைத்து யோகா பாடங்கள் & வழிகாட்டி' : 'All Yoga Lessons & Full Curriculum'}</span>
-              </h3>
-              <p className="text-xs text-muted m-0 mt-0.5">
-                {lang === 'ta' ? 'தொடக்க நிலை முதல் முதிர்ந்த நிலை வரையிலான பயிற்சிகள்' : 'Explore beginner to advanced sessions with certified yoga instructors.'}
-              </p>
+            <div className="yoga-modal-head">
+              <div className="yoga-header-lotus-wrap"><ThreeDLotus size={24} /></div>
+              <div>
+                <h3 className="yoga-modal-title">
+                  {lang === 'ta' ? 'அனைத்து யோகா பாடங்கள் & வழிகாட்டி' : 'All Yoga Lessons & Full Curriculum'}
+                </h3>
+                <p className="yoga-modal-subtitle" style={{ margin: 0 }}>
+                  {lang === 'ta' ? 'தொடக்க நிலை முதல் முதிர்ந்த நிலை வரையிலான பயிற்சிகள்' : 'Explore beginner to advanced sessions with certified yoga instructors.'}
+                </p>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 my-4">
+            <div className="yoga-all-grid">
               {classesList.map(c => (
-                <div key={c.id} className="p-3 rounded-xl border border-subtle bg-subtle/40 flex flex-col justify-between gap-2">
+                <div key={c.id} className="yoga-all-grid-card">
                   <div>
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-bold text-heading m-0">{lang === 'ta' && c.titleTa ? c.titleTa : c.title}</h4>
-                      <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">{c.duration}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                      <h4 style={{ margin: 0, fontSize: '13.5px', fontWeight: 700 }}>{lang === 'ta' && c.titleTa ? c.titleTa : c.title}</h4>
+                      <span className="yoga-chakra-pill">{c.duration}</span>
                     </div>
-                    <p className="text-[11px] text-muted mt-1 m-0 line-clamp-2">{lang === 'ta' && c.descTa ? c.descTa : c.desc}</p>
-                    <div className="text-[10px] text-muted mt-1.5">
+                    <p style={{ margin: '6px 0', fontSize: '12px', color: 'var(--text-muted)' }}>{lang === 'ta' && c.descTa ? c.descTa : c.desc}</p>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '10px' }}>
                       <strong>{lang === 'ta' ? 'பயிற்றுநர்:' : 'Instructor:'}</strong> {lang === 'ta' && c.instructorTa ? c.instructorTa : c.instructor} • {lang === 'ta' && c.levelTa ? c.levelTa : c.level}
                     </div>
                   </div>
@@ -646,9 +623,10 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
                         setShowAllModal(false);
                         if (onSelectClass) onSelectClass(c);
                       }}
-                      className="ya-btn ya-btn--primary text-xs py-1.5 rounded-lg flex items-center justify-center gap-1.5 font-bold cursor-pointer mt-1"
+                      className="ya-btn ya-btn--primary"
+                      style={{ width: '100%' }}
                     >
-                      <Video size={12} />
+                      <Video size={13} />
                       <span>{lang === 'ta' ? 'நேரலை ஸ்டுடியோ' : 'Live Studio'}</span>
                     </button>
                   ) : (
@@ -658,9 +636,10 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
                         setShowAllModal(false);
                         setActiveClassModal(c);
                       }}
-                      className="ya-btn ya-btn--primary text-xs py-1.5 rounded-lg flex items-center justify-center gap-1.5 font-bold cursor-pointer mt-1"
+                      className="ya-btn ya-btn--primary"
+                      style={{ width: '100%' }}
                     >
-                      <Sparkles size={12} />
+                      <Sparkles size={13} />
                       <span>{lang === 'ta' ? 'பாடத்திட்டம் & ஆசனங்கள்' : 'View Syllabus & Poses'}</span>
                     </button>
                   )}
@@ -668,11 +647,11 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
               ))}
             </div>
 
-            <div className="flex justify-end pt-2 border-t border-subtle">
+            <div className="yoga-modal-actions" style={{ justifyContent: 'flex-end', marginTop: '12px' }}>
               <button
                 type="button"
                 onClick={() => setShowAllModal(false)}
-                className="ya-btn ya-btn--soft px-4 py-1.5 rounded-xl text-xs font-semibold cursor-pointer"
+                className="ya-btn ya-btn--soft"
               >
                 {lang === 'ta' ? 'மூடு' : 'Close'}
               </button>

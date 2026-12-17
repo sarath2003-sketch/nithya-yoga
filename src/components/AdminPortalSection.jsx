@@ -55,7 +55,7 @@ import {
 import { audioEngine } from '../utils/audioEngine';
 import { ThreeDLotus } from './ThreeDIcons';
 import { apiFetch, getProductionLiveUrl } from '../utils/api';
-import { registerUserAccount, loginUserAccount, getCurrentAccount, clearActiveSession } from '../utils/accounts';
+import { registerUserAccount, loginUserAccount, getCurrentAccount, clearActiveSession, fetchRegisteredAccountsDirectory } from '../utils/accounts';
 import { FamilyReceiveComponent } from './FamilyReceiveComponent';
 import { FloatingInput } from './FloatingInput';
 import { TimedUndoAction } from './TimedUndoAction';
@@ -223,6 +223,9 @@ export default function AdminPortalSection({
   const [analyticsData, setAnalyticsData] = useState(null);
   const [studentSearchQuery, setStudentSearchQuery] = useState('');
   const [isBackingUp, setIsBackingUp] = useState(false);
+  const [registeredAccounts, setRegisteredAccounts] = useState([]);
+  const [accountsLoading, setAccountsLoading] = useState(false);
+  const [accountsSource, setAccountsSource] = useState('local');
 
   // Delete Account States (10s Timed Undo Action)
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -1559,6 +1562,22 @@ export default function AdminPortalSection({
 
         <button
           type="button"
+          className={`trainer-tab-btn ${activeTab === 'accounts' ? 'active' : ''}`}
+          onClick={() => {
+            setActiveTab('accounts');
+            setAccountsLoading(true);
+            fetchRegisteredAccountsDirectory(adminToken).then(res => {
+              if (res?.accounts) setRegisteredAccounts(res.accounts);
+              if (res?.source) setAccountsSource(res.source);
+            }).finally(() => setAccountsLoading(false));
+          }}
+        >
+          <ShieldCheck size={14} />
+          <span>{lang === 'ta' ? 'கணக்குகள்' : 'Accounts'}</span>
+        </button>
+
+        <button
+          type="button"
           className={`trainer-tab-btn ${activeTab === 'settings' ? 'active' : ''}`}
           onClick={() => setActiveTab('settings')}
         >
@@ -1566,6 +1585,85 @@ export default function AdminPortalSection({
           <span>{lang === 'ta' ? 'அமைப்புகள்' : 'Settings'}</span>
         </button>
       </div>
+
+      {/* REGISTERED ACCOUNTS MONITOR (LAPTOP / MASTER ADMIN VIEW) */}
+      {activeTab === 'accounts' && (
+        <div className="trainer-card-standard" style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <div className="admin-analytics-toolbar">
+            <div>
+              <div className="admin-analytics-title-row">
+                <span className="admin-analytics-icon-pill"><ShieldCheck size={18} /></span>
+                <h3 className="admin-analytics-heading">
+                  {lang === 'ta' ? 'பதிவுசெய்த பயனர் கணக்குகள் (Laptop Monitor)' : 'Registered Accounts Monitor'}
+                </h3>
+                <span className="admin-analytics-live-pill">
+                  {registeredAccounts.length} {lang === 'ta' ? 'கணக்குகள்' : 'Accounts'} ({accountsSource})
+                </span>
+              </div>
+              <p className="admin-analytics-sub">
+                {lang === 'ta'
+                  ? 'யார் யார் கணக்கு திறந்துள்ளார்கள், மொபைல் எண் & சாதன பாதுகாப்பு விவரங்களை உங்கள் லேப்டாப்பில் காண்க.'
+                  : 'Monitor opened accounts, unique mobile registrations, and trusted device locks.'}
+              </p>
+            </div>
+            <div className="admin-analytics-actions">
+              <button
+                type="button"
+                className="ya-btn ya-btn--soft"
+                onClick={() => {
+                  setAccountsLoading(true);
+                  fetchRegisteredAccountsDirectory(adminToken).then(res => {
+                    if (res?.accounts) setRegisteredAccounts(res.accounts);
+                    if (res?.source) setAccountsSource(res.source);
+                  }).finally(() => setAccountsLoading(false));
+                }}
+              >
+                <RefreshCw size={13} className={accountsLoading ? 'animate-spin' : ''} />
+                <span>{lang === 'ta' ? 'புதுப்பி' : 'Refresh'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="admin-table-wrap">
+            <table className="admin-attendance-table">
+              <thead>
+                <tr>
+                  <th>{lang === 'ta' ? 'பெயர்' : 'Name'}</th>
+                  <th>{lang === 'ta' ? 'யூசர் நேம்' : 'Username'}</th>
+                  <th>{lang === 'ta' ? 'மொபைல் எண்' : 'Unique Mobile'}</th>
+                  <th>{lang === 'ta' ? 'ஜிமெயில்' : 'Email'}</th>
+                  <th>{lang === 'ta' ? 'சாதனங்கள்' : 'Trusted Devices'}</th>
+                  <th>{lang === 'ta' ? 'உருவாக்கிய தேதி' : 'Created At'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {registeredAccounts.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} style={{ textAlign: 'center', padding: '24px' }}>
+                      {lang === 'ta' ? 'பதிவுசெய்த கணக்குகள் இல்லை அல்லது Refresh செய்யவும்.' : 'No accounts loaded yet — tap Refresh or sign in as Master Admin to load SQLite database.'}
+                    </td>
+                  </tr>
+                ) : (
+                  registeredAccounts.map((acc, i) => (
+                    <tr key={acc.id || i}>
+                      <td style={{ fontWeight: 700 }}>{acc.name}</td>
+                      <td>@{acc.username || 'member'}</td>
+                      <td style={{ fontFamily: 'monospace' }}>{acc.phone || '—'}</td>
+                      <td>{acc.email}</td>
+                      <td>
+                        <span className="admin-status-badge is-present">
+                          🔒 {acc.trustedDeviceCount || 1} Device(s)
+                        </span>
+                      </td>
+                      <td>{acc.createdAt ? new Date(acc.createdAt).toLocaleString() : '—'}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* ========================================================= */}
       {/* TAB 1: CLASSES & STUDENT INVITATIONS                      */}
@@ -2194,43 +2292,42 @@ export default function AdminPortalSection({
         return (
           <div className="trainer-card-standard" style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
             {/* Top Bar with Title & Actions */}
-            <div className="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-subtle">
+            <div className="admin-analytics-toolbar">
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="p-2 rounded-xl bg-primary/10 text-primary">
+                <div className="admin-analytics-title-row">
+                  <span className="admin-analytics-icon-pill">
                     <Users size={18} />
                   </span>
-                  <h3 className="text-base font-bold text-heading m-0">
+                  <h3 className="admin-analytics-heading">
                     {lang === 'ta' ? 'மாணவர் வருகை & நேரப் பகுப்பாய்வு' : 'Student Attendance & Duration Analytics'}
                   </h3>
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
+                  <span className="admin-analytics-live-pill">
                     {lang === 'ta' ? '✓ நேரலை கண்காணிப்பு' : '✓ Live Tracking'}
                   </span>
                 </div>
-                <p className="text-xs text-muted mt-1 m-0">
-                  {lang === 'ta' 
-                    ? 'மாணவர்களின் தினசரி வருகை நேரம், வகுப்பு காலம், மற்றும் மாதாந்திர வருகை சதவிகிதம்.' 
+                <p className="admin-analytics-sub">
+                  {lang === 'ta'
+                    ? 'மாணவர்களின் தினசரி வருகை நேரம், வகுப்பு காலம், மற்றும் மாதாந்திர வருகை சதவிகிதம்.'
                     : 'Track student daily attendance duration, session times, and month-to-date attendance rates.'}
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 flex-wrap">
-                {/* Database Backup Button */}
+              <div className="admin-analytics-actions">
                 <button
                   type="button"
                   onClick={handleDownloadBackup}
                   disabled={isBackingUp}
-                  className="ya-btn text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer font-bold bg-violet-600 text-white shadow-md hover:bg-violet-700 transition-all active:scale-95"
+                  className="ya-btn ya-btn--primary"
                   title={lang === 'ta' ? 'முழு தரவுத்தளத்தையும் JSON பேக்கப்பாக பதிவிறக்கவும்' : 'Download complete database JSON backup'}
                 >
                   {isBackingUp ? <RefreshCw size={14} className="animate-spin" /> : <Database size={14} />}
-                  <span>{lang === 'ta' ? 'டேட்டாபேஸ் பேக்கப் (JSON)' : 'Backup Database (JSON)'}</span>
+                  <span>{lang === 'ta' ? 'பேக்கப் (JSON)' : 'Backup JSON'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleExportCSV}
-                  className="ya-btn ya-btn--soft text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer font-bold border border-subtle"
+                  className="ya-btn ya-btn--soft"
                 >
                   <Download size={13} />
                   <span>CSV</span>
@@ -2239,7 +2336,7 @@ export default function AdminPortalSection({
                 <button
                   type="button"
                   onClick={fetchAttendance}
-                  className="ya-btn ya-btn--soft text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer border border-subtle"
+                  className="ya-btn ya-btn--soft"
                   title="Refresh attendance records"
                 >
                   <RefreshCw size={13} className={attendanceLoading ? 'animate-spin' : ''} />
@@ -2249,217 +2346,149 @@ export default function AdminPortalSection({
             </div>
 
             {/* KPI Summary Banner (5 Metric Cards) */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-              <div className="p-3.5 rounded-2xl bg-card border border-subtle shadow-sm flex flex-col justify-between">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] text-muted font-semibold">
-                    {lang === 'ta' ? 'மாணவர்கள்' : 'Active Students'}
-                  </span>
-                  <div className="w-7 h-7 rounded-lg bg-violet-500/10 text-primary flex items-center justify-center">
-                    <Users size={15} />
-                  </div>
+            <div className="admin-kpi-grid">
+              <div className="admin-kpi-card">
+                <div className="admin-kpi-card-head">
+                  <span className="admin-kpi-card-label">{lang === 'ta' ? 'மாணவர்கள்' : 'Active Students'}</span>
+                  <div className="admin-kpi-mini-badge"><Users size={15} /></div>
                 </div>
-                <strong className="text-xl font-black text-heading">
-                  {studentList.length}
-                </strong>
-                <span className="text-[10px] text-emerald-600 font-bold mt-1">
-                  ✓ {lang === 'ta' ? 'பதிவானவர்கள்' : 'Enrolled'}
-                </span>
+                <strong className="admin-kpi-card-val">{studentList.length}</strong>
+                <span className="admin-kpi-card-foot is-ok">✓ {lang === 'ta' ? 'பதிவானவர்கள்' : 'Enrolled'}</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-card border border-subtle shadow-sm flex flex-col justify-between">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] text-muted font-semibold">
-                    {lang === 'ta' ? 'தொடங்கிய நாள்' : 'Live Start Date'}
-                  </span>
-                  <div className="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
-                    <Calendar size={15} />
-                  </div>
+              <div className="admin-kpi-card">
+                <div className="admin-kpi-card-head">
+                  <span className="admin-kpi-card-label">{lang === 'ta' ? 'தொடங்கிய நாள்' : 'Live Start Date'}</span>
+                  <div className="admin-kpi-mini-badge"><Calendar size={15} /></div>
                 </div>
-                <strong className="text-sm font-black text-heading">
-                  01 Oct 2026
-                </strong>
-                <span className="text-[10px] text-muted font-medium mt-1">
-                  {lang === 'ta' ? 'இந்த மாதத் தொடக்கம்' : 'Month Start'}
-                </span>
+                <strong className="admin-kpi-card-val is-sm">01 Oct 2026</strong>
+                <span className="admin-kpi-card-foot">{lang === 'ta' ? 'இந்த மாதத் தொடக்கம்' : 'Month Start'}</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-card border border-subtle shadow-sm flex flex-col justify-between">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] text-muted font-semibold">
-                    {lang === 'ta' ? 'மொத்த வகுப்புகள்' : 'Classes This Month'}
-                  </span>
-                  <div className="w-7 h-7 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center">
-                    <Video size={15} />
-                  </div>
+              <div className="admin-kpi-card">
+                <div className="admin-kpi-card-head">
+                  <span className="admin-kpi-card-label">{lang === 'ta' ? 'மொத்த வகுப்புகள்' : 'Classes This Month'}</span>
+                  <div className="admin-kpi-mini-badge"><Video size={15} /></div>
                 </div>
-                <strong className="text-xl font-black text-heading">
-                  20 {lang === 'ta' ? 'நாட்கள்' : 'Days'}
-                </strong>
-                <span className="text-[10px] text-muted font-medium mt-1">
-                  {lang === 'ta' ? 'நேரலை அமர்வுகள்' : 'Total Sessions'}
-                </span>
+                <strong className="admin-kpi-card-val">20 {lang === 'ta' ? 'நாட்கள்' : 'Days'}</strong>
+                <span className="admin-kpi-card-foot">{lang === 'ta' ? 'நேரலை அமர்வுகள்' : 'Total Sessions'}</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-card border border-subtle shadow-sm flex flex-col justify-between">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] text-muted font-semibold">
-                    {lang === 'ta' ? 'சராசரி வருகை %' : 'Avg Monthly Rate'}
-                  </span>
-                  <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
-                    <TrendingUp size={15} />
-                  </div>
+              <div className="admin-kpi-card">
+                <div className="admin-kpi-card-head">
+                  <span className="admin-kpi-card-label">{lang === 'ta' ? 'சராசரி வருகை %' : 'Avg Monthly Rate'}</span>
+                  <div className="admin-kpi-mini-badge"><TrendingUp size={15} /></div>
                 </div>
-                <strong className="text-xl font-black text-emerald-600">
-                  90%
-                </strong>
-                <span className="text-[10px] text-emerald-600 font-bold mt-1">
-                  ★ {lang === 'ta' ? 'உயர் வருகை' : 'High Consistency'}
-                </span>
+                <strong className="admin-kpi-card-val is-ok">90%</strong>
+                <span className="admin-kpi-card-foot is-ok">★ {lang === 'ta' ? 'உயர் வருகை' : 'High Consistency'}</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-card border border-subtle shadow-sm flex flex-col justify-between col-span-2 sm:col-span-1">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] text-muted font-semibold">
-                    {lang === 'ta' ? 'டேட்டாபேஸ் பேக்கப்' : 'Database Storage'}
-                  </span>
-                  <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center">
-                    <Database size={15} />
-                  </div>
+              <div className="admin-kpi-card">
+                <div className="admin-kpi-card-head">
+                  <span className="admin-kpi-card-label">{lang === 'ta' ? 'டேட்டாபேஸ்' : 'Database Storage'}</span>
+                  <div className="admin-kpi-mini-badge"><Database size={15} /></div>
                 </div>
-                <strong className="text-xs font-black text-heading flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-                  SQLite & JSON
-                </strong>
-                <span className="text-[10px] text-muted font-medium mt-1">
-                  {lang === 'ta' ? 'ஆட்டோ பேக்கப் இயக்கத்தில்' : 'Auto-sync Active'}
-                </span>
+                <strong className="admin-kpi-card-val is-sm">SQLite & JSON</strong>
+                <span className="admin-kpi-card-foot is-ok">{lang === 'ta' ? 'ஆட்டோ பேக்கப்' : 'Auto-sync Active'}</span>
               </div>
             </div>
 
             {/* Student Search & Filter Bar */}
-            <div className="flex items-center justify-between gap-3 flex-wrap bg-card/60 p-3 rounded-2xl border border-subtle">
-              <div className="flex-1 min-w-[240px] relative">
-                <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+            <div className="admin-search-row">
+              <div className="admin-search-input-wrap">
+                <Search size={15} className="admin-search-icon" />
                 <input
                   type="text"
                   value={studentSearchQuery}
                   onChange={(e) => setStudentSearchQuery(e.target.value)}
-                  placeholder={lang === 'ta' ? 'மாணவர் பெயர் (எ.கா. குமார்) அல்லது மொபைல் எண் தேடுக...' : 'Search student by name (e.g. Kumar) or mobile number...'}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-subtle/50 border border-subtle text-heading focus:outline-none focus:border-primary"
+                  placeholder={lang === 'ta' ? 'மாணவர் பெயர் அல்லது மொபைல் எண் தேடுக...' : 'Search student by name (e.g. Kumar) or mobile number...'}
+                  className="admin-search-input"
                 />
               </div>
 
-              <div className="text-xs text-muted font-semibold">
+              <div className="admin-search-count">
                 {lang === 'ta' ? `காட்டப்படும் மாணவர்கள்: ${filteredStudents.length}` : `Showing ${filteredStudents.length} Students`}
               </div>
             </div>
 
             {/* Student Detailed Duration & Attendance Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="admin-student-grid">
               {filteredStudents.map((student, idx) => (
-                <div 
-                  key={student.studentPhone || idx}
-                  className="p-5 rounded-2xl border border-purple-500/25 bg-gradient-to-br from-card via-card to-purple-950/15 shadow-md flex flex-col justify-between transition-all hover:border-purple-500/50"
-                >
+                <div key={student.studentPhone || idx} className="admin-student-card">
                   <div>
-                    {/* Student Header */}
-                    <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-subtle/60">
-                      <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-violet-600 to-fuchsia-600 text-white font-bold text-lg flex items-center justify-center shadow-md">
+                    <div className="admin-student-card-head">
+                      <div className="admin-student-avatar-row">
+                        <div className="admin-student-avatar">
                           {(student.studentName || 'S').charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <div className="flex items-center gap-2">
-                            <h4 className="text-base font-bold text-heading m-0">
-                              {student.studentName}
-                            </h4>
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/10 text-primary border border-violet-500/20">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                            <h4 className="admin-student-name">{student.studentName}</h4>
+                            <span className="admin-student-role-chip">
                               {student.studentPhone === '9876543210' ? '★ Featured Student' : 'Practitioner'}
                             </span>
                           </div>
-                          <span className="text-xs text-muted font-mono block mt-0.5">
+                          <span className="admin-student-contact">
                             📱 {student.studentPhone} {student.email ? `• ✉️ ${student.email}` : ''}
                           </span>
                         </div>
                       </div>
 
-                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 border border-emerald-500/30">
+                      <span className="admin-status-badge is-present">
                         {student.todayStatus || 'Present (100%)'}
                       </span>
                     </div>
 
-                    {/* Today's Live Class Attendance (User's Exact Requirement) */}
-                    <div className="p-3.5 rounded-xl bg-purple-900/15 border border-purple-500/20 mb-3">
-                      <div className="flex items-center justify-between text-xs mb-1.5">
-                        <span className="font-bold text-heading flex items-center gap-1.5">
-                          <Clock size={13} className="text-primary" />
+                    <div className="admin-today-box">
+                      <div className="admin-today-row">
+                        <span className="admin-today-label">
+                          <Clock size={13} />
                           <span>{lang === 'ta' ? 'இன்றைய வகுப்பு நேரம்:' : "Today's Class Duration:"}</span>
                         </span>
-                        <strong className="text-primary font-black text-sm">
-                          {student.todayDurationFormatted}
-                        </strong>
+                        <strong className="admin-today-val">{student.todayDurationFormatted}</strong>
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-muted mb-2">
+                      <div className="admin-today-sub">
                         <span>{lang === 'ta' ? 'வகுப்பு:' : 'Class:'} {student.todayClassTitle}</span>
-                        <span className="font-bold text-heading">{student.todayAttendancePercent}% {lang === 'ta' ? 'வருகை' : 'Attended'}</span>
+                        <strong>{student.todayAttendancePercent}% {lang === 'ta' ? 'வருகை' : 'Attended'}</strong>
                       </div>
 
-                      {/* Visual Attendance Progress Bar */}
-                      <div className="w-full h-2 rounded-full bg-subtle overflow-hidden">
-                        <div 
-                          className="h-full rounded-full bg-gradient-to-r from-violet-500 to-emerald-400 transition-all duration-500"
+                      <div className="admin-progress-track">
+                        <div
+                          className="admin-progress-fill"
                           style={{ width: `${Math.min(100, Math.max(10, student.todayAttendancePercent))}%` }}
                         />
                       </div>
                     </div>
 
-                    {/* Monthly Summary Box (From Live Start Date To Today) */}
-                    <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="p-2.5 rounded-xl bg-subtle/50 border border-subtle/60">
-                        <span className="text-[11px] text-muted block mb-0.5">
-                          {lang === 'ta' ? 'மாதத் தொடக்கம்:' : 'Month Started:'}
-                        </span>
-                        <strong className="text-heading font-semibold">
-                          {student.monthStartDate}
-                        </strong>
+                    <div className="admin-student-metrics-grid">
+                      <div className="admin-metric-mini">
+                        <span>{lang === 'ta' ? 'மாதத் தொடக்கம்:' : 'Month Started:'}</span>
+                        <strong>{student.monthStartDate}</strong>
                       </div>
 
-                      <div className="p-2.5 rounded-xl bg-subtle/50 border border-subtle/60">
-                        <span className="text-[11px] text-muted block mb-0.5">
-                          {lang === 'ta' ? 'அட்டென்ட் செய்த நாட்கள்:' : 'Days Attended:'}
-                        </span>
-                        <strong className="text-primary font-bold">
-                          {student.daysAttendedThisMonth} / {student.totalClassDaysThisMonth} {lang === 'ta' ? 'நாட்கள்' : 'Days'}
-                        </strong>
+                      <div className="admin-metric-mini">
+                        <span>{lang === 'ta' ? 'அட்டென்ட் செய்த நாட்கள்:' : 'Days Attended:'}</span>
+                        <strong>{student.daysAttendedThisMonth} / {student.totalClassDaysThisMonth} {lang === 'ta' ? 'நாட்கள்' : 'Days'}</strong>
                       </div>
 
-                      <div className="p-2.5 rounded-xl bg-subtle/50 border border-subtle/60">
-                        <span className="text-[11px] text-muted block mb-0.5">
-                          {lang === 'ta' ? 'மாதாந்திர வருகை %:' : 'Monthly Rate:'}
-                        </span>
-                        <strong className="text-emerald-600 font-bold">
-                          {student.monthlyAttendancePercent}%
-                        </strong>
+                      <div className="admin-metric-mini">
+                        <span>{lang === 'ta' ? 'மாதாந்திர வருகை %:' : 'Monthly Rate:'}</span>
+                        <strong style={{ color: '#34D399' }}>{student.monthlyAttendancePercent}%</strong>
                       </div>
 
-                      <div className="p-2.5 rounded-xl bg-subtle/50 border border-subtle/60">
-                        <span className="text-[11px] text-muted block mb-0.5">
-                          {lang === 'ta' ? 'மாத மொத்த நேரம்:' : 'Total Month Hours:'}
-                        </span>
-                        <strong className="text-heading font-bold">
-                          {student.totalHoursThisMonth} {lang === 'ta' ? 'மணி நேரம்' : 'Hours'}
-                        </strong>
+                      <div className="admin-metric-mini">
+                        <span>{lang === 'ta' ? 'மாத மொத்த நேரம்:' : 'Total Month Hours:'}</span>
+                        <strong>{student.totalHoursThisMonth} {lang === 'ta' ? 'மணி நேரம்' : 'Hours'}</strong>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-subtle/50 flex items-center justify-between text-[11px] text-muted">
+                  <div className="admin-student-card-foot">
                     <span>
-                      {lang === 'ta' ? 'நிலை:' : 'Status:'} <strong className="text-emerald-500">✓ {lang === 'ta' ? 'வழக்கமான மாணவர்' : 'Consistent Daily Practice'}</strong>
+                      {lang === 'ta' ? 'நிலை:' : 'Status:'} <strong style={{ color: '#34D399' }}>✓ {lang === 'ta' ? 'வழக்கமான மாணவர்' : 'Consistent Daily Practice'}</strong>
                     </span>
-                    <span className="font-mono text-[10px]">
+                    <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>
                       {student.lastJoinedAt ? new Date(student.lastJoinedAt).toLocaleDateString() : 'Active'}
                     </span>
                   </div>
@@ -2468,39 +2497,39 @@ export default function AdminPortalSection({
             </div>
 
             {/* Detailed Historical Attendance Records Table */}
-            <div className="mt-2">
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="text-xs font-bold text-heading m-0 flex items-center gap-1.5">
-                  <FileText size={14} className="text-primary" />
+            <div>
+              <div className="admin-table-header-row">
+                <h4 className="admin-table-heading">
+                  <FileText size={15} style={{ color: '#A78BFA' }} />
                   <span>{lang === 'ta' ? 'அனைத்து நேரலை அமர்வு வருகைப் பதிவுகள் (வரலாறு)' : 'All Session Attendance Logs (Full History)'}</span>
                 </h4>
                 <button
                   type="button"
                   onClick={handleClearAllAttendance}
-                  className="text-[11px] text-rose-500 hover:text-rose-600 font-semibold cursor-pointer"
+                  className="admin-clear-logs-btn"
                 >
                   {lang === 'ta' ? 'டெஸ்ட் பதிவுகளை அழிக்க' : 'Clear Test Logs'}
                 </button>
               </div>
 
-              <div className="rounded-2xl border border-subtle overflow-x-auto bg-card shadow-sm">
-                <table className="w-full text-left text-xs border-collapse">
+              <div className="admin-table-wrap">
+                <table className="admin-attendance-table">
                   <thead>
-                    <tr className="border-b border-subtle bg-subtle/50 text-muted font-bold text-[11px]">
-                      <th className="p-3">{lang === 'ta' ? 'மாணவர் பெயர்' : 'Student Name'}</th>
-                      <th className="p-3">{lang === 'ta' ? 'மொபைல் எண்' : 'Mobile Phone'}</th>
-                      <th className="p-3">{lang === 'ta' ? 'வகுப்பு' : 'Class Title'}</th>
-                      <th className="p-3">{lang === 'ta' ? 'தேதி & நேரம்' : 'Joined Time'}</th>
-                      <th className="p-3">{lang === 'ta' ? 'நேரம்' : 'Duration'}</th>
-                      <th className="p-3">{lang === 'ta' ? 'வருகை %' : 'Attendance %'}</th>
-                      <th className="p-3">{lang === 'ta' ? 'தகுதி நிலை' : 'Status'}</th>
-                      <th className="p-3 text-center">{lang === 'ta' ? 'செயல்' : 'Action'}</th>
+                    <tr>
+                      <th>{lang === 'ta' ? 'மாணவர் பெயர்' : 'Student Name'}</th>
+                      <th>{lang === 'ta' ? 'மொபைல் எண்' : 'Mobile Phone'}</th>
+                      <th>{lang === 'ta' ? 'வகுப்பு' : 'Class Title'}</th>
+                      <th>{lang === 'ta' ? 'தேதி & நேரம்' : 'Joined Time'}</th>
+                      <th>{lang === 'ta' ? 'நேரம்' : 'Duration'}</th>
+                      <th>{lang === 'ta' ? 'வருகை %' : 'Attendance %'}</th>
+                      <th>{lang === 'ta' ? 'தகுதி நிலை' : 'Status'}</th>
+                      <th style={{ textAlign: 'center' }}>{lang === 'ta' ? 'செயல்' : 'Action'}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {attendanceLogs.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="text-center p-6 text-muted">
+                        <td colSpan={8} style={{ textAlign: 'center', padding: '24px' }}>
                           {lang === 'ta' ? 'வருகை பதிவுகள் எதுவும் இல்லை.' : 'No student attendance records found yet.'}
                         </td>
                       </tr>
@@ -2510,29 +2539,25 @@ export default function AdminPortalSection({
                         const durationMins = Math.round((log.durationSeconds || 60) / 60);
                         const durationHrs = (durationMins / 60).toFixed(1);
                         return (
-                          <tr key={log.id || index} className="border-b border-subtle/50 hover:bg-subtle/30">
-                            <td className="p-3 font-semibold text-heading">{log.studentName || log.name || 'Student'}</td>
-                            <td className="p-3 font-mono text-muted">{log.studentPhone || log.phone || 'N/A'}</td>
-                            <td className="p-3 text-heading">{log.classTitle || log.className || 'Hatha Flow'}</td>
-                            <td className="p-3 text-muted text-[11px]">{log.joinedAt ? new Date(log.joinedAt).toLocaleString() : 'Recent'}</td>
-                            <td className="p-3 font-mono font-bold text-heading">
+                          <tr key={log.id || index}>
+                            <td style={{ fontWeight: 600 }}>{log.studentName || log.name || 'Student'}</td>
+                            <td style={{ fontFamily: 'monospace' }}>{log.studentPhone || log.phone || 'N/A'}</td>
+                            <td>{log.classTitle || log.className || 'Hatha Flow'}</td>
+                            <td>{log.joinedAt ? new Date(log.joinedAt).toLocaleString() : 'Recent'}</td>
+                            <td style={{ fontFamily: 'monospace', fontWeight: 700 }}>
                               {durationMins >= 60 ? `${durationHrs} hrs (${durationMins} mins)` : `${durationMins} mins`}
                             </td>
-                            <td className="p-3 font-bold text-primary">{log.attendancePercent || 85}%</td>
-                            <td className="p-3">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                isPresent 
-                                  ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/30' 
-                                  : 'bg-amber-500/15 text-amber-600 border border-amber-500/30'
-                              }`}>
+                            <td style={{ fontWeight: 700, color: '#A78BFA' }}>{log.attendancePercent || 85}%</td>
+                            <td>
+                              <span className={`admin-status-badge ${isPresent ? 'is-present' : 'is-pending'}`}>
                                 {isPresent ? '✓ Present (70%+)' : 'Incomplete'}
                               </span>
                             </td>
-                            <td className="p-3 text-center">
+                            <td style={{ textAlign: 'center' }}>
                               <button
                                 type="button"
                                 onClick={() => handleDeleteAttendance(log.id)}
-                                className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 cursor-pointer transition-colors"
+                                className="admin-delete-log-btn"
                                 title={lang === 'ta' ? 'பதிவை நீக்கு' : 'Delete Record'}
                               >
                                 <Trash2 size={14} />

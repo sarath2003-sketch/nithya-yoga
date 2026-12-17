@@ -22,6 +22,12 @@ import {
 } from 'lucide-react';
 import { apiFetch, getProductionLiveUrl } from '../utils/api';
 import { getCurrentAccount } from '../utils/accounts';
+import {
+  isLiveSessionExpired,
+  getLockedStudentProfile,
+  lockStudentProfile,
+  saveUserCallRecord
+} from '../utils/userHistory';
 import { FloatingInput } from './FloatingInput';
 import { ThreeDLotus } from './ThreeDIcons';
 
@@ -49,9 +55,13 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
   const [sessionError, setSessionError] = useState('');
   const [isClassEnded, setIsClassEnded] = useState(false);
 
-  // Student Form State (auto-filled from verified account or previous student session)
+  const lockedProfileOnMount = getLockedStudentProfile();
+  const [isPhoneLocked, setIsPhoneLocked] = useState(() => Boolean(lockedProfileOnMount?.phone));
+
+  // Student Form State (One-time verified mobile locked once registered as attendee)
   const [name, setName] = useState(() => {
     try {
+      if (lockedProfileOnMount?.name) return lockedProfileOnMount.name;
       const acc = getCurrentAccount();
       if (acc?.name) return acc.name;
       const saved = JSON.parse(localStorage.getItem('nithya_student_session') || '{}');
@@ -63,6 +73,7 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
 
   const [phone, setPhone] = useState(() => {
     try {
+      if (lockedProfileOnMount?.phone) return lockedProfileOnMount.phone;
       const acc = getCurrentAccount();
       if (acc?.phone) return acc.phone;
       const saved = JSON.parse(localStorage.getItem('nithya_student_session') || '{}');
@@ -179,6 +190,15 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
       setSessionError('');
       setIsClassEnded(false);
 
+      // Immediate link-expiration check when host has ended/cancelled this room
+      if (isLiveSessionExpired(activeId)) {
+        if (isMounted) {
+          setIsClassEnded(true);
+          setIsLoadingSession(false);
+        }
+        return;
+      }
+
       try {
         const res = await apiFetch(`/api/live/session/${encodeURIComponent(activeId)}`);
 
@@ -188,6 +208,8 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
             if (res.status === 'ended' || res.ended) {
               setIsClassEnded(true);
             }
+          } else if (res && (res.status === 'ended' || res.ended)) {
+            setIsClassEnded(true);
           } else {
             // Graceful auto-provisioning for any valid session so student is NEVER blocked
             setSessionData({
@@ -278,7 +300,10 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
         throw new Error(lang === 'ta' ? 'இந்த யோகா வகுப்பு முடிந்துவிட்டது.' : 'This yoga class has already ended.');
       }
 
-      // 2. Save student session locally
+      // 2. Lock student's single verified mobile number + save student session locally
+      const locked = lockStudentProfile({ name: cleanName, phone: cleanPhone });
+      if (locked?.phone) setIsPhoneLocked(true);
+
       const studentSession = {
         name: cleanName,
         phone: cleanPhone,
@@ -294,6 +319,19 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
       localStorage.setItem('nithya_student_name', cleanName);
       localStorage.setItem('nithya_student_phone', cleanPhone);
       sessionStorage.setItem('nithya_current_role', 'student');
+
+      const currentAcc = getCurrentAccount();
+      if (currentAcc) {
+        saveUserCallRecord({
+          sessionId: activeId,
+          title: sessionData?.title || sessionData?.name || 'Live Yoga Flow',
+          role: 'student',
+          partners: [sessionData?.instructor || 'NITHYA Master'],
+          chatMessages: [],
+          durationSeconds: 0,
+          startedAt: new Date().toISOString()
+        }, currentAcc);
+      }
 
       // 3. Register student attendance record
       try {
@@ -558,13 +596,25 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
                   label={lang === 'ta' ? 'மொபைல் எண் (10-Digit Mobile Number)' : 'Mobile Phone Number (10 Digits)'}
                   value={phone}
                   onChange={(e) => {
+                    if (isPhoneLocked) return;
                     setPhone(e.target.value);
                     if (formError) setFormError('');
                   }}
+                  readOnly={isPhoneLocked}
                   icon={<Phone size={16} />}
                   placeholder="9876543210"
                   required
                 />
+                {isPhoneLocked && (
+                  <div className="student-phone-locked-pill" data-testid="locked-mobile-badge">
+                    <ShieldCheck size={13} style={{ color: '#34D399', flexShrink: 0 }} />
+                    <span>
+                      {lang === 'ta'
+                        ? `நிரந்தர மொபைல் எண் பூட்டப்பட்டது (${phone}) — இந்த எண்ணில் மட்டுமே இணைய முடியும்`
+                        : `Registered Mobile Locked (${phone}) — Single verified student identity`}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Attendance Tracking Notice */}

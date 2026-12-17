@@ -31,6 +31,7 @@ import StudentJoinPage from './components/StudentJoinPage';
 import TeacherLiveStudioRoute from './components/TeacherLiveStudioRoute';
 import StudentLiveStudioRoute from './components/StudentLiveStudioRoute';
 import AuthGateScreen from './components/AuthGateScreen';
+import WellnessStudioCard from './components/WellnessStudioCard';
 import { ArrowLeft, Play, Video, ShieldCheck, Share2, UserCheck, Sparkles } from 'lucide-react';
 
 import { 
@@ -495,25 +496,30 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
 
         markReminderFiredToday(fireKey, todayDateStr);
 
-        // 1. Play repeating alarm chime & mobile hardware vibration
-        if (r.customAudioUrl) {
-          audioEngine.playAudioFile(r.customAudioUrl);
-        } else {
-          audioEngine.playAlarmChime();
-        }
+        const isSilent = Boolean(r.silent || r.sound === 'Silent' || r.sound === 'None');
+        if (!isSilent) {
+          // 1. Play repeating alarm chime & mobile hardware vibration
+          if (r.customAudioUrl) {
+            audioEngine.playAudioFile(r.customAudioUrl);
+          } else {
+            audioEngine.playAlarmChime();
+          }
 
-        if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-          try { navigator.vibrate([400, 200, 400, 200, 400]); } catch (_) {}
-        }
+          if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+            try { navigator.vibrate([400, 200, 400, 200, 400]); } catch (_) {}
+          }
 
-        // 2. Set active in-app ringing alarm modal
-        setActiveAlarm(r);
+          // 2. Set active in-app ringing alarm modal
+          setActiveAlarm(r);
+        }
 
         // 3. In-app toast notification
         showToast(
-          lang === 'ta' ? `🔔 நினைவூட்டல்: ${r.titleTa || r.title}` : `🔔 Reminder: ${r.title}`,
+          lang === 'ta'
+            ? `${isSilent ? '🔕' : '🔔'} நினைவூட்டல்: ${r.titleTa || r.title}`
+            : `${isSilent ? '🔕 Silent Alert:' : '🔔 Reminder:'} ${r.title}`,
           lang === 'ta' ? (r.messageTa || r.message || 'உங்கள் ஆரோக்கியத்தைக் கவனிக்கவும்') : (r.message || 'Time for your healthy habit'),
-          'success'
+          isSilent ? 'info' : 'success'
         );
 
         // 4. Trigger system notification outside app (Android Status Bar, Lock Screen & Web Notification)
@@ -1067,6 +1073,13 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           lang={lang}
           setLang={setLang}
           onAuthenticated={(acct) => {
+            try {
+              localStorage.removeItem('nithya_student_session');
+              localStorage.setItem('nithya_active_tab', JSON.stringify('home'));
+              localStorage.setItem('nithya_active_role', acct?.role === 'student' ? 'student' : 'instructor');
+              sessionStorage.removeItem('nithya_current_role');
+            } catch (_) {}
+            setCurrentTab('home');
             setAuthAccount(acct);
             setUser(prev => ({
               ...prev,
@@ -1377,7 +1390,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                   📝 {lang === 'ta' ? 'யோகா குறிப்புகள்' : 'Yoga Practice Notes'}
                 </span>
               </div>
-              <YogaNotesSection lang={lang} />
+              <YogaNotesSection user={user} lang={lang} />
             </main>
           ) : (currentTab === 'attendance') ? (
             <main className="dedicated-page-viewport dedicated-attendance-viewport p-4 max-w-7xl mx-auto ya-reveal">
@@ -1600,11 +1613,15 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
               </div>
             </div>
 
+            {/* Wellness Challenges, Guided Meditation & Calm Audio Studio */}
+            <WellnessStudioCard user={user} lang={lang} />
+
             {/* Row 6: 2 Columns Grid (Yoga Notes | Profile) */}
             <div className="dashboard-row-4-grid">
               {/* Col 1: Yoga Notes */}
               <div className="grid-col col-notes">
                 <YogaNotesSection
+                  user={user}
                   lang={lang}
                 />
               </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Bell, Clock, Calendar, CalendarClock, Repeat, MessageSquare, Tag, Trash2, Volume2, Upload } from 'lucide-react';
+import { X, Bell, Clock, Calendar, CalendarClock, Repeat, MessageSquare, Tag, Trash2, Volume2, VolumeX, Upload } from 'lucide-react';
 import { audioEngine, BUILT_IN_SOUNDS } from '../utils/audioEngine';
 import { ThreeDWater, ThreeDLotus, ThreeDMeal, ThreeDPhone, ThreeDHeart, ThreeDBell } from './ThreeDIcons';
 import { requestSystemNotificationPermission } from '../utils/notificationScheduler';
@@ -19,6 +19,7 @@ export default function ReminderModal({
   const [repeat, setRepeat] = useState('Daily');
   const [message, setMessage] = useState('');
   const [sound, setSound] = useState('Soft Bell');
+  const [silentMode, setSilentMode] = useState(false);
   const [customAudioUrl, setCustomAudioUrl] = useState('');
   const [customAudioName, setCustomAudioName] = useState('');
   const [enabled, setEnabled] = useState(true);
@@ -57,7 +58,8 @@ export default function ReminderModal({
       setTime(to24h(initialData.rawTime || initialData.time || '08:00 AM'));
       setRepeat(initialData.repeat || 'Daily');
       setMessage(initialData.message || '');
-      setSound(initialData.sound || 'Soft Bell');
+      setSound(initialData.sound && initialData.sound !== 'Silent' ? initialData.sound : 'Soft Bell');
+      setSilentMode(Boolean(initialData.silent || initialData.sound === 'Silent'));
       setCustomAudioUrl(initialData.customAudioUrl || '');
       setCustomAudioName(initialData.customAudioUrl ? (initialData.sound || 'Custom Chime') : '');
       setEnabled(initialData.enabled !== undefined ? initialData.enabled : true);
@@ -69,6 +71,7 @@ export default function ReminderModal({
       setRepeat('Daily');
       setMessage('');
       setSound('Soft Bell');
+      setSilentMode(false);
       setCustomAudioUrl('');
       setCustomAudioName('');
       setEnabled(true);
@@ -129,8 +132,9 @@ export default function ReminderModal({
       repeat,
       message: message.trim() || getDefaultMessage(category),
       messageTa: lang === 'ta' ? (message.trim() || getDefaultMessage(category)) : (initialData?.messageTa || message.trim() || getDefaultMessage(category)),
-      sound: customAudioName || sound,
-      customAudioUrl: customAudioUrl || undefined,
+      silent: silentMode,
+      sound: silentMode ? 'Silent' : (customAudioName || sound),
+      customAudioUrl: silentMode ? undefined : (customAudioUrl || undefined),
       enabled,
       completed: repeat === 'Once' ? (initialData?.completed || false) : false,
       completedDate: repeat === 'Once' ? '' : (initialData?.completedDate || '')
@@ -326,7 +330,34 @@ export default function ReminderModal({
             ))}
           </div>
 
+          {/* Alert Mode: Sound vs Silent Notification */}
+          <div className="form-field-unit mb-2">
+            <label>{lang === 'ta' ? 'அறிவிப்பு ஒலி முறை' : 'Alert Audio Mode'}</label>
+            <div className="reminder-mode-grid">
+              <button
+                type="button"
+                onClick={() => {
+                  setSilentMode(false);
+                  if (sound === 'Silent') setSound('Soft Bell');
+                }}
+                className={`reminder-mode-btn ${!silentMode ? 'is-active-everyday' : ''}`}
+              >
+                <Bell size={14} />
+                <span>{lang === 'ta' ? 'ஒலியுடன் (Sound)' : 'With Sound'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSilentMode(true)}
+                className={`reminder-mode-btn ${silentMode ? 'is-active-onetime' : ''}`}
+              >
+                <VolumeX size={14} />
+                <span>{lang === 'ta' ? 'அமைதி (Silent Only)' : 'Silent Only'}</span>
+              </button>
+            </div>
+          </div>
+
           {/* Sound Row */}
+          {!silentMode && (
           <div className="form-field-unit mb-2">
             <label className="justify-between">
               <span className="flex-center gap-1">
@@ -364,8 +395,10 @@ export default function ReminderModal({
               )}
             </select>
           </div>
+          )}
 
           {/* Custom Chime Upload */}
+          {!silentMode && (
           <div className="custom-sound-upload-row flex items-center justify-between text-xs text-muted">
             <label className="cursor-pointer hover-accent flex items-center gap-1">
               <Upload size={12} />
@@ -378,6 +411,7 @@ export default function ReminderModal({
               />
             </label>
           </div>
+          )}
 
           {/* Custom Caring Message */}
           <div className="form-field-unit">

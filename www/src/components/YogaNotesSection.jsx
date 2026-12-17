@@ -1,17 +1,39 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Plus, Tag, Calendar, Trash2, X } from 'lucide-react';
-import { loadStorage, saveStorage, DEFAULT_NOTES } from '../utils/storage';
+import { BookOpen, Plus, Trash2, X, Lock } from 'lucide-react';
+import { DEFAULT_NOTES } from '../utils/storage';
+import { getCurrentAccount } from '../utils/accounts';
+import { getAccountIdentifier, loadUserScopedData, saveUserScopedData } from '../utils/userHistory';
+import { apiFetch } from '../utils/api';
 
-export default function YogaNotesSection({ lang = 'en' }) {
-  const [notes, setNotes] = useState(() => loadStorage('nithya_notes', DEFAULT_NOTES));
+export default function YogaNotesSection({ user, lang = 'en' }) {
+  const activeAccount = user?.email || user?.username ? user : getCurrentAccount();
+  const acctKey = getAccountIdentifier(activeAccount);
+
+  const [notes, setNotes] = useState(() => loadUserScopedData('nithya_notes', DEFAULT_NOTES, activeAccount));
   const [isAdding, setIsAdding] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newContent, setNewContent] = useState('');
   const [newTag, setNewTag] = useState('Yoga');
 
+  // Re-load strictly this signed-in account's notes whenever active account changes
   useEffect(() => {
-    saveStorage('nithya_notes', notes);
-  }, [notes]);
+    setNotes(loadUserScopedData('nithya_notes', DEFAULT_NOTES, activeAccount));
+    const token = localStorage.getItem('nithya_auth_token') || localStorage.getItem('nithya_admin_token');
+    if (token && activeAccount?.email) {
+      apiFetch('/api/account/notes', {
+        headers: { Authorization: `Bearer ${token}` }
+      }).then(res => {
+        if (res?.ok && Array.isArray(res.notes) && res.notes.length > 0) {
+          setNotes(res.notes);
+          saveUserScopedData('nithya_notes', res.notes, activeAccount);
+        }
+      }).catch(() => {});
+    }
+  }, [acctKey]);
+
+  useEffect(() => {
+    saveUserScopedData('nithya_notes', notes, activeAccount);
+  }, [notes, acctKey]);
 
   const handleAddNote = (e) => {
     e.preventDefault();
@@ -19,18 +41,25 @@ export default function YogaNotesSection({ lang = 'en' }) {
 
     const colors = ['icon-orange-note', 'icon-red-note', 'icon-blue-note', 'icon-teal-note'];
     const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    const createdNote = {
+      id: `note-${Date.now()}`,
+      title: newTitle.trim(),
+      content: newContent.trim() || 'Mindful reflection...',
+      date: new Date().toLocaleDateString(),
+      tag: newTag,
+      colorClass: randomColor
+    };
 
-    setNotes(prev => [
-      {
-        id: `note-${Date.now()}`,
-        title: newTitle.trim(),
-        content: newContent.trim() || 'Mindful reflection...',
-        date: 'Today',
-        tag: newTag,
-        colorClass: randomColor
-      },
-      ...prev
-    ]);
+    setNotes(prev => [createdNote, ...prev]);
+
+    const token = localStorage.getItem('nithya_auth_token') || localStorage.getItem('nithya_admin_token');
+    if (token) {
+      apiFetch('/api/account/notes', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(createdNote)
+      }).catch(() => {});
+    }
 
     setNewTitle('');
     setNewContent('');
@@ -39,29 +68,41 @@ export default function YogaNotesSection({ lang = 'en' }) {
 
   const handleDeleteNote = (id) => {
     setNotes(prev => prev.filter(n => n.id !== id));
+    const token = localStorage.getItem('nithya_auth_token') || localStorage.getItem('nithya_admin_token');
+    if (token) {
+      apiFetch(`/api/account/notes/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      }).catch(() => {});
+    }
   };
 
   return (
     <div className="dashboard-card yoga-notes-card">
-      {/* Header */}
       <div className="card-header-row">
         <div>
           <h3 className="card-title-main">
             <BookOpen size={18} className="text-violet" />
             <span>{lang === 'ta' ? 'யோகா குறிப்புகள்' : 'Yoga Notes'}</span>
+            <span className="notes-private-badge" title={lang === 'ta' ? 'தனிப்பட்ட கணக்கு தரவு' : 'Private to your signed-in account'}>
+              <Lock size={11} />
+              <span>{activeAccount?.username ? `@${activeAccount.username}` : 'Private'}</span>
+            </span>
           </h3>
           <p className="card-sub-motto">
-            {lang === 'ta' ? 'உங்கள் எண்ணங்கள் மற்றும் ஆரோக்கிய குறிப்புகளை இங்கே வையுங்கள்.' : 'Keep your thoughts, learnings and wellness notes here.'}
+            {lang === 'ta'
+              ? 'உங்கள் கணக்கிற்கு மட்டுமே சொந்தமான தனிப்பட்ட யோகா குறிப்புகள்.'
+              : 'Private notes & reflections synced exclusively to your account.'}
           </p>
         </div>
 
-        <button 
-          type="button" 
+        <button
+          type="button"
           className="btn-add-note-pill"
           onClick={() => setIsAdding(!isAdding)}
         >
           {isAdding ? <X size={14} /> : <Plus size={14} />}
-          <span>{isAdding ? (lang === 'ta' ? 'ரத்து' : 'Cancel') : (lang === 'ta' ? 'குறிப்பு சேர்க்க' : '+ Add Note')}</span>
+          <span>{isAdding ? (lang === 'ta' ? 'ரத்து' : 'Cancel') : (lang === 'ta' ? 'குறிப்பு சேர்க்க' : 'Add Note')}</span>
         </button>
       </div>
 
@@ -81,9 +122,9 @@ export default function YogaNotesSection({ lang = 'en' }) {
             value={newContent}
             onChange={(e) => setNewContent(e.target.value)}
           />
-          <div className="flex items-center justify-between mt-2">
-            <select 
-              className="select-field-custom text-xs py-1"
+          <div className="notes-form-footer">
+            <select
+              className="select-field-custom"
               value={newTag}
               onChange={(e) => setNewTag(e.target.value)}
             >
@@ -99,43 +140,48 @@ export default function YogaNotesSection({ lang = 'en' }) {
         </form>
       )}
 
-      {/* Notes List */}
       <div className="notes-vertical-stack">
-        {notes.map((note) => (
-          <div key={note.id} className="note-item-row group relative">
-            <div className={`note-icon-badge ${note.colorClass || 'icon-orange-note'}`}>
-              <BookOpen size={15} />
-            </div>
-
-            <div className="note-text-block">
-              <div className="note-title-line">
-                <strong className="note-title-strong">
-                  {lang === 'ta' && note.titleTa ? note.titleTa : note.title}
-                </strong>
-              </div>
-              <p className="note-excerpt-p">
-                {lang === 'ta' && note.contentTa ? note.contentTa : (note.content || note.body)}
-              </p>
-              <div className="note-date-sub">
-                <span>🗓 {note.date}</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="note-tag-pill">
-                {lang === 'ta' && note.tagTa ? note.tagTa : (note.tag || note.category)}
-              </div>
-              <button
-                type="button"
-                className="btn-delete-note-mini text-muted hover-red p-1 cursor-pointer"
-                onClick={() => handleDeleteNote(note.id)}
-                title="Delete note"
-              >
-                <Trash2 size={13} />
-              </button>
-            </div>
+        {notes.length === 0 ? (
+          <div style={{ padding: '20px', textAlign: 'center', fontSize: '12.5px', color: 'var(--text-muted)' }}>
+            {lang === 'ta' ? 'உங்கள் தனிப்பட்ட குறிப்புகள் இங்கே சேமிக்கப்படும்.' : 'No personal notes yet — add your first reflection above.'}
           </div>
-        ))}
+        ) : (
+          notes.map((note) => (
+            <div key={note.id} className="note-item-row">
+              <div className={`note-icon-badge ${note.colorClass || 'icon-orange-note'}`}>
+                <BookOpen size={15} />
+              </div>
+
+              <div className="note-text-block">
+                <div className="note-title-line">
+                  <strong className="note-title-strong">
+                    {lang === 'ta' && note.titleTa ? note.titleTa : note.title}
+                  </strong>
+                </div>
+                <p className="note-excerpt-p">
+                  {lang === 'ta' && note.contentTa ? note.contentTa : (note.content || note.body)}
+                </p>
+                <div className="note-date-sub">
+                  <span>🗓 {note.date}</span>
+                </div>
+              </div>
+
+              <div className="notes-item-actions">
+                <div className="note-tag-pill">
+                  {lang === 'ta' && note.tagTa ? note.tagTa : (note.tag || note.category)}
+                </div>
+                <button
+                  type="button"
+                  className="btn-delete-note-mini"
+                  onClick={() => handleDeleteNote(note.id)}
+                  title="Delete note"
+                >
+                  <Trash2 size={13} />
+                </button>
+              </div>
+            </div>
+          ))
+        )}
       </div>
     </div>
   );

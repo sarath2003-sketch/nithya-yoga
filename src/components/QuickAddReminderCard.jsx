@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Calendar, Clock, Volume2, Save, Upload, Check, AlertCircle, Music, Sparkles, Repeat, CalendarClock } from 'lucide-react';
+import { Plus, Calendar, Clock, Volume2, VolumeX, Bell, Save, Upload, Check, AlertCircle, Music, Sparkles, Repeat, CalendarClock } from 'lucide-react';
 import { ThreeDWater, ThreeDLotus, ThreeDMeal, ThreeDPhone, ThreeDHeart, ThreeDBell } from './ThreeDIcons';
 import { audioEngine, BUILT_IN_SOUNDS } from '../utils/audioEngine';
 import { requestSystemNotificationPermission, openExactAlarmPermissionSettings } from '../utils/notificationScheduler';
@@ -12,6 +12,7 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
   const [message, setMessage] = useState('');
   const [repeat, setRepeat] = useState('Daily');
   const [sound, setSound] = useState('Soft Bell');
+  const [silentMode, setSilentMode] = useState(false);
   const [customAudioName, setCustomAudioName] = useState('');
   const [customAudioUrl, setCustomAudioUrl] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -92,8 +93,9 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
       rawTime: time,
       message: message.trim() || (lang === 'ta' ? "உடம்பையும் மனசையும் நல்லா கவனிச்சுக்கோங்க ❤️" : "Take care of your health & mind ❤️"),
       repeat,
-      sound: customAudioName || sound,
-      customAudioUrl: customAudioUrl || undefined,
+      silent: silentMode,
+      sound: silentMode ? 'Silent' : (customAudioName || sound),
+      customAudioUrl: silentMode ? undefined : (customAudioUrl || undefined),
       category,
       enabled: true,
       completed: false,
@@ -274,7 +276,36 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
           />
         </div>
 
-        {/* Chime Selection */}
+        {/* Alert Audio Mode: With Ringtone Sound OR Silent Notification Only */}
+        <div className="form-group-item" style={{ marginBottom: '12px' }}>
+          <label className="reminder-field-label">
+            {lang === 'ta' ? 'அறிவிப்பு ஒலி விருப்பம்' : 'Notification Alert Mode'}
+          </label>
+          <div className="reminder-mode-grid">
+            <button
+              type="button"
+              onClick={() => {
+                setSilentMode(false);
+                if (sound === 'Silent') setSound('Soft Bell');
+              }}
+              className={`reminder-mode-btn ${!silentMode ? 'is-active-everyday' : ''}`}
+            >
+              <Bell size={14} />
+              <span>{lang === 'ta' ? 'ஒலியுடன் (Sound)' : 'With Sound'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSilentMode(true)}
+              className={`reminder-mode-btn ${silentMode ? 'is-active-onetime' : ''}`}
+            >
+              <VolumeX size={14} />
+              <span>{lang === 'ta' ? 'அமைதி (Silent Only)' : 'Silent (No Sound)'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Chime Selection (shown when With Sound is selected) */}
+        {!silentMode && (
         <div className="form-group-item" style={{ marginBottom: '10px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
             <label className="reminder-field-label" style={{ marginBottom: 0 }}>
@@ -313,8 +344,10 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
             )}
           </select>
         </div>
+        )}
 
         {/* Optional Custom Audio Upload */}
+        {!silentMode && (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', marginBottom: '12px' }}>
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
             <Upload size={13} />
@@ -327,6 +360,7 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
             />
           </label>
         </div>
+        )}
 
         {/* Save Pill Button */}
         <button type="submit" className="btn-save-reminder-main reminder-save-cta">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, User, ChevronRight, Sparkles, Compass, Play, Pause, RotateCcw, X, Video } from 'lucide-react';
+import { Clock, User, ChevronRight, Sparkles, Compass, Play, Pause, RotateCcw, X, Video, Heart } from 'lucide-react';
 import { ThreeDLotus } from './ThreeDIcons';
 import { audioEngine } from '../utils/audioEngine';
 import CardSplitAccordion from './CardSplitAccordion';
@@ -63,16 +63,30 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
     }
   ];
 
-  // 5 Essential Daily Asanas with Chakra targeting
+  // Essential Daily Asanas with Visual Illustration Artwork & Chakra targeting (Reference Image 2)
   const dailyAsanas = [
+    {
+      id: 'as-mermaid',
+      name: 'Mermaid Pose',
+      nameTa: 'மத்ஸ்யாசனம் (மெர்மெய்ட் நிலை)',
+      sanskrit: 'Eka Pada Rajakapotasana',
+      chakra: 'Anahata • Heart & Sacral 💚',
+      chakraTa: 'அனாகத இதய சக்கரம் 💚',
+      duration: '8 min',
+      img: 'assets/images/class-vinyasa.svg',
+      benefit: 'Graceful hip flexor release, spinal backbend & heart opening',
+      benefitTa: 'ஆழ்ந்த இடுப்பு நெகிழ்வு மற்றும் நெஞ்சு விரிவு',
+      bgGrad: 'linear-gradient(135deg, rgba(236,72,153,0.1), rgba(168,85,247,0.1))'
+    },
     {
       id: 'as-1',
       name: 'Vrikshasana (Tree Pose)',
       nameTa: 'விருக்ஷாசனம் (மரம் போன்ற நிலை)',
-      sanskrit: 'वृक्षासन',
+      sanskrit: 'वृक्षासन • Muladhara Flow',
       chakra: 'Muladhara • Root Chakra 🔴',
       chakraTa: 'மூலாதார சக்கரம் 🔴',
       duration: '5 min',
+      img: 'assets/images/class-hatha.svg',
       benefit: 'Rooted earth stability, balance & nervous system focus',
       benefitTa: 'நிலைத்தன்மை மற்றும் நரம்பு மண்டல அமைதி',
       bgGrad: 'linear-gradient(135deg, rgba(239,68,68,0.1), rgba(249,115,22,0.1))'
@@ -81,10 +95,11 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       id: 'as-2',
       name: 'Bhujangasana (Cobra Pose)',
       nameTa: 'புஜங்காசனம் (நாக நிலை)',
-      sanskrit: 'भुजङ्गासन',
+      sanskrit: 'भुजङ्गासन • Anahata Flow',
       chakra: 'Anahata • Heart Chakra 💚',
       chakraTa: 'அனாகத சக்கரம் (இதயம்) 💚',
       duration: '7 min',
+      img: 'assets/images/class-power.svg',
       benefit: 'Spinal mobility, chest expansion & heart opening',
       benefitTa: 'முதுகெலும்பு வளைவு மற்றும் நெஞ்சு விரிவு',
       bgGrad: 'linear-gradient(135deg, rgba(34,197,94,0.1), rgba(16,185,129,0.1))'
@@ -93,10 +108,11 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       id: 'as-3',
       name: 'Adho Mukha Svanasana (Downward Dog)',
       nameTa: 'அதோ முக ஸ்வானாசனம்',
-      sanskrit: 'अधोमुखश्वानासन',
+      sanskrit: 'अधोमुखश्वानासन • Manipura Flow',
       chakra: 'Manipura • Solar Plexus 🟡',
       chakraTa: 'மணிபூரக சக்கரம் (வயிறு) 🟡',
       duration: '6 min',
+      img: 'assets/images/class-yin.svg',
       benefit: 'Total hamstring lengthen, circulation & mental clarity',
       benefitTa: 'இரத்த ஓட்டம் மற்றும் மனத் தெளிவு',
       bgGrad: 'linear-gradient(135deg, rgba(234,179,8,0.1), rgba(245,158,11,0.1))'
@@ -105,10 +121,11 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       id: 'as-4',
       name: 'Virabhadrasana II (Warrior 2)',
       nameTa: 'வீரபத்ராசனம் 2',
-      sanskrit: 'वीरभद्रासन',
+      sanskrit: 'वीरभद्रासन • Svadhisthana',
       chakra: 'Svadhisthana • Sacral Chakra 🟠',
       chakraTa: 'சுவாதிஷ்டான சக்கரம் 🟠',
       duration: '8 min',
+      img: 'assets/images/class-hatha.svg',
       benefit: 'Hip opening, courage, inner warrior endurance',
       benefitTa: 'உடல் வலிமை மற்றும் தன்னம்பிக்கை',
       bgGrad: 'linear-gradient(135deg, rgba(249,115,22,0.1), rgba(239,68,68,0.1))'
@@ -117,10 +134,11 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       id: 'as-5',
       name: 'Padmasana (Lotus Pose)',
       nameTa: 'பத்மாசனம் (தாமரை நிலை)',
-      sanskrit: 'पद्मासन',
+      sanskrit: 'पद्मासन • Sahasrara Crown',
       chakra: 'Sahasrara • Crown Chakra 🟣',
       chakraTa: 'சஹஸ்ரார சக்கரம் (ஆன்மீகம்) 🟣',
       duration: '10 min',
+      img: 'assets/images/class-vinyasa.svg',
       benefit: 'Deep meditative Dhyana, kundalini breath alignment',
       benefitTa: 'ஆழ்ந்த தியானம் மற்றும் பிராணாயாம ஒருமைப்பாடு',
       bgGrad: 'linear-gradient(135deg, rgba(168,85,247,0.1), rgba(139,92,246,0.1))'
@@ -139,6 +157,27 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
   const [showAllModal, setShowAllModal] = useState(false);
   const [asanaTimer, setAsanaTimer] = useState(60);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
+
+  // Favorite Asanas Toggle State with LocalStorage Persistence (Reference Image 2)
+  const [favoriteAsanas, setFavoriteAsanas] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nithya_favorite_asanas');
+      return saved ? JSON.parse(saved) : ['as-mermaid', 'as-1'];
+    } catch (_) {
+      return ['as-mermaid', 'as-1'];
+    }
+  });
+
+  const toggleFavoriteAsana = (e, id) => {
+    e.stopPropagation();
+    setFavoriteAsanas(prev => {
+      const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
+      try {
+        localStorage.setItem('nithya_favorite_asanas', JSON.stringify(next));
+      } catch (_) {}
+      return next;
+    });
+  };
 
   useEffect(() => {
     let interval = null;
@@ -273,45 +312,74 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
         </>
       )}
 
-      {/* VIEW B: 5 Essential Daily Asanas with Chakra targeting */}
+      {/* VIEW B: Essential Daily Asanas with Visual Illustration & Favorite Toggle (Reference Image 2) */}
       {activeTab === 'asanas' && (
-        <div className="daily-asanas-stack flex flex-col gap-2">
-          {dailyAsanas.map((as) => (
-            <div 
-              key={as.id} 
-              className="asana-card-item p-2.5 rounded-xl border border-subtle transition-all hover:border-primary flex items-center justify-between"
-              style={{ background: as.bgGrad }}
-            >
-              <div className="asana-info-left flex-1 pr-2">
-                <div className="flex items-center gap-1.5">
-                  <h5 className="m-0 text-xs font-bold text-heading">
-                    {lang === 'ta' ? as.nameTa : as.name}
-                  </h5>
-                  <span className="text-[10px] text-muted italic font-mono">({as.sanskrit})</span>
+        <div className="daily-asanas-stack flex flex-col gap-2.5">
+          {dailyAsanas.map((as) => {
+            const isFav = favoriteAsanas.includes(as.id);
+            return (
+              <div 
+                key={as.id} 
+                className="asana-card-item p-3 rounded-2xl border border-subtle transition-all hover:border-primary/50 flex items-center gap-3 bg-card/70 backdrop-blur-sm cursor-pointer shadow-sm hover:shadow-md"
+                style={{ background: as.bgGrad }}
+                onClick={() => handlePracticeAsana(as)}
+              >
+                {/* 1. Left: Pose Illustration Thumbnail in Rounded Container */}
+                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 bg-white/70 dark:bg-black/40 border border-subtle flex items-center justify-center p-1.5 shadow-inner">
+                  <img 
+                    src={as.img || 'assets/images/class-hatha.svg'} 
+                    alt={as.name} 
+                    className="w-full h-full object-contain"
+                  />
                 </div>
-                <div className="chakra-badge-tag text-[10px] font-semibold text-primary my-0.5">
-                  {lang === 'ta' ? as.chakraTa : as.chakra}
-                </div>
-                <p className="text-[11px] text-muted m-0 line-clamp-1">
-                  {lang === 'ta' ? as.benefitTa : as.benefit}
-                </p>
-              </div>
 
-              <div className="asana-action-right flex flex-col items-end gap-1 flex-shrink-0">
-                <span className="text-[10px] font-bold text-muted bg-card px-1.5 py-0.5 rounded-md border border-subtle">
-                  {as.duration}
-                </span>
-                <button
-                  type="button"
-                  className="btn-practice-asana px-2.5 py-1 rounded-full text-xs font-bold bg-primary text-white cursor-pointer hover:opacity-90 active:scale-95 transition-all flex items-center gap-1"
-                  onClick={() => handlePracticeAsana(as)}
-                >
-                  <Sparkles size={11} />
-                  <span>{lang === 'ta' ? 'பயிற்சி' : 'Practice'}</span>
-                </button>
+                {/* 2. Middle: Pose Name, Sanskrit Transliteration, Chakra & Benefit */}
+                <div className="asana-info-left min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <h5 className="m-0 text-xs sm:text-sm font-bold text-heading leading-tight truncate">
+                      {lang === 'ta' ? as.nameTa : as.name}
+                    </h5>
+                  </div>
+                  <div className="text-[11px] font-semibold text-primary/90 font-mono mt-0.5 truncate">
+                    {as.sanskrit}
+                  </div>
+                  <div className="flex items-center gap-2 mt-1 flex-wrap text-[10px] text-muted">
+                    <span className="font-medium text-primary">
+                      {lang === 'ta' ? as.chakraTa : as.chakra}
+                    </span>
+                    <span>•</span>
+                    <span className="font-bold bg-card/80 px-1.5 py-0.5 rounded border border-subtle">
+                      ⏱️ {as.duration}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 3. Right: Heart Favorite Toggle & Practice Button */}
+                <div className="asana-action-right flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    className={`p-2 rounded-full border transition-all cursor-pointer ${
+                      isFav 
+                        ? 'bg-rose-500/15 border-rose-500/40 text-rose-500 shadow-sm' 
+                        : 'bg-card/70 border-subtle text-muted hover:text-rose-500'
+                    }`}
+                    onClick={(e) => toggleFavoriteAsana(e, as.id)}
+                    title={isFav ? 'Remove from favorites' : 'Add to favorites'}
+                  >
+                    <Heart size={15} fill={isFav ? 'currentColor' : 'none'} strokeWidth={isFav ? 2.5 : 2} />
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-practice-asana px-3 py-1.5 rounded-full text-xs font-bold bg-primary text-white cursor-pointer hover:opacity-90 active:scale-95 transition-all flex items-center gap-1 shadow-sm"
+                    onClick={() => handlePracticeAsana(as)}
+                  >
+                    <Sparkles size={11} />
+                    <span className="hidden sm:inline">{lang === 'ta' ? 'பயிற்சி' : 'Practice'}</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

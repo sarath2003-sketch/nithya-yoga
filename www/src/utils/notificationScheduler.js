@@ -4,13 +4,32 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 const CHANNEL_ID = 'nithya_yoga_reminders';
 const CHANNEL_NAME = 'NITHYA Yoga Reminders';
 
+// Return YYYY-MM-DD in local device timezone
+export function getLocalDateStr(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+// Check if reminder is completed for the relevant day (recurring reminders reset automatically every new day)
+export function isReminderCompletedForDate(reminder, dateStr = getLocalDateStr()) {
+  if (!reminder) return false;
+  const repeat = reminder.repeat || 'Daily';
+  if (repeat === 'Once') {
+    return Boolean(reminder.completed);
+  }
+  return reminder.completedDate === dateStr;
+}
+
 // Hash string id (e.g. 'rem-1') to a 32-bit positive integer safe for Android Notification IDs
-export function getNotificationId(reminderId) {
-  if (!reminderId) return 1001;
-  if (typeof reminderId === 'number') return Math.abs(reminderId) % 2147483647;
+export function getNotificationId(reminderId, suffix = 0) {
+  if (!reminderId) return 1001 + suffix;
+  if (typeof reminderId === 'number') return (Math.abs(reminderId) + suffix) % 2147483640 + 1;
+  const key = suffix ? `${reminderId}::${suffix}` : reminderId;
   let hash = 0;
-  for (let i = 0; i < reminderId.length; i++) {
-    hash = ((hash << 5) - hash) + reminderId.charCodeAt(i);
+  for (let i = 0; i < key.length; i++) {
+    hash = ((hash << 5) - hash) + key.charCodeAt(i);
     hash |= 0;
   }
   return Math.abs(hash) % 2147483640 + 1;
@@ -146,6 +165,182 @@ export async function requestSystemNotificationPermission() {
 }
 
 /**
+ * Check native notification & exact alarm permission state
+ */
+export async function checkReminderPermissionsStatus() {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      const displayPerm = await LocalNotifications.checkPermissions();
+      let exactAlarm = 'granted';
+      if (typeof LocalNotifications.checkExactNotificationSetting === 'function') {
+        const exactRes = await LocalNotifications.checkExactNotificationSetting();
+        exactAlarm = exactRes?.exact_alarm || 'granted';
+      }
+      return {
+        isNative: true,
+        notifications: displayPerm?.display || 'prompt',
+        exactAlarm
+      };
+    } catch (e) {
+      return { isNative: true, notifications: 'prompt', exactAlarm: 'prompt' };
+    }
+  }
+
+  const webPerm = typeof window !== 'undefined' && 'Notification' in window
+    ? Notification.permission
+    : 'unsupported';
+
+  return {
+    isNative: false,
+    notifications: webPerm,
+    exactAlarm: webPerm === 'granted' ? 'granted' : 'prompt'
+  };
+}
+
+/**
+ * Open Android Settings -> Alarms & Reminders if exact alarm permission is denied on Android 12+
+ */
+export async function openExactAlarmPermissionSettings() {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      await LocalNotifications.requestPermissions();
+      if (typeof LocalNotifications.changeExactNotificationSetting === 'function') {
+        const res = await LocalNotifications.changeExactNotificationSetting();
+        return res?.exact_alarm === 'granted';
+      }
+    } catch (e) {
+      console.warn('[Notification] Exact alarm settings prompt error:', e);
+    }
+  }
+  return await requestSystemNotificationPermission();
+}
+
+// Compute all Capacitor notification entries for a single reminder
+// Uses schedule.on ({ hour, minute, weekday }) for recurring reminders so Android uses
+// setExactAndAllowWhileIdle(RTC_WAKEUP) instead of inexact non-waking AlarmManager.setRepeating(RTC).
+function buildNativeEntriesForReminder(r, lang) {
+  const { hours, minutes } = parseTimeString(r.time, r.rawTime);
+  const repeat = r.repeat || 'Daily';
+  const title = lang === 'ta'
+    ? `🧘‍♀️ NITHYA யோகா: ${r.titleTa || r.title}`
+    : `🧘‍♀️ NITHYA Yoga: ${r.title}`;
+  const body = lang === 'ta'
+    ? (r.messageTa || r.message || 'நினைவூட்டல் நேரம்! உங்கள் யோகா மற்றும் ஆரோக்கியத்தைக் கவனியுங்கள் 💜')
+    : (r.message || 'Time for your healthy yoga habit! 💜');
+
+  const basePayload = {
+    title,
+    body,
+    channelId: CHANNEL_ID,
+    smallIcon: 'ic_launcher',
+    iconColor: '#7c3aed',
+    sound: 'beep.wav',
+    foreground: true,
+    autoCancel: true,
+    isExactNotification: true,
+    extra: {
+      reminderId: r.id,
+      title: r.title,
+      category: r.category,
+      repeat
+    }
+  };
+
+  if (repeat === 'Once') {
+    const targetDate = calculateNextTriggerDate(hours, minutes, r.date || null);
+    if (targetDate.getTime() <= Date.now()) {
+      return [];
+    }
+    return [{
+      ...basePayload,
+      id: getNotificationId(r.id),
+      schedule: {
+        at: targetDate,
+        allowWhileIdle: true
+      }
+    }];
+  }
+
+  if (repeat === 'Weekdays') {
+    // Capacitor Weekday enum: Sunday=1, Monday=2..Friday=6, Saturday=7
+    return [2, 3, 4, 5, 6].map((weekday) => ({
+      ...basePayload,
+      id: getNotificationId(r.id, `wd-${weekday}`),
+      schedule: {
+        on: { weekday, hour: hours, minute: minutes, second: 0 },
+        allowWhileIdle: true
+      }
+    }));
+  }
+
+  if (repeat === 'Weekends') {
+    return [1, 7].map((weekday) => ({
+      ...basePayload,
+      id: getNotificationId(r.id, `we-${weekday}`),
+      schedule: {
+        on: { weekday, hour: hours, minute: minutes, second: 0 },
+        allowWhileIdle: true
+      }
+    }));
+  }
+
+  if (repeat === 'Weekly') {
+    let jsDay = new Date().getDay();
+    if (r.date) {
+      const parsed = new Date(`${r.date}T00:00:00`);
+      if (!Number.isNaN(parsed.getTime())) jsDay = parsed.getDay();
+    }
+    const weekday = jsDay + 1;
+    return [{
+      ...basePayload,
+      id: getNotificationId(r.id),
+      schedule: {
+        on: { weekday, hour: hours, minute: minutes, second: 0 },
+        allowWhileIdle: true
+      }
+    }];
+  }
+
+  // Default: Daily (Everyday) — exact RTC_WAKEUP alarm every single day at HH:MM
+  return [{
+    ...basePayload,
+    id: getNotificationId(r.id),
+    schedule: {
+      on: { hour: hours, minute: minutes, second: 0 },
+      allowWhileIdle: true
+    }
+  }];
+}
+
+/**
+ * Sync reminders to the PWA Service Worker so background / tab-restore checks work cleanly
+ */
+export function syncRemindersWithServiceWorker(reminders, lang = 'en') {
+  try {
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({
+        type: 'SYNC_REMINDERS',
+        reminders: (reminders || []).map(r => ({
+          id: r.id,
+          title: r.title,
+          titleTa: r.titleTa,
+          message: r.message,
+          messageTa: r.messageTa,
+          time: r.time,
+          rawTime: r.rawTime,
+          date: r.date,
+          repeat: r.repeat || 'Daily',
+          enabled: r.enabled !== false,
+          completed: Boolean(r.completed),
+          completedDate: r.completedDate || ''
+        })),
+        lang
+      });
+    }
+  } catch (_) {}
+}
+
+/**
  * Synchronize all enabled reminders with native Android AlarmManager / LocalNotifications
  * This ensures notifications trigger in the system status bar and lock screen even when
  * the app is completely closed or screen is turned off!
@@ -153,36 +348,57 @@ export async function requestSystemNotificationPermission() {
 export async function syncAllRemindersWithSystem(reminders, lang = 'en') {
   if (!reminders || !Array.isArray(reminders)) return;
 
+  // Always keep Service Worker updated with latest reminders
+  syncRemindersWithServiceWorker(reminders, lang);
+
   const isNative = Capacitor.isNativePlatform();
   if (!isNative) {
-    // Web / PWA: Sync enabled reminders with backend /api/reminders for persistent server storage
-    try {
-      const enabledReminders = reminders.filter(r => r.enabled !== false && !r.completed);
-      for (const r of enabledReminders.slice(0, 5)) {
-        fetch('./api/reminders', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title: r.title,
-            time: r.time,
-            repeat: r.repeat || 'Daily',
-            sound: r.sound || 'Soft Bell'
-          })
-        }).catch(() => {});
-      }
-    } catch (_) {}
+    // Web / PWA: Only sync with backend /api/reminders when running against an actual backend (skip static GitHub Pages)
+    const isStaticHost = typeof window !== 'undefined' && (
+      window.location.hostname.includes('github.io') ||
+      window.location.protocol === 'file:'
+    ) && !localStorage.getItem('nithya_backend_url');
+
+    if (!isStaticHost) {
+      try {
+        const enabledReminders = reminders.filter(r => r.enabled !== false && !((r.repeat || 'Daily') === 'Once' && r.completed));
+        for (const r of enabledReminders.slice(0, 10)) {
+          fetch('./api/reminders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: r.id,
+              title: r.title,
+              message: r.message || '',
+              time: r.time,
+              rawTime: r.rawTime || '',
+              date: r.date || '',
+              repeat: r.repeat || 'Daily',
+              sound: r.sound || 'Soft Bell',
+              enabled: r.enabled !== false
+            })
+          }).catch(() => {});
+        }
+      } catch (_) {}
+    }
     return;
   }
 
   try {
-    // 1. Get currently pending notifications to cancel obsolete ones
-    const pending = await LocalNotifications.getPending();
-    const activeEnabledIds = new Set(
-      reminders
-        .filter(r => r.enabled !== false && !r.completed)
-        .map(r => getNotificationId(r.id))
-    );
+    // 1. Build target native notifications for all enabled reminders
+    // Note: for recurring reminders we ALWAYS keep them scheduled even if completed today,
+    // so tomorrow's alarm still fires automatically without re-setting!
+    const notificationsToSchedule = [];
+    for (const r of reminders) {
+      if (r.enabled === false) continue;
+      if ((r.repeat || 'Daily') === 'Once' && r.completed) continue;
+      const entries = buildNativeEntriesForReminder(r, lang);
+      notificationsToSchedule.push(...entries);
+    }
 
+    // 2. Cancel obsolete pending notifications that were disabled/deleted/modified
+    const pending = await LocalNotifications.getPending();
+    const activeEnabledIds = new Set(notificationsToSchedule.map(n => n.id));
     const toCancel = (pending.notifications || [])
       .filter(p => !activeEnabledIds.has(p.id))
       .map(p => ({ id: p.id }));
@@ -191,67 +407,19 @@ export async function syncAllRemindersWithSystem(reminders, lang = 'en') {
       await LocalNotifications.cancel({ notifications: toCancel });
     }
 
-    // 2. Schedule each enabled reminder with native exact alarm
-    const notificationsToSchedule = [];
-
-    for (const r of reminders) {
-      if (r.enabled === false || r.completed) continue;
-
-      const notifId = getNotificationId(r.id);
-      const { hours, minutes } = parseTimeString(r.time, r.rawTime);
-      const targetDate = calculateNextTriggerDate(
-        hours, 
-        minutes, 
-        r.repeat === 'Once' ? r.date : null
-      );
-
-      // Skip expired one-time reminders
-      if (r.repeat === 'Once' && targetDate.getTime() <= Date.now()) {
-        continue;
-      }
-
-      const title = lang === 'ta'
-        ? `🧘‍♀️ NITHYA யோகா: ${r.titleTa || r.title}`
-        : `🧘‍♀️ NITHYA Yoga: ${r.title}`;
-
-      const body = lang === 'ta'
-        ? (r.messageTa || r.message || 'நினைவூட்டல் நேரம்! உங்கள் யோகா மற்றும் ஆரோக்கியத்தைக் கவனியுங்கள் 💜')
-        : (r.message || 'Time for your healthy yoga habit! 💜');
-
-      // Schedule configuration based on repeat setting
-      const scheduleConfig = {
-        at: targetDate,
-        allowWhileIdle: true // Wakes up device in Android Doze mode
-      };
-
-      if (r.repeat === 'Daily') {
-        scheduleConfig.repeats = true;
-        scheduleConfig.every = 'day';
-      } else if (r.repeat === 'Weekly') {
-        scheduleConfig.repeats = true;
-        scheduleConfig.every = 'week';
-      }
-
-      notificationsToSchedule.push({
-        id: notifId,
-        title,
-        body,
-        channelId: CHANNEL_ID,
-        smallIcon: 'ic_launcher',
-        iconColor: '#7c3aed',
-        sound: 'beep.wav',
-        extra: {
-          reminderId: r.id,
-          title: r.title,
-          category: r.category
-        },
-        schedule: scheduleConfig
-      });
-    }
-
+    // 3. Schedule exact RTC_WAKEUP alarms with Android OS (do not block if exact-alarm setting prompt isn't granted)
     if (notificationsToSchedule.length > 0) {
-      await LocalNotifications.schedule({ notifications: notificationsToSchedule });
-      console.log(`[Notification] Successfully scheduled ${notificationsToSchedule.length} native alarms with Android OS.`);
+      const exactStatus = typeof LocalNotifications.checkExactNotificationSetting === 'function'
+        ? await LocalNotifications.checkExactNotificationSetting().catch(() => ({ exact_alarm: 'granted' }))
+        : { exact_alarm: 'granted' };
+      const allowExact = exactStatus?.exact_alarm === 'granted';
+
+      const prepared = notificationsToSchedule.map(n => ({
+        ...n,
+        isExactNotification: allowExact
+      }));
+      await LocalNotifications.schedule({ notifications: prepared });
+      console.log(`[Notification] Successfully scheduled ${prepared.length} native ${allowExact ? 'exact' : 'inexact'} alarms with Android OS.`);
     }
   } catch (err) {
     console.warn('[Notification] Failed to sync reminders with Android OS:', err);

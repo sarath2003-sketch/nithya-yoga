@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { X, Bell, Clock, Calendar, Repeat, MessageSquare, Tag, Trash2, Volume2, Upload } from 'lucide-react';
+import { X, Bell, Clock, Calendar, CalendarClock, Repeat, MessageSquare, Tag, Trash2, Volume2, Upload } from 'lucide-react';
 import { audioEngine, BUILT_IN_SOUNDS } from '../utils/audioEngine';
 import { ThreeDWater, ThreeDLotus, ThreeDMeal, ThreeDPhone, ThreeDHeart, ThreeDBell } from './ThreeDIcons';
+import { requestSystemNotificationPermission } from '../utils/notificationScheduler';
 
 export default function ReminderModal({
   isOpen,
@@ -115,13 +116,14 @@ export default function ReminderModal({
     }
 
     const formattedTime = formatTime12h(time);
+    requestSystemNotificationPermission().catch(() => {});
 
     onSave({
       id: initialData?.id || `rem-${Date.now()}`,
       title: title.trim(),
       titleTa: lang === 'ta' ? title.trim() : (initialData?.titleTa || title.trim()),
       category,
-      date,
+      date: repeat === 'Once' ? date : (initialData?.date || new Date().toISOString().split('T')[0]),
       time: formattedTime,
       rawTime: time,
       repeat,
@@ -130,7 +132,8 @@ export default function ReminderModal({
       sound: customAudioName || sound,
       customAudioUrl: customAudioUrl || undefined,
       enabled,
-      completed: initialData?.completed || false
+      completed: repeat === 'Once' ? (initialData?.completed || false) : false,
+      completedDate: repeat === 'Once' ? '' : (initialData?.completedDate || '')
     });
 
     onClose();
@@ -225,26 +228,72 @@ export default function ReminderModal({
             </div>
           </div>
 
-          {/* Date and Time Row */}
-          <div className="form-row-2col mb-2">
-            <div className="form-field-unit">
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-muted mb-1">
-                <Calendar size={14} className="text-primary" />
-                <span>{lang === 'ta' ? 'தேதி' : 'Date'}</span>
-              </label>
-              <input 
-                type="date" 
-                className="form-input w-full" 
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                required
-              />
+          {/* Two-Option Schedule Selector: Everyday vs One-Time */}
+          <div className="form-field-unit mb-3">
+            <label className="text-xs font-semibold text-muted mb-1.5 block">
+              <span>{lang === 'ta' ? 'அலாரம் முறை (ஒரு முறை அமைத்தால் போதும்)' : 'Schedule Mode (Set Once)'}</span>
+            </label>
+            <div className="reminder-mode-grid">
+              <button
+                type="button"
+                onClick={() => setRepeat(repeat === 'Once' ? 'Daily' : repeat)}
+                className={`reminder-mode-btn ${repeat !== 'Once' ? 'is-active-everyday' : ''}`}
+              >
+                <Repeat size={14} />
+                <span>{lang === 'ta' ? 'தினமும் (Everyday)' : 'Everyday'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRepeat('Once')}
+                className={`reminder-mode-btn ${repeat === 'Once' ? 'is-active-onetime' : ''}`}
+              >
+                <CalendarClock size={14} />
+                <span>{lang === 'ta' ? 'ஒரு முறை (One Time)' : 'One Time'}</span>
+              </button>
             </div>
+            {repeat !== 'Once' && (
+              <div className="reminder-subfreq-row">
+                {[
+                  { val: 'Daily', en: 'Every Day', ta: 'தினமும்' },
+                  { val: 'Weekdays', en: 'Mon–Fri', ta: 'வார நாட்கள்' },
+                  { val: 'Weekends', en: 'Sat–Sun', ta: 'வார இறுதி' },
+                  { val: 'Weekly', en: 'Weekly', ta: 'வாரந்தோறும்' }
+                ].map(opt => (
+                  <button
+                    key={opt.val}
+                    type="button"
+                    onClick={() => setRepeat(opt.val)}
+                    className={`reminder-subfreq-chip ${repeat === opt.val ? 'active' : ''}`}
+                  >
+                    {lang === 'ta' ? opt.ta : opt.en}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Date (only for One-Time or Weekly) & Time Row */}
+          <div className={`${repeat === 'Once' || repeat === 'Weekly' ? 'form-row-2col' : ''} mb-2`}>
+            {(repeat === 'Once' || repeat === 'Weekly') && (
+              <div className="form-field-unit">
+                <label className="flex items-center gap-1.5 text-xs font-semibold text-muted mb-1">
+                  <Calendar size={14} className="text-primary" />
+                  <span>{lang === 'ta' ? 'தேதி' : 'Date'}</span>
+                </label>
+                <input 
+                  type="date" 
+                  className="form-input w-full" 
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  required
+                />
+              </div>
+            )}
 
             <div className="form-field-unit">
               <label className="flex items-center gap-1.5 text-xs font-semibold text-muted mb-1">
                 <Clock size={14} className="text-primary" />
-                <span>{lang === 'ta' ? 'நேரம்' : 'Time'}</span>
+                <span>{lang === 'ta' ? 'அலாரம் நேரம்' : 'Alarm Time'}</span>
               </label>
               <input 
                 type="time" 
@@ -277,62 +326,43 @@ export default function ReminderModal({
             ))}
           </div>
 
-          {/* Repeat & Sound Row */}
-          <div className="form-row-2col">
-            <div className="form-field-unit">
-              <label>
-                <Repeat size={14} />
-                <span>{lang === 'ta' ? 'மீண்டும் நினைவூட்டு' : 'Repeat'}</span>
-              </label>
-              <select 
-                className="form-select"
-                value={repeat}
-                onChange={(e) => setRepeat(e.target.value)}
+          {/* Sound Row */}
+          <div className="form-field-unit mb-2">
+            <label className="justify-between">
+              <span className="flex-center gap-1">
+                <Bell size={14} />
+                <span>{lang === 'ta' ? 'அலாரம் ஒலி' : 'Alarm Chime'}</span>
+              </span>
+              <button 
+                type="button" 
+                className="test-sound-link"
+                onClick={handleTestSound}
+                title="Test Sound"
               >
-                <option value="Daily">Daily (தினமும்)</option>
-                <option value="Weekdays">Weekdays (வார நாட்கள்)</option>
-                <option value="Weekly">Weekly (வாரந்தோறும்)</option>
-                <option value="Once">Once (ஒரு முறை மட்டும்)</option>
-              </select>
-            </div>
-
-            <div className="form-field-unit">
-              <label className="justify-between">
-                <span className="flex-center gap-1">
-                  <Bell size={14} />
-                  <span>{lang === 'ta' ? 'ஒலி' : 'Sound'}</span>
-                </span>
-                <button 
-                  type="button" 
-                  className="test-sound-link"
-                  onClick={handleTestSound}
-                  title="Test Sound"
-                >
-                  <Volume2 size={13} />
-                  <span>{lang === 'ta' ? 'ஒலி கேட்க' : 'Preview'}</span>
-                </button>
-              </label>
-              <select 
-                className="form-select"
-                value={customAudioName ? 'custom' : sound}
-                onChange={(e) => {
-                  if (e.target.value !== 'custom') {
-                    setSound(e.target.value);
-                    setCustomAudioName('');
-                    setCustomAudioUrl('');
-                  }
-                }}
-              >
-                {BUILT_IN_SOUNDS.map(s => (
-                  <option key={s.id} value={s.id}>
-                    {lang === 'ta' ? `${s.nameTa} (${s.name})` : `${s.name} - ${s.desc}`}
-                  </option>
-                ))}
-                {customAudioName && (
-                  <option value="custom">🎵 {customAudioName}</option>
-                )}
-              </select>
-            </div>
+                <Volume2 size={13} />
+                <span>{lang === 'ta' ? 'ஒலி கேட்க' : 'Preview'}</span>
+              </button>
+            </label>
+            <select 
+              className="form-select"
+              value={customAudioName ? 'custom' : sound}
+              onChange={(e) => {
+                if (e.target.value !== 'custom') {
+                  setSound(e.target.value);
+                  setCustomAudioName('');
+                  setCustomAudioUrl('');
+                }
+              }}
+            >
+              {BUILT_IN_SOUNDS.map(s => (
+                <option key={s.id} value={s.id}>
+                  {lang === 'ta' ? `${s.nameTa} (${s.name})` : `${s.name} - ${s.desc}`}
+                </option>
+              ))}
+              {customAudioName && (
+                <option value="custom">🎵 {customAudioName}</option>
+              )}
+            </select>
           </div>
 
           {/* Custom Chime Upload */}

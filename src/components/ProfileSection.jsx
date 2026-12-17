@@ -28,6 +28,7 @@ import { TimedUndoAction } from './TimedUndoAction';
 import { FloatingInput } from './FloatingInput';
 import { apiFetch } from '../utils/api';
 import { DEFAULT_USER } from '../utils/storage';
+import { getCurrentAccount, clearActiveSession } from '../utils/accounts';
 
 export default function ProfileSection({ 
   user, 
@@ -50,9 +51,40 @@ export default function ProfileSection({
   const [deleteError, setDeleteError] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [countdownActive, setCountdownActive] = useState(false);
+
+  // Preference Toggle State (Wi-Fi Only)
+  const [wifiOnly, setWifiOnly] = useState(() => {
+    try {
+      return localStorage.getItem('nithya_wifi_only') !== 'false';
+    } catch (_) {
+      return true;
+    }
+  });
+
+  const handleToggleWifiOnly = () => {
+    const next = !wifiOnly;
+    setWifiOnly(next);
+    try {
+      localStorage.setItem('nithya_wifi_only', String(next));
+    } catch (_) {}
+    if (showToast) {
+      showToast(
+        next 
+          ? (lang === 'ta' ? 'Wi-Fi மட்டும் விருப்பம் இயக்கப்பட்டது ✓' : 'Wi-Fi Only Uploads Enabled ✓') 
+          : (lang === 'ta' ? 'மொபைல் டேட்டாவும் அனுமதிக்கப்பட்டது' : 'Mobile Data & Wi-Fi Allowed'),
+        '',
+        'info'
+      );
+    }
+  };
+
+  const currentAccount = getCurrentAccount();
+
   const [formData, setFormData] = useState({
-    name: user?.name || (user?.role === 'trainer' ? 'NITHYA Master' : 'Yoga Student'),
-    email: user?.email || 'student@nithyayoga.com',
+    name: currentAccount?.name || user?.name || (user?.role === 'trainer' ? 'NITHYA Master' : 'Yoga Student'),
+    email: currentAccount?.email || user?.email || 'student@nithyayoga.com',
+    phone: currentAccount?.phone || user?.phone || '',
+    proofId: currentAccount?.proofId || user?.proofId || '',
     age: user?.age || 28,
     goal: user?.goal || 'Better Health & Peace',
     joined: user?.joined || 'Oct 1, 2026',
@@ -195,15 +227,11 @@ export default function ProfileSection({
 
   // Log Out and Redirect to Home Page
   const handleLogout = () => {
+    clearActiveSession();
     try {
-      localStorage.removeItem('nithya_admin_token');
-      localStorage.removeItem('nithya_teacher_token');
-      localStorage.removeItem('nithya_auth_token');
       localStorage.removeItem('nithya_member');
-      localStorage.removeItem('nithya_student_session');
       localStorage.removeItem('nithya_trainer_id');
       localStorage.removeItem('nithya_trainer_profile');
-      localStorage.setItem('nithya_active_role', 'student');
       localStorage.setItem('nithya_active_tab', 'home');
     } catch (_) {}
 
@@ -467,58 +495,52 @@ export default function ProfileSection({
 
       {/* Inline Edit Form when isEditing is True */}
       {isEditing ? (
-        <form onSubmit={handleSave} className="profile-edit-form-block">
-          <div className="edit-field-group">
-            <label className="field-key-label">{lang === 'ta' ? 'பெயர்:' : 'Name:'}</label>
-            <input 
-              type="text" 
-              className="input-field-custom"
-              value={formData.name} 
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })} 
-              required 
+        <form onSubmit={handleSave} className="profile-edit-form-block flex flex-col gap-3 p-3 bg-subtle/40 rounded-2xl border border-subtle">
+          <FloatingInput
+            label={lang === 'ta' ? 'பெயர்' : 'Full Name'}
+            id="profile-name"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            icon={<User size={15} />}
+            required
+          />
+
+          <FloatingInput
+            label={lang === 'ta' ? 'மின்னஞ்சல்' : 'Email Address'}
+            id="profile-email"
+            type="email"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            icon={<Mail size={15} />}
+            required
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <FloatingInput
+              label={lang === 'ta' ? 'வயது' : 'Age'}
+              id="profile-age"
+              type="number"
+              value={formData.age}
+              onChange={(e) => setFormData({ ...formData, age: Number(e.target.value) })}
+              icon={<Calendar size={15} />}
+            />
+
+            <FloatingInput
+              label={lang === 'ta' ? 'யோகா இலக்கு' : 'Wellness Goal'}
+              id="profile-goal"
+              value={formData.goal}
+              onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
+              icon={<Target size={15} />}
             />
           </div>
 
-          <div className="edit-field-group">
-            <label className="field-key-label">{lang === 'ta' ? 'மின்னஞ்சல்:' : 'Email:'}</label>
-            <input 
-              type="email" 
-              className="input-field-custom"
-              value={formData.email} 
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })} 
-              required 
-            />
-          </div>
-
-          <div className="form-grid-2col">
-            <div className="edit-field-group">
-              <label className="field-key-label">{lang === 'ta' ? 'வயது:' : 'Age:'}</label>
-              <input 
-                type="number" 
-                className="input-field-custom"
-                value={formData.age} 
-                onChange={(e) => setFormData({ ...formData, age: Number(e.target.value) })} 
-              />
-            </div>
-
-            <div className="edit-field-group">
-              <label className="field-key-label">{lang === 'ta' ? 'இலக்கு:' : 'Goal:'}</label>
-              <input 
-                type="text" 
-                className="input-field-custom"
-                value={formData.goal} 
-                onChange={(e) => setFormData({ ...formData, goal: e.target.value })} 
-              />
-            </div>
-          </div>
-
-          <div className="profile-edit-actions-row">
-            <button type="button" className="btn-modal-cancel" onClick={() => setIsEditing(false)}>
+          <div className="profile-edit-actions-row flex items-center justify-end gap-2 pt-2">
+            <button type="button" className="ya-btn ya-btn--soft text-xs px-3.5 py-2 cursor-pointer font-bold rounded-xl" onClick={() => setIsEditing(false)}>
               {lang === 'ta' ? 'ரத்து' : 'Cancel'}
             </button>
-            <button type="submit" className="btn-modal-save">
+            <button type="submit" className="ya-btn ya-btn--primary text-xs px-4 py-2 cursor-pointer font-bold rounded-xl flex items-center gap-1.5 shadow-md shadow-primary/20">
               <Check size={14} />
-              <span>{lang === 'ta' ? 'சேமிக்கவும் (Submit)' : 'Save / Submit'}</span>
+              <span>{lang === 'ta' ? 'சுயவிவரம் சேமிக்க' : 'Save Profile'}</span>
             </button>
           </div>
         </form>
@@ -730,24 +752,49 @@ export default function ProfileSection({
           </div>
         ) : activeTab === 'Preferences' ? (
           <div className="profile-preferences-view p-3 flex flex-col gap-3">
-            <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between">
-              <div>
+            {/* Upload Preferences (Wi-Fi Only) - Reference Image 3 */}
+            <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <strong className="text-xs text-heading block">
+                  {lang === 'ta' ? 'பதிவேற்ற விருப்பம் (Wi-Fi மட்டும்)' : 'Upload Preferences (Wi-Fi Only)'}
+                </strong>
+                <span className="text-[11px] text-muted block mt-0.5">
+                  {lang === 'ta' ? 'மொபைல் டேட்டாவைச் சேமிக்க Wi-Fi-ல் மட்டுமே மீடியா மற்றும் வருகைப் பதிவுகள் பதிவேற்றப்படும்' : 'Only upload logs, attendance and media when connected to Wi-Fi'}
+                </span>
+              </div>
+              <button
+                type="button"
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${wifiOnly ? 'bg-primary' : 'bg-slate-300 dark:bg-slate-700'}`}
+                role="switch"
+                aria-checked={wifiOnly}
+                onClick={handleToggleWifiOnly}
+                title="Toggle Wi-Fi Only Uploads"
+              >
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${wifiOnly ? 'translate-x-5' : 'translate-x-0'}`}
+                />
+              </button>
+            </div>
+
+            {/* Auto Update Notification */}
+            <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
                 <strong className="text-xs text-heading block">
                   {lang === 'ta' ? 'தானியங்கி அப்டேட் அறிவிப்பு' : 'Auto Update Notification'}
                 </strong>
-                <span className="text-[11px] text-muted">
+                <span className="text-[11px] text-muted block mt-0.5">
                   {lang === 'ta' ? 'புதிய மாற்றங்கள் வந்தால் திரையில் உடனடியாகத் தெரிவிக்கும்' : 'Notify when a new version is pushed to GitHub'}
                 </span>
               </div>
-              <span className="text-xs font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                {lang === 'ta' ? 'இயக்கப்பட்டுள்ளது' : 'Enabled'}
+              <span className="text-xs font-bold text-emerald-600 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 shrink-0">
+                {lang === 'ta' ? 'இயக்கப்பட்டுள்ளது ✓' : 'Enabled ✓'}
               </span>
             </div>
           </div>
         ) : (
           /* Profile Details & Quote Box Flex Row (Personal Info) */
           <div className="profile-content-split">
-            {/* Left: Info Key-Values */}
+            {/* Left: Info Key-Values & Verified Proof */}
             <div className="profile-details-list">
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'பெயர்:' : 'Name:'}</span>
@@ -755,9 +802,26 @@ export default function ProfileSection({
               </div>
 
               <div className="detail-field-row">
-                <span className="field-key-label">{lang === 'ta' ? 'மின்னஞ்சல்:' : 'Email:'}</span>
+                <span className="field-key-label">{lang === 'ta' ? 'ஜிமெயில்:' : 'Gmail / Email:'}</span>
                 <span className="field-val-text email-val">{formData.email}</span>
               </div>
+
+              <div className="detail-field-row">
+                <span className="field-key-label">{lang === 'ta' ? 'மொபைல் எண்:' : 'Mobile No:'}</span>
+                <span className="field-val-text font-mono">
+                  {formData.phone || (lang === 'ta' ? 'பதிவு செய்யப்படவில்லை' : 'Not linked yet')}
+                </span>
+              </div>
+
+              {formData.proofId && (
+                <div className="detail-field-row">
+                  <span className="field-key-label">{lang === 'ta' ? 'கணக்கு சான்று (Proof):' : 'Account Proof ID:'}</span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 font-mono text-[11px] font-bold">
+                    <ShieldCheck size={12} />
+                    {formData.proofId}
+                  </span>
+                </div>
+              )}
 
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'வயது:' : 'Age:'}</span>

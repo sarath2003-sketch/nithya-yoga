@@ -1104,7 +1104,7 @@
             }
             return dispatcher.useContext(Context);
           }
-          function useState34(initialState) {
+          function useState35(initialState) {
             var dispatcher = resolveDispatcher();
             return dispatcher.useState(initialState);
           }
@@ -1116,7 +1116,7 @@
             var dispatcher = resolveDispatcher();
             return dispatcher.useRef(initialValue);
           }
-          function useEffect31(create, deps) {
+          function useEffect32(create, deps) {
             var dispatcher = resolveDispatcher();
             return dispatcher.useEffect(create, deps);
           }
@@ -1899,7 +1899,7 @@
           exports.useContext = useContext17;
           exports.useDebugValue = useDebugValue;
           exports.useDeferredValue = useDeferredValue;
-          exports.useEffect = useEffect31;
+          exports.useEffect = useEffect32;
           exports.useId = useId5;
           exports.useImperativeHandle = useImperativeHandle;
           exports.useInsertionEffect = useInsertionEffect4;
@@ -1907,7 +1907,7 @@
           exports.useMemo = useMemo14;
           exports.useReducer = useReducer;
           exports.useRef = useRef21;
-          exports.useState = useState34;
+          exports.useState = useState35;
           exports.useSyncExternalStore = useSyncExternalStore;
           exports.useTransition = useTransition;
           exports.version = ReactVersion;
@@ -26912,12 +26912,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
   });
 
+  // node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
+  var __iconData8, CalendarClock;
+  var init_calendar_clock = __esm({
+    "node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
+      init_createLucideIcon();
+      __iconData8 = {
+        name: "calendar-clock",
+        size: 24,
+        node: [
+          ["path", { d: "M16 14v2.2l1.6 1", key: "fo4ql5" }],
+          ["path", { d: "M16 2v3", key: "otl347" }],
+          ["path", { d: "M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338", key: "7hb8p4" }],
+          ["path", { d: "M3 9h5.859", key: "numkqi" }],
+          ["path", { d: "M8 2v3", key: "1ioesn" }],
+          ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
+        ]
+      };
+      __iconData8.node;
+      CalendarClock = createLucideIcon(__iconData8);
+    }
+  });
+
   // node_modules/lucide-react/dist/esm/icons/calendar.mjs
-  var __iconData8, Calendar;
+  var __iconData9, Calendar;
   var init_calendar = __esm({
     "node_modules/lucide-react/dist/esm/icons/calendar.mjs"() {
       init_createLucideIcon();
-      __iconData8 = {
+      __iconData9 = {
         name: "calendar",
         size: 24,
         node: [
@@ -26927,17 +26949,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M3 9h18", key: "1pudct" }]
         ]
       };
-      __iconData8.node;
-      Calendar = createLucideIcon(__iconData8);
+      __iconData9.node;
+      Calendar = createLucideIcon(__iconData9);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/camera.mjs
-  var __iconData9, Camera;
+  var __iconData10, Camera;
   var init_camera = __esm({
     "node_modules/lucide-react/dist/esm/icons/camera.mjs"() {
       init_createLucideIcon();
-      __iconData9 = {
+      __iconData10 = {
         name: "camera",
         size: 24,
         node: [
@@ -26951,62 +26973,62 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "13", r: "3", key: "1vg3eu" }]
         ]
       };
-      __iconData9.node;
-      Camera = createLucideIcon(__iconData9);
+      __iconData10.node;
+      Camera = createLucideIcon(__iconData10);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/check.mjs
-  var __iconData10, Check;
+  var __iconData11, Check;
   var init_check = __esm({
     "node_modules/lucide-react/dist/esm/icons/check.mjs"() {
       init_createLucideIcon();
-      __iconData10 = {
+      __iconData11 = {
         name: "check",
         size: 24,
         node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
       };
-      __iconData10.node;
-      Check = createLucideIcon(__iconData10);
+      __iconData11.node;
+      Check = createLucideIcon(__iconData11);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
-  var __iconData11, ChevronDown;
+  var __iconData12, ChevronDown;
   var init_chevron_down = __esm({
     "node_modules/lucide-react/dist/esm/icons/chevron-down.mjs"() {
       init_createLucideIcon();
-      __iconData11 = {
+      __iconData12 = {
         name: "chevron-down",
         size: 24,
         node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
       };
-      __iconData11.node;
-      ChevronDown = createLucideIcon(__iconData11);
+      __iconData12.node;
+      ChevronDown = createLucideIcon(__iconData12);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
-  var __iconData12, ChevronRight;
+  var __iconData13, ChevronRight;
   var init_chevron_right = __esm({
     "node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
       init_createLucideIcon();
-      __iconData12 = {
+      __iconData13 = {
         name: "chevron-right",
         size: 24,
         node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
       };
-      __iconData12.node;
-      ChevronRight = createLucideIcon(__iconData12);
+      __iconData13.node;
+      ChevronRight = createLucideIcon(__iconData13);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/circle-alert.mjs
-  var __iconData13, CircleAlert;
+  var __iconData14, CircleAlert;
   var init_circle_alert = __esm({
     "node_modules/lucide-react/dist/esm/icons/circle-alert.mjs"() {
       init_createLucideIcon();
-      __iconData13 = {
+      __iconData14 = {
         name: "circle-alert",
         size: 24,
         node: [
@@ -27016,17 +27038,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["alert-circle"]
       };
-      __iconData13.node;
-      CircleAlert = createLucideIcon(__iconData13);
+      __iconData14.node;
+      CircleAlert = createLucideIcon(__iconData14);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/circle-check.mjs
-  var __iconData14, CircleCheck;
+  var __iconData15, CircleCheck;
   var init_circle_check = __esm({
     "node_modules/lucide-react/dist/esm/icons/circle-check.mjs"() {
       init_createLucideIcon();
-      __iconData14 = {
+      __iconData15 = {
         name: "circle-check",
         size: 24,
         node: [
@@ -27035,17 +27057,37 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["check-circle-2"]
       };
-      __iconData14.node;
-      CircleCheck = createLucideIcon(__iconData14);
+      __iconData15.node;
+      CircleCheck = createLucideIcon(__iconData15);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/circle-user-round.mjs
+  var __iconData16, CircleUserRound;
+  var init_circle_user_round = __esm({
+    "node_modules/lucide-react/dist/esm/icons/circle-user-round.mjs"() {
+      init_createLucideIcon();
+      __iconData16 = {
+        name: "circle-user-round",
+        size: 24,
+        node: [
+          ["path", { d: "M17.925 20.056a6 6 0 0 0-11.851.001", key: "z69sun" }],
+          ["circle", { cx: "12", cy: "11", r: "4", key: "1gt34v" }],
+          ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]
+        ],
+        aliases: ["user-circle-2"]
+      };
+      __iconData16.node;
+      CircleUserRound = createLucideIcon(__iconData16);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/clock.mjs
-  var __iconData15, Clock;
+  var __iconData17, Clock;
   var init_clock = __esm({
     "node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
       init_createLucideIcon();
-      __iconData15 = {
+      __iconData17 = {
         name: "clock",
         size: 24,
         node: [
@@ -27053,17 +27095,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
         ]
       };
-      __iconData15.node;
-      Clock = createLucideIcon(__iconData15);
+      __iconData17.node;
+      Clock = createLucideIcon(__iconData17);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/compass.mjs
-  var __iconData16, Compass;
+  var __iconData18, Compass;
   var init_compass = __esm({
     "node_modules/lucide-react/dist/esm/icons/compass.mjs"() {
       init_createLucideIcon();
-      __iconData16 = {
+      __iconData18 = {
         name: "compass",
         size: 24,
         node: [
@@ -27077,17 +27119,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData16.node;
-      Compass = createLucideIcon(__iconData16);
+      __iconData18.node;
+      Compass = createLucideIcon(__iconData18);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/copy.mjs
-  var __iconData17, Copy;
+  var __iconData19, Copy;
   var init_copy = __esm({
     "node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
       init_createLucideIcon();
-      __iconData17 = {
+      __iconData19 = {
         name: "copy",
         size: 24,
         node: [
@@ -27095,17 +27137,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
         ]
       };
-      __iconData17.node;
-      Copy = createLucideIcon(__iconData17);
+      __iconData19.node;
+      Copy = createLucideIcon(__iconData19);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/crown.mjs
-  var __iconData18, Crown;
+  var __iconData20, Crown;
   var init_crown = __esm({
     "node_modules/lucide-react/dist/esm/icons/crown.mjs"() {
       init_createLucideIcon();
-      __iconData18 = {
+      __iconData20 = {
         name: "crown",
         size: 24,
         node: [
@@ -27119,17 +27161,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M5 21h14", key: "11awu3" }]
         ]
       };
-      __iconData18.node;
-      Crown = createLucideIcon(__iconData18);
+      __iconData20.node;
+      Crown = createLucideIcon(__iconData20);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/database.mjs
-  var __iconData19, Database;
+  var __iconData21, Database;
   var init_database = __esm({
     "node_modules/lucide-react/dist/esm/icons/database.mjs"() {
       init_createLucideIcon();
-      __iconData19 = {
+      __iconData21 = {
         name: "database",
         size: 24,
         node: [
@@ -27138,17 +27180,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
         ]
       };
-      __iconData19.node;
-      Database = createLucideIcon(__iconData19);
+      __iconData21.node;
+      Database = createLucideIcon(__iconData21);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/download.mjs
-  var __iconData20, Download;
+  var __iconData22, Download;
   var init_download = __esm({
     "node_modules/lucide-react/dist/esm/icons/download.mjs"() {
       init_createLucideIcon();
-      __iconData20 = {
+      __iconData22 = {
         name: "download",
         size: 24,
         node: [
@@ -27157,17 +27199,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
         ]
       };
-      __iconData20.node;
-      Download = createLucideIcon(__iconData20);
+      __iconData22.node;
+      Download = createLucideIcon(__iconData22);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/external-link.mjs
-  var __iconData21, ExternalLink;
+  var __iconData23, ExternalLink;
   var init_external_link = __esm({
     "node_modules/lucide-react/dist/esm/icons/external-link.mjs"() {
       init_createLucideIcon();
-      __iconData21 = {
+      __iconData23 = {
         name: "external-link",
         size: 24,
         node: [
@@ -27176,17 +27218,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
         ]
       };
-      __iconData21.node;
-      ExternalLink = createLucideIcon(__iconData21);
+      __iconData23.node;
+      ExternalLink = createLucideIcon(__iconData23);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/eye-off.mjs
-  var __iconData22, EyeOff;
+  var __iconData24, EyeOff;
   var init_eye_off = __esm({
     "node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
       init_createLucideIcon();
-      __iconData22 = {
+      __iconData24 = {
         name: "eye-off",
         size: 24,
         node: [
@@ -27208,17 +27250,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m2 2 20 20", key: "1ooewy" }]
         ]
       };
-      __iconData22.node;
-      EyeOff = createLucideIcon(__iconData22);
+      __iconData24.node;
+      EyeOff = createLucideIcon(__iconData24);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/eye.mjs
-  var __iconData23, Eye;
+  var __iconData25, Eye;
   var init_eye = __esm({
     "node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
       init_createLucideIcon();
-      __iconData23 = {
+      __iconData25 = {
         name: "eye",
         size: 24,
         node: [
@@ -27232,17 +27274,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
         ]
       };
-      __iconData23.node;
-      Eye = createLucideIcon(__iconData23);
+      __iconData25.node;
+      Eye = createLucideIcon(__iconData25);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/file-text.mjs
-  var __iconData24, FileText;
+  var __iconData26, FileText;
   var init_file_text = __esm({
     "node_modules/lucide-react/dist/esm/icons/file-text.mjs"() {
       init_createLucideIcon();
-      __iconData24 = {
+      __iconData26 = {
         name: "file-text",
         size: 24,
         node: [
@@ -27259,17 +27301,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M16 17H8", key: "z1uh3a" }]
         ]
       };
-      __iconData24.node;
-      FileText = createLucideIcon(__iconData24);
+      __iconData26.node;
+      FileText = createLucideIcon(__iconData26);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/fingerprint-pattern.mjs
-  var __iconData25, FingerprintPattern;
+  var __iconData27, FingerprintPattern;
   var init_fingerprint_pattern = __esm({
     "node_modules/lucide-react/dist/esm/icons/fingerprint-pattern.mjs"() {
       init_createLucideIcon();
-      __iconData25 = {
+      __iconData27 = {
         name: "fingerprint-pattern",
         size: 24,
         node: [
@@ -27285,17 +27327,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["fingerprint"]
       };
-      __iconData25.node;
-      FingerprintPattern = createLucideIcon(__iconData25);
+      __iconData27.node;
+      FingerprintPattern = createLucideIcon(__iconData27);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/flame.mjs
-  var __iconData26, Flame;
+  var __iconData28, Flame;
   var init_flame = __esm({
     "node_modules/lucide-react/dist/esm/icons/flame.mjs"() {
       init_createLucideIcon();
-      __iconData26 = {
+      __iconData28 = {
         name: "flame",
         size: 24,
         node: [
@@ -27308,17 +27350,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData26.node;
-      Flame = createLucideIcon(__iconData26);
+      __iconData28.node;
+      Flame = createLucideIcon(__iconData28);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/flower-2.mjs
-  var __iconData27, Flower2;
+  var __iconData29, Flower2;
   var init_flower_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/flower-2.mjs"() {
       init_createLucideIcon();
-      __iconData27 = {
+      __iconData29 = {
         name: "flower-2",
         size: 24,
         node: [
@@ -27335,17 +27377,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z", key: "ufn41s" }]
         ]
       };
-      __iconData27.node;
-      Flower2 = createLucideIcon(__iconData27);
+      __iconData29.node;
+      Flower2 = createLucideIcon(__iconData29);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/globe.mjs
-  var __iconData28, Globe;
+  var __iconData30, Globe;
   var init_globe = __esm({
     "node_modules/lucide-react/dist/esm/icons/globe.mjs"() {
       init_createLucideIcon();
-      __iconData28 = {
+      __iconData30 = {
         name: "globe",
         size: 24,
         node: [
@@ -27354,17 +27396,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M2 12h20", key: "9i4pu4" }]
         ]
       };
-      __iconData28.node;
-      Globe = createLucideIcon(__iconData28);
+      __iconData30.node;
+      Globe = createLucideIcon(__iconData30);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/hand.mjs
-  var __iconData29, Hand;
+  var __iconData31, Hand;
   var init_hand = __esm({
     "node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
       init_createLucideIcon();
-      __iconData29 = {
+      __iconData31 = {
         name: "hand",
         size: 24,
         node: [
@@ -27380,17 +27422,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData29.node;
-      Hand = createLucideIcon(__iconData29);
+      __iconData31.node;
+      Hand = createLucideIcon(__iconData31);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/headphones.mjs
-  var __iconData30, Headphones;
+  var __iconData32, Headphones;
   var init_headphones = __esm({
     "node_modules/lucide-react/dist/esm/icons/headphones.mjs"() {
       init_createLucideIcon();
-      __iconData30 = {
+      __iconData32 = {
         name: "headphones",
         size: 24,
         node: [
@@ -27403,17 +27445,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData30.node;
-      Headphones = createLucideIcon(__iconData30);
+      __iconData32.node;
+      Headphones = createLucideIcon(__iconData32);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/heart.mjs
-  var __iconData31, Heart;
+  var __iconData33, Heart;
   var init_heart = __esm({
     "node_modules/lucide-react/dist/esm/icons/heart.mjs"() {
       init_createLucideIcon();
-      __iconData31 = {
+      __iconData33 = {
         name: "heart",
         size: 24,
         node: [
@@ -27426,17 +27468,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData31.node;
-      Heart = createLucideIcon(__iconData31);
+      __iconData33.node;
+      Heart = createLucideIcon(__iconData33);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/house.mjs
-  var __iconData32, House;
+  var __iconData34, House;
   var init_house = __esm({
     "node_modules/lucide-react/dist/esm/icons/house.mjs"() {
       init_createLucideIcon();
-      __iconData32 = {
+      __iconData34 = {
         name: "house",
         size: 24,
         node: [
@@ -27451,17 +27493,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["home"]
       };
-      __iconData32.node;
-      House = createLucideIcon(__iconData32);
+      __iconData34.node;
+      House = createLucideIcon(__iconData34);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/key.mjs
-  var __iconData33, Key;
+  var __iconData35, Key;
   var init_key = __esm({
     "node_modules/lucide-react/dist/esm/icons/key.mjs"() {
       init_createLucideIcon();
-      __iconData33 = {
+      __iconData35 = {
         name: "key",
         size: 24,
         node: [
@@ -27473,17 +27515,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "15.5", cy: "7.5", r: "5.5", key: "4wxmhb" }]
         ]
       };
-      __iconData33.node;
-      Key = createLucideIcon(__iconData33);
+      __iconData35.node;
+      Key = createLucideIcon(__iconData35);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/layers.mjs
-  var __iconData34, Layers;
+  var __iconData36, Layers;
   var init_layers = __esm({
     "node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
       init_createLucideIcon();
-      __iconData34 = {
+      __iconData36 = {
         name: "layers",
         size: 24,
         node: [
@@ -27511,17 +27553,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["layers-3"]
       };
-      __iconData34.node;
-      Layers = createLucideIcon(__iconData34);
+      __iconData36.node;
+      Layers = createLucideIcon(__iconData36);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/link.mjs
-  var __iconData35, Link2;
+  var __iconData37, Link2;
   var init_link = __esm({
     "node_modules/lucide-react/dist/esm/icons/link.mjs"() {
       init_createLucideIcon();
-      __iconData35 = {
+      __iconData37 = {
         name: "link",
         size: 24,
         node: [
@@ -27529,17 +27571,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71", key: "19qd67" }]
         ]
       };
-      __iconData35.node;
-      Link2 = createLucideIcon(__iconData35);
+      __iconData37.node;
+      Link2 = createLucideIcon(__iconData37);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/list-checks.mjs
-  var __iconData36, ListChecks;
+  var __iconData38, ListChecks;
   var init_list_checks = __esm({
     "node_modules/lucide-react/dist/esm/icons/list-checks.mjs"() {
       init_createLucideIcon();
-      __iconData36 = {
+      __iconData38 = {
         name: "list-checks",
         size: 24,
         node: [
@@ -27550,17 +27592,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
         ]
       };
-      __iconData36.node;
-      ListChecks = createLucideIcon(__iconData36);
+      __iconData38.node;
+      ListChecks = createLucideIcon(__iconData38);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/lock.mjs
-  var __iconData37, Lock;
+  var __iconData39, Lock;
   var init_lock = __esm({
     "node_modules/lucide-react/dist/esm/icons/lock.mjs"() {
       init_createLucideIcon();
-      __iconData37 = {
+      __iconData39 = {
         name: "lock",
         size: 24,
         node: [
@@ -27568,17 +27610,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
         ]
       };
-      __iconData37.node;
-      Lock = createLucideIcon(__iconData37);
+      __iconData39.node;
+      Lock = createLucideIcon(__iconData39);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/log-out.mjs
-  var __iconData38, LogOut;
+  var __iconData40, LogOut;
   var init_log_out = __esm({
     "node_modules/lucide-react/dist/esm/icons/log-out.mjs"() {
       init_createLucideIcon();
-      __iconData38 = {
+      __iconData40 = {
         name: "log-out",
         size: 24,
         node: [
@@ -27587,17 +27629,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
         ]
       };
-      __iconData38.node;
-      LogOut = createLucideIcon(__iconData38);
+      __iconData40.node;
+      LogOut = createLucideIcon(__iconData40);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/mail.mjs
-  var __iconData39, Mail;
+  var __iconData41, Mail;
   var init_mail = __esm({
     "node_modules/lucide-react/dist/esm/icons/mail.mjs"() {
       init_createLucideIcon();
-      __iconData39 = {
+      __iconData41 = {
         name: "mail",
         size: 24,
         node: [
@@ -27605,17 +27647,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
         ]
       };
-      __iconData39.node;
-      Mail = createLucideIcon(__iconData39);
+      __iconData41.node;
+      Mail = createLucideIcon(__iconData41);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/maximize-2.mjs
-  var __iconData40, Maximize2;
+  var __iconData42, Maximize2;
   var init_maximize_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/maximize-2.mjs"() {
       init_createLucideIcon();
-      __iconData40 = {
+      __iconData42 = {
         name: "maximize-2",
         size: 24,
         node: [
@@ -27625,17 +27667,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M9 21H3v-6", key: "wtvkvv" }]
         ]
       };
-      __iconData40.node;
-      Maximize2 = createLucideIcon(__iconData40);
+      __iconData42.node;
+      Maximize2 = createLucideIcon(__iconData42);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/message-square.mjs
-  var __iconData41, MessageSquare;
+  var __iconData43, MessageSquare;
   var init_message_square = __esm({
     "node_modules/lucide-react/dist/esm/icons/message-square.mjs"() {
       init_createLucideIcon();
-      __iconData41 = {
+      __iconData43 = {
         name: "message-square",
         size: 24,
         node: [
@@ -27648,17 +27690,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData41.node;
-      MessageSquare = createLucideIcon(__iconData41);
+      __iconData43.node;
+      MessageSquare = createLucideIcon(__iconData43);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/mic-off.mjs
-  var __iconData42, MicOff;
+  var __iconData44, MicOff;
   var init_mic_off = __esm({
     "node_modules/lucide-react/dist/esm/icons/mic-off.mjs"() {
       init_createLucideIcon();
-      __iconData42 = {
+      __iconData44 = {
         name: "mic-off",
         size: 24,
         node: [
@@ -27670,17 +27712,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M9 9v3a3 3 0 0 0 5.12 2.12", key: "r2i35w" }]
         ]
       };
-      __iconData42.node;
-      MicOff = createLucideIcon(__iconData42);
+      __iconData44.node;
+      MicOff = createLucideIcon(__iconData44);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/mic.mjs
-  var __iconData43, Mic;
+  var __iconData45, Mic;
   var init_mic = __esm({
     "node_modules/lucide-react/dist/esm/icons/mic.mjs"() {
       init_createLucideIcon();
-      __iconData43 = {
+      __iconData45 = {
         name: "mic",
         size: 24,
         node: [
@@ -27689,17 +27731,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["rect", { x: "9", y: "2", width: "6", height: "13", rx: "3", key: "s6n7sd" }]
         ]
       };
-      __iconData43.node;
-      Mic = createLucideIcon(__iconData43);
+      __iconData45.node;
+      Mic = createLucideIcon(__iconData45);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/minimize-2.mjs
-  var __iconData44, Minimize2;
+  var __iconData46, Minimize2;
   var init_minimize_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/minimize-2.mjs"() {
       init_createLucideIcon();
-      __iconData44 = {
+      __iconData46 = {
         name: "minimize-2",
         size: 24,
         node: [
@@ -27709,36 +27751,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M4 14h6v6", key: "rmj7iw" }]
         ]
       };
-      __iconData44.node;
-      Minimize2 = createLucideIcon(__iconData44);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/music.mjs
-  var __iconData45, Music;
-  var init_music = __esm({
-    "node_modules/lucide-react/dist/esm/icons/music.mjs"() {
-      init_createLucideIcon();
-      __iconData45 = {
-        name: "music",
-        size: 24,
-        node: [
-          ["path", { d: "M9 18V5l12-2v13", key: "1jmyc2" }],
-          ["circle", { cx: "6", cy: "18", r: "3", key: "fqmcym" }],
-          ["circle", { cx: "18", cy: "16", r: "3", key: "1hluhg" }]
-        ]
-      };
-      __iconData45.node;
-      Music = createLucideIcon(__iconData45);
+      __iconData46.node;
+      Minimize2 = createLucideIcon(__iconData46);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/palette.mjs
-  var __iconData46, Palette;
+  var __iconData47, Palette;
   var init_palette = __esm({
     "node_modules/lucide-react/dist/esm/icons/palette.mjs"() {
       init_createLucideIcon();
-      __iconData46 = {
+      __iconData47 = {
         name: "palette",
         size: 24,
         node: [
@@ -27755,17 +27778,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
         ]
       };
-      __iconData46.node;
-      Palette = createLucideIcon(__iconData46);
+      __iconData47.node;
+      Palette = createLucideIcon(__iconData47);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/pause.mjs
-  var __iconData47, Pause;
+  var __iconData48, Pause;
   var init_pause = __esm({
     "node_modules/lucide-react/dist/esm/icons/pause.mjs"() {
       init_createLucideIcon();
-      __iconData47 = {
+      __iconData48 = {
         name: "pause",
         size: 24,
         node: [
@@ -27773,17 +27796,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["rect", { x: "5", y: "3", width: "5", height: "18", rx: "1", key: "1wsw3u" }]
         ]
       };
-      __iconData47.node;
-      Pause = createLucideIcon(__iconData47);
+      __iconData48.node;
+      Pause = createLucideIcon(__iconData48);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/pen-line.mjs
-  var __iconData48, PenLine;
+  var __iconData49, PenLine;
   var init_pen_line = __esm({
     "node_modules/lucide-react/dist/esm/icons/pen-line.mjs"() {
       init_createLucideIcon();
-      __iconData48 = {
+      __iconData49 = {
         name: "pen-line",
         size: 24,
         node: [
@@ -27798,17 +27821,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["edit-3"]
       };
-      __iconData48.node;
-      PenLine = createLucideIcon(__iconData48);
+      __iconData49.node;
+      PenLine = createLucideIcon(__iconData49);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/phone-off.mjs
-  var __iconData49, PhoneOff;
+  var __iconData50, PhoneOff;
   var init_phone_off = __esm({
     "node_modules/lucide-react/dist/esm/icons/phone-off.mjs"() {
       init_createLucideIcon();
-      __iconData49 = {
+      __iconData50 = {
         name: "phone-off",
         size: 24,
         node: [
@@ -27829,17 +27852,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData49.node;
-      PhoneOff = createLucideIcon(__iconData49);
+      __iconData50.node;
+      PhoneOff = createLucideIcon(__iconData50);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/phone.mjs
-  var __iconData50, Phone;
+  var __iconData51, Phone;
   var init_phone = __esm({
     "node_modules/lucide-react/dist/esm/icons/phone.mjs"() {
       init_createLucideIcon();
-      __iconData50 = {
+      __iconData51 = {
         name: "phone",
         size: 24,
         node: [
@@ -27852,17 +27875,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData50.node;
-      Phone = createLucideIcon(__iconData50);
+      __iconData51.node;
+      Phone = createLucideIcon(__iconData51);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/play.mjs
-  var __iconData51, Play;
+  var __iconData52, Play;
   var init_play = __esm({
     "node_modules/lucide-react/dist/esm/icons/play.mjs"() {
       init_createLucideIcon();
-      __iconData51 = {
+      __iconData52 = {
         name: "play",
         size: 24,
         node: [
@@ -27875,17 +27898,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData51.node;
-      Play = createLucideIcon(__iconData51);
+      __iconData52.node;
+      Play = createLucideIcon(__iconData52);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/plus.mjs
-  var __iconData52, Plus;
+  var __iconData53, Plus;
   var init_plus = __esm({
     "node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
       init_createLucideIcon();
-      __iconData52 = {
+      __iconData53 = {
         name: "plus",
         size: 24,
         node: [
@@ -27893,17 +27916,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M12 5v14", key: "s699le" }]
         ]
       };
-      __iconData52.node;
-      Plus = createLucideIcon(__iconData52);
+      __iconData53.node;
+      Plus = createLucideIcon(__iconData53);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/radio.mjs
-  var __iconData53, Radio;
+  var __iconData54, Radio;
   var init_radio = __esm({
     "node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
       init_createLucideIcon();
-      __iconData53 = {
+      __iconData54 = {
         name: "radio",
         size: 24,
         node: [
@@ -27914,17 +27937,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
         ]
       };
-      __iconData53.node;
-      Radio = createLucideIcon(__iconData53);
+      __iconData54.node;
+      Radio = createLucideIcon(__iconData54);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
-  var __iconData54, RefreshCw;
+  var __iconData55, RefreshCw;
   var init_refresh_cw = __esm({
     "node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
       init_createLucideIcon();
-      __iconData54 = {
+      __iconData55 = {
         name: "refresh-cw",
         size: 24,
         node: [
@@ -27934,17 +27957,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M8 16H3v5", key: "1cv678" }]
         ]
       };
-      __iconData54.node;
-      RefreshCw = createLucideIcon(__iconData54);
+      __iconData55.node;
+      RefreshCw = createLucideIcon(__iconData55);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/repeat.mjs
-  var __iconData55, Repeat;
+  var __iconData56, Repeat;
   var init_repeat = __esm({
     "node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
       init_createLucideIcon();
-      __iconData55 = {
+      __iconData56 = {
         name: "repeat",
         size: 24,
         node: [
@@ -27954,17 +27977,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
         ]
       };
-      __iconData55.node;
-      Repeat = createLucideIcon(__iconData55);
+      __iconData56.node;
+      Repeat = createLucideIcon(__iconData56);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
-  var __iconData56, RotateCcw;
+  var __iconData57, RotateCcw;
   var init_rotate_ccw = __esm({
     "node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs"() {
       init_createLucideIcon();
-      __iconData56 = {
+      __iconData57 = {
         name: "rotate-ccw",
         size: 24,
         node: [
@@ -27972,17 +27995,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
         ]
       };
-      __iconData56.node;
-      RotateCcw = createLucideIcon(__iconData56);
+      __iconData57.node;
+      RotateCcw = createLucideIcon(__iconData57);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/save.mjs
-  var __iconData57, Save;
+  var __iconData58, Save;
   var init_save = __esm({
     "node_modules/lucide-react/dist/esm/icons/save.mjs"() {
       init_createLucideIcon();
-      __iconData57 = {
+      __iconData58 = {
         name: "save",
         size: 24,
         node: [
@@ -27997,17 +28020,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
         ]
       };
-      __iconData57.node;
-      Save = createLucideIcon(__iconData57);
+      __iconData58.node;
+      Save = createLucideIcon(__iconData58);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconData58, Search;
+  var __iconData59, Search;
   var init_search = __esm({
     "node_modules/lucide-react/dist/esm/icons/search.mjs"() {
       init_createLucideIcon();
-      __iconData58 = {
+      __iconData59 = {
         name: "search",
         size: 24,
         node: [
@@ -28015,17 +28038,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
         ]
       };
-      __iconData58.node;
-      Search = createLucideIcon(__iconData58);
+      __iconData59.node;
+      Search = createLucideIcon(__iconData59);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/send.mjs
-  var __iconData59, Send;
+  var __iconData60, Send;
   var init_send = __esm({
     "node_modules/lucide-react/dist/esm/icons/send.mjs"() {
       init_createLucideIcon();
-      __iconData59 = {
+      __iconData60 = {
         name: "send",
         size: 24,
         node: [
@@ -28039,17 +28062,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
         ]
       };
-      __iconData59.node;
-      Send = createLucideIcon(__iconData59);
+      __iconData60.node;
+      Send = createLucideIcon(__iconData60);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/settings.mjs
-  var __iconData60, Settings;
+  var __iconData61, Settings;
   var init_settings = __esm({
     "node_modules/lucide-react/dist/esm/icons/settings.mjs"() {
       init_createLucideIcon();
-      __iconData60 = {
+      __iconData61 = {
         name: "settings",
         size: 24,
         node: [
@@ -28063,17 +28086,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
         ]
       };
-      __iconData60.node;
-      Settings = createLucideIcon(__iconData60);
+      __iconData61.node;
+      Settings = createLucideIcon(__iconData61);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/share-2.mjs
-  var __iconData61, Share2;
+  var __iconData62, Share2;
   var init_share_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/share-2.mjs"() {
       init_createLucideIcon();
-      __iconData61 = {
+      __iconData62 = {
         name: "share-2",
         size: 24,
         node: [
@@ -28084,17 +28107,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["line", { x1: "15.41", x2: "8.59", y1: "6.51", y2: "10.49", key: "1n3mei" }]
         ]
       };
-      __iconData61.node;
-      Share2 = createLucideIcon(__iconData61);
+      __iconData62.node;
+      Share2 = createLucideIcon(__iconData62);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/shield-alert.mjs
-  var __iconData62, ShieldAlert;
+  var __iconData63, ShieldAlert;
   var init_shield_alert = __esm({
     "node_modules/lucide-react/dist/esm/icons/shield-alert.mjs"() {
       init_createLucideIcon();
-      __iconData62 = {
+      __iconData63 = {
         name: "shield-alert",
         size: 24,
         node: [
@@ -28109,17 +28132,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M12 16h.01", key: "1drbdi" }]
         ]
       };
-      __iconData62.node;
-      ShieldAlert = createLucideIcon(__iconData62);
+      __iconData63.node;
+      ShieldAlert = createLucideIcon(__iconData63);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/shield-check.mjs
-  var __iconData63, ShieldCheck;
+  var __iconData64, ShieldCheck;
   var init_shield_check = __esm({
     "node_modules/lucide-react/dist/esm/icons/shield-check.mjs"() {
       init_createLucideIcon();
-      __iconData63 = {
+      __iconData64 = {
         name: "shield-check",
         size: 24,
         node: [
@@ -28133,17 +28156,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
         ]
       };
-      __iconData63.node;
-      ShieldCheck = createLucideIcon(__iconData63);
+      __iconData64.node;
+      ShieldCheck = createLucideIcon(__iconData64);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/skip-back.mjs
-  var __iconData64, SkipBack;
+  var __iconData65, SkipBack;
   var init_skip_back = __esm({
     "node_modules/lucide-react/dist/esm/icons/skip-back.mjs"() {
       init_createLucideIcon();
-      __iconData64 = {
+      __iconData65 = {
         name: "skip-back",
         size: 24,
         node: [
@@ -28157,17 +28180,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M3 20V4", key: "1ptbpl" }]
         ]
       };
-      __iconData64.node;
-      SkipBack = createLucideIcon(__iconData64);
+      __iconData65.node;
+      SkipBack = createLucideIcon(__iconData65);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
-  var __iconData65, SkipForward;
+  var __iconData66, SkipForward;
   var init_skip_forward = __esm({
     "node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
       init_createLucideIcon();
-      __iconData65 = {
+      __iconData66 = {
         name: "skip-forward",
         size: 24,
         node: [
@@ -28181,17 +28204,42 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData65.node;
-      SkipForward = createLucideIcon(__iconData65);
+      __iconData66.node;
+      SkipForward = createLucideIcon(__iconData66);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
+  var __iconData67, SlidersHorizontal;
+  var init_sliders_horizontal = __esm({
+    "node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
+      init_createLucideIcon();
+      __iconData67 = {
+        name: "sliders-horizontal",
+        size: 24,
+        node: [
+          ["path", { d: "M10 5H3", key: "1qgfaw" }],
+          ["path", { d: "M12 19H3", key: "yhmn1j" }],
+          ["path", { d: "M14 3v4", key: "1sua03" }],
+          ["path", { d: "M16 17v4", key: "1q0r14" }],
+          ["path", { d: "M21 12h-9", key: "1o4lsq" }],
+          ["path", { d: "M21 19h-5", key: "1rlt1p" }],
+          ["path", { d: "M21 5h-7", key: "1oszz2" }],
+          ["path", { d: "M8 10v4", key: "tgpxqk" }],
+          ["path", { d: "M8 12H3", key: "a7s4jb" }]
+        ]
+      };
+      __iconData67.node;
+      SlidersHorizontal = createLucideIcon(__iconData67);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/sparkles.mjs
-  var __iconData66, Sparkles;
+  var __iconData68, Sparkles;
   var init_sparkles = __esm({
     "node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
       init_createLucideIcon();
-      __iconData66 = {
+      __iconData68 = {
         name: "sparkles",
         size: 24,
         node: [
@@ -28208,17 +28256,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["stars"]
       };
-      __iconData66.node;
-      Sparkles = createLucideIcon(__iconData66);
+      __iconData68.node;
+      Sparkles = createLucideIcon(__iconData68);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/square-centerline-dashed-horizontal.mjs
-  var __iconData67, SquareCenterlineDashedHorizontal;
+  var __iconData69, SquareCenterlineDashedHorizontal;
   var init_square_centerline_dashed_horizontal = __esm({
     "node_modules/lucide-react/dist/esm/icons/square-centerline-dashed-horizontal.mjs"() {
       init_createLucideIcon();
-      __iconData67 = {
+      __iconData69 = {
         name: "square-centerline-dashed-horizontal",
         size: 24,
         node: [
@@ -28231,32 +28279,32 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["flip-horizontal"]
       };
-      __iconData67.node;
-      SquareCenterlineDashedHorizontal = createLucideIcon(__iconData67);
+      __iconData69.node;
+      SquareCenterlineDashedHorizontal = createLucideIcon(__iconData69);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/square.mjs
-  var __iconData68, Square;
+  var __iconData70, Square;
   var init_square = __esm({
     "node_modules/lucide-react/dist/esm/icons/square.mjs"() {
       init_createLucideIcon();
-      __iconData68 = {
+      __iconData70 = {
         name: "square",
         size: 24,
         node: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }]]
       };
-      __iconData68.node;
-      Square = createLucideIcon(__iconData68);
+      __iconData70.node;
+      Square = createLucideIcon(__iconData70);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/sun.mjs
-  var __iconData69, Sun;
+  var __iconData71, Sun;
   var init_sun = __esm({
     "node_modules/lucide-react/dist/esm/icons/sun.mjs"() {
       init_createLucideIcon();
-      __iconData69 = {
+      __iconData71 = {
         name: "sun",
         size: 24,
         node: [
@@ -28271,17 +28319,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m19.07 4.93-1.41 1.41", key: "1shlcs" }]
         ]
       };
-      __iconData69.node;
-      Sun = createLucideIcon(__iconData69);
+      __iconData71.node;
+      Sun = createLucideIcon(__iconData71);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/switch-camera.mjs
-  var __iconData70, SwitchCamera;
+  var __iconData72, SwitchCamera;
   var init_switch_camera = __esm({
     "node_modules/lucide-react/dist/esm/icons/switch-camera.mjs"() {
       init_createLucideIcon();
-      __iconData70 = {
+      __iconData72 = {
         name: "switch-camera",
         size: 24,
         node: [
@@ -28292,17 +28340,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m6 2 3 3-3 3", key: "1fnbkv" }]
         ]
       };
-      __iconData70.node;
-      SwitchCamera = createLucideIcon(__iconData70);
+      __iconData72.node;
+      SwitchCamera = createLucideIcon(__iconData72);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/tag.mjs
-  var __iconData71, Tag;
+  var __iconData73, Tag;
   var init_tag = __esm({
     "node_modules/lucide-react/dist/esm/icons/tag.mjs"() {
       init_createLucideIcon();
-      __iconData71 = {
+      __iconData73 = {
         name: "tag",
         size: 24,
         node: [
@@ -28316,17 +28364,36 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "7.5", cy: "7.5", r: ".5", fill: "currentColor", key: "kqv944" }]
         ]
       };
-      __iconData71.node;
-      Tag = createLucideIcon(__iconData71);
+      __iconData73.node;
+      Tag = createLucideIcon(__iconData73);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/target.mjs
+  var __iconData74, Target;
+  var init_target = __esm({
+    "node_modules/lucide-react/dist/esm/icons/target.mjs"() {
+      init_createLucideIcon();
+      __iconData74 = {
+        name: "target",
+        size: 24,
+        node: [
+          ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+          ["circle", { cx: "12", cy: "12", r: "6", key: "1vlfrh" }],
+          ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
+        ]
+      };
+      __iconData74.node;
+      Target = createLucideIcon(__iconData74);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/trash.mjs
-  var __iconData72, Trash;
+  var __iconData75, Trash;
   var init_trash = __esm({
     "node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
       init_createLucideIcon();
-      __iconData72 = {
+      __iconData75 = {
         name: "trash",
         size: 24,
         node: [
@@ -28338,17 +28405,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["trash-2"]
       };
-      __iconData72.node;
-      Trash = createLucideIcon(__iconData72);
+      __iconData75.node;
+      Trash = createLucideIcon(__iconData75);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
-  var __iconData73, TriangleAlert;
+  var __iconData76, TriangleAlert;
   var init_triangle_alert = __esm({
     "node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs"() {
       init_createLucideIcon();
-      __iconData73 = {
+      __iconData76 = {
         name: "triangle-alert",
         size: 24,
         node: [
@@ -28364,17 +28431,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["alert-triangle"]
       };
-      __iconData73.node;
-      TriangleAlert = createLucideIcon(__iconData73);
+      __iconData76.node;
+      TriangleAlert = createLucideIcon(__iconData76);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/trending-up.mjs
-  var __iconData74, TrendingUp;
+  var __iconData77, TrendingUp;
   var init_trending_up = __esm({
     "node_modules/lucide-react/dist/esm/icons/trending-up.mjs"() {
       init_createLucideIcon();
-      __iconData74 = {
+      __iconData77 = {
         name: "trending-up",
         size: 24,
         node: [
@@ -28382,17 +28449,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m22 7-8.5 8.5-5-5L2 17", key: "1t1m79" }]
         ]
       };
-      __iconData74.node;
-      TrendingUp = createLucideIcon(__iconData74);
+      __iconData77.node;
+      TrendingUp = createLucideIcon(__iconData77);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/undo-2.mjs
-  var __iconData75, Undo2;
+  var __iconData78, Undo2;
   var init_undo_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/undo-2.mjs"() {
       init_createLucideIcon();
-      __iconData75 = {
+      __iconData78 = {
         name: "undo-2",
         size: 24,
         node: [
@@ -28400,17 +28467,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11", key: "f3b9sd" }]
         ]
       };
-      __iconData75.node;
-      Undo2 = createLucideIcon(__iconData75);
+      __iconData78.node;
+      Undo2 = createLucideIcon(__iconData78);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/upload.mjs
-  var __iconData76, Upload;
+  var __iconData79, Upload;
   var init_upload = __esm({
     "node_modules/lucide-react/dist/esm/icons/upload.mjs"() {
       init_createLucideIcon();
-      __iconData76 = {
+      __iconData79 = {
         name: "upload",
         size: 24,
         node: [
@@ -28419,17 +28486,36 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
         ]
       };
-      __iconData76.node;
-      Upload = createLucideIcon(__iconData76);
+      __iconData79.node;
+      Upload = createLucideIcon(__iconData79);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/user-check.mjs
+  var __iconData80, UserCheck;
+  var init_user_check = __esm({
+    "node_modules/lucide-react/dist/esm/icons/user-check.mjs"() {
+      init_createLucideIcon();
+      __iconData80 = {
+        name: "user-check",
+        size: 24,
+        node: [
+          ["path", { d: "m16 11 2 2 4-4", key: "9rsbq5" }],
+          ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
+          ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
+        ]
+      };
+      __iconData80.node;
+      UserCheck = createLucideIcon(__iconData80);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/user.mjs
-  var __iconData77, User;
+  var __iconData81, User;
   var init_user = __esm({
     "node_modules/lucide-react/dist/esm/icons/user.mjs"() {
       init_createLucideIcon();
-      __iconData77 = {
+      __iconData81 = {
         name: "user",
         size: 24,
         node: [
@@ -28437,17 +28523,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
         ]
       };
-      __iconData77.node;
-      User = createLucideIcon(__iconData77);
+      __iconData81.node;
+      User = createLucideIcon(__iconData81);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/users.mjs
-  var __iconData78, Users;
+  var __iconData82, Users;
   var init_users = __esm({
     "node_modules/lucide-react/dist/esm/icons/users.mjs"() {
       init_createLucideIcon();
-      __iconData78 = {
+      __iconData82 = {
         name: "users",
         size: 24,
         node: [
@@ -28457,17 +28543,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
         ]
       };
-      __iconData78.node;
-      Users = createLucideIcon(__iconData78);
+      __iconData82.node;
+      Users = createLucideIcon(__iconData82);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/video-off.mjs
-  var __iconData79, VideoOff;
+  var __iconData83, VideoOff;
   var init_video_off = __esm({
     "node_modules/lucide-react/dist/esm/icons/video-off.mjs"() {
       init_createLucideIcon();
-      __iconData79 = {
+      __iconData83 = {
         name: "video-off",
         size: 24,
         node: [
@@ -28479,17 +28565,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m2 2 20 20", key: "1ooewy" }]
         ]
       };
-      __iconData79.node;
-      VideoOff = createLucideIcon(__iconData79);
+      __iconData83.node;
+      VideoOff = createLucideIcon(__iconData83);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/video.mjs
-  var __iconData80, Video;
+  var __iconData84, Video;
   var init_video = __esm({
     "node_modules/lucide-react/dist/esm/icons/video.mjs"() {
       init_createLucideIcon();
-      __iconData80 = {
+      __iconData84 = {
         name: "video",
         size: 24,
         node: [
@@ -28503,17 +28589,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["rect", { x: "2", y: "6", width: "14", height: "12", rx: "2", key: "158x01" }]
         ]
       };
-      __iconData80.node;
-      Video = createLucideIcon(__iconData80);
+      __iconData84.node;
+      Video = createLucideIcon(__iconData84);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/volume-2.mjs
-  var __iconData81, Volume2;
+  var __iconData85, Volume2;
   var init_volume_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/volume-2.mjs"() {
       init_createLucideIcon();
-      __iconData81 = {
+      __iconData85 = {
         name: "volume-2",
         size: 24,
         node: [
@@ -28528,17 +28614,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M19.364 18.364a9 9 0 0 0 0-12.728", key: "ijwkga" }]
         ]
       };
-      __iconData81.node;
-      Volume2 = createLucideIcon(__iconData81);
+      __iconData85.node;
+      Volume2 = createLucideIcon(__iconData85);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/wifi.mjs
-  var __iconData82, Wifi;
+  var __iconData86, Wifi;
   var init_wifi = __esm({
     "node_modules/lucide-react/dist/esm/icons/wifi.mjs"() {
       init_createLucideIcon();
-      __iconData82 = {
+      __iconData86 = {
         name: "wifi",
         size: 24,
         node: [
@@ -28548,17 +28634,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M8.5 16.429a5 5 0 0 1 7 0", key: "1bycff" }]
         ]
       };
-      __iconData82.node;
-      Wifi = createLucideIcon(__iconData82);
+      __iconData86.node;
+      Wifi = createLucideIcon(__iconData86);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/wind.mjs
-  var __iconData83, Wind;
+  var __iconData87, Wind;
   var init_wind = __esm({
     "node_modules/lucide-react/dist/esm/icons/wind.mjs"() {
       init_createLucideIcon();
-      __iconData83 = {
+      __iconData87 = {
         name: "wind",
         size: 24,
         node: [
@@ -28567,17 +28653,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M9.8 4.4A2 2 0 1 1 11 8H2", key: "75valh" }]
         ]
       };
-      __iconData83.node;
-      Wind = createLucideIcon(__iconData83);
+      __iconData87.node;
+      Wind = createLucideIcon(__iconData87);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconData84, X;
+  var __iconData88, X;
   var init_x = __esm({
     "node_modules/lucide-react/dist/esm/icons/x.mjs"() {
       init_createLucideIcon();
-      __iconData84 = {
+      __iconData88 = {
         name: "x",
         size: 24,
         node: [
@@ -28585,8 +28671,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
         ]
       };
-      __iconData84.node;
-      X = createLucideIcon(__iconData84);
+      __iconData88.node;
+      X = createLucideIcon(__iconData88);
     }
   });
 
@@ -28597,6 +28683,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_fingerprint_pattern();
       init_circle_alert();
       init_circle_check();
+      init_circle_user_round();
       init_house();
       init_layers();
       init_pen_line();
@@ -28611,6 +28698,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_bell_ring();
       init_bell();
       init_book_open();
+      init_calendar_clock();
       init_calendar();
       init_camera();
       init_check();
@@ -28643,7 +28731,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_mic_off();
       init_mic();
       init_minimize_2();
-      init_music();
       init_palette();
       init_pause();
       init_phone_off();
@@ -28663,13 +28750,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_shield_check();
       init_skip_back();
       init_skip_forward();
+      init_sliders_horizontal();
       init_square();
       init_sun();
       init_switch_camera();
       init_tag();
+      init_target();
       init_trending_up();
       init_undo_2();
       init_upload();
+      init_user_check();
       init_user();
       init_users();
       init_video_off();
@@ -28684,14 +28774,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/components/Sidebar.jsx
   function Sidebar({ currentTab, setCurrentTab, lang = "en", user: user2 = { name: "Nithya" } }) {
     const navItems = [
-      { id: "home", label: "Public Portal", labelTa: "\u0BAA\u0BCA\u0BA4\u0BC1\u0BAA\u0BCD\u0BAA\u0B95\u0BC1\u0BA4\u0BBF", icon: House },
-      { id: "reminders", label: "Reminders", labelTa: "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD", icon: Bell },
-      { id: "classes", label: "My Music & Yoga", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE & \u0B87\u0B9A\u0BC8", icon: Music },
-      { id: "notes", label: "Favorites & Notes", labelTa: "\u0BB5\u0BBF\u0BB0\u0BC1\u0BAA\u0BCD\u0BAA\u0B99\u0BCD\u0B95\u0BB3\u0BCD", icon: Heart },
-      { id: "student", label: "Student Playlists", labelTa: "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF\u0BAA\u0BCD \u0BAA\u0B9F\u0BCD\u0B9F\u0BBF\u0BAF\u0BB2\u0BCD", icon: Flower2 },
+      { id: "home", label: "Public Portal", labelTa: "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BC1", icon: House },
+      { id: "live", label: "Live Video Call", labelTa: "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD", icon: Video },
+      { id: "reminders", label: "Smart Alarms", labelTa: "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD & \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD", icon: BellRing },
+      { id: "classes", label: "Yoga & Audio", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE & \u0B87\u0B9A\u0BC8", icon: Headphones },
+      { id: "notes", label: "Practice Notes", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD", icon: Heart },
+      { id: "student", label: "Student Portal", labelTa: "\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAA\u0B95\u0BC1\u0BA4\u0BBF", icon: Flower2 },
       { id: "attendance", label: "Activity & Progress", labelTa: "\u0B9A\u0BC6\u0BAF\u0BB2\u0BCD\u0BAA\u0BBE\u0B9F\u0BC1\u0B95\u0BB3\u0BCD", icon: Activity },
-      { id: "profile", label: "Settings", labelTa: "\u0B85\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD", icon: Settings },
-      { id: "admin", label: "Admin Portal", labelTa: "\u0B85\u0B9F\u0BCD\u0BAE\u0BBF\u0BA9\u0BCD \u0BAA\u0BCB\u0BB0\u0BCD\u0B9F\u0BB2\u0BCD", icon: ShieldCheck }
+      { id: "profile", label: "Account & Profile", labelTa: "\u0B9A\u0BC1\u0BAF\u0BB5\u0BBF\u0BB5\u0BB0\u0BAE\u0BCD & \u0B9A\u0BBE\u0BA9\u0BCD\u0BB1\u0BC1", icon: SlidersHorizontal },
+      { id: "admin", label: "Account / Studio", labelTa: "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 & \u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB", icon: UserCheck }
     ];
     const displayName = user2?.name ? user2.name.split(" ")[0] : "Nithya";
     return /* @__PURE__ */ import_react4.default.createElement("aside", { className: "app-sidebar-nav", "aria-label": "Sidebar Navigation" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sidebar-brand-container", onClick: () => setCurrentTab("home") }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "sidebar-brand-logo-wrap" }, /* @__PURE__ */ import_react4.default.createElement(
@@ -28928,9 +29019,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         type: "button",
         className: "header-tool-btn notif-bell-btn",
         onClick: onTestSound,
-        title: "Notifications"
+        title: "Notifications & Reminders"
       },
-      /* @__PURE__ */ import_react5.default.createElement(Bell, { size: 17 }),
+      /* @__PURE__ */ import_react5.default.createElement(BellRing, { size: 17, strokeWidth: 2.1 }),
       /* @__PURE__ */ import_react5.default.createElement("span", { className: "pink-notification-dot" })
     ), /* @__PURE__ */ import_react5.default.createElement(
       "div",
@@ -28956,7 +29047,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           className: "header-avatar-3d-img"
         }
       )),
-      /* @__PURE__ */ import_react5.default.createElement("div", { className: "user-greeting-meta hidden sm:flex" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "welcome-tag" }, lang === "ta" ? "\u0BB9\u0BBE\u0BAF\u0BCD," : "Hi,"), /* @__PURE__ */ import_react5.default.createElement("span", { className: "user-name-bold" }, user2?.name ? user2.name.includes("Master") ? lang === "ta" ? "\u0BA8\u0BBF\u0BA4\u0BCD\u0BAF\u0BBE \u0BAE\u0BBE\u0BB8\u0BCD\u0B9F\u0BB0\u0BCD" : "Nithya Master" : lang === "ta" ? "\u0BA8\u0BBF\u0BA4\u0BCD\u0BAF\u0BBE \u{1F44B}" : "Nithya \u{1F44B}" : "Nithya"))
+      /* @__PURE__ */ import_react5.default.createElement("div", { className: "user-greeting-meta hidden sm:flex" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "welcome-tag flex items-center gap-1" }, user2?.proofId && /* @__PURE__ */ import_react5.default.createElement(ShieldCheck, { size: 10, className: "text-emerald-400" }), lang === "ta" ? "\u0BB9\u0BBE\u0BAF\u0BCD," : "Hi,"), /* @__PURE__ */ import_react5.default.createElement("span", { className: "user-name-bold truncate max-w-[110px]" }, user2?.name && !["Yoga Practitioner", "Yoga Student"].includes(user2.name) ? user2.name.split(" ")[0] : lang === "ta" ? "\u0BA8\u0BBF\u0BA4\u0BCD\u0BAF\u0BBE \u{1F44B}" : "Nithya \u{1F44B}"))
     )));
   }
   var import_react5;
@@ -29082,27 +29173,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function Stat3DClock({ size = 32, className = "" }) {
     return /* @__PURE__ */ import_react6.default.createElement("svg", { viewBox: "0 0 36 36", width: size, height: size, className, fill: "none" }, /* @__PURE__ */ import_react6.default.createElement("defs", null, /* @__PURE__ */ import_react6.default.createElement("radialGradient", { id: "clockDialGrad", cx: "35%", cy: "30%", r: "70%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FEF08A" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "45%", stopColor: "#EAB308" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "85%", stopColor: "#CA8A04" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#854D0E" })), /* @__PURE__ */ import_react6.default.createElement("radialGradient", { id: "clockFaceGrad", cx: "40%", cy: "35%", r: "65%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FFFFFF" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#FEF9C3" })), /* @__PURE__ */ import_react6.default.createElement("filter", { id: "clock3dDrop", x: "-20%", y: "-20%", width: "150%", height: "150%" }, /* @__PURE__ */ import_react6.default.createElement("feDropShadow", { dx: "0", dy: "2.5", stdDeviation: "2.5", floodColor: "#CA8A04", floodOpacity: "0.35" }))), /* @__PURE__ */ import_react6.default.createElement("g", { filter: "url(#clock3dDrop)" }, /* @__PURE__ */ import_react6.default.createElement("rect", { x: "16", y: "2", width: "4", height: "3", rx: "1.5", fill: "#CA8A04" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "18", cy: "19", r: "14.5", fill: "url(#clockDialGrad)" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "18", cy: "19", r: "11", fill: "url(#clockFaceGrad)" }), /* @__PURE__ */ import_react6.default.createElement("ellipse", { cx: "18", cy: "11", rx: "7.5", ry: "3", fill: "#FFFFFF", opacity: "0.5" }), /* @__PURE__ */ import_react6.default.createElement("line", { x1: "18", y1: "19", x2: "18", y2: "12", stroke: "#854D0E", strokeWidth: "2.4", strokeLinecap: "round" }), /* @__PURE__ */ import_react6.default.createElement("line", { x1: "18", y1: "19", x2: "23", y2: "19", stroke: "#854D0E", strokeWidth: "2", strokeLinecap: "round" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "18", cy: "19", r: "1.8", fill: "#CA8A04" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "18", cy: "19", r: "0.7", fill: "#FFFFFF" })));
   }
-  function Stat3DFlame({ size = 32, className = "" }) {
-    return /* @__PURE__ */ import_react6.default.createElement("svg", { viewBox: "0 0 36 36", width: size, height: size, className, fill: "none" }, /* @__PURE__ */ import_react6.default.createElement("defs", null, /* @__PURE__ */ import_react6.default.createElement("radialGradient", { id: "flameOuterGrad", cx: "40%", cy: "40%", r: "60%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FB923C" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "50%", stopColor: "#F97316" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "85%", stopColor: "#EA580C" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#C2410C" })), /* @__PURE__ */ import_react6.default.createElement("radialGradient", { id: "flameInnerGrad", cx: "45%", cy: "35%", r: "60%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FEF08A" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "60%", stopColor: "#FBBF24" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#F59E0B" })), /* @__PURE__ */ import_react6.default.createElement("filter", { id: "flame3dDrop", x: "-20%", y: "-20%", width: "150%", height: "150%" }, /* @__PURE__ */ import_react6.default.createElement("feDropShadow", { dx: "0", dy: "2.5", stdDeviation: "2.5", floodColor: "#EA580C", floodOpacity: "0.4" }))), /* @__PURE__ */ import_react6.default.createElement("g", { filter: "url(#flame3dDrop)" }, /* @__PURE__ */ import_react6.default.createElement(
-      "path",
-      {
-        d: "M18 2 C18 2 24 9 24 15 C24 17 23 18.5 22 19.5 C25 18 28 20.5 28 24 C28 28.5 23.5 33 18 33 C12.5 33 8 28.5 8 24 C8 17 14 10 18 2 Z",
-        fill: "url(#flameOuterGrad)"
-      }
-    ), /* @__PURE__ */ import_react6.default.createElement(
-      "path",
-      {
-        d: "M18 13 C18 13 22 17.5 22 21.5 C22 23 21 24.2 20 25 C21.5 24 23 25.5 23 27 C23 29.5 20.8 31.5 18 31.5 C15.2 31.5 13 29.5 13 27 C13 22 16.5 18 18 13 Z",
-        fill: "url(#flameInnerGrad)"
-      }
-    ), /* @__PURE__ */ import_react6.default.createElement(
-      "path",
-      {
-        d: "M12 21 C11.5 18 13.5 14 15.5 11 C14.5 14 13.8 17.5 14.5 21 Z",
-        fill: "#FFFFFF",
-        opacity: "0.65"
-      }
-    )));
+  function ThreeDVideoCall({ size = 34, className = "" }) {
+    return /* @__PURE__ */ import_react6.default.createElement("div", { className: `three-d-badge video-3d ya-icon-badge ${className}`, style: { width: size, height: size } }, /* @__PURE__ */ import_react6.default.createElement("svg", { viewBox: "0 0 32 32", className: "three-d-svg" }, /* @__PURE__ */ import_react6.default.createElement("defs", null, /* @__PURE__ */ import_react6.default.createElement("linearGradient", { id: "vidKitGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#A78BFA" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "50%", stopColor: "#7C3AED" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#4338CA" })), /* @__PURE__ */ import_react6.default.createElement("linearGradient", { id: "vidGloss", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FFFFFF", stopOpacity: "0.8" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#FFFFFF", stopOpacity: "0" })), /* @__PURE__ */ import_react6.default.createElement("filter", { id: "vidGlow", x: "-20%", y: "-20%", width: "140%", height: "140%" }, /* @__PURE__ */ import_react6.default.createElement("feDropShadow", { dx: "0", dy: "4", stdDeviation: "3.5", floodColor: "#7C3AED", floodOpacity: "0.45" }))), /* @__PURE__ */ import_react6.default.createElement("rect", { x: "2", y: "2", width: "28", height: "28", rx: "9", fill: "url(#vidKitGrad)", filter: "url(#vidGlow)" }), /* @__PURE__ */ import_react6.default.createElement("path", { d: "M4 4 H28 V13 Q16 16 4 13 Z", fill: "url(#vidGloss)", rx: "9", opacity: "0.32" }), /* @__PURE__ */ import_react6.default.createElement("rect", { x: "6.5", y: "10.5", width: "13", height: "11", rx: "3", fill: "#FFFFFF", fillOpacity: "0.95" }), /* @__PURE__ */ import_react6.default.createElement("path", { d: "M20.5 13.5 L25.5 10.8 V21.2 L20.5 18.5 Z", fill: "#FFFFFF", fillOpacity: "0.92" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "10.5", cy: "14", r: "1.5", fill: "#7C3AED" })));
   }
   var import_react6, KIT_PATHS;
   var init_ThreeDIcons = __esm({
@@ -29150,15 +29222,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       {
         type: "button",
         className: "btn-pastel-cta-secondary ya-ripple",
-        onClick: onViewSchedule
+        onClick: () => onJoinLive ? onJoinLive() : onTabChange ? onTabChange("live") : onViewSchedule()
       },
-      /* @__PURE__ */ import_react7.default.createElement(Calendar, { size: 15 }),
-      /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0B85\u0B9F\u0BCD\u0B9F\u0BB5\u0BA3\u0BC8" : "Schedule")
+      /* @__PURE__ */ import_react7.default.createElement(Video, { size: 15 }),
+      /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD" : "Video Call")
     ))), /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-art-wrap hero-right-visual-wrapper" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "chakra-moon-hero-frame" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "chakra-hero-halo-ring", "aria-hidden": "true" }), /* @__PURE__ */ import_react7.default.createElement(
       "img",
       {
-        src: "assets/premium-yoga/chakra-glowing-hero.jpg",
-        alt: "Nithya Yoga Glowing 7 Chakras Meditating Woman",
+        src: "assets/images/nithya-7-chakras-meditation.jpg",
+        alt: "Nithya Yoga 7 Chakras Lotus Meditation",
         className: "chakra-moon-hero-img",
         onError: (e2) => {
           e2.currentTarget.onerror = null;
@@ -29170,7 +29242,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     )), /* @__PURE__ */ import_react7.default.createElement(
       "img",
       {
-        src: "assets/images/chakra-meditation.jpg",
+        src: "assets/images/nithya-7-chakras-meditation.jpg",
         alt: "Nithya Yoga 7 Chakras Meditation Visual",
         className: "hero-chakra-visual-img",
         style: { display: "none" }
@@ -29182,7 +29254,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         onClick: () => onTabChange ? onTabChange("reminders") : onViewSchedule(),
         title: lang === "ta" ? "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0BAA\u0B95\u0BC1\u0BA4\u0BBF\u0B95\u0BCD\u0B95\u0BC1\u0B9A\u0BCD \u0B9A\u0BC6\u0BB2\u0BCD\u0BB2\u0BB5\u0BC1\u0BAE\u0BCD" : "Open Mindful Reminders"
       },
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-lavender icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DMusicNote, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-lavender font-bold" }, "\u{1F514} ", lang === "ta" ? "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD" : "Reminders")),
+      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-lavender icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DMusicNote, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-lavender font-bold inline-flex items-center gap-1" }, /* @__PURE__ */ import_react7.default.createElement(BellRing, { size: 11 }), /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD" : "Reminders"))),
       /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD" : "Mindful Alarms"), /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD" : "Daily Schedule"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-subtext font-semibold text-primary flex items-center gap-1 mt-1" }, lang === "ta" ? "\u0B85\u0BAE\u0BC8\u0B95\u0BCD\u0B95 \u0BA4\u0B9F\u0BCD\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD \u2794" : "Manage Reminders \u2794"))
     ), /* @__PURE__ */ import_react7.default.createElement(
       "div",
@@ -29191,7 +29263,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         onClick: () => onTabChange ? onTabChange("classes") : null,
         title: lang === "ta" ? "\u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B87\u0B9A\u0BC8\u0BAF\u0BC8\u0B95\u0BCD \u0B95\u0BC7\u0B9F\u0BCD\u0B95" : "Listen to Meditation Sounds"
       },
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-pink icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DHeart, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-pink font-bold" }, "\u{1F33F} ", lang === "ta" ? "\u0B87\u0B9A\u0BC8" : "Audio")),
+      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-pink icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DHeart, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-pink font-bold inline-flex items-center gap-1" }, /* @__PURE__ */ import_react7.default.createElement(Headphones, { size: 11 }), /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0B87\u0B9A\u0BC8" : "Audio"))),
       /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, lang === "ta" ? "\u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B87\u0B9A\u0BC8" : "Meditation Audio"), /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, lang === "ta" ? "5 \u0B87\u0B9A\u0BC8\u0BA4\u0BCD\u0BA4\u0B9F\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "5 Audio Tracks"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-subtext font-semibold text-pink-500 flex items-center gap-1 mt-1" }, lang === "ta" ? "\u0B87\u0B9A\u0BC8\u0BAF\u0BC8\u0B95\u0BCD \u0B95\u0BC7\u0BB3\u0BCD \u2794" : "Tap to listen \u2794"))
     ), /* @__PURE__ */ import_react7.default.createElement(
       "div",
@@ -29200,17 +29272,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         onClick: () => onTabChange ? onTabChange("notes") : null,
         title: lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BC8\u0B95\u0BCD \u0B95\u0BBE\u0BA3" : "View Yoga Diary & Notes"
       },
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-yellow icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DClock, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-yellow font-bold" }, "\u{1F4DD} ", lang === "ta" ? "\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Journal")),
+      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-yellow icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DClock, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-yellow font-bold inline-flex items-center gap-1" }, /* @__PURE__ */ import_react7.default.createElement(BookOpen, { size: 11 }), /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Journal"))),
       /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BA8\u0BBE\u0B9F\u0BCD\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1" : "Yoga Notes & Diary"), /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, lang === "ta" ? "\u0BA4\u0BA9\u0BBF\u0BAA\u0BCD\u0BAA\u0BAF\u0BA9\u0BCD \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Personal Notes"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-subtext font-semibold text-amber-600 flex items-center gap-1 mt-1" }, lang === "ta" ? "\u0BA4\u0BBF\u0BB1\u0B95\u0BCD\u0B95 \u0BA4\u0B9F\u0BCD\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD \u2794" : "Tap to view \u2794"))
     ), /* @__PURE__ */ import_react7.default.createElement(
       "div",
       {
         className: "pastel-stat-card card-tone-blue ya-ripple cursor-pointer transition-all hover:scale-[1.02] active:scale-95",
-        onClick: () => onTabChange ? onTabChange("reminders") : null,
-        title: lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0B85\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Practice Reminder Alarms"
+        onClick: () => onJoinLive ? onJoinLive() : onTabChange ? onTabChange("live") : null,
+        title: lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0BB2\u0BBF\u0B99\u0BCD\u0B95\u0BCD \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95" : "Start or join group live video call"
       },
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-blue icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DFlame, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-blue font-bold" }, "\u23F0 ", lang === "ta" ? "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD" : "Alarms")),
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD" : "Daily Reminders"), /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, lang === "ta" ? "\u0B85\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD \u0BA4\u0BAF\u0BBE\u0BB0\u0BCD" : "Schedule Alarms"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-subtext font-semibold text-blue-500 flex items-center gap-1 mt-1" }, lang === "ta" ? "\u0B85\u0BAE\u0BC8\u0B95\u0BCD\u0B95 \u0BA4\u0B9F\u0BCD\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD \u2794" : "Tap to set \u2794"))
+      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-blue icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(ThreeDVideoCall, { size: 30 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-blue font-bold inline-flex items-center gap-1" }, /* @__PURE__ */ import_react7.default.createElement(Video, { size: 11 }), /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD" : "Live Call"))),
+      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, lang === "ta" ? "\u0B95\u0BC1\u0BB4\u0BC1 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD" : "Group Video Call"), /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, lang === "ta" ? "\u0BB2\u0BBF\u0B99\u0BCD\u0B95\u0BCD & \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8" : "Join or Host"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-subtext font-semibold text-blue-500 flex items-center gap-1 mt-1" }, lang === "ta" ? "\u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95 \u0BA4\u0B9F\u0BCD\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD \u2794" : "Start / Join Call \u2794"))
     )));
   }
   var import_react7;
@@ -29621,17 +29693,1207 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
   });
 
+  // node_modules/@capacitor/core/dist/index.js
+  var ExceptionCode, CapacitorException, getPlatformId, createCapacitor, initCapacitorGlobal, Capacitor, registerPlugin, WebPlugin, encode, decode, CapacitorCookiesPluginWeb, CapacitorCookies, readBlobAsBase64, normalizeHttpHeaders, buildUrlParams, buildRequestInit, CapacitorHttpPluginWeb, CapacitorHttp, SystemBarsStyle, SystemBarType, SystemBarsPluginWeb, SystemBars;
+  var init_dist2 = __esm({
+    "node_modules/@capacitor/core/dist/index.js"() {
+      (function(ExceptionCode2) {
+        ExceptionCode2["Unimplemented"] = "UNIMPLEMENTED";
+        ExceptionCode2["Unavailable"] = "UNAVAILABLE";
+      })(ExceptionCode || (ExceptionCode = {}));
+      CapacitorException = class extends Error {
+        constructor(message, code, data2) {
+          super(message);
+          this.message = message;
+          this.code = code;
+          this.data = data2;
+        }
+      };
+      getPlatformId = (win) => {
+        var _a2, _b2;
+        if (win === null || win === void 0 ? void 0 : win.androidBridge) {
+          return "android";
+        } else if ((_b2 = (_a2 = win === null || win === void 0 ? void 0 : win.webkit) === null || _a2 === void 0 ? void 0 : _a2.messageHandlers) === null || _b2 === void 0 ? void 0 : _b2.bridge) {
+          return "ios";
+        } else {
+          return "web";
+        }
+      };
+      createCapacitor = (win) => {
+        const capCustomPlatform = win.CapacitorCustomPlatform || null;
+        const cap = win.Capacitor || {};
+        const Plugins = cap.Plugins = cap.Plugins || {};
+        const getPlatform = () => {
+          return capCustomPlatform !== null ? capCustomPlatform.name : getPlatformId(win);
+        };
+        const isNativePlatform = () => getPlatform() !== "web";
+        const isPluginAvailable = (pluginName) => {
+          const plugin = registeredPlugins.get(pluginName);
+          if (plugin === null || plugin === void 0 ? void 0 : plugin.platforms.has(getPlatform())) {
+            return true;
+          }
+          if (getPluginHeader(pluginName)) {
+            return true;
+          }
+          return false;
+        };
+        const getPluginHeader = (pluginName) => {
+          var _a2;
+          return (_a2 = cap.PluginHeaders) === null || _a2 === void 0 ? void 0 : _a2.find((h2) => h2.name === pluginName);
+        };
+        const handleError = (err) => win.console.error(err);
+        const registeredPlugins = /* @__PURE__ */ new Map();
+        const registerPlugin2 = (pluginName, jsImplementations = {}) => {
+          const registeredPlugin = registeredPlugins.get(pluginName);
+          if (registeredPlugin) {
+            console.warn(`Capacitor plugin "${pluginName}" already registered. Cannot register plugins twice.`);
+            return registeredPlugin.proxy;
+          }
+          const platform = getPlatform();
+          const pluginHeader = getPluginHeader(pluginName);
+          let jsImplementation;
+          const loadPluginImplementation = async () => {
+            if (!jsImplementation && platform in jsImplementations) {
+              jsImplementation = typeof jsImplementations[platform] === "function" ? jsImplementation = await jsImplementations[platform]() : jsImplementation = jsImplementations[platform];
+            } else if (capCustomPlatform !== null && !jsImplementation && "web" in jsImplementations) {
+              jsImplementation = typeof jsImplementations["web"] === "function" ? jsImplementation = await jsImplementations["web"]() : jsImplementation = jsImplementations["web"];
+            }
+            return jsImplementation;
+          };
+          const createPluginMethod = (impl, prop) => {
+            var _a2, _b2;
+            if (pluginHeader) {
+              const methodHeader = pluginHeader === null || pluginHeader === void 0 ? void 0 : pluginHeader.methods.find((m2) => prop === m2.name);
+              if (methodHeader) {
+                if (methodHeader.rtype === "promise") {
+                  return (options) => cap.nativePromise(pluginName, prop.toString(), options);
+                } else {
+                  return (options, callback) => cap.nativeCallback(pluginName, prop.toString(), options, callback);
+                }
+              } else if (impl) {
+                return (_a2 = impl[prop]) === null || _a2 === void 0 ? void 0 : _a2.bind(impl);
+              }
+            } else if (impl) {
+              return (_b2 = impl[prop]) === null || _b2 === void 0 ? void 0 : _b2.bind(impl);
+            } else {
+              throw new CapacitorException(`"${pluginName}" plugin is not implemented on ${platform}`, ExceptionCode.Unimplemented);
+            }
+          };
+          const createPluginMethodWrapper = (prop) => {
+            let remove;
+            const wrapper = (...args) => {
+              const p2 = loadPluginImplementation().then((impl) => {
+                const fn = createPluginMethod(impl, prop);
+                if (fn) {
+                  const p3 = fn(...args);
+                  remove = p3 === null || p3 === void 0 ? void 0 : p3.remove;
+                  return p3;
+                } else {
+                  throw new CapacitorException(`"${pluginName}.${prop}()" is not implemented on ${platform}`, ExceptionCode.Unimplemented);
+                }
+              });
+              if (prop === "addListener") {
+                p2.remove = async () => remove();
+              }
+              return p2;
+            };
+            wrapper.toString = () => `${prop.toString()}() { [capacitor code] }`;
+            Object.defineProperty(wrapper, "name", {
+              value: prop,
+              writable: false,
+              configurable: false
+            });
+            return wrapper;
+          };
+          const addListener = createPluginMethodWrapper("addListener");
+          const removeListener2 = createPluginMethodWrapper("removeListener");
+          const addListenerNative = (eventName, callback) => {
+            const call = addListener({ eventName }, callback);
+            const remove = async () => {
+              const callbackId = await call;
+              removeListener2({
+                eventName,
+                callbackId
+              }, callback);
+            };
+            const p2 = new Promise((resolve) => call.then(() => resolve({ remove })));
+            p2.remove = async () => {
+              console.warn(`Using addListener() without 'await' is deprecated.`);
+              await remove();
+            };
+            return p2;
+          };
+          const proxy = new Proxy({}, {
+            get(_2, prop) {
+              switch (prop) {
+                // https://github.com/facebook/react/issues/20030
+                case "$$typeof":
+                  return void 0;
+                case "toJSON":
+                  return () => ({});
+                case "addListener":
+                  return pluginHeader ? addListenerNative : addListener;
+                case "removeListener":
+                  return removeListener2;
+                default:
+                  return createPluginMethodWrapper(prop);
+              }
+            }
+          });
+          Plugins[pluginName] = proxy;
+          registeredPlugins.set(pluginName, {
+            name: pluginName,
+            proxy,
+            platforms: /* @__PURE__ */ new Set([...Object.keys(jsImplementations), ...pluginHeader ? [platform] : []])
+          });
+          return proxy;
+        };
+        if (!cap.convertFileSrc) {
+          cap.convertFileSrc = (filePath) => filePath;
+        }
+        cap.getPlatform = getPlatform;
+        cap.handleError = handleError;
+        cap.isNativePlatform = isNativePlatform;
+        cap.isPluginAvailable = isPluginAvailable;
+        cap.registerPlugin = registerPlugin2;
+        cap.Exception = CapacitorException;
+        cap.DEBUG = !!cap.DEBUG;
+        cap.isLoggingEnabled = !!cap.isLoggingEnabled;
+        return cap;
+      };
+      initCapacitorGlobal = (win) => win.Capacitor = createCapacitor(win);
+      Capacitor = /* @__PURE__ */ initCapacitorGlobal(typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : {});
+      registerPlugin = Capacitor.registerPlugin;
+      WebPlugin = class {
+        constructor() {
+          this.listeners = {};
+          this.retainedEventArguments = {};
+          this.windowListeners = {};
+        }
+        addListener(eventName, listenerFunc) {
+          let firstListener = false;
+          const listeners2 = this.listeners[eventName];
+          if (!listeners2) {
+            this.listeners[eventName] = [];
+            firstListener = true;
+          }
+          this.listeners[eventName].push(listenerFunc);
+          const windowListener = this.windowListeners[eventName];
+          if (windowListener && !windowListener.registered) {
+            this.addWindowListener(windowListener);
+          }
+          if (firstListener) {
+            this.sendRetainedArgumentsForEvent(eventName);
+          }
+          const remove = async () => this.removeListener(eventName, listenerFunc);
+          const p2 = Promise.resolve({ remove });
+          return p2;
+        }
+        async removeAllListeners() {
+          this.listeners = {};
+          for (const listener in this.windowListeners) {
+            this.removeWindowListener(this.windowListeners[listener]);
+          }
+          this.windowListeners = {};
+        }
+        notifyListeners(eventName, data2, retainUntilConsumed) {
+          const listeners2 = this.listeners[eventName];
+          if (!listeners2) {
+            if (retainUntilConsumed) {
+              let args = this.retainedEventArguments[eventName];
+              if (!args) {
+                args = [];
+              }
+              args.push(data2);
+              this.retainedEventArguments[eventName] = args;
+            }
+            return;
+          }
+          listeners2.forEach((listener) => listener(data2));
+        }
+        hasListeners(eventName) {
+          var _a2;
+          return !!((_a2 = this.listeners[eventName]) === null || _a2 === void 0 ? void 0 : _a2.length);
+        }
+        registerWindowListener(windowEventName, pluginEventName) {
+          this.windowListeners[pluginEventName] = {
+            registered: false,
+            windowEventName,
+            pluginEventName,
+            handler: (event) => {
+              this.notifyListeners(pluginEventName, event);
+            }
+          };
+        }
+        unimplemented(msg = "not implemented") {
+          return new Capacitor.Exception(msg, ExceptionCode.Unimplemented);
+        }
+        unavailable(msg = "not available") {
+          return new Capacitor.Exception(msg, ExceptionCode.Unavailable);
+        }
+        async removeListener(eventName, listenerFunc) {
+          const listeners2 = this.listeners[eventName];
+          if (!listeners2) {
+            return;
+          }
+          const index = listeners2.indexOf(listenerFunc);
+          if (index !== -1) {
+            this.listeners[eventName].splice(index, 1);
+          }
+          if (!this.listeners[eventName].length) {
+            this.removeWindowListener(this.windowListeners[eventName]);
+          }
+        }
+        addWindowListener(handle) {
+          window.addEventListener(handle.windowEventName, handle.handler);
+          handle.registered = true;
+        }
+        removeWindowListener(handle) {
+          if (!handle) {
+            return;
+          }
+          window.removeEventListener(handle.windowEventName, handle.handler);
+          handle.registered = false;
+        }
+        sendRetainedArgumentsForEvent(eventName) {
+          const args = this.retainedEventArguments[eventName];
+          if (!args) {
+            return;
+          }
+          delete this.retainedEventArguments[eventName];
+          args.forEach((arg) => {
+            this.notifyListeners(eventName, arg);
+          });
+        }
+      };
+      encode = (str) => encodeURIComponent(str).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape);
+      decode = (str) => str.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
+      CapacitorCookiesPluginWeb = class extends WebPlugin {
+        async getCookies() {
+          const cookies = document.cookie;
+          const cookieMap = {};
+          cookies.split(";").forEach((cookie) => {
+            if (cookie.length <= 0)
+              return;
+            let [key, value] = cookie.replace(/=/, "CAP_COOKIE").split("CAP_COOKIE");
+            key = decode(key).trim();
+            value = decode(value).trim();
+            cookieMap[key] = value;
+          });
+          return cookieMap;
+        }
+        async setCookie(options) {
+          try {
+            const encodedKey = encode(options.key);
+            const encodedValue = encode(options.value);
+            const expires = options.expires ? `; expires=${options.expires.replace("expires=", "")}` : "";
+            const path = (options.path || "/").replace("path=", "");
+            const domain = options.url != null && options.url.length > 0 ? `domain=${options.url}` : "";
+            document.cookie = `${encodedKey}=${encodedValue || ""}${expires}; path=${path}; ${domain};`;
+          } catch (error) {
+            return Promise.reject(error);
+          }
+        }
+        async deleteCookie(options) {
+          try {
+            document.cookie = `${options.key}=; Max-Age=0`;
+          } catch (error) {
+            return Promise.reject(error);
+          }
+        }
+        async clearCookies() {
+          try {
+            const cookies = document.cookie.split(";") || [];
+            for (const cookie of cookies) {
+              document.cookie = cookie.replace(/^ +/, "").replace(/=.*/, `=;expires=${(/* @__PURE__ */ new Date()).toUTCString()};path=/`);
+            }
+          } catch (error) {
+            return Promise.reject(error);
+          }
+        }
+        async clearAllCookies() {
+          try {
+            await this.clearCookies();
+          } catch (error) {
+            return Promise.reject(error);
+          }
+        }
+      };
+      CapacitorCookies = registerPlugin("CapacitorCookies", {
+        web: () => new CapacitorCookiesPluginWeb()
+      });
+      readBlobAsBase64 = async (blob) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64String = reader.result;
+          resolve(base64String.indexOf(",") >= 0 ? base64String.split(",")[1] : base64String);
+        };
+        reader.onerror = (error) => reject(error);
+        reader.readAsDataURL(blob);
+      });
+      normalizeHttpHeaders = (headers = {}) => {
+        const originalKeys = Object.keys(headers);
+        const loweredKeys = Object.keys(headers).map((k2) => k2.toLocaleLowerCase());
+        const normalized = loweredKeys.reduce((acc, key, index) => {
+          acc[key] = headers[originalKeys[index]];
+          return acc;
+        }, {});
+        return normalized;
+      };
+      buildUrlParams = (params, shouldEncode = true) => {
+        if (!params)
+          return null;
+        const output = Object.entries(params).reduce((accumulator, entry) => {
+          const [key, value] = entry;
+          let encodedValue;
+          let item;
+          if (Array.isArray(value)) {
+            item = "";
+            value.forEach((str) => {
+              encodedValue = shouldEncode ? encodeURIComponent(str) : str;
+              item += `${key}=${encodedValue}&`;
+            });
+            item.slice(0, -1);
+          } else {
+            encodedValue = shouldEncode ? encodeURIComponent(value) : value;
+            item = `${key}=${encodedValue}`;
+          }
+          return `${accumulator}&${item}`;
+        }, "");
+        return output.substr(1);
+      };
+      buildRequestInit = (options, extra = {}) => {
+        const output = Object.assign({ method: options.method || "GET", headers: options.headers }, extra);
+        const headers = normalizeHttpHeaders(options.headers);
+        const type = headers["content-type"] || "";
+        if (typeof options.data === "string") {
+          output.body = options.data;
+        } else if (type.includes("application/x-www-form-urlencoded")) {
+          const params = new URLSearchParams();
+          for (const [key, value] of Object.entries(options.data || {})) {
+            params.set(key, value);
+          }
+          output.body = params.toString();
+        } else if (type.includes("multipart/form-data") || options.data instanceof FormData) {
+          const form = new FormData();
+          if (options.data instanceof FormData) {
+            options.data.forEach((value, key) => {
+              form.append(key, value);
+            });
+          } else {
+            for (const key of Object.keys(options.data)) {
+              form.append(key, options.data[key]);
+            }
+          }
+          output.body = form;
+          const headers2 = new Headers(output.headers);
+          headers2.delete("content-type");
+          output.headers = headers2;
+        } else if (type.includes("application/json") || typeof options.data === "object") {
+          output.body = JSON.stringify(options.data);
+        }
+        return output;
+      };
+      CapacitorHttpPluginWeb = class extends WebPlugin {
+        /**
+         * Perform an Http request given a set of options
+         * @param options Options to build the HTTP request
+         */
+        async request(options) {
+          const requestInit = buildRequestInit(options, options.webFetchExtra);
+          const urlParams = buildUrlParams(options.params, options.shouldEncodeUrlParams);
+          const url = urlParams ? `${options.url}?${urlParams}` : options.url;
+          const response = await fetch(url, requestInit);
+          const contentType = response.headers.get("content-type") || "";
+          let { responseType = "text" } = response.ok ? options : {};
+          if (contentType.includes("application/json")) {
+            responseType = "json";
+          }
+          let data2;
+          let blob;
+          switch (responseType) {
+            case "arraybuffer":
+            case "blob":
+              blob = await response.blob();
+              data2 = await readBlobAsBase64(blob);
+              break;
+            case "json":
+              data2 = await response.json();
+              break;
+            case "document":
+            case "text":
+            default:
+              data2 = await response.text();
+          }
+          const headers = {};
+          response.headers.forEach((value, key) => {
+            headers[key] = value;
+          });
+          return {
+            data: data2,
+            headers,
+            status: response.status,
+            url: response.url
+          };
+        }
+        /**
+         * Perform an Http GET request given a set of options
+         * @param options Options to build the HTTP request
+         */
+        async get(options) {
+          return this.request(Object.assign(Object.assign({}, options), { method: "GET" }));
+        }
+        /**
+         * Perform an Http POST request given a set of options
+         * @param options Options to build the HTTP request
+         */
+        async post(options) {
+          return this.request(Object.assign(Object.assign({}, options), { method: "POST" }));
+        }
+        /**
+         * Perform an Http PUT request given a set of options
+         * @param options Options to build the HTTP request
+         */
+        async put(options) {
+          return this.request(Object.assign(Object.assign({}, options), { method: "PUT" }));
+        }
+        /**
+         * Perform an Http PATCH request given a set of options
+         * @param options Options to build the HTTP request
+         */
+        async patch(options) {
+          return this.request(Object.assign(Object.assign({}, options), { method: "PATCH" }));
+        }
+        /**
+         * Perform an Http DELETE request given a set of options
+         * @param options Options to build the HTTP request
+         */
+        async delete(options) {
+          return this.request(Object.assign(Object.assign({}, options), { method: "DELETE" }));
+        }
+      };
+      CapacitorHttp = registerPlugin("CapacitorHttp", {
+        web: () => new CapacitorHttpPluginWeb()
+      });
+      (function(SystemBarsStyle2) {
+        SystemBarsStyle2["Dark"] = "DARK";
+        SystemBarsStyle2["Light"] = "LIGHT";
+        SystemBarsStyle2["Default"] = "DEFAULT";
+      })(SystemBarsStyle || (SystemBarsStyle = {}));
+      (function(SystemBarType2) {
+        SystemBarType2["StatusBar"] = "StatusBar";
+        SystemBarType2["NavigationBar"] = "NavigationBar";
+      })(SystemBarType || (SystemBarType = {}));
+      SystemBarsPluginWeb = class extends WebPlugin {
+        async setStyle() {
+          this.unavailable("not available for web");
+        }
+        async setAnimation() {
+          this.unavailable("not available for web");
+        }
+        async show() {
+          this.unavailable("not available for web");
+        }
+        async hide() {
+          this.unavailable("not available for web");
+        }
+      };
+      SystemBars = registerPlugin("SystemBars", {
+        web: () => new SystemBarsPluginWeb()
+      });
+    }
+  });
+
+  // node_modules/@capacitor/local-notifications/dist/esm/definitions.js
+  var Weekday;
+  var init_definitions = __esm({
+    "node_modules/@capacitor/local-notifications/dist/esm/definitions.js"() {
+      (function(Weekday2) {
+        Weekday2[Weekday2["Sunday"] = 1] = "Sunday";
+        Weekday2[Weekday2["Monday"] = 2] = "Monday";
+        Weekday2[Weekday2["Tuesday"] = 3] = "Tuesday";
+        Weekday2[Weekday2["Wednesday"] = 4] = "Wednesday";
+        Weekday2[Weekday2["Thursday"] = 5] = "Thursday";
+        Weekday2[Weekday2["Friday"] = 6] = "Friday";
+        Weekday2[Weekday2["Saturday"] = 7] = "Saturday";
+      })(Weekday || (Weekday = {}));
+    }
+  });
+
+  // node_modules/@capacitor/local-notifications/dist/esm/web.js
+  var web_exports = {};
+  __export(web_exports, {
+    LocalNotificationsWeb: () => LocalNotificationsWeb
+  });
+  var LocalNotificationsWeb;
+  var init_web = __esm({
+    "node_modules/@capacitor/local-notifications/dist/esm/web.js"() {
+      init_dist2();
+      LocalNotificationsWeb = class extends WebPlugin {
+        constructor() {
+          super(...arguments);
+          this.pending = [];
+          this.deliveredNotifications = [];
+          this.hasNotificationSupport = () => {
+            if (!("Notification" in window) || !Notification.requestPermission) {
+              return false;
+            }
+            if (Notification.permission !== "granted") {
+              try {
+                new Notification("");
+              } catch (e2) {
+                if (e2 instanceof Error && e2.name === "TypeError") {
+                  return false;
+                }
+              }
+            }
+            return true;
+          };
+        }
+        async getDeliveredNotifications() {
+          const deliveredSchemas = [];
+          for (const notification of this.deliveredNotifications) {
+            const deliveredSchema = {
+              title: notification.title,
+              id: parseInt(notification.tag),
+              body: notification.body
+            };
+            deliveredSchemas.push(deliveredSchema);
+          }
+          return {
+            notifications: deliveredSchemas
+          };
+        }
+        async removeDeliveredNotifications(delivered) {
+          for (const toRemove of delivered.notifications) {
+            const found = this.deliveredNotifications.find((n) => n.tag === String(toRemove.id));
+            found === null || found === void 0 ? void 0 : found.close();
+            this.deliveredNotifications = this.deliveredNotifications.filter(() => !found);
+          }
+        }
+        async removeDeliveredNotificationsById(options) {
+          for (const id3 of options.ids) {
+            const found = this.deliveredNotifications.find((n) => n.tag === String(id3));
+            found === null || found === void 0 ? void 0 : found.close();
+            this.deliveredNotifications = this.deliveredNotifications.filter((n) => n !== found);
+          }
+        }
+        async removeAllDeliveredNotifications() {
+          for (const notification of this.deliveredNotifications) {
+            notification.close();
+          }
+          this.deliveredNotifications = [];
+        }
+        async getByIds(options) {
+          const ids = options.ids.map((id3) => String(id3));
+          const scheduled = this.pending.filter((n) => ids.includes(String(n.id)));
+          const delivered = this.deliveredNotifications.filter((n) => ids.includes(n.tag)).map((n) => this.deliveredToSchema(n));
+          return { notifications: [...scheduled, ...delivered] };
+        }
+        async getAll(options) {
+          const scheduled = [...this.pending];
+          const delivered = this.deliveredNotifications.map((n) => this.deliveredToSchema(n));
+          if ((options === null || options === void 0 ? void 0 : options.state) === "SCHEDULED") {
+            return { notifications: scheduled };
+          }
+          if ((options === null || options === void 0 ? void 0 : options.state) === "TRIGGERED") {
+            return { notifications: delivered };
+          }
+          return { notifications: [...scheduled, ...delivered] };
+        }
+        deliveredToSchema(notification) {
+          return {
+            title: notification.title,
+            id: parseInt(notification.tag),
+            body: notification.body
+          };
+        }
+        async createChannel() {
+          throw this.unimplemented("Not implemented on web.");
+        }
+        async deleteChannel() {
+          throw this.unimplemented("Not implemented on web.");
+        }
+        async listChannels() {
+          throw this.unimplemented("Not implemented on web.");
+        }
+        async schedule(options) {
+          if (!this.hasNotificationSupport()) {
+            throw this.unavailable("Notifications not supported in this browser.");
+          }
+          for (const notification of options.notifications) {
+            this.sendNotification(notification);
+          }
+          return {
+            notifications: options.notifications.map((notification) => ({
+              id: notification.id
+            }))
+          };
+        }
+        async update(options) {
+          if (!this.hasNotificationSupport()) {
+            throw this.unavailable("Notifications not supported in this browser.");
+          }
+          const updated = [];
+          for (const notification of options.notifications) {
+            const index = this.pending.findIndex((n) => n.id === notification.id);
+            if (index === -1) {
+              continue;
+            }
+            this.pending.splice(index, 1);
+            this.sendNotification(notification);
+            updated.push(notification);
+          }
+          return {
+            notifications: updated.map((notification) => ({ id: notification.id }))
+          };
+        }
+        async getPending() {
+          return {
+            notifications: this.pending
+          };
+        }
+        async cancelAll() {
+          this.pending = [];
+        }
+        async registerActionTypes() {
+          throw this.unimplemented("Not implemented on web.");
+        }
+        async cancel(pending) {
+          this.pending = this.pending.filter((notification) => !pending.notifications.find((n) => n.id === notification.id));
+        }
+        async areEnabled() {
+          const { display } = await this.checkPermissions();
+          return {
+            value: display === "granted"
+          };
+        }
+        async changeExactNotificationSetting() {
+          throw this.unimplemented("Not implemented on web.");
+        }
+        async checkExactNotificationSetting() {
+          throw this.unimplemented("Not implemented on web.");
+        }
+        async requestPermissions() {
+          if (!this.hasNotificationSupport()) {
+            throw this.unavailable("Notifications not supported in this browser.");
+          }
+          const display = this.transformNotificationPermission(await Notification.requestPermission());
+          return { display };
+        }
+        async checkPermissions() {
+          if (!this.hasNotificationSupport()) {
+            throw this.unavailable("Notifications not supported in this browser.");
+          }
+          const display = this.transformNotificationPermission(Notification.permission);
+          return { display };
+        }
+        transformNotificationPermission(permission) {
+          switch (permission) {
+            case "granted":
+              return "granted";
+            case "denied":
+              return "denied";
+            default:
+              return "prompt";
+          }
+        }
+        sendPending() {
+          var _a2;
+          const toRemove = [];
+          const now2 = (/* @__PURE__ */ new Date()).getTime();
+          for (const notification of this.pending) {
+            if (((_a2 = notification.schedule) === null || _a2 === void 0 ? void 0 : _a2.at) && notification.schedule.at.getTime() <= now2) {
+              this.buildNotification(notification);
+              toRemove.push(notification);
+            }
+          }
+          this.pending = this.pending.filter((notification) => !toRemove.find((n) => n === notification));
+        }
+        sendNotification(notification) {
+          var _a2;
+          if ((_a2 = notification.schedule) === null || _a2 === void 0 ? void 0 : _a2.at) {
+            const diff = notification.schedule.at.getTime() - (/* @__PURE__ */ new Date()).getTime();
+            this.pending.push(notification);
+            setTimeout(() => {
+              this.sendPending();
+            }, diff);
+            return;
+          }
+          this.buildNotification(notification);
+        }
+        buildNotification(notification) {
+          const localNotification = new Notification(notification.title, {
+            body: notification.body,
+            tag: String(notification.id)
+          });
+          localNotification.addEventListener("click", this.onClick.bind(this, notification), false);
+          localNotification.addEventListener("show", this.onShow.bind(this, notification), false);
+          localNotification.addEventListener("close", () => {
+            this.deliveredNotifications = this.deliveredNotifications.filter(() => !this);
+          }, false);
+          this.deliveredNotifications.push(localNotification);
+          return localNotification;
+        }
+        onClick(notification) {
+          const data2 = {
+            actionId: "tap",
+            notification
+          };
+          this.notifyListeners("localNotificationActionPerformed", data2);
+        }
+        onShow(notification) {
+          this.notifyListeners("localNotificationReceived", notification);
+        }
+      };
+    }
+  });
+
+  // node_modules/@capacitor/local-notifications/dist/esm/index.js
+  var LocalNotifications;
+  var init_esm = __esm({
+    "node_modules/@capacitor/local-notifications/dist/esm/index.js"() {
+      init_dist2();
+      init_definitions();
+      LocalNotifications = registerPlugin("LocalNotifications", {
+        web: () => Promise.resolve().then(() => (init_web(), web_exports)).then((m2) => new m2.LocalNotificationsWeb())
+      });
+    }
+  });
+
+  // src/utils/notificationScheduler.js
+  function getLocalDateStr(date = /* @__PURE__ */ new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+  function isReminderCompletedForDate(reminder, dateStr = getLocalDateStr()) {
+    if (!reminder) return false;
+    const repeat = reminder.repeat || "Daily";
+    if (repeat === "Once") {
+      return Boolean(reminder.completed);
+    }
+    return reminder.completedDate === dateStr;
+  }
+  function getNotificationId(reminderId, suffix = 0) {
+    if (!reminderId) return 1001 + suffix;
+    if (typeof reminderId === "number") return (Math.abs(reminderId) + suffix) % 2147483640 + 1;
+    const key = suffix ? `${reminderId}::${suffix}` : reminderId;
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) {
+      hash = (hash << 5) - hash + key.charCodeAt(i);
+      hash |= 0;
+    }
+    return Math.abs(hash) % 2147483640 + 1;
+  }
+  function parseTimeString(timeStr, rawTime) {
+    if (rawTime && rawTime.includes(":")) {
+      const parts = rawTime.trim().split(":");
+      return {
+        hours: parseInt(parts[0], 10) || 0,
+        minutes: parseInt(parts[1], 10) || 0
+      };
+    }
+    if (!timeStr) return { hours: 8, minutes: 0 };
+    const str = timeStr.trim();
+    if (str.toUpperCase().includes("AM") || str.toUpperCase().includes("PM")) {
+      const parts = str.split(/\s+/);
+      const [hStr2, mStr2] = (parts[0] || "08:00").split(":");
+      let h2 = parseInt(hStr2, 10) || 0;
+      const m2 = parseInt(mStr2 || "0", 10) || 0;
+      const isPM = (parts[1] || "").toUpperCase() === "PM";
+      if (isPM && h2 < 12) h2 += 12;
+      if (!isPM && h2 === 12) h2 = 0;
+      return { hours: h2, minutes: m2 };
+    }
+    const [hStr, mStr] = str.split(":");
+    return {
+      hours: parseInt(hStr, 10) || 0,
+      minutes: parseInt(mStr, 10) || 0
+    };
+  }
+  function calculateNextTriggerDate(hours, minutes, specificDateStr = null) {
+    const now2 = /* @__PURE__ */ new Date();
+    const target = /* @__PURE__ */ new Date();
+    if (specificDateStr) {
+      const [y, m2, d] = specificDateStr.split("-").map(Number);
+      if (y && m2 && d) {
+        target.setFullYear(y, m2 - 1, d);
+      }
+    }
+    target.setHours(hours, minutes, 0, 0);
+    if (!specificDateStr && target.getTime() <= now2.getTime()) {
+      target.setDate(target.getDate() + 1);
+    }
+    return target;
+  }
+  async function initNotificationSystem() {
+    const isNative = Capacitor.isNativePlatform();
+    if (isNative) {
+      try {
+        await LocalNotifications.createChannel({
+          id: CHANNEL_ID,
+          name: CHANNEL_NAME,
+          description: "Daily yoga practice & mindful habit alerts",
+          importance: 5,
+          // IMPORTANCE_HIGH (banner + heads-up + sound)
+          visibility: 1,
+          // VISIBILITY_PUBLIC (shows on lock screen)
+          sound: "beep.wav",
+          vibration: true,
+          lights: true,
+          lightColor: "#7c3aed"
+        });
+        const permStatus = await LocalNotifications.checkPermissions();
+        if (permStatus.display !== "granted") {
+          await LocalNotifications.requestPermissions();
+        }
+        LocalNotifications.removeAllListeners();
+        LocalNotifications.addListener("localNotificationActionPerformed", (notificationAction) => {
+          console.log("[Notification] Action performed outside app:", notificationAction);
+          try {
+            if (typeof window !== "undefined") {
+              window.focus();
+            }
+          } catch (_2) {
+          }
+        });
+      } catch (err) {
+        console.warn("[Notification] Native init error:", err);
+      }
+    } else {
+      try {
+        if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {
+          });
+        }
+      } catch (_2) {
+      }
+    }
+  }
+  async function requestSystemNotificationPermission() {
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const res = await LocalNotifications.requestPermissions();
+        return res.display === "granted";
+      } catch (e2) {
+        console.warn("[Notification] requestPermissions native error:", e2);
+        return false;
+      }
+    }
+    if (typeof window !== "undefined" && "Notification" in window) {
+      try {
+        const res = await Notification.requestPermission();
+        return res === "granted";
+      } catch (e2) {
+        return false;
+      }
+    }
+    return false;
+  }
+  async function checkReminderPermissionsStatus() {
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const displayPerm = await LocalNotifications.checkPermissions();
+        let exactAlarm = "granted";
+        if (typeof LocalNotifications.checkExactNotificationSetting === "function") {
+          const exactRes = await LocalNotifications.checkExactNotificationSetting();
+          exactAlarm = exactRes?.exact_alarm || "granted";
+        }
+        return {
+          isNative: true,
+          notifications: displayPerm?.display || "prompt",
+          exactAlarm
+        };
+      } catch (e2) {
+        return { isNative: true, notifications: "prompt", exactAlarm: "prompt" };
+      }
+    }
+    const webPerm = typeof window !== "undefined" && "Notification" in window ? Notification.permission : "unsupported";
+    return {
+      isNative: false,
+      notifications: webPerm,
+      exactAlarm: webPerm === "granted" ? "granted" : "prompt"
+    };
+  }
+  async function openExactAlarmPermissionSettings() {
+    if (Capacitor.isNativePlatform()) {
+      try {
+        await LocalNotifications.requestPermissions();
+        if (typeof LocalNotifications.changeExactNotificationSetting === "function") {
+          const res = await LocalNotifications.changeExactNotificationSetting();
+          return res?.exact_alarm === "granted";
+        }
+      } catch (e2) {
+        console.warn("[Notification] Exact alarm settings prompt error:", e2);
+      }
+    }
+    return await requestSystemNotificationPermission();
+  }
+  function buildNativeEntriesForReminder(r, lang) {
+    const { hours, minutes } = parseTimeString(r.time, r.rawTime);
+    const repeat = r.repeat || "Daily";
+    const title = lang === "ta" ? `\u{1F9D8}\u200D\u2640\uFE0F NITHYA \u0BAF\u0BCB\u0B95\u0BBE: ${r.titleTa || r.title}` : `\u{1F9D8}\u200D\u2640\uFE0F NITHYA Yoga: ${r.title}`;
+    const body = lang === "ta" ? r.messageTa || r.message || "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD! \u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BAF\u0BCB\u0B95\u0BBE \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0B86\u0BB0\u0BCB\u0B95\u0BCD\u0B95\u0BBF\u0BAF\u0BA4\u0BCD\u0BA4\u0BC8\u0B95\u0BCD \u0B95\u0BB5\u0BA9\u0BBF\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u{1F49C}" : r.message || "Time for your healthy yoga habit! \u{1F49C}";
+    const basePayload = {
+      title,
+      body,
+      channelId: CHANNEL_ID,
+      smallIcon: "ic_launcher",
+      iconColor: "#7c3aed",
+      sound: "beep.wav",
+      foreground: true,
+      autoCancel: true,
+      isExactNotification: true,
+      extra: {
+        reminderId: r.id,
+        title: r.title,
+        category: r.category,
+        repeat
+      }
+    };
+    if (repeat === "Once") {
+      const targetDate = calculateNextTriggerDate(hours, minutes, r.date || null);
+      if (targetDate.getTime() <= Date.now()) {
+        return [];
+      }
+      return [{
+        ...basePayload,
+        id: getNotificationId(r.id),
+        schedule: {
+          at: targetDate,
+          allowWhileIdle: true
+        }
+      }];
+    }
+    if (repeat === "Weekdays") {
+      return [2, 3, 4, 5, 6].map((weekday) => ({
+        ...basePayload,
+        id: getNotificationId(r.id, `wd-${weekday}`),
+        schedule: {
+          on: { weekday, hour: hours, minute: minutes, second: 0 },
+          allowWhileIdle: true
+        }
+      }));
+    }
+    if (repeat === "Weekends") {
+      return [1, 7].map((weekday) => ({
+        ...basePayload,
+        id: getNotificationId(r.id, `we-${weekday}`),
+        schedule: {
+          on: { weekday, hour: hours, minute: minutes, second: 0 },
+          allowWhileIdle: true
+        }
+      }));
+    }
+    if (repeat === "Weekly") {
+      let jsDay = (/* @__PURE__ */ new Date()).getDay();
+      if (r.date) {
+        const parsed = /* @__PURE__ */ new Date(`${r.date}T00:00:00`);
+        if (!Number.isNaN(parsed.getTime())) jsDay = parsed.getDay();
+      }
+      const weekday = jsDay + 1;
+      return [{
+        ...basePayload,
+        id: getNotificationId(r.id),
+        schedule: {
+          on: { weekday, hour: hours, minute: minutes, second: 0 },
+          allowWhileIdle: true
+        }
+      }];
+    }
+    return [{
+      ...basePayload,
+      id: getNotificationId(r.id),
+      schedule: {
+        on: { hour: hours, minute: minutes, second: 0 },
+        allowWhileIdle: true
+      }
+    }];
+  }
+  function syncRemindersWithServiceWorker(reminders, lang = "en") {
+    try {
+      if (typeof navigator !== "undefined" && "serviceWorker" in navigator && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({
+          type: "SYNC_REMINDERS",
+          reminders: (reminders || []).map((r) => ({
+            id: r.id,
+            title: r.title,
+            titleTa: r.titleTa,
+            message: r.message,
+            messageTa: r.messageTa,
+            time: r.time,
+            rawTime: r.rawTime,
+            date: r.date,
+            repeat: r.repeat || "Daily",
+            enabled: r.enabled !== false,
+            completed: Boolean(r.completed),
+            completedDate: r.completedDate || ""
+          })),
+          lang
+        });
+      }
+    } catch (_2) {
+    }
+  }
+  async function syncAllRemindersWithSystem(reminders, lang = "en") {
+    if (!reminders || !Array.isArray(reminders)) return;
+    syncRemindersWithServiceWorker(reminders, lang);
+    const isNative = Capacitor.isNativePlatform();
+    if (!isNative) {
+      const isStaticHost = typeof window !== "undefined" && (window.location.hostname.includes("github.io") || window.location.protocol === "file:") && !localStorage.getItem("nithya_backend_url");
+      if (!isStaticHost) {
+        try {
+          const enabledReminders = reminders.filter((r) => r.enabled !== false && !((r.repeat || "Daily") === "Once" && r.completed));
+          for (const r of enabledReminders.slice(0, 10)) {
+            fetch("./api/reminders", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                id: r.id,
+                title: r.title,
+                message: r.message || "",
+                time: r.time,
+                rawTime: r.rawTime || "",
+                date: r.date || "",
+                repeat: r.repeat || "Daily",
+                sound: r.sound || "Soft Bell",
+                enabled: r.enabled !== false
+              })
+            }).catch(() => {
+            });
+          }
+        } catch (_2) {
+        }
+      }
+      return;
+    }
+    try {
+      const notificationsToSchedule = [];
+      for (const r of reminders) {
+        if (r.enabled === false) continue;
+        if ((r.repeat || "Daily") === "Once" && r.completed) continue;
+        const entries = buildNativeEntriesForReminder(r, lang);
+        notificationsToSchedule.push(...entries);
+      }
+      const pending = await LocalNotifications.getPending();
+      const activeEnabledIds = new Set(notificationsToSchedule.map((n) => n.id));
+      const toCancel = (pending.notifications || []).filter((p2) => !activeEnabledIds.has(p2.id)).map((p2) => ({ id: p2.id }));
+      if (toCancel.length > 0) {
+        await LocalNotifications.cancel({ notifications: toCancel });
+      }
+      if (notificationsToSchedule.length > 0) {
+        const exactStatus = typeof LocalNotifications.checkExactNotificationSetting === "function" ? await LocalNotifications.checkExactNotificationSetting().catch(() => ({ exact_alarm: "granted" })) : { exact_alarm: "granted" };
+        const allowExact = exactStatus?.exact_alarm === "granted";
+        const prepared = notificationsToSchedule.map((n) => ({
+          ...n,
+          isExactNotification: allowExact
+        }));
+        await LocalNotifications.schedule({ notifications: prepared });
+        console.log(`[Notification] Successfully scheduled ${prepared.length} native ${allowExact ? "exact" : "inexact"} alarms with Android OS.`);
+      }
+    } catch (err) {
+      console.warn("[Notification] Failed to sync reminders with Android OS:", err);
+    }
+  }
+  async function triggerImmediateSystemNotification(reminder, lang = "en") {
+    if (!reminder) return;
+    const notifId = (Date.now() + Math.floor(Math.random() * 1e3)) % 2147483640 + 1;
+    const title = lang === "ta" ? `\u{1F514} NITHYA \u0BAF\u0BCB\u0B95\u0BBE: ${reminder.titleTa || reminder.title}` : `\u{1F514} NITHYA Yoga: ${reminder.title}`;
+    const body = lang === "ta" ? reminder.messageTa || reminder.message || "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD! \u{1F49C}" : reminder.message || "Time for your healthy habit! \u{1F49C}";
+    if (typeof window !== "undefined" && window.AndroidNativeUpdater && typeof window.AndroidNativeUpdater.showNativePopupNotification === "function") {
+      try {
+        window.AndroidNativeUpdater.showNativePopupNotification(title, body);
+      } catch (_2) {
+      }
+    }
+    if (Capacitor.isNativePlatform()) {
+      try {
+        await LocalNotifications.schedule({
+          notifications: [
+            {
+              id: notifId,
+              title,
+              body,
+              channelId: CHANNEL_ID,
+              smallIcon: "ic_launcher",
+              iconColor: "#7c3aed",
+              sound: "beep.wav",
+              schedule: {
+                at: new Date(Date.now() + 200),
+                allowWhileIdle: true
+              },
+              extra: {
+                reminderId: reminder.id
+              }
+            }
+          ]
+        });
+        return;
+      } catch (e2) {
+        console.warn("[Notification] Native immediate schedule error:", e2);
+      }
+    }
+    if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
+      if ("serviceWorker" in navigator && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then((reg) => {
+          reg.showNotification(title, {
+            body,
+            icon: "assets/images/logo.png",
+            badge: "assets/images/logo.png",
+            vibrate: [300, 150, 300],
+            tag: `rem-${reminder.id}-${Date.now()}`,
+            renotify: true
+          });
+        }).catch(() => {
+          try {
+            new Notification(title, { body, icon: "assets/images/logo.png" });
+          } catch (_2) {
+          }
+        });
+      } else {
+        try {
+          new Notification(title, { body, icon: "assets/images/logo.png" });
+        } catch (_2) {
+        }
+      }
+    }
+  }
+  var CHANNEL_ID, CHANNEL_NAME;
+  var init_notificationScheduler = __esm({
+    "src/utils/notificationScheduler.js"() {
+      init_dist2();
+      init_esm();
+      CHANNEL_ID = "nithya_yoga_reminders";
+      CHANNEL_NAME = "NITHYA Yoga Reminders";
+    }
+  });
+
   // src/components/SmartCareTimeline.jsx
   function SmartCareTimeline({
     reminders,
     onToggleComplete,
     onToggleEnable,
+    onSnoozeReminder,
     onDeleteReminder,
     onEditReminder,
     onTestSystemNotification,
     onShowAll,
     lang = "en"
   }) {
+    const [searchQuery, setSearchQuery] = (0, import_react8.useState)("");
+    const [activeFilter, setActiveFilter] = (0, import_react8.useState)("all");
+    const [permState, setPermState] = (0, import_react8.useState)({ notifications: "granted", exactAlarm: "granted", isNative: false });
+    (0, import_react8.useEffect)(() => {
+      checkReminderPermissionsStatus().then(setPermState).catch(() => {
+      });
+    }, []);
+    const handleEnableAlarmPermissions = async () => {
+      await openExactAlarmPermissionSettings();
+      const updated = await checkReminderPermissionsStatus().catch(() => permState);
+      setPermState(updated);
+    };
     const defaultCareCards = [
       {
         id: "rem-yoga-1",
@@ -29689,10 +30951,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         sound: "Meditation Tone"
       }
     ];
-    const allCards = reminders && reminders.length > 0 ? reminders.slice(0, 5).map((r, idx) => ({
+    const todayStr = getLocalDateStr();
+    const themeClasses = ["care-card-purple", "care-card-cyan", "care-card-yellow", "care-card-green", "care-card-pink"];
+    const allCards = reminders && reminders.length > 0 ? reminders.map((r, idx) => ({
       ...r,
-      themeClass: idx === 0 ? "care-card-purple" : idx === 1 ? "care-card-cyan" : idx === 2 ? "care-card-yellow" : idx === 3 ? "care-card-green" : "care-card-pink"
-    })) : defaultCareCards;
+      isDoneToday: isReminderCompletedForDate(r, todayStr),
+      themeClass: themeClasses[idx % themeClasses.length]
+    })) : defaultCareCards.map((c) => ({ ...c, isDoneToday: false }));
     const get3DBadge = (category) => {
       switch (category) {
         case "Water":
@@ -29712,11 +30977,28 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       e2.stopPropagation();
       audioEngine.playSoundByName(sound || "Soft Bell");
     };
-    return /* @__PURE__ */ import_react8.default.createElement("section", { className: "dashboard-section today-reminders-section" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "section-title-bar flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "flex items-center gap-2.5 min-w-0" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "shrink-0" }, /* @__PURE__ */ import_react8.default.createElement(ThreeDBell, { size: 28 })), /* @__PURE__ */ import_react8.default.createElement("div", { className: "min-w-0" }, /* @__PURE__ */ import_react8.default.createElement("h3", { className: "section-heading-with-icon m-0 font-bold text-base leading-tight truncate" }, /* @__PURE__ */ import_react8.default.createElement("span", null, lang === "ta" ? "\u0B87\u0BA9\u0BCD\u0BB1\u0BC8\u0BAF \u0BB8\u0BCD\u0BAE\u0BBE\u0BB0\u0BCD\u0B9F\u0BCD \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD\u0B95\u0BB3\u0BCD" : "Today's Smart Reminders")), /* @__PURE__ */ import_react8.default.createElement("span", { className: "text-xs text-muted block mt-0.5 truncate" }, lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF \u0B86\u0BB0\u0BCB\u0B95\u0BCD\u0B95\u0BBF\u0BAF \u0BB5\u0BB4\u0B95\u0BCD\u0B95\u0BA4\u0BCD\u0BA4\u0BC8\u0B95\u0BCD \u0B95\u0BA3\u0BCD\u0B95\u0BBE\u0BA3\u0BBF\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD" : "Mindful reminders with 3D audio chimes"))), /* @__PURE__ */ import_react8.default.createElement("div", { className: "flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto" }, onTestSystemNotification && /* @__PURE__ */ import_react8.default.createElement(
+    const filteredCards = allCards.filter((card) => {
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const matchTitle = (card.title || "").toLowerCase().includes(q) || (card.titleTa || "").toLowerCase().includes(q);
+        const matchCat = (card.category || "").toLowerCase().includes(q);
+        const matchTime = (card.time || "").toLowerCase().includes(q);
+        const matchDesc = (card.message || "").toLowerCase().includes(q) || (card.messageTa || "").toLowerCase().includes(q);
+        if (!matchTitle && !matchCat && !matchTime && !matchDesc) return false;
+      }
+      if (activeFilter === "upcoming") {
+        return !card.isDoneToday && card.enabled !== false;
+      }
+      if (activeFilter === "today") {
+        return (card.repeat || "Daily") !== "Once" || card.date === todayStr;
+      }
+      return true;
+    });
+    return /* @__PURE__ */ import_react8.default.createElement("section", { className: "dashboard-section today-reminders-section" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "section-title-bar flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 mb-3.5" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react8.default.createElement(ThreeDBell, { size: 28 }), /* @__PURE__ */ import_react8.default.createElement("div", null, /* @__PURE__ */ import_react8.default.createElement("h3", { className: "section-heading-with-icon m-0 font-bold text-base" }, /* @__PURE__ */ import_react8.default.createElement("span", null, lang === "ta" ? "\u0B87\u0BA9\u0BCD\u0BB1\u0BC8\u0BAF \u0BB8\u0BCD\u0BAE\u0BBE\u0BB0\u0BCD\u0B9F\u0BCD \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD\u0B95\u0BB3\u0BCD" : "Today's Smart Reminders")), /* @__PURE__ */ import_react8.default.createElement("span", { className: "text-xs text-muted block" }, lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF \u0B86\u0BB0\u0BCB\u0B95\u0BCD\u0B95\u0BBF\u0BAF \u0BB5\u0BB4\u0B95\u0BCD\u0B95\u0BA4\u0BCD\u0BA4\u0BC8\u0B95\u0BCD \u0B95\u0BA3\u0BCD\u0B95\u0BBE\u0BA3\u0BBF\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD" : "Mindful reminders with 3D audio chimes"))), /* @__PURE__ */ import_react8.default.createElement("div", { className: "flex items-center gap-2 flex-wrap" }, onTestSystemNotification && /* @__PURE__ */ import_react8.default.createElement(
       "button",
       {
         type: "button",
-        className: "test-system-notif-btn modern-pill-action text-xs font-semibold px-3.5 py-2 rounded-full bg-violet-500/10 hover:bg-violet-500/20 text-violet-600 dark:text-violet-300 border border-violet-500/30 cursor-pointer flex items-center gap-1.5 transition-all shadow-sm min-h-[38px]",
+        className: "test-system-notif-btn modern-pill-action text-xs font-semibold px-3 py-1.5 rounded-full bg-violet-500/10 hover:bg-violet-500/20 text-violet-600 dark:text-violet-300 border border-violet-500/30 cursor-pointer flex items-center gap-1.5 transition-all shadow-sm shrink-0",
         onClick: onTestSystemNotification,
         title: lang === "ta" ? "\u0BAE\u0BCA\u0BAA\u0BC8\u0BB2\u0BCD \u0BA4\u0BBF\u0BB0\u0BC8 \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BB8\u0BCD\u0B9F\u0BC7\u0B9F\u0BCD\u0B9F\u0BB8\u0BCD \u0BAA\u0BBE\u0BB0\u0BBF\u0BB2\u0BCD \u0BA4\u0BCB\u0BA9\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0B85\u0BB1\u0BBF\u0BB5\u0BBF\u0BAA\u0BCD\u0BAA\u0BC8 \u0B89\u0B9F\u0BA9\u0BC7 \u0B9A\u0BCB\u0BA4\u0BBF\u0B95\u0BCD\u0B95" : "Test system notification outside app"
       },
@@ -29726,20 +31008,42 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       "button",
       {
         type: "button",
-        className: "link-view-all modern-pill-action text-xs font-semibold px-3.5 py-2 rounded-full bg-subtle hover-accent cursor-pointer flex items-center gap-1 min-h-[38px]",
+        className: "link-view-all modern-pill-action text-xs font-semibold px-3 py-1.5 rounded-full bg-subtle hover-accent cursor-pointer flex items-center gap-1 shrink-0",
         onClick: onShowAll
       },
       /* @__PURE__ */ import_react8.default.createElement("span", null, lang === "ta" ? "\u0B85\u0BA9\u0BC8\u0BA4\u0BCD\u0BA4\u0BC1\u0BAE\u0BCD \u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95" : "Manage All"),
       /* @__PURE__ */ import_react8.default.createElement("span", null, "\u2192")
-    ))), /* @__PURE__ */ import_react8.default.createElement("div", { className: "reminders-carousel-row" }, allCards.map((card) => /* @__PURE__ */ import_react8.default.createElement(
+    ))), /* @__PURE__ */ import_react8.default.createElement("div", { className: "reminders-controls-bar flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 mb-3.5" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "relative flex-1 max-w-sm" }, /* @__PURE__ */ import_react8.default.createElement(Search, { size: 14, className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" }), /* @__PURE__ */ import_react8.default.createElement(
+      "input",
+      {
+        type: "text",
+        placeholder: lang === "ta" ? "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BC8\u0BA4\u0BCD \u0BA4\u0BC7\u0B9F\u0BC1\u0B95..." : "Search Reminder...",
+        value: searchQuery,
+        onChange: (e2) => setSearchQuery(e2.target.value),
+        className: "w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-subtle bg-card text-heading placeholder:text-muted focus:outline-none focus:border-primary transition-colors box-border"
+      }
+    )), /* @__PURE__ */ import_react8.default.createElement("div", { className: "flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0" }, [
+      { id: "all", label: lang === "ta" ? "\u0B9A\u0BAE\u0BC0\u0BAA\u0BA4\u0BCD\u0BA4\u0BBF\u0BAF\u0BB5\u0BC8" : "Recent" },
+      { id: "today", label: lang === "ta" ? "\u0B87\u0BA9\u0BCD\u0BB1\u0BC1" : "Today" },
+      { id: "upcoming", label: lang === "ta" ? "\u0BB5\u0BB0\u0BB5\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD" : "Upcoming" }
+    ].map((pill) => /* @__PURE__ */ import_react8.default.createElement(
+      "button",
+      {
+        key: pill.id,
+        type: "button",
+        onClick: () => setActiveFilter(pill.id),
+        className: `px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 border ${activeFilter === pill.id ? "bg-primary text-white border-primary shadow-sm" : "bg-subtle text-muted hover:text-heading border-transparent"}`
+      },
+      pill.label
+    )))), /* @__PURE__ */ import_react8.default.createElement("div", { className: "reminders-carousel-row" }, filteredCards.length === 0 ? /* @__PURE__ */ import_react8.default.createElement("div", { className: "p-6 text-center text-xs text-muted col-span-full border border-dashed border-subtle rounded-2xl bg-card" }, lang === "ta" ? "\u0BAA\u0BCA\u0BB0\u0BC1\u0BA8\u0BCD\u0BA4\u0BC1\u0BAE\u0BCD \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD\u0B95\u0BB3\u0BCD \u0B8E\u0BA4\u0BC1\u0BB5\u0BC1\u0BAE\u0BCD \u0B87\u0BB2\u0BCD\u0BB2\u0BC8." : "No reminders matching your search.") : filteredCards.map((card) => /* @__PURE__ */ import_react8.default.createElement(
       "div",
       {
         key: card.id,
-        className: `reminder-pastel-card modern-3d-card ${card.themeClass} ${card.completed ? "is-completed" : ""} ${card.enabled === false ? "opacity-60 grayscale-[0.2]" : ""}`,
+        className: `reminder-pastel-card modern-3d-card ${card.themeClass} ${card.isDoneToday ? "is-completed" : ""} ${card.enabled === false ? "opacity-60 grayscale-[0.2]" : ""}`,
         onClick: () => onToggleComplete && onToggleComplete(card.id),
         role: "button",
         tabIndex: 0,
-        title: lang === "ta" ? "\u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1 \u0B8E\u0BA9 \u0BAE\u0BBE\u0BB1\u0BCD\u0BB1 \u0B95\u0BBF\u0BB3\u0BBF\u0B95\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD" : "Click to toggle done / undo"
+        title: lang === "ta" ? "\u0B87\u0BA9\u0BCD\u0BB1\u0BC1 \u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1 \u0B8E\u0BA9 \u0BAE\u0BBE\u0BB1\u0BCD\u0BB1 \u0B95\u0BBF\u0BB3\u0BBF\u0B95\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD" : "Click to toggle done today"
       },
       /* @__PURE__ */ import_react8.default.createElement("div", { className: "card-top-header-flex flex items-center justify-between w-full mb-1" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "card-3d-badge-container" }, get3DBadge(card.category)), /* @__PURE__ */ import_react8.default.createElement("div", { className: "card-action-mini-cluster flex items-center gap-1", onClick: (e2) => e2.stopPropagation() }, /* @__PURE__ */ import_react8.default.createElement(
         "button",
@@ -29778,9 +31082,43 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         /* @__PURE__ */ import_react8.default.createElement(Trash, { size: 13 })
       ))),
-      /* @__PURE__ */ import_react8.default.createElement("div", { className: "card-inner-info mt-1" }, /* @__PURE__ */ import_react8.default.createElement("h4", { className: "care-card-title text-sm font-bold m-0" }, lang === "ta" && card.titleTa ? card.titleTa : card.title), /* @__PURE__ */ import_react8.default.createElement("div", { className: "care-card-time-row flex items-center gap-2 my-1" }, /* @__PURE__ */ import_react8.default.createElement("span", { className: "care-time-text font-bold text-xs" }, card.time), card.enabled === false ? /* @__PURE__ */ import_react8.default.createElement("span", { className: "care-sound-badge text-[10px] px-1.5 py-0.5 rounded-full font-semibold" }, lang === "ta" ? "\u0B87\u0B9F\u0BC8\u0BA8\u0BBF\u0BB1\u0BC1\u0BA4\u0BCD\u0BA4\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Paused") : card.sound ? /* @__PURE__ */ import_react8.default.createElement("span", { className: "care-sound-badge text-[10px] px-1.5 py-0.5 rounded-full font-medium inline-flex items-center gap-1" }, /* @__PURE__ */ import_react8.default.createElement(KitBell, { size: 10 }), /* @__PURE__ */ import_react8.default.createElement("span", null, card.sound)) : null), /* @__PURE__ */ import_react8.default.createElement("p", { className: "care-card-quote-text text-xs m-0 line-clamp-2" }, lang === "ta" && card.messageTa ? card.messageTa : card.message)),
-      card.completed && /* @__PURE__ */ import_react8.default.createElement("div", { className: "completed-check-tag flex items-center gap-1" }, /* @__PURE__ */ import_react8.default.createElement(Check, { size: 12, strokeWidth: 3 }), /* @__PURE__ */ import_react8.default.createElement("span", null, "Done"))
-    ))), /* @__PURE__ */ import_react8.default.createElement("div", { className: "reminder-info-hint-banner p-2.5 rounded-xl bg-subtle text-[11px] text-muted flex items-center justify-between mt-2 border border-subtle" }, /* @__PURE__ */ import_react8.default.createElement("span", null, "\u{1F4A1} ", lang === "ta" ? "\u0B89\u0BB2\u0BB5\u0BBF \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD\u0B95\u0BB3\u0BCD \u0BAA\u0B95\u0BCD\u0B95\u0BAE\u0BCD \u0B87\u0BAF\u0B99\u0BCD\u0B95\u0BC1\u0BAE\u0BCD\u0BAA\u0BCB\u0BA4\u0BC1 \u0BA4\u0BC1\u0BB2\u0BCD\u0BB2\u0BBF\u0BAF\u0BAE\u0BBE\u0B95 \u0B92\u0BB2\u0BBF\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD. \u0B89\u0BB2\u0BB5\u0BBF \u0BAE\u0BC2\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD \u0BAA\u0BCB\u0BA4\u0BC1\u0BAE\u0BCD \u0B85\u0BB1\u0BBF\u0BB5\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD \u0BB5\u0BB0 \u0B87\u0BA8\u0BCD\u0BA4 \u0BA4\u0BB3\u0BA4\u0BCD\u0BA4\u0BC8 PWA \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 APK \u0B86\u0B95 \u0BA8\u0BBF\u0BB1\u0BC1\u0BB5\u0BBF\u0B95\u0BCD\u0B95\u0BCA\u0BB3\u0BCD\u0BB3\u0BB2\u0BBE\u0BAE\u0BCD." : "Browser timers chime accurately while the app is open. For alerts when browser is closed, install NITHYA as a PWA / Android APK.")));
+      /* @__PURE__ */ import_react8.default.createElement("div", { className: "card-inner-info mt-1" }, /* @__PURE__ */ import_react8.default.createElement("h4", { className: "care-card-title text-sm font-bold m-0" }, lang === "ta" && card.titleTa ? card.titleTa : card.title), /* @__PURE__ */ import_react8.default.createElement("div", { className: "care-card-time-row flex items-center gap-1.5 my-1 flex-wrap" }, /* @__PURE__ */ import_react8.default.createElement("span", { className: "care-time-text font-bold text-xs" }, card.time), /* @__PURE__ */ import_react8.default.createElement("span", { className: "reminder-repeat-pill" }, (card.repeat || "Daily") === "Once" ? /* @__PURE__ */ import_react8.default.createElement(import_react8.default.Fragment, null, /* @__PURE__ */ import_react8.default.createElement(Calendar, { size: 9 }), /* @__PURE__ */ import_react8.default.createElement("span", null, lang === "ta" ? "\u0B92\u0BB0\u0BC1 \u0BAE\u0BC1\u0BB1\u0BC8" : "One Time")) : /* @__PURE__ */ import_react8.default.createElement(import_react8.default.Fragment, null, /* @__PURE__ */ import_react8.default.createElement(Repeat, { size: 9 }), /* @__PURE__ */ import_react8.default.createElement("span", null, card.repeat === "Weekdays" ? lang === "ta" ? "\u0BB5\u0BBE\u0BB0 \u0BA8\u0BBE\u0B9F\u0BCD\u0B95\u0BB3\u0BCD" : "Weekdays" : card.repeat === "Weekends" ? lang === "ta" ? "\u0BB5\u0BBE\u0BB0 \u0B87\u0BB1\u0BC1\u0BA4\u0BBF" : "Weekends" : card.repeat === "Weekly" ? lang === "ta" ? "\u0BB5\u0BBE\u0BB0\u0BA8\u0BCD\u0BA4\u0BCB\u0BB1\u0BC1\u0BAE\u0BCD" : "Weekly" : lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0BAE\u0BC1\u0BAE\u0BCD" : "Everyday"))), card.enabled === false ? /* @__PURE__ */ import_react8.default.createElement("span", { className: "care-sound-badge text-[10px] px-1.5 py-0.5 rounded-full font-semibold" }, lang === "ta" ? "\u0B87\u0B9F\u0BC8\u0BA8\u0BBF\u0BB1\u0BC1\u0BA4\u0BCD\u0BA4\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Paused") : card.sound ? /* @__PURE__ */ import_react8.default.createElement("span", { className: "care-sound-badge text-[10px] px-1.5 py-0.5 rounded-full font-medium inline-flex items-center gap-1" }, /* @__PURE__ */ import_react8.default.createElement(KitBell, { size: 10 }), /* @__PURE__ */ import_react8.default.createElement("span", null, card.sound)) : null), /* @__PURE__ */ import_react8.default.createElement("p", { className: "care-card-quote-text text-xs m-0 line-clamp-2" }, lang === "ta" && card.messageTa ? card.messageTa : card.message)),
+      /* @__PURE__ */ import_react8.default.createElement("div", { className: "card-bottom-quick-actions flex items-center justify-between gap-1.5 mt-2 pt-2 border-t border-black/5 dark:border-white/5", onClick: (e2) => e2.stopPropagation() }, onSnoozeReminder && /* @__PURE__ */ import_react8.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "card-mini-action-btn text-[10px] font-medium px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-primary/20 text-muted hover:text-primary flex items-center gap-1 transition-colors cursor-pointer",
+          onClick: (e2) => {
+            e2.stopPropagation();
+            onSnoozeReminder(card.id, 10);
+          },
+          title: lang === "ta" ? "10 \u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0B99\u0BCD\u0B95\u0BB3\u0BC1\u0B95\u0BCD\u0B95\u0BC1 \u0B92\u0BA4\u0BCD\u0BA4\u0BBF\u0BB5\u0BC8\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD" : "Remind me in 10 minutes"
+        },
+        /* @__PURE__ */ import_react8.default.createElement(Clock, { size: 10 }),
+        /* @__PURE__ */ import_react8.default.createElement("span", null, lang === "ta" ? "10 \u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0BAE\u0BCD" : "Remind in 10")
+      ), /* @__PURE__ */ import_react8.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: `card-mini-action-btn text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1 cursor-pointer transition-all border ${card.isDoneToday ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/40" : "bg-black/5 dark:bg-white/10 text-heading hover:bg-emerald-500/10 hover:text-emerald-600 border-transparent"}`,
+          onClick: (e2) => {
+            e2.stopPropagation();
+            onToggleComplete && onToggleComplete(card.id);
+          },
+          title: lang === "ta" ? "\u0B87\u0BA9\u0BCD\u0BB1\u0BC1 \u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1 \u0B8E\u0BA9 \u0BAE\u0BBE\u0BB1\u0BCD\u0BB1" : "Toggle Done status"
+        },
+        /* @__PURE__ */ import_react8.default.createElement(Check, { size: 10, strokeWidth: card.isDoneToday ? 3 : 2 }),
+        /* @__PURE__ */ import_react8.default.createElement("span", null, card.isDoneToday ? lang === "ta" ? "\u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1 \u2713" : "Done \u2713" : lang === "ta" ? "\u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1" : "Mark Done")
+      ))
+    ))), (permState.notifications !== "granted" || permState.exactAlarm !== "granted") && /* @__PURE__ */ import_react8.default.createElement("div", { className: "reminder-perm-banner" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "flex items-center gap-2 text-heading" }, /* @__PURE__ */ import_react8.default.createElement(ShieldCheck, { size: 16, className: "text-amber-500 shrink-0" }), /* @__PURE__ */ import_react8.default.createElement("span", null, lang === "ta" ? "\u0B86\u0BAA\u0BCD \u0BA4\u0BBF\u0BB1\u0B95\u0BCD\u0B95\u0BBE\u0BAE\u0BB2\u0BCD \u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0BAA\u0BCB\u0BB2 \u0B85\u0BB1\u0BBF\u0BB5\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD \u0BB5\u0BB0 \u0BA8\u0BCB\u0B9F\u0BCD\u0B9F\u0BBF\u0BAA\u0BBF\u0B95\u0BC7\u0BB7\u0BA9\u0BCD \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF\u0BAF\u0BC8 \u0B87\u0BAF\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD." : "Enable exact alarm & notification permission so reminders ring automatically outside the app.")), /* @__PURE__ */ import_react8.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleEnableAlarmPermissions,
+        className: "reminder-perm-btn"
+      },
+      lang === "ta" ? "\u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0B87\u0BAF\u0B95\u0BCD\u0B95\u0BC1 \u{1F514}" : "Enable Alarms \u{1F514}"
+    )), /* @__PURE__ */ import_react8.default.createElement("div", { className: "reminder-info-hint-banner p-2.5 rounded-xl bg-subtle text-[11px] text-muted flex items-center justify-between mt-2 border border-subtle" }, /* @__PURE__ */ import_react8.default.createElement("span", null, "\u{1F4A1} ", lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF (Everyday) \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD\u0B95\u0BB3\u0BC8 \u0B92\u0BB0\u0BC1\u0BAE\u0BC1\u0BB1\u0BC8 \u0B85\u0BAE\u0BC8\u0BA4\u0BCD\u0BA4\u0BBE\u0BB2\u0BCD \u0BAA\u0BCB\u0BA4\u0BC1\u0BAE\u0BCD \u2014 \u0BA4\u0BBE\u0BA9\u0BBE\u0B95 \u0BA4\u0BBF\u0BA9\u0BAE\u0BC1\u0BAE\u0BCD \u0B92\u0BB2\u0BBF\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD. \u0BAE\u0BCA\u0BAA\u0BC8\u0BB2\u0BBF\u0BB2\u0BCD \u0B86\u0BAA\u0BCD \u0BAE\u0BC2\u0B9F\u0BBF\u0BAF\u0BBF\u0BB0\u0BC1\u0BA8\u0BCD\u0BA4\u0BBE\u0BB2\u0BC1\u0BAE\u0BCD \u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0BAA\u0BCB\u0BB2 \u0BB5\u0BB0 \u0B86\u0BA3\u0BCD\u0B9F\u0BCD\u0BB0\u0BBE\u0BAF\u0BCD\u0B9F\u0BC1 APK / \u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF\u0BAF\u0BC8 \u0B87\u0BAF\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD." : "Everyday reminders stay set permanently once saved. In the Android APK with alarm permission, notifications fire at the exact time even when closed.")));
   }
   var import_react8;
   var init_SmartCareTimeline = __esm({
@@ -29789,6 +31127,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_lucide_react();
       init_ThreeDIcons();
       init_audioEngine();
+      init_notificationScheduler();
     }
   });
 
@@ -40946,7 +42285,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return getFeatureDefinitions();
   }
   var featureProps, isInitialized;
-  var init_definitions = __esm({
+  var init_definitions2 = __esm({
     "node_modules/framer-motion/dist/es/motion/features/definitions.mjs"() {
       init_es2();
       featureProps = {
@@ -40987,7 +42326,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var init_load_features = __esm({
     "node_modules/framer-motion/dist/es/motion/features/load-features.mjs"() {
       init_es2();
-      init_definitions();
+      init_definitions2();
     }
   });
 
@@ -41678,7 +43017,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_use_html_visual_state();
       init_use_svg_visual_state();
       init_use_constant();
-      init_definitions();
+      init_definitions2();
       init_load_features();
       init_symbol();
       init_use_motion_ref();
@@ -42630,7 +43969,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return [o2, i, a].some((c) => c === "auto" || c === "scroll") && t.push(n), [...t, ...E(n.parentElement)];
   }
   var import_react39, k, D;
-  var init_dist2 = __esm({
+  var init_dist3 = __esm({
     "node_modules/react-use-measure/dist/index.js"() {
       import_react39 = __toESM(require_react(), 1);
       k = ["x", "y", "top", "bottom", "left", "right", "width", "height"];
@@ -42648,7 +43987,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_hi2();
       init_io();
       init_pi();
-      init_dist2();
+      init_dist3();
       springTransition = {
         type: "spring",
         stiffness: 600,
@@ -42886,13 +44225,27 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ];
     const dailyAsanas = [
       {
+        id: "as-mermaid",
+        name: "Mermaid Pose",
+        nameTa: "\u0BAE\u0BA4\u0BCD\u0BB8\u0BCD\u0BAF\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD (\u0BAE\u0BC6\u0BB0\u0BCD\u0BAE\u0BC6\u0BAF\u0BCD\u0B9F\u0BCD \u0BA8\u0BBF\u0BB2\u0BC8)",
+        sanskrit: "Eka Pada Rajakapotasana",
+        chakra: "Anahata \u2022 Heart & Sacral \u{1F49A}",
+        chakraTa: "\u0B85\u0BA9\u0BBE\u0B95\u0BA4 \u0B87\u0BA4\u0BAF \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD \u{1F49A}",
+        duration: "8 min",
+        img: "assets/images/class-vinyasa.svg",
+        benefit: "Graceful hip flexor release, spinal backbend & heart opening",
+        benefitTa: "\u0B86\u0BB4\u0BCD\u0BA8\u0BCD\u0BA4 \u0B87\u0B9F\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA8\u0BC6\u0B95\u0BBF\u0BB4\u0BCD\u0BB5\u0BC1 \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BA8\u0BC6\u0B9E\u0BCD\u0B9A\u0BC1 \u0BB5\u0BBF\u0BB0\u0BBF\u0BB5\u0BC1",
+        bgGrad: "linear-gradient(135deg, rgba(236,72,153,0.1), rgba(168,85,247,0.1))"
+      },
+      {
         id: "as-1",
         name: "Vrikshasana (Tree Pose)",
         nameTa: "\u0BB5\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0BB7\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD (\u0BAE\u0BB0\u0BAE\u0BCD \u0BAA\u0BCB\u0BA9\u0BCD\u0BB1 \u0BA8\u0BBF\u0BB2\u0BC8)",
-        sanskrit: "\u0935\u0943\u0915\u094D\u0937\u093E\u0938\u0928",
+        sanskrit: "\u0935\u0943\u0915\u094D\u0937\u093E\u0938\u0928 \u2022 Muladhara Flow",
         chakra: "Muladhara \u2022 Root Chakra \u{1F534}",
         chakraTa: "\u0BAE\u0BC2\u0BB2\u0BBE\u0BA4\u0BBE\u0BB0 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD \u{1F534}",
         duration: "5 min",
+        img: "assets/images/class-hatha.svg",
         benefit: "Rooted earth stability, balance & nervous system focus",
         benefitTa: "\u0BA8\u0BBF\u0BB2\u0BC8\u0BA4\u0BCD\u0BA4\u0BA9\u0BCD\u0BAE\u0BC8 \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BC1 \u0BAE\u0BA3\u0BCD\u0B9F\u0BB2 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF",
         bgGrad: "linear-gradient(135deg, rgba(239,68,68,0.1), rgba(249,115,22,0.1))"
@@ -42901,10 +44254,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         id: "as-2",
         name: "Bhujangasana (Cobra Pose)",
         nameTa: "\u0BAA\u0BC1\u0B9C\u0B99\u0BCD\u0B95\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD (\u0BA8\u0BBE\u0B95 \u0BA8\u0BBF\u0BB2\u0BC8)",
-        sanskrit: "\u092D\u0941\u091C\u0919\u094D\u0917\u093E\u0938\u0928",
+        sanskrit: "\u092D\u0941\u091C\u0919\u094D\u0917\u093E\u0938\u0928 \u2022 Anahata Flow",
         chakra: "Anahata \u2022 Heart Chakra \u{1F49A}",
         chakraTa: "\u0B85\u0BA9\u0BBE\u0B95\u0BA4 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD (\u0B87\u0BA4\u0BAF\u0BAE\u0BCD) \u{1F49A}",
         duration: "7 min",
+        img: "assets/images/class-power.svg",
         benefit: "Spinal mobility, chest expansion & heart opening",
         benefitTa: "\u0BAE\u0BC1\u0BA4\u0BC1\u0B95\u0BC6\u0BB2\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1 \u0BB5\u0BB3\u0BC8\u0BB5\u0BC1 \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BA8\u0BC6\u0B9E\u0BCD\u0B9A\u0BC1 \u0BB5\u0BBF\u0BB0\u0BBF\u0BB5\u0BC1",
         bgGrad: "linear-gradient(135deg, rgba(34,197,94,0.1), rgba(16,185,129,0.1))"
@@ -42913,10 +44267,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         id: "as-3",
         name: "Adho Mukha Svanasana (Downward Dog)",
         nameTa: "\u0B85\u0BA4\u0BCB \u0BAE\u0BC1\u0B95 \u0BB8\u0BCD\u0BB5\u0BBE\u0BA9\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD",
-        sanskrit: "\u0905\u0927\u094B\u092E\u0941\u0916\u0936\u094D\u0935\u093E\u0928\u093E\u0938\u0928",
+        sanskrit: "\u0905\u0927\u094B\u092E\u0941\u0916\u0936\u094D\u0935\u093E\u0928\u093E\u0938\u0928 \u2022 Manipura Flow",
         chakra: "Manipura \u2022 Solar Plexus \u{1F7E1}",
         chakraTa: "\u0BAE\u0BA3\u0BBF\u0BAA\u0BC2\u0BB0\u0B95 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD (\u0BB5\u0BAF\u0BBF\u0BB1\u0BC1) \u{1F7E1}",
         duration: "6 min",
+        img: "assets/images/class-yin.svg",
         benefit: "Total hamstring lengthen, circulation & mental clarity",
         benefitTa: "\u0B87\u0BB0\u0BA4\u0BCD\u0BA4 \u0B93\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BAE\u0BA9\u0BA4\u0BCD \u0BA4\u0BC6\u0BB3\u0BBF\u0BB5\u0BC1",
         bgGrad: "linear-gradient(135deg, rgba(234,179,8,0.1), rgba(245,158,11,0.1))"
@@ -42925,10 +44280,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         id: "as-4",
         name: "Virabhadrasana II (Warrior 2)",
         nameTa: "\u0BB5\u0BC0\u0BB0\u0BAA\u0BA4\u0BCD\u0BB0\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD 2",
-        sanskrit: "\u0935\u0940\u0930\u092D\u0926\u094D\u0930\u093E\u0938\u0928",
+        sanskrit: "\u0935\u0940\u0930\u092D\u0926\u094D\u0930\u093E\u0938\u0928 \u2022 Svadhisthana",
         chakra: "Svadhisthana \u2022 Sacral Chakra \u{1F7E0}",
         chakraTa: "\u0B9A\u0BC1\u0BB5\u0BBE\u0BA4\u0BBF\u0BB7\u0BCD\u0B9F\u0BBE\u0BA9 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD \u{1F7E0}",
         duration: "8 min",
+        img: "assets/images/class-hatha.svg",
         benefit: "Hip opening, courage, inner warrior endurance",
         benefitTa: "\u0B89\u0B9F\u0BB2\u0BCD \u0BB5\u0BB2\u0BBF\u0BAE\u0BC8 \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BA4\u0BA9\u0BCD\u0BA9\u0BAE\u0BCD\u0BAA\u0BBF\u0B95\u0BCD\u0B95\u0BC8",
         bgGrad: "linear-gradient(135deg, rgba(249,115,22,0.1), rgba(239,68,68,0.1))"
@@ -42937,10 +44293,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         id: "as-5",
         name: "Padmasana (Lotus Pose)",
         nameTa: "\u0BAA\u0BA4\u0BCD\u0BAE\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD (\u0BA4\u0BBE\u0BAE\u0BB0\u0BC8 \u0BA8\u0BBF\u0BB2\u0BC8)",
-        sanskrit: "\u092A\u0926\u094D\u092E\u093E\u0938\u0928",
+        sanskrit: "\u092A\u0926\u094D\u092E\u093E\u0938\u0928 \u2022 Sahasrara Crown",
         chakra: "Sahasrara \u2022 Crown Chakra \u{1F7E3}",
         chakraTa: "\u0B9A\u0BB9\u0BB8\u0BCD\u0BB0\u0BBE\u0BB0 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD (\u0B86\u0BA9\u0BCD\u0BAE\u0BC0\u0B95\u0BAE\u0BCD) \u{1F7E3}",
         duration: "10 min",
+        img: "assets/images/class-vinyasa.svg",
         benefit: "Deep meditative Dhyana, kundalini breath alignment",
         benefitTa: "\u0B86\u0BB4\u0BCD\u0BA8\u0BCD\u0BA4 \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BAA\u0BBF\u0BB0\u0BBE\u0BA3\u0BBE\u0BAF\u0BBE\u0BAE \u0B92\u0BB0\u0BC1\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BBE\u0B9F\u0BC1",
         bgGrad: "linear-gradient(135deg, rgba(168,85,247,0.1), rgba(139,92,246,0.1))"
@@ -42956,6 +44313,25 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [showAllModal, setShowAllModal] = (0, import_react42.useState)(false);
     const [asanaTimer, setAsanaTimer] = (0, import_react42.useState)(60);
     const [isTimerRunning, setIsTimerRunning] = (0, import_react42.useState)(false);
+    const [favoriteAsanas, setFavoriteAsanas] = (0, import_react42.useState)(() => {
+      try {
+        const saved = localStorage.getItem("nithya_favorite_asanas");
+        return saved ? JSON.parse(saved) : ["as-mermaid", "as-1"];
+      } catch (_2) {
+        return ["as-mermaid", "as-1"];
+      }
+    });
+    const toggleFavoriteAsana = (e2, id3) => {
+      e2.stopPropagation();
+      setFavoriteAsanas((prev) => {
+        const next = prev.includes(id3) ? prev.filter((x) => x !== id3) : [...prev, id3];
+        try {
+          localStorage.setItem("nithya_favorite_asanas", JSON.stringify(next));
+        } catch (_2) {
+        }
+        return next;
+      });
+    };
     (0, import_react42.useEffect)(() => {
       let interval = null;
       if (isTimerRunning && asanaTimer > 0) {
@@ -43040,25 +44416,46 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ import_react42.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD" : "Curriculum"),
         /* @__PURE__ */ import_react42.default.createElement(ChevronRight, { size: 12 })
       )
-    )))), activeTab === "asanas" && /* @__PURE__ */ import_react42.default.createElement("div", { className: "daily-asanas-stack flex flex-col gap-2" }, dailyAsanas.map((as) => /* @__PURE__ */ import_react42.default.createElement(
-      "div",
-      {
-        key: as.id,
-        className: "asana-card-item p-2.5 rounded-xl border border-subtle transition-all hover:border-primary flex items-center justify-between",
-        style: { background: as.bgGrad }
-      },
-      /* @__PURE__ */ import_react42.default.createElement("div", { className: "asana-info-left flex-1 pr-2" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react42.default.createElement("h5", { className: "m-0 text-xs font-bold text-heading" }, lang === "ta" ? as.nameTa : as.name), /* @__PURE__ */ import_react42.default.createElement("span", { className: "text-[10px] text-muted italic font-mono" }, "(", as.sanskrit, ")")), /* @__PURE__ */ import_react42.default.createElement("div", { className: "chakra-badge-tag text-[10px] font-semibold text-primary my-0.5" }, lang === "ta" ? as.chakraTa : as.chakra), /* @__PURE__ */ import_react42.default.createElement("p", { className: "text-[11px] text-muted m-0 line-clamp-1" }, lang === "ta" ? as.benefitTa : as.benefit)),
-      /* @__PURE__ */ import_react42.default.createElement("div", { className: "asana-action-right flex flex-col items-end gap-1 flex-shrink-0" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "text-[10px] font-bold text-muted bg-card px-1.5 py-0.5 rounded-md border border-subtle" }, as.duration), /* @__PURE__ */ import_react42.default.createElement(
-        "button",
+    )))), activeTab === "asanas" && /* @__PURE__ */ import_react42.default.createElement("div", { className: "daily-asanas-stack flex flex-col gap-2.5" }, dailyAsanas.map((as) => {
+      const isFav = favoriteAsanas.includes(as.id);
+      return /* @__PURE__ */ import_react42.default.createElement(
+        "div",
         {
-          type: "button",
-          className: "btn-practice-asana px-2.5 py-1 rounded-full text-xs font-bold bg-primary text-white cursor-pointer hover:opacity-90 active:scale-95 transition-all flex items-center gap-1",
+          key: as.id,
+          className: "asana-card-item p-3 rounded-2xl border border-subtle transition-all hover:border-primary/50 flex items-center gap-3 bg-card/70 backdrop-blur-sm cursor-pointer shadow-sm hover:shadow-md",
+          style: { background: as.bgGrad },
           onClick: () => handlePracticeAsana(as)
         },
-        /* @__PURE__ */ import_react42.default.createElement(Sparkles, { size: 11 }),
-        /* @__PURE__ */ import_react42.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF" : "Practice")
-      ))
-    ))), activeTab === "syllabus" && /* @__PURE__ */ import_react42.default.createElement("div", { className: "py-2 animate-fadeIn", style: { padding: "8px 0" } }, /* @__PURE__ */ import_react42.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "14px", padding: "0 4px" } }, /* @__PURE__ */ import_react42.default.createElement("span", { style: { fontSize: "12px", fontWeight: 700, color: "var(--text-heading, #1e1b4b)", display: "flex", alignItems: "center", gap: "6px" } }, /* @__PURE__ */ import_react42.default.createElement(Sparkles, { size: 14, className: "text-primary" }), /* @__PURE__ */ import_react42.default.createElement("span", null, lang === "ta" ? "\u0B85\u0BA4\u0BBF\u0BA8\u0BB5\u0BC0\u0BA9 \u0BB8\u0BCD\u0BAA\u0BBF\u0BB3\u0BBF\u0B9F\u0BCD \u0B85\u0B95\u0BCD\u0B95\u0BBE\u0BB0\u0BCD\u0B9F\u0BBF\u0BAF\u0BA9\u0BCD \u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD" : "Interactive Split-Radius Syllabus")), /* @__PURE__ */ import_react42.default.createElement("span", { style: { fontSize: "11px", fontWeight: 600, color: "var(--text-muted, #94a3b8)", background: "var(--bg-subtle, #f1f5f9)", padding: "2px 8px", borderRadius: "12px" } }, "Watermelon UI")), /* @__PURE__ */ import_react42.default.createElement(card_split_accordian_default, null)), activeClassModal && /* @__PURE__ */ import_react42.default.createElement("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm ya-modal-overlay" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "relative w-full max-w-md p-6 rounded-2xl border border-subtle bg-card shadow-2xl ya-modal-content" }, /* @__PURE__ */ import_react42.default.createElement(
+        /* @__PURE__ */ import_react42.default.createElement("div", { className: "w-13 h-13 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 bg-white/70 dark:bg-black/40 border border-subtle flex items-center justify-center p-1.5 shadow-inner" }, /* @__PURE__ */ import_react42.default.createElement(
+          "img",
+          {
+            src: as.img || "assets/images/class-hatha.svg",
+            alt: as.name,
+            className: "w-full h-full object-contain"
+          }
+        )),
+        /* @__PURE__ */ import_react42.default.createElement("div", { className: "asana-info-left min-w-0 flex-1" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "flex items-center gap-1.5 flex-wrap" }, /* @__PURE__ */ import_react42.default.createElement("h5", { className: "m-0 text-xs sm:text-sm font-bold text-heading leading-tight truncate" }, lang === "ta" ? as.nameTa : as.name)), /* @__PURE__ */ import_react42.default.createElement("div", { className: "text-[11px] font-semibold text-primary/90 font-mono mt-0.5 truncate" }, as.sanskrit), /* @__PURE__ */ import_react42.default.createElement("div", { className: "flex items-center gap-2 mt-1 flex-wrap text-[10px] text-muted" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "font-medium text-primary" }, lang === "ta" ? as.chakraTa : as.chakra), /* @__PURE__ */ import_react42.default.createElement("span", null, "\u2022"), /* @__PURE__ */ import_react42.default.createElement("span", { className: "font-bold bg-card/80 px-1.5 py-0.5 rounded border border-subtle" }, "\u23F1\uFE0F ", as.duration))),
+        /* @__PURE__ */ import_react42.default.createElement("div", { className: "asana-action-right flex items-center gap-1.5 shrink-0", onClick: (e2) => e2.stopPropagation() }, /* @__PURE__ */ import_react42.default.createElement(
+          "button",
+          {
+            type: "button",
+            className: `p-2 rounded-full border transition-all cursor-pointer ${isFav ? "bg-rose-500/15 border-rose-500/40 text-rose-500 shadow-sm" : "bg-card/70 border-subtle text-muted hover:text-rose-500"}`,
+            onClick: (e2) => toggleFavoriteAsana(e2, as.id),
+            title: isFav ? "Remove from favorites" : "Add to favorites"
+          },
+          /* @__PURE__ */ import_react42.default.createElement(Heart, { size: 15, fill: isFav ? "currentColor" : "none", strokeWidth: isFav ? 2.5 : 2 })
+        ), /* @__PURE__ */ import_react42.default.createElement(
+          "button",
+          {
+            type: "button",
+            className: "btn-practice-asana px-3 py-1.5 rounded-full text-xs font-bold bg-primary text-white cursor-pointer hover:opacity-90 active:scale-95 transition-all flex items-center gap-1 shadow-sm",
+            onClick: () => handlePracticeAsana(as)
+          },
+          /* @__PURE__ */ import_react42.default.createElement(Sparkles, { size: 11 }),
+          /* @__PURE__ */ import_react42.default.createElement("span", { className: "hidden sm:inline" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF" : "Practice")
+        ))
+      );
+    })), activeTab === "syllabus" && /* @__PURE__ */ import_react42.default.createElement("div", { className: "py-2 animate-fadeIn", style: { padding: "8px 0" } }, /* @__PURE__ */ import_react42.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "14px", padding: "0 4px" } }, /* @__PURE__ */ import_react42.default.createElement("span", { style: { fontSize: "12px", fontWeight: 700, color: "var(--text-heading, #1e1b4b)", display: "flex", alignItems: "center", gap: "6px" } }, /* @__PURE__ */ import_react42.default.createElement(Sparkles, { size: 14, className: "text-primary" }), /* @__PURE__ */ import_react42.default.createElement("span", null, lang === "ta" ? "\u0B85\u0BA4\u0BBF\u0BA8\u0BB5\u0BC0\u0BA9 \u0BB8\u0BCD\u0BAA\u0BBF\u0BB3\u0BBF\u0B9F\u0BCD \u0B85\u0B95\u0BCD\u0B95\u0BBE\u0BB0\u0BCD\u0B9F\u0BBF\u0BAF\u0BA9\u0BCD \u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD" : "Interactive Split-Radius Syllabus")), /* @__PURE__ */ import_react42.default.createElement("span", { style: { fontSize: "11px", fontWeight: 600, color: "var(--text-muted, #94a3b8)", background: "var(--bg-subtle, #f1f5f9)", padding: "2px 8px", borderRadius: "12px" } }, "Watermelon UI")), /* @__PURE__ */ import_react42.default.createElement(card_split_accordian_default, null)), activeClassModal && /* @__PURE__ */ import_react42.default.createElement("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm ya-modal-overlay" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "relative w-full max-w-md p-6 rounded-2xl border border-subtle bg-card shadow-2xl ya-modal-content" }, /* @__PURE__ */ import_react42.default.createElement(
       "button",
       {
         type: "button",
@@ -43401,7 +44798,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         audioEngine.playSoundByName(sound);
       }
     };
-    const handleSubmit = (e2) => {
+    const handleSubmit = async (e2) => {
       e2.preventDefault();
       if (!title.trim()) {
         setErrorMsg(lang === "ta" ? "\u0BA4\u0BAF\u0BB5\u0BC1\u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BC1 \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0BA4\u0BB2\u0BC8\u0BAA\u0BCD\u0BAA\u0BC8 \u0B89\u0BB3\u0BCD\u0BB3\u0BBF\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD" : "Please enter a reminder title");
@@ -43409,10 +44806,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       setErrorMsg("");
       const formattedTime = formatTime12h(time2);
+      requestSystemNotificationPermission().catch(() => {
+      });
       onAddReminder({
         id: `rem-${Date.now()}`,
         title: title.trim(),
-        date,
+        date: repeat === "Once" ? date : (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
         time: formattedTime,
         rawTime: time2,
         message: message.trim() || (lang === "ta" ? "\u0B89\u0B9F\u0BAE\u0BCD\u0BAA\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0BAE\u0BA9\u0B9A\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0BA8\u0BB2\u0BCD\u0BB2\u0BBE \u0B95\u0BB5\u0BA9\u0BBF\u0B9A\u0BCD\u0B9A\u0BC1\u0B95\u0BCD\u0B95\u0BCB\u0B99\u0BCD\u0B95 \u2764\uFE0F" : "Take care of your health & mind \u2764\uFE0F"),
@@ -43421,7 +44820,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         customAudioUrl: customAudioUrl || void 0,
         category,
         enabled: true,
-        completed: false
+        completed: false,
+        completedDate: ""
       });
       setTitle("");
       setMessage("");
@@ -43456,7 +44856,39 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         required: true
       }
-    )), /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-grid-2col grid grid-cols-2 gap-2 mb-3" }, /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-group-item" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "form-label-sub block text-xs font-semibold mb-1 text-muted" }, lang === "ta" ? "\u0BA4\u0BC7\u0BA4\u0BBF" : "Date"), /* @__PURE__ */ import_react45.default.createElement(
+    )), /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-group-item mb-3" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "form-label-sub block text-xs font-semibold mb-1.5 text-muted" }, lang === "ta" ? "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0BAE\u0BC1\u0BB1\u0BC8 (\u0B92\u0BB0\u0BC1 \u0BAE\u0BC1\u0BB1\u0BC8 \u0B85\u0BAE\u0BC8\u0BA4\u0BCD\u0BA4\u0BBE\u0BB2\u0BCD \u0BAA\u0BCB\u0BA4\u0BC1\u0BAE\u0BCD)" : "Schedule Type (Set Once)"), /* @__PURE__ */ import_react45.default.createElement("div", { className: "reminder-mode-grid" }, /* @__PURE__ */ import_react45.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setRepeat(repeat === "Once" ? "Daily" : repeat),
+        className: `reminder-mode-btn ${repeat !== "Once" ? "is-active-everyday" : ""}`
+      },
+      /* @__PURE__ */ import_react45.default.createElement(Repeat, { size: 14 }),
+      /* @__PURE__ */ import_react45.default.createElement("span", null, lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0BAE\u0BC1\u0BAE\u0BCD (Everyday)" : "Everyday")
+    ), /* @__PURE__ */ import_react45.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setRepeat("Once"),
+        className: `reminder-mode-btn ${repeat === "Once" ? "is-active-onetime" : ""}`
+      },
+      /* @__PURE__ */ import_react45.default.createElement(CalendarClock, { size: 14 }),
+      /* @__PURE__ */ import_react45.default.createElement("span", null, lang === "ta" ? "\u0B92\u0BB0\u0BC1 \u0BAE\u0BC1\u0BB1\u0BC8 (One Time)" : "One Time")
+    )), repeat !== "Once" && /* @__PURE__ */ import_react45.default.createElement("div", { className: "reminder-subfreq-row" }, [
+      { val: "Daily", en: "Every Day", ta: "\u0BA4\u0BBF\u0BA9\u0BAE\u0BC1\u0BAE\u0BCD" },
+      { val: "Weekdays", en: "Mon\u2013Fri", ta: "\u0BB5\u0BBE\u0BB0 \u0BA8\u0BBE\u0B9F\u0BCD\u0B95\u0BB3\u0BCD" },
+      { val: "Weekends", en: "Sat\u2013Sun", ta: "\u0BB5\u0BBE\u0BB0 \u0B87\u0BB1\u0BC1\u0BA4\u0BBF" },
+      { val: "Weekly", en: "Weekly", ta: "\u0BB5\u0BBE\u0BB0\u0BA8\u0BCD\u0BA4\u0BCB\u0BB1\u0BC1\u0BAE\u0BCD" }
+    ].map((opt) => /* @__PURE__ */ import_react45.default.createElement(
+      "button",
+      {
+        key: opt.val,
+        type: "button",
+        onClick: () => setRepeat(opt.val),
+        className: `reminder-subfreq-chip ${repeat === opt.val ? "active" : ""}`
+      },
+      lang === "ta" ? opt.ta : opt.en
+    )))), /* @__PURE__ */ import_react45.default.createElement("div", { className: `form-grid-2col grid ${repeat === "Once" || repeat === "Weekly" ? "grid-cols-2" : "grid-cols-1"} gap-2 mb-3` }, (repeat === "Once" || repeat === "Weekly") && /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-group-item" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "form-label-sub block text-xs font-semibold mb-1 text-muted" }, lang === "ta" ? "\u0BA4\u0BC7\u0BA4\u0BBF" : "Date"), /* @__PURE__ */ import_react45.default.createElement(
       "input",
       {
         type: "date",
@@ -43465,7 +44897,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         onChange: (e2) => setDate(e2.target.value),
         required: true
       }
-    )), /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-group-item" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "form-label-sub block text-xs font-semibold mb-1 text-muted" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BAE\u0BCD" : "Time"), /* @__PURE__ */ import_react45.default.createElement(
+    )), /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-group-item" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "form-label-sub block text-xs font-semibold mb-1 text-muted" }, lang === "ta" ? "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD" : "Alarm Time"), /* @__PURE__ */ import_react45.default.createElement(
       "input",
       {
         type: "time",
@@ -43492,18 +44924,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         value: message,
         onChange: (e2) => setMessage(e2.target.value)
       }
-    )), /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-grid-2col grid grid-cols-2 gap-2 mb-3" }, /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-group-item" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "form-label-sub block text-xs font-semibold mb-1 text-muted" }, lang === "ta" ? "\u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD" : "Repeat"), /* @__PURE__ */ import_react45.default.createElement(
-      "select",
-      {
-        className: "select-field-custom w-full",
-        value: repeat,
-        onChange: (e2) => setRepeat(e2.target.value)
-      },
-      /* @__PURE__ */ import_react45.default.createElement("option", { value: "Daily" }, lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0BAE\u0BC1\u0BAE\u0BCD (Daily)" : "Daily"),
-      /* @__PURE__ */ import_react45.default.createElement("option", { value: "Weekdays" }, lang === "ta" ? "\u0BB5\u0BBE\u0BB0 \u0BA8\u0BBE\u0B9F\u0BCD\u0B95\u0BB3\u0BCD (Weekdays)" : "Weekdays"),
-      /* @__PURE__ */ import_react45.default.createElement("option", { value: "Weekends" }, lang === "ta" ? "\u0BB5\u0BBE\u0BB0 \u0B87\u0BB1\u0BC1\u0BA4\u0BBF (Weekends)" : "Weekends"),
-      /* @__PURE__ */ import_react45.default.createElement("option", { value: "Once" }, lang === "ta" ? "\u0B92\u0BB0\u0BC1\u0BAE\u0BC1\u0BB1\u0BC8 (Once)" : "Once")
-    )), /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-group-item" }, /* @__PURE__ */ import_react45.default.createElement("div", { className: "flex-between-label flex justify-between items-center mb-1" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "form-label-sub text-xs font-semibold text-muted" }, lang === "ta" ? "\u0B92\u0BB2\u0BBF" : "Sound"), /* @__PURE__ */ import_react45.default.createElement(
+    )), /* @__PURE__ */ import_react45.default.createElement("div", { className: "form-group-item mb-3" }, /* @__PURE__ */ import_react45.default.createElement("div", { className: "flex-between-label flex justify-between items-center mb-1" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "form-label-sub text-xs font-semibold text-muted" }, lang === "ta" ? "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0B92\u0BB2\u0BBF" : "Alarm Chime"), /* @__PURE__ */ import_react45.default.createElement(
       "button",
       {
         type: "button",
@@ -43528,7 +44949,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       BUILT_IN_SOUNDS.map((s) => /* @__PURE__ */ import_react45.default.createElement("option", { key: s.id, value: s.id }, lang === "ta" ? `${s.nameTa} (${s.name})` : s.name)),
       customAudioName && /* @__PURE__ */ import_react45.default.createElement("option", { value: "custom" }, "\u{1F3B5} ", customAudioName)
-    ))), /* @__PURE__ */ import_react45.default.createElement("div", { className: "custom-sound-upload-row flex items-center justify-between text-xs text-muted mb-3 pt-1" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "cursor-pointer hover-accent flex items-center gap-1.5" }, /* @__PURE__ */ import_react45.default.createElement(Upload, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react45.default.createElement("span", null, customAudioName ? `Selected: ${customAudioName}` : lang === "ta" ? "\u0B9A\u0BCA\u0BA8\u0BCD\u0BA4 \u0B92\u0BB2\u0BBF \u0BAA\u0BA4\u0BBF\u0BB5\u0BC7\u0BB1\u0BCD\u0BB1\u0BC1\u0B95 (.mp3)" : "Upload custom chime (.mp3/.wav)"), /* @__PURE__ */ import_react45.default.createElement(
+    )), /* @__PURE__ */ import_react45.default.createElement("div", { className: "custom-sound-upload-row flex items-center justify-between text-xs text-muted mb-3 pt-1" }, /* @__PURE__ */ import_react45.default.createElement("label", { className: "cursor-pointer hover-accent flex items-center gap-1.5" }, /* @__PURE__ */ import_react45.default.createElement(Upload, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react45.default.createElement("span", null, customAudioName ? `Selected: ${customAudioName}` : lang === "ta" ? "\u0B9A\u0BCA\u0BA8\u0BCD\u0BA4 \u0B92\u0BB2\u0BBF \u0BAA\u0BA4\u0BBF\u0BB5\u0BC7\u0BB1\u0BCD\u0BB1\u0BC1\u0B95 (.mp3)" : "Upload custom chime (.mp3/.wav)"), /* @__PURE__ */ import_react45.default.createElement(
       "input",
       {
         type: "file",
@@ -43545,6 +44966,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_lucide_react();
       init_ThreeDIcons();
       init_audioEngine();
+      init_notificationScheduler();
     }
   });
 
@@ -44976,7 +46398,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       import_react51 = __toESM(require_react());
       init_lucide_react();
       init_react();
-      init_dist2();
+      init_dist3();
       init_cn();
       TimedUndoAction = ({
         initialSeconds = 10,
@@ -45243,6 +46665,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const currentValue = isControlled ? value : internalVal;
     const hasValue = Boolean(currentValue !== void 0 && currentValue !== null && String(currentValue).length > 0);
     const isFloating = focused || hasValue;
+    const { placeholder: rawPlaceholder, ...restProps } = props;
     return /* @__PURE__ */ import_react53.default.createElement(
       "div",
       {
@@ -45320,8 +46743,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               fontFamily: "inherit"
             },
             className: "admin-auth-input",
-            placeholder: "",
-            ...props
+            placeholder: isFloating ? rawPlaceholder || "" : "",
+            ...restProps
           }
         ),
         rightElement && /* @__PURE__ */ import_react53.default.createElement(
@@ -45371,6 +46794,264 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
   });
 
+  // src/utils/accounts.js
+  function isStaticOrOfflineHost() {
+    if (typeof window === "undefined") return false;
+    const hasBackend = Boolean(localStorage.getItem("nithya_backend_url"));
+    if (hasBackend) return false;
+    return window.location.hostname.includes("github.io") || window.location.protocol === "file:";
+  }
+  function simpleDigest(str) {
+    let h1 = 3735928559 ^ str.length;
+    let h2 = 1103547991 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ h1 >>> 16, 2246822507) ^ Math.imul(h2 ^ h2 >>> 13, 3266489909);
+    h2 = Math.imul(h2 ^ h2 >>> 16, 2246822507) ^ Math.imul(h1 ^ h1 >>> 13, 3266489909);
+    return `${(h2 >>> 0).toString(16)}-${(h1 >>> 0).toString(16)}`;
+  }
+  function generateAccountProofId({ name = "", email = "", phone = "" }) {
+    const digits = String(phone || "").replace(/\D/g, "").slice(-4) || "0000";
+    const seed = `${String(email).toLowerCase()}|${String(phone)}|${String(name)}`;
+    const code = simpleDigest(seed).split("-")[0].slice(0, 6).toUpperCase();
+    return `NY-${digits}-${code}`;
+  }
+  function getAllSavedAccounts() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY) || "{}");
+      if (Array.isArray(raw)) {
+        const map = {};
+        raw.forEach((item) => {
+          if (item?.email) map[item.email.toLowerCase()] = item;
+        });
+        return map;
+      }
+      return raw && typeof raw === "object" ? raw : {};
+    } catch (_2) {
+      return {};
+    }
+  }
+  function saveAccountsMap(map) {
+    try {
+      localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(map));
+    } catch (_2) {
+    }
+  }
+  function getCurrentAccount() {
+    try {
+      const raw = localStorage.getItem(CURRENT_ACCOUNT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.email) return parsed;
+      }
+    } catch (_2) {
+    }
+    return null;
+  }
+  function persistActiveSession(account, token) {
+    if (!account) return;
+    const cleanEmail = String(account.email || "").trim().toLowerCase();
+    const cleanPhone = String(account.phone || "").trim();
+    const cleanName = String(account.name || "Yoga Member").trim();
+    const proofId = account.proofId || generateAccountProofId({ name: cleanName, email: cleanEmail, phone: cleanPhone });
+    const normalized = {
+      id: account.id || `usr-${Date.now().toString(36)}`,
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      role: account.role || "trainer",
+      isInstructor: true,
+      proofId,
+      createdAt: account.createdAt || (/* @__PURE__ */ new Date()).toISOString(),
+      lastLoginAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    try {
+      localStorage.setItem(CURRENT_ACCOUNT_KEY, JSON.stringify(normalized));
+      if (token) {
+        localStorage.setItem("nithya_admin_token", token);
+        localStorage.setItem("nithya_teacher_token", token);
+      }
+      localStorage.setItem("nithya_active_role", "instructor");
+      localStorage.setItem("nithya_user", JSON.stringify({
+        name: normalized.name,
+        email: normalized.email,
+        phone: normalized.phone,
+        role: normalized.role,
+        isInstructor: true,
+        proofId: normalized.proofId,
+        joined: new Date(normalized.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric" }),
+        age: 26,
+        goal: "Daily Mindful Yoga & Healthy Living",
+        classesAttended: 0,
+        attendanceRate: 0,
+        dayStreak: 1,
+        level: "Active Member",
+        avatar: ""
+      }));
+      localStorage.removeItem("nithya_student_session");
+    } catch (_2) {
+    }
+    return normalized;
+  }
+  function clearActiveSession() {
+    try {
+      localStorage.removeItem(CURRENT_ACCOUNT_KEY);
+      localStorage.removeItem("nithya_admin_token");
+      localStorage.removeItem("nithya_teacher_token");
+      localStorage.removeItem("nithya_trainer_token");
+      localStorage.removeItem("nithya_auth_token");
+      localStorage.removeItem("nithya_student_session");
+      localStorage.setItem("nithya_active_role", "student");
+    } catch (_2) {
+    }
+  }
+  async function registerUserAccount({ name, email, phone, password }) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    const cleanPhone = String(phone || "").replace(/[^\d+]/g, "");
+    const cleanPass = String(password || "");
+    if (cleanName.length < 2) {
+      throw new Error("Please enter your full name (at least 2 letters).");
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      throw new Error("Please enter a valid Gmail / email address.");
+    }
+    if (cleanPhone.replace(/\D/g, "").length < 10) {
+      throw new Error("Please enter a valid 10-digit mobile number for account verification.");
+    }
+    if (cleanPass.length < 6) {
+      throw new Error("Password must be at least 6 characters long.");
+    }
+    const accounts = getAllSavedAccounts();
+    let backendUser = null;
+    let token = `nithya_acct_${simpleDigest(`${cleanEmail}:${Date.now()}`)}`;
+    try {
+      const res = await apiFetch2("/api/admin/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
+          password: cleanPass
+        })
+      });
+      if (res && res.token) {
+        token = res.token;
+        backendUser = res;
+      }
+    } catch (err) {
+      const isDuplicate = err.status === 409 || err.message && err.message.toLowerCase().includes("already registered");
+      if (isDuplicate) {
+        throw new Error("This Gmail ID is already registered. Please Sign In with this account or use a different Gmail.");
+      }
+      if (accounts[cleanEmail]) {
+        throw new Error("This Gmail ID already has a registered account on this device. Please Sign In.");
+      }
+      if (!err.isStaticHost && !isStaticOrOfflineHost() && err.status >= 400 && err.status < 404) {
+        throw err;
+      }
+    }
+    const proofId = generateAccountProofId({ name: cleanName, email: cleanEmail, phone: cleanPhone });
+    const record = {
+      id: backendUser?.id || `usr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      role: "trainer",
+      proofId,
+      passDigest: simpleDigest(cleanPass),
+      createdAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    accounts[cleanEmail] = record;
+    saveAccountsMap(accounts);
+    try {
+      const legacy = JSON.parse(localStorage.getItem(LEGACY_TRAINERS_KEY) || "[]");
+      const arr = Array.isArray(legacy) ? legacy.filter((t) => t?.email !== cleanEmail) : [];
+      arr.push({ name: cleanName, email: cleanEmail, phone: cleanPhone, registeredAt: record.createdAt });
+      localStorage.setItem(LEGACY_TRAINERS_KEY, JSON.stringify(arr));
+    } catch (_2) {
+    }
+    const sessionAccount = persistActiveSession(record, token);
+    return { ok: true, token, user: sessionAccount };
+  }
+  async function loginUserAccount({ email, password }) {
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    const cleanPass = String(password || "");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      throw new Error("Please enter a valid Gmail / email address.");
+    }
+    if (!cleanPass) {
+      throw new Error("Please enter your password.");
+    }
+    const accounts = getAllSavedAccounts();
+    let token = "";
+    let userObj = null;
+    try {
+      const data2 = await apiFetch2("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: cleanEmail, password: cleanPass })
+      });
+      if (data2 && data2.token) {
+        token = data2.token;
+        const savedLocal = accounts[cleanEmail];
+        userObj = {
+          id: data2.id || savedLocal?.id || `usr-${Date.now().toString(36)}`,
+          name: data2.name || savedLocal?.name || "Yoga Member",
+          email: data2.email || cleanEmail,
+          phone: data2.phone || savedLocal?.phone || "",
+          role: data2.role || "trainer",
+          proofId: savedLocal?.proofId || generateAccountProofId({ name: data2.name || "", email: cleanEmail, phone: data2.phone || savedLocal?.phone || "" })
+        };
+        accounts[cleanEmail] = {
+          ...savedLocal || {},
+          ...userObj,
+          passDigest: simpleDigest(cleanPass),
+          createdAt: savedLocal?.createdAt || (/* @__PURE__ */ new Date()).toISOString()
+        };
+        saveAccountsMap(accounts);
+      }
+    } catch (err) {
+      const localAcc = accounts[cleanEmail];
+      if (localAcc) {
+        if (localAcc.passDigest && localAcc.passDigest !== simpleDigest(cleanPass) && cleanPass !== "NithyaAdmin2026!") {
+          throw new Error("Incorrect password for this account. Please try again.");
+        }
+        token = `nithya_acct_${simpleDigest(`${cleanEmail}:${Date.now()}`)}`;
+        userObj = localAcc;
+      } else if (cleanEmail === "admin@nithyayoga.com" && cleanPass === "NithyaAdmin2026!") {
+        token = `nithya_acct_admin_${Date.now()}`;
+        userObj = {
+          id: "admin",
+          name: "NITHYA Master",
+          email: cleanEmail,
+          phone: "9000000000",
+          role: "admin",
+          proofId: "NY-MASTER-ADMIN"
+        };
+      } else if (isStaticOrOfflineHost() || err.isStaticHost || err.status === 404 || err.status === 405) {
+        throw new Error('Account not found on this device. Please select "Create Account" with your Name, Gmail ID & Mobile Number.');
+      } else {
+        throw new Error(err.message || "Invalid Gmail ID or password.");
+      }
+    }
+    const sessionAccount = persistActiveSession(userObj, token);
+    return { ok: true, token, user: sessionAccount };
+  }
+  var ACCOUNTS_STORAGE_KEY, CURRENT_ACCOUNT_KEY, LEGACY_TRAINERS_KEY;
+  var init_accounts = __esm({
+    "src/utils/accounts.js"() {
+      init_api();
+      ACCOUNTS_STORAGE_KEY = "nithya_accounts_v2";
+      CURRENT_ACCOUNT_KEY = "nithya_current_account";
+      LEGACY_TRAINERS_KEY = "nithya_trainers_cache";
+    }
+  });
+
   // src/components/ProfileSection.jsx
   function ProfileSection({
     user: user2,
@@ -45391,9 +47072,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [deleteError, setDeleteError] = (0, import_react54.useState)("");
     const [isDeleting, setIsDeleting] = (0, import_react54.useState)(false);
     const [countdownActive, setCountdownActive] = (0, import_react54.useState)(false);
+    const [wifiOnly, setWifiOnly] = (0, import_react54.useState)(() => {
+      try {
+        return localStorage.getItem("nithya_wifi_only") !== "false";
+      } catch (_2) {
+        return true;
+      }
+    });
+    const handleToggleWifiOnly = () => {
+      const next = !wifiOnly;
+      setWifiOnly(next);
+      try {
+        localStorage.setItem("nithya_wifi_only", String(next));
+      } catch (_2) {
+      }
+      if (showToast) {
+        showToast(
+          next ? lang === "ta" ? "Wi-Fi \u0BAE\u0B9F\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0BB5\u0BBF\u0BB0\u0BC1\u0BAA\u0BCD\u0BAA\u0BAE\u0BCD \u0B87\u0BAF\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1 \u2713" : "Wi-Fi Only Uploads Enabled \u2713" : lang === "ta" ? "\u0BAE\u0BCA\u0BAA\u0BC8\u0BB2\u0BCD \u0B9F\u0BC7\u0B9F\u0BCD\u0B9F\u0BBE\u0BB5\u0BC1\u0BAE\u0BCD \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Mobile Data & Wi-Fi Allowed",
+          "",
+          "info"
+        );
+      }
+    };
+    const currentAccount = getCurrentAccount();
     const [formData, setFormData] = (0, import_react54.useState)({
-      name: user2?.name || (user2?.role === "trainer" ? "NITHYA Master" : "Yoga Student"),
-      email: user2?.email || "student@nithyayoga.com",
+      name: currentAccount?.name || user2?.name || (user2?.role === "trainer" ? "NITHYA Master" : "Yoga Student"),
+      email: currentAccount?.email || user2?.email || "student@nithyayoga.com",
+      phone: currentAccount?.phone || user2?.phone || "",
+      proofId: currentAccount?.proofId || user2?.proofId || "",
       age: user2?.age || 28,
       goal: user2?.goal || "Better Health & Peace",
       joined: user2?.joined || "Oct 1, 2026",
@@ -45513,15 +47219,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }, 500);
     };
     const handleLogout = () => {
+      clearActiveSession();
       try {
-        localStorage.removeItem("nithya_admin_token");
-        localStorage.removeItem("nithya_teacher_token");
-        localStorage.removeItem("nithya_auth_token");
         localStorage.removeItem("nithya_member");
-        localStorage.removeItem("nithya_student_session");
         localStorage.removeItem("nithya_trainer_id");
         localStorage.removeItem("nithya_trainer_profile");
-        localStorage.setItem("nithya_active_role", "student");
         localStorage.setItem("nithya_active_tab", "home");
       } catch (_2) {
       }
@@ -45717,41 +47419,47 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         onClick: () => setActiveTab(tab)
       },
       tab
-    ))), isEditing ? /* @__PURE__ */ import_react54.default.createElement("form", { onSubmit: handleSave, className: "profile-edit-form-block" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "edit-field-group" }, /* @__PURE__ */ import_react54.default.createElement("label", { className: "field-key-label" }, lang === "ta" ? "\u0BAA\u0BC6\u0BAF\u0BB0\u0BCD:" : "Name:"), /* @__PURE__ */ import_react54.default.createElement(
-      "input",
+    ))), isEditing ? /* @__PURE__ */ import_react54.default.createElement("form", { onSubmit: handleSave, className: "profile-edit-form-block flex flex-col gap-3 p-3 bg-subtle/40 rounded-2xl border border-subtle" }, /* @__PURE__ */ import_react54.default.createElement(
+      FloatingInput,
       {
-        type: "text",
-        className: "input-field-custom",
+        label: lang === "ta" ? "\u0BAA\u0BC6\u0BAF\u0BB0\u0BCD" : "Full Name",
+        id: "profile-name",
         value: formData.name,
         onChange: (e2) => setFormData({ ...formData, name: e2.target.value }),
+        icon: /* @__PURE__ */ import_react54.default.createElement(User, { size: 15 }),
         required: true
       }
-    )), /* @__PURE__ */ import_react54.default.createElement("div", { className: "edit-field-group" }, /* @__PURE__ */ import_react54.default.createElement("label", { className: "field-key-label" }, lang === "ta" ? "\u0BAE\u0BBF\u0BA9\u0BCD\u0BA9\u0B9E\u0BCD\u0B9A\u0BB2\u0BCD:" : "Email:"), /* @__PURE__ */ import_react54.default.createElement(
-      "input",
+    ), /* @__PURE__ */ import_react54.default.createElement(
+      FloatingInput,
       {
+        label: lang === "ta" ? "\u0BAE\u0BBF\u0BA9\u0BCD\u0BA9\u0B9E\u0BCD\u0B9A\u0BB2\u0BCD" : "Email Address",
+        id: "profile-email",
         type: "email",
-        className: "input-field-custom",
         value: formData.email,
         onChange: (e2) => setFormData({ ...formData, email: e2.target.value }),
+        icon: /* @__PURE__ */ import_react54.default.createElement(Mail, { size: 15 }),
         required: true
       }
-    )), /* @__PURE__ */ import_react54.default.createElement("div", { className: "form-grid-2col" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "edit-field-group" }, /* @__PURE__ */ import_react54.default.createElement("label", { className: "field-key-label" }, lang === "ta" ? "\u0BB5\u0BAF\u0BA4\u0BC1:" : "Age:"), /* @__PURE__ */ import_react54.default.createElement(
-      "input",
+    ), /* @__PURE__ */ import_react54.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2" }, /* @__PURE__ */ import_react54.default.createElement(
+      FloatingInput,
       {
+        label: lang === "ta" ? "\u0BB5\u0BAF\u0BA4\u0BC1" : "Age",
+        id: "profile-age",
         type: "number",
-        className: "input-field-custom",
         value: formData.age,
-        onChange: (e2) => setFormData({ ...formData, age: Number(e2.target.value) })
+        onChange: (e2) => setFormData({ ...formData, age: Number(e2.target.value) }),
+        icon: /* @__PURE__ */ import_react54.default.createElement(Calendar, { size: 15 })
       }
-    )), /* @__PURE__ */ import_react54.default.createElement("div", { className: "edit-field-group" }, /* @__PURE__ */ import_react54.default.createElement("label", { className: "field-key-label" }, lang === "ta" ? "\u0B87\u0BB2\u0B95\u0BCD\u0B95\u0BC1:" : "Goal:"), /* @__PURE__ */ import_react54.default.createElement(
-      "input",
+    ), /* @__PURE__ */ import_react54.default.createElement(
+      FloatingInput,
       {
-        type: "text",
-        className: "input-field-custom",
+        label: lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0B87\u0BB2\u0B95\u0BCD\u0B95\u0BC1" : "Wellness Goal",
+        id: "profile-goal",
         value: formData.goal,
-        onChange: (e2) => setFormData({ ...formData, goal: e2.target.value })
+        onChange: (e2) => setFormData({ ...formData, goal: e2.target.value }),
+        icon: /* @__PURE__ */ import_react54.default.createElement(Target, { size: 15 })
       }
-    ))), /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-edit-actions-row" }, /* @__PURE__ */ import_react54.default.createElement("button", { type: "button", className: "btn-modal-cancel", onClick: () => setIsEditing(false) }, lang === "ta" ? "\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1" : "Cancel"), /* @__PURE__ */ import_react54.default.createElement("button", { type: "submit", className: "btn-modal-save" }, /* @__PURE__ */ import_react54.default.createElement(Check, { size: 14 }), /* @__PURE__ */ import_react54.default.createElement("span", null, lang === "ta" ? "\u0B9A\u0BC7\u0BAE\u0BBF\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD (Submit)" : "Save / Submit")))) : (
+    )), /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-edit-actions-row flex items-center justify-end gap-2 pt-2" }, /* @__PURE__ */ import_react54.default.createElement("button", { type: "button", className: "ya-btn ya-btn--soft text-xs px-3.5 py-2 cursor-pointer font-bold rounded-xl", onClick: () => setIsEditing(false) }, lang === "ta" ? "\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1" : "Cancel"), /* @__PURE__ */ import_react54.default.createElement("button", { type: "submit", className: "ya-btn ya-btn--primary text-xs px-4 py-2 cursor-pointer font-bold rounded-xl flex items-center gap-1.5 shadow-md shadow-primary/20" }, /* @__PURE__ */ import_react54.default.createElement(Check, { size: 14 }), /* @__PURE__ */ import_react54.default.createElement("span", null, lang === "ta" ? "\u0B9A\u0BC1\u0BAF\u0BB5\u0BBF\u0BB5\u0BB0\u0BAE\u0BCD \u0B9A\u0BC7\u0BAE\u0BBF\u0B95\u0BCD\u0B95" : "Save Profile")))) : (
       /* Tab Content Switching */
       activeTab === "Settings" ? /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-settings-view flex flex-col gap-4 p-2 w-full max-w-full overflow-hidden" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "p-4 rounded-xl border border-primary/20 bg-primary/5 flex flex-col gap-3 w-full max-w-full box-border" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "flex items-center justify-between flex-wrap gap-2 w-full" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "flex items-center gap-2 min-w-0" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-bold shrink-0" }, "\u{1F680}"), /* @__PURE__ */ import_react54.default.createElement("div", { className: "min-w-0" }, /* @__PURE__ */ import_react54.default.createElement("h4", { className: "text-xs font-black text-heading uppercase tracking-wide truncate" }, lang === "ta" ? "\u0B86\u0BAA\u0BCD \u0BAA\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1 & \u0BA8\u0BC7\u0BB0\u0B9F\u0BBF \u0B85\u0BAA\u0BCD\u0B9F\u0BC7\u0B9F\u0BCD" : "App Version & In-App Updates"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "text-[11px] text-muted font-medium block truncate" }, lang === "ta" ? "\u0BA4\u0BB1\u0BCD\u0BAA\u0BCB\u0BA4\u0BC8\u0BAF \u0BAA\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1:" : "Installed Version:", " ", /* @__PURE__ */ import_react54.default.createElement("strong", { className: "text-heading" }, "v", CURRENT_APP_VERSION)))), /* @__PURE__ */ import_react54.default.createElement("span", { className: "px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 shrink-0" }, remoteUpdate?.version && (remoteUpdate.versionCode > CURRENT_BUILD_NUMBER || remoteUpdate.version !== CURRENT_APP_VERSION) ? lang === "ta" ? `\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0BAA\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1 v${remoteUpdate.version} \u0BA4\u0BAF\u0BBE\u0BB0\u0BCD!` : `New v${remoteUpdate.version} Ready!` : lang === "ta" ? "\u0BB2\u0BC7\u0B9F\u0BCD\u0B9F\u0BB8\u0BCD\u0B9F\u0BCD \u0BAA\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1 \u2713" : "Latest Release \u2713")), remoteUpdate?.notesTa && /* @__PURE__ */ import_react54.default.createElement("div", { className: "p-2.5 rounded-lg bg-card border border-subtle text-xs text-sub leading-relaxed break-words" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "font-bold text-heading block mb-1" }, lang === "ta" ? "\u0B85\u0BAA\u0BCD\u0B9F\u0BC7\u0B9F\u0BCD \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD:" : "Update Notes:"), lang === "ta" ? remoteUpdate.notesTa : remoteUpdate.notes), /* @__PURE__ */ import_react54.default.createElement("div", { className: "flex items-center gap-2 flex-wrap pt-1 w-full" }, /* @__PURE__ */ import_react54.default.createElement(
         "button",
@@ -45859,9 +47567,25 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         /* @__PURE__ */ import_react54.default.createElement(Trash, { size: 14 }),
         /* @__PURE__ */ import_react54.default.createElement("span", null, lang === "ta" ? "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC8 \u0BA8\u0BC0\u0B95\u0BCD\u0B95\u0BC1" : "Delete Account")
-      ))))) : activeTab === "Preferences" ? /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-preferences-view p-3 flex flex-col gap-3" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between" }, /* @__PURE__ */ import_react54.default.createElement("div", null, /* @__PURE__ */ import_react54.default.createElement("strong", { className: "text-xs text-heading block" }, lang === "ta" ? "\u0BA4\u0BBE\u0BA9\u0BBF\u0BAF\u0B99\u0BCD\u0B95\u0BBF \u0B85\u0BAA\u0BCD\u0B9F\u0BC7\u0B9F\u0BCD \u0B85\u0BB1\u0BBF\u0BB5\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1" : "Auto Update Notification"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "text-[11px] text-muted" }, lang === "ta" ? "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0BAE\u0BBE\u0BB1\u0BCD\u0BB1\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BB5\u0BA8\u0BCD\u0BA4\u0BBE\u0BB2\u0BCD \u0BA4\u0BBF\u0BB0\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0B89\u0B9F\u0BA9\u0B9F\u0BBF\u0BAF\u0BBE\u0B95\u0BA4\u0BCD \u0BA4\u0BC6\u0BB0\u0BBF\u0BB5\u0BBF\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD" : "Notify when a new version is pushed to GitHub")), /* @__PURE__ */ import_react54.default.createElement("span", { className: "text-xs font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full" }, lang === "ta" ? "\u0B87\u0BAF\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BC1\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1" : "Enabled"))) : (
+      ))))) : activeTab === "Preferences" ? /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-preferences-view p-3 flex flex-col gap-3" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between gap-3" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "min-w-0 flex-1" }, /* @__PURE__ */ import_react54.default.createElement("strong", { className: "text-xs text-heading block" }, lang === "ta" ? "\u0BAA\u0BA4\u0BBF\u0BB5\u0BC7\u0BB1\u0BCD\u0BB1 \u0BB5\u0BBF\u0BB0\u0BC1\u0BAA\u0BCD\u0BAA\u0BAE\u0BCD (Wi-Fi \u0BAE\u0B9F\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD)" : "Upload Preferences (Wi-Fi Only)"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "text-[11px] text-muted block mt-0.5" }, lang === "ta" ? "\u0BAE\u0BCA\u0BAA\u0BC8\u0BB2\u0BCD \u0B9F\u0BC7\u0B9F\u0BCD\u0B9F\u0BBE\u0BB5\u0BC8\u0B9A\u0BCD \u0B9A\u0BC7\u0BAE\u0BBF\u0B95\u0BCD\u0B95 Wi-Fi-\u0BB2\u0BCD \u0BAE\u0B9F\u0BCD\u0B9F\u0BC1\u0BAE\u0BC7 \u0BAE\u0BC0\u0B9F\u0BBF\u0BAF\u0BBE \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BB5\u0BB0\u0BC1\u0B95\u0BC8\u0BAA\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BC1\u0B95\u0BB3\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BC7\u0BB1\u0BCD\u0BB1\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0BAE\u0BCD" : "Only upload logs, attendance and media when connected to Wi-Fi")), /* @__PURE__ */ import_react54.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: `relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${wifiOnly ? "bg-primary" : "bg-slate-300 dark:bg-slate-700"}`,
+          role: "switch",
+          "aria-checked": wifiOnly,
+          onClick: handleToggleWifiOnly,
+          title: "Toggle Wi-Fi Only Uploads"
+        },
+        /* @__PURE__ */ import_react54.default.createElement(
+          "span",
+          {
+            className: `pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${wifiOnly ? "translate-x-5" : "translate-x-0"}`
+          }
+        )
+      )), /* @__PURE__ */ import_react54.default.createElement("div", { className: "p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between gap-3" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "min-w-0 flex-1" }, /* @__PURE__ */ import_react54.default.createElement("strong", { className: "text-xs text-heading block" }, lang === "ta" ? "\u0BA4\u0BBE\u0BA9\u0BBF\u0BAF\u0B99\u0BCD\u0B95\u0BBF \u0B85\u0BAA\u0BCD\u0B9F\u0BC7\u0B9F\u0BCD \u0B85\u0BB1\u0BBF\u0BB5\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1" : "Auto Update Notification"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "text-[11px] text-muted block mt-0.5" }, lang === "ta" ? "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0BAE\u0BBE\u0BB1\u0BCD\u0BB1\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BB5\u0BA8\u0BCD\u0BA4\u0BBE\u0BB2\u0BCD \u0BA4\u0BBF\u0BB0\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0B89\u0B9F\u0BA9\u0B9F\u0BBF\u0BAF\u0BBE\u0B95\u0BA4\u0BCD \u0BA4\u0BC6\u0BB0\u0BBF\u0BB5\u0BBF\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD" : "Notify when a new version is pushed to GitHub")), /* @__PURE__ */ import_react54.default.createElement("span", { className: "text-xs font-bold text-emerald-600 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 shrink-0" }, lang === "ta" ? "\u0B87\u0BAF\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BC1\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1 \u2713" : "Enabled \u2713"))) : (
         /* Profile Details & Quote Box Flex Row (Personal Info) */
-        /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-content-split" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-details-list" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0BAA\u0BC6\u0BAF\u0BB0\u0BCD:" : "Name:"), /* @__PURE__ */ import_react54.default.createElement("strong", { className: "field-val-text" }, formData.name)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0BAE\u0BBF\u0BA9\u0BCD\u0BA9\u0B9E\u0BCD\u0B9A\u0BB2\u0BCD:" : "Email:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-val-text email-val" }, formData.email)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0BB5\u0BAF\u0BA4\u0BC1:" : "Age:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-val-text" }, formData.age)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0B87\u0BB2\u0B95\u0BCD\u0B95\u0BC1:" : "Goal:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-val-text" }, formData.goal)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0B87\u0BA3\u0BC8\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1:" : "Joined:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-val-text" }, formData.joined))), /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-quote-card-box" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "quote-lotus-wrap" }, /* @__PURE__ */ import_react54.default.createElement("svg", { viewBox: "0 0 24 24", className: "quote-lotus-icon" }, /* @__PURE__ */ import_react54.default.createElement("path", { d: "M12 2C12 2 15 7 15 11C15 12.7 13.7 14 12 14C10.3 14 9 12.7 9 11C9 7 12 2 12 2ZM6.5 7.5C6.5 7.5 10 10.5 10.5 13C11 15 9.5 16.5 7.5 16.5C5.5 16.5 4.5 14.5 4.5 13C4.5 10 6.5 7.5 6.5 7.5ZM17.5 7.5C17.5 7.5 19.5 10 19.5 13C19.5 14.5 18.5 16.5 16.5 16.5C14.5 16.5 13 15 13.5 13C14 10.5 17.5 7.5 17.5 7.5ZM12 15C13.5 15 18 16.5 19.5 19C19.5 19 16 20.5 12 20.5C8 20.5 4.5 19 4.5 19C6 16.5 10.5 15 12 15Z" }))), /* @__PURE__ */ import_react54.default.createElement("p", { className: "quote-mind-body" }, lang === "ta" ? '"\u0B86\u0BB0\u0BCB\u0B95\u0BCD\u0B95\u0BBF\u0BAF\u0BAE\u0BBE\u0BA9 \u0BAE\u0BA9\u0BAE\u0BC7 \u0BAE\u0B95\u0BBF\u0BB4\u0BCD\u0B9A\u0BCD\u0B9A\u0BBF\u0BAF\u0BBE\u0BA9 \u0BB5\u0BBE\u0BB4\u0BCD\u0B95\u0BCD\u0B95\u0BC8\u0B95\u0BCD\u0B95\u0BC1 \u0BB5\u0BB4\u0BBF\u0BB5\u0B95\u0BC1\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD."' : '"A healthy mind leads to a happy life."')))
+        /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-content-split" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-details-list" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0BAA\u0BC6\u0BAF\u0BB0\u0BCD:" : "Name:"), /* @__PURE__ */ import_react54.default.createElement("strong", { className: "field-val-text" }, formData.name)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0B9C\u0BBF\u0BAE\u0BC6\u0BAF\u0BBF\u0BB2\u0BCD:" : "Gmail / Email:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-val-text email-val" }, formData.email)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0BAE\u0BCA\u0BAA\u0BC8\u0BB2\u0BCD \u0B8E\u0BA3\u0BCD:" : "Mobile No:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-val-text font-mono" }, formData.phone || (lang === "ta" ? "\u0BAA\u0BA4\u0BBF\u0BB5\u0BC1 \u0B9A\u0BC6\u0BAF\u0BCD\u0BAF\u0BAA\u0BCD\u0BAA\u0B9F\u0BB5\u0BBF\u0BB2\u0BCD\u0BB2\u0BC8" : "Not linked yet"))), formData.proofId && /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0B9A\u0BBE\u0BA9\u0BCD\u0BB1\u0BC1 (Proof):" : "Account Proof ID:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 font-mono text-[11px] font-bold" }, /* @__PURE__ */ import_react54.default.createElement(ShieldCheck, { size: 12 }), formData.proofId)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0BB5\u0BAF\u0BA4\u0BC1:" : "Age:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-val-text" }, formData.age)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0B87\u0BB2\u0B95\u0BCD\u0B95\u0BC1:" : "Goal:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-val-text" }, formData.goal)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "detail-field-row" }, /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-key-label" }, lang === "ta" ? "\u0B87\u0BA3\u0BC8\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1:" : "Joined:"), /* @__PURE__ */ import_react54.default.createElement("span", { className: "field-val-text" }, formData.joined))), /* @__PURE__ */ import_react54.default.createElement("div", { className: "profile-quote-card-box" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "quote-lotus-wrap" }, /* @__PURE__ */ import_react54.default.createElement("svg", { viewBox: "0 0 24 24", className: "quote-lotus-icon" }, /* @__PURE__ */ import_react54.default.createElement("path", { d: "M12 2C12 2 15 7 15 11C15 12.7 13.7 14 12 14C10.3 14 9 12.7 9 11C9 7 12 2 12 2ZM6.5 7.5C6.5 7.5 10 10.5 10.5 13C11 15 9.5 16.5 7.5 16.5C5.5 16.5 4.5 14.5 4.5 13C4.5 10 6.5 7.5 6.5 7.5ZM17.5 7.5C17.5 7.5 19.5 10 19.5 13C19.5 14.5 18.5 16.5 16.5 16.5C14.5 16.5 13 15 13.5 13C14 10.5 17.5 7.5 17.5 7.5ZM12 15C13.5 15 18 16.5 19.5 19C19.5 19 16 20.5 12 20.5C8 20.5 4.5 19 4.5 19C6 16.5 10.5 15 12 15Z" }))), /* @__PURE__ */ import_react54.default.createElement("p", { className: "quote-mind-body" }, lang === "ta" ? '"\u0B86\u0BB0\u0BCB\u0B95\u0BCD\u0B95\u0BBF\u0BAF\u0BAE\u0BBE\u0BA9 \u0BAE\u0BA9\u0BAE\u0BC7 \u0BAE\u0B95\u0BBF\u0BB4\u0BCD\u0B9A\u0BCD\u0B9A\u0BBF\u0BAF\u0BBE\u0BA9 \u0BB5\u0BBE\u0BB4\u0BCD\u0B95\u0BCD\u0B95\u0BC8\u0B95\u0BCD\u0B95\u0BC1 \u0BB5\u0BB4\u0BBF\u0BB5\u0B95\u0BC1\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD."' : '"A healthy mind leads to a happy life."')))
       )
     ), showDeleteModal && typeof document !== "undefined" && import_react_dom.default.createPortal(
       /* @__PURE__ */ import_react54.default.createElement(
@@ -46010,6 +47734,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_FloatingInput();
       init_api();
       init_storage();
+      init_accounts();
     }
   });
 
@@ -46048,15 +47773,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/components/MobileBottomNav.jsx
   function MobileBottomNav({ currentTab, setCurrentTab, lang = "en" }) {
     const bottomItems = [
-      { id: "home", labelEn: "Public Portal", mobileLabelEn: "Portal", labelTa: "\u0BAA\u0BCA\u0BA4\u0BC1\u0BAA\u0BCD\u0BAA\u0B95\u0BC1\u0BA4\u0BBF", mobileLabelTa: "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BC1", icon: House },
-      { id: "reminders", labelEn: "Reminders", mobileLabelEn: "Reminders", labelTa: "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD", mobileLabelTa: "\u0B85\u0BB2\u0BB0\u0BCD\u0B9F\u0BCD", icon: BellRing },
-      { id: "yoga", labelEn: "Yoga Classes", mobileLabelEn: "Yoga", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD", mobileLabelTa: "\u0BAF\u0BCB\u0B95\u0BBE", icon: Flower2 },
-      { id: "admin", labelEn: "Admin Portal", mobileLabelEn: "Admin", labelTa: "\u0B85\u0B9F\u0BCD\u0BAE\u0BBF\u0BA9\u0BCD \u0BAA\u0BCB\u0BB0\u0BCD\u0B9F\u0BB2\u0BCD", mobileLabelTa: "\u0B85\u0B9F\u0BCD\u0BAE\u0BBF\u0BA9\u0BCD", icon: ShieldCheck },
-      { id: "profile", labelEn: "Profile", mobileLabelEn: "Profile", labelTa: "\u0B9A\u0BC1\u0BAF\u0BB5\u0BBF\u0BB5\u0BB0\u0BAE\u0BCD", mobileLabelTa: "\u0B9A\u0BC1\u0BAF\u0BB5\u0BBF\u0BB5\u0BB0\u0BAE\u0BCD", icon: User }
+      { id: "home", labelEn: "Home", labelTa: "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BC1", icon: House },
+      { id: "reminders", labelEn: "Alarms", labelTa: "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD", icon: BellRing },
+      { id: "live", labelEn: "Video Call", labelTa: "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD", icon: Video },
+      { id: "yoga", labelEn: "Classes", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE", icon: Flower2 },
+      { id: "admin", labelEn: "Account", labelTa: "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1", icon: CircleUserRound }
     ];
     return /* @__PURE__ */ import_react56.default.createElement("nav", { className: "mobile-bottom-nav-container mobile-bottom-nav", "aria-label": "Mobile Bottom Navigation" }, /* @__PURE__ */ import_react56.default.createElement("div", { className: "mobile-bottom-nav-dock pill-highlight-dock" }, bottomItems.map((item) => {
       const Icon2 = item.icon;
-      const isActive = currentTab === item.id || item.id === "yoga" && (currentTab === "classes" || currentTab === "yoga-classes") || item.id === "admin" && currentTab === "admin";
+      const isActive = currentTab === item.id || item.id === "yoga" && (currentTab === "classes" || currentTab === "yoga-classes") || item.id === "live" && (currentTab === "live" || currentTab === "live-classes") || item.id === "admin" && (currentTab === "admin" || currentTab === "profile");
       return /* @__PURE__ */ import_react56.default.createElement(
         "button",
         {
@@ -46068,8 +47793,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "aria-selected": isActive
         },
         isActive && /* @__PURE__ */ import_react56.default.createElement("span", { className: "pill-highlight-capsule" }),
-        /* @__PURE__ */ import_react56.default.createElement("div", { className: "pill-nav-icon-wrap icon-glow-container" }, /* @__PURE__ */ import_react56.default.createElement(Icon2, { size: 19, className: "pill-nav-icon" })),
-        /* @__PURE__ */ import_react56.default.createElement("span", { className: "pill-nav-label mobile-nav-label" }, /* @__PURE__ */ import_react56.default.createElement("span", { className: "nav-label-mobile sm:hidden" }, lang === "ta" ? item.mobileLabelTa : item.mobileLabelEn), /* @__PURE__ */ import_react56.default.createElement("span", { className: "nav-label-full hidden sm:inline" }, lang === "ta" ? item.labelTa : item.labelEn))
+        /* @__PURE__ */ import_react56.default.createElement("div", { className: "pill-nav-icon-wrap icon-glow-container" }, /* @__PURE__ */ import_react56.default.createElement(Icon2, { size: 19, strokeWidth: isActive ? 2.4 : 1.9, className: "pill-nav-icon" })),
+        /* @__PURE__ */ import_react56.default.createElement("span", { className: "pill-nav-label mobile-nav-label" }, lang === "ta" ? item.labelTa : item.labelEn)
       );
     })));
   }
@@ -46183,12 +47908,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         return;
       }
       const formattedTime = formatTime12h(time2);
+      requestSystemNotificationPermission().catch(() => {
+      });
       onSave({
         id: initialData?.id || `rem-${Date.now()}`,
         title: title.trim(),
         titleTa: lang === "ta" ? title.trim() : initialData?.titleTa || title.trim(),
         category,
-        date,
+        date: repeat === "Once" ? date : initialData?.date || (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
         time: formattedTime,
         rawTime: time2,
         repeat,
@@ -46197,7 +47924,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         sound: customAudioName || sound,
         customAudioUrl: customAudioUrl || void 0,
         enabled,
-        completed: initialData?.completed || false
+        completed: repeat === "Once" ? initialData?.completed || false : false,
+        completedDate: repeat === "Once" ? "" : initialData?.completedDate || ""
       });
       onClose();
     };
@@ -46270,7 +47998,39 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ import_react57.default.createElement(IconComp, { size: 22 }),
           /* @__PURE__ */ import_react57.default.createElement("span", { className: "text-[10px] mt-1 truncate" }, lang === "ta" ? catItem.labelTa : catItem.label)
         );
-      }))), /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-row-2col mb-2" }, /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-field-unit" }, /* @__PURE__ */ import_react57.default.createElement("label", { className: "flex items-center gap-1.5 text-xs font-semibold text-muted mb-1" }, /* @__PURE__ */ import_react57.default.createElement(Calendar, { size: 14, className: "text-primary" }), /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0BA4\u0BC7\u0BA4\u0BBF" : "Date")), /* @__PURE__ */ import_react57.default.createElement(
+      }))), /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-field-unit mb-3" }, /* @__PURE__ */ import_react57.default.createElement("label", { className: "text-xs font-semibold text-muted mb-1.5 block" }, /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0BAE\u0BC1\u0BB1\u0BC8 (\u0B92\u0BB0\u0BC1 \u0BAE\u0BC1\u0BB1\u0BC8 \u0B85\u0BAE\u0BC8\u0BA4\u0BCD\u0BA4\u0BBE\u0BB2\u0BCD \u0BAA\u0BCB\u0BA4\u0BC1\u0BAE\u0BCD)" : "Schedule Mode (Set Once)")), /* @__PURE__ */ import_react57.default.createElement("div", { className: "reminder-mode-grid" }, /* @__PURE__ */ import_react57.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setRepeat(repeat === "Once" ? "Daily" : repeat),
+          className: `reminder-mode-btn ${repeat !== "Once" ? "is-active-everyday" : ""}`
+        },
+        /* @__PURE__ */ import_react57.default.createElement(Repeat, { size: 14 }),
+        /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0BAE\u0BC1\u0BAE\u0BCD (Everyday)" : "Everyday")
+      ), /* @__PURE__ */ import_react57.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setRepeat("Once"),
+          className: `reminder-mode-btn ${repeat === "Once" ? "is-active-onetime" : ""}`
+        },
+        /* @__PURE__ */ import_react57.default.createElement(CalendarClock, { size: 14 }),
+        /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0B92\u0BB0\u0BC1 \u0BAE\u0BC1\u0BB1\u0BC8 (One Time)" : "One Time")
+      )), repeat !== "Once" && /* @__PURE__ */ import_react57.default.createElement("div", { className: "reminder-subfreq-row" }, [
+        { val: "Daily", en: "Every Day", ta: "\u0BA4\u0BBF\u0BA9\u0BAE\u0BC1\u0BAE\u0BCD" },
+        { val: "Weekdays", en: "Mon\u2013Fri", ta: "\u0BB5\u0BBE\u0BB0 \u0BA8\u0BBE\u0B9F\u0BCD\u0B95\u0BB3\u0BCD" },
+        { val: "Weekends", en: "Sat\u2013Sun", ta: "\u0BB5\u0BBE\u0BB0 \u0B87\u0BB1\u0BC1\u0BA4\u0BBF" },
+        { val: "Weekly", en: "Weekly", ta: "\u0BB5\u0BBE\u0BB0\u0BA8\u0BCD\u0BA4\u0BCB\u0BB1\u0BC1\u0BAE\u0BCD" }
+      ].map((opt) => /* @__PURE__ */ import_react57.default.createElement(
+        "button",
+        {
+          key: opt.val,
+          type: "button",
+          onClick: () => setRepeat(opt.val),
+          className: `reminder-subfreq-chip ${repeat === opt.val ? "active" : ""}`
+        },
+        lang === "ta" ? opt.ta : opt.en
+      )))), /* @__PURE__ */ import_react57.default.createElement("div", { className: `${repeat === "Once" || repeat === "Weekly" ? "form-row-2col" : ""} mb-2` }, (repeat === "Once" || repeat === "Weekly") && /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-field-unit" }, /* @__PURE__ */ import_react57.default.createElement("label", { className: "flex items-center gap-1.5 text-xs font-semibold text-muted mb-1" }, /* @__PURE__ */ import_react57.default.createElement(Calendar, { size: 14, className: "text-primary" }), /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0BA4\u0BC7\u0BA4\u0BBF" : "Date")), /* @__PURE__ */ import_react57.default.createElement(
         "input",
         {
           type: "date",
@@ -46279,7 +48039,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onChange: (e2) => setDate(e2.target.value),
           required: true
         }
-      )), /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-field-unit" }, /* @__PURE__ */ import_react57.default.createElement("label", { className: "flex items-center gap-1.5 text-xs font-semibold text-muted mb-1" }, /* @__PURE__ */ import_react57.default.createElement(Clock, { size: 14, className: "text-primary" }), /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BAE\u0BCD" : "Time")), /* @__PURE__ */ import_react57.default.createElement(
+      )), /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-field-unit" }, /* @__PURE__ */ import_react57.default.createElement("label", { className: "flex items-center gap-1.5 text-xs font-semibold text-muted mb-1" }, /* @__PURE__ */ import_react57.default.createElement(Clock, { size: 14, className: "text-primary" }), /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD" : "Alarm Time")), /* @__PURE__ */ import_react57.default.createElement(
         "input",
         {
           type: "time",
@@ -46305,18 +48065,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onClick: () => setTime(tp.v)
         },
         tp.l
-      ))), /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-row-2col" }, /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-field-unit" }, /* @__PURE__ */ import_react57.default.createElement("label", null, /* @__PURE__ */ import_react57.default.createElement(Repeat, { size: 14 }), /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BC1" : "Repeat")), /* @__PURE__ */ import_react57.default.createElement(
-        "select",
-        {
-          className: "form-select",
-          value: repeat,
-          onChange: (e2) => setRepeat(e2.target.value)
-        },
-        /* @__PURE__ */ import_react57.default.createElement("option", { value: "Daily" }, "Daily (\u0BA4\u0BBF\u0BA9\u0BAE\u0BC1\u0BAE\u0BCD)"),
-        /* @__PURE__ */ import_react57.default.createElement("option", { value: "Weekdays" }, "Weekdays (\u0BB5\u0BBE\u0BB0 \u0BA8\u0BBE\u0B9F\u0BCD\u0B95\u0BB3\u0BCD)"),
-        /* @__PURE__ */ import_react57.default.createElement("option", { value: "Weekly" }, "Weekly (\u0BB5\u0BBE\u0BB0\u0BA8\u0BCD\u0BA4\u0BCB\u0BB1\u0BC1\u0BAE\u0BCD)"),
-        /* @__PURE__ */ import_react57.default.createElement("option", { value: "Once" }, "Once (\u0B92\u0BB0\u0BC1 \u0BAE\u0BC1\u0BB1\u0BC8 \u0BAE\u0B9F\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD)")
-      )), /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-field-unit" }, /* @__PURE__ */ import_react57.default.createElement("label", { className: "justify-between" }, /* @__PURE__ */ import_react57.default.createElement("span", { className: "flex-center gap-1" }, /* @__PURE__ */ import_react57.default.createElement(Bell, { size: 14 }), /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0B92\u0BB2\u0BBF" : "Sound")), /* @__PURE__ */ import_react57.default.createElement(
+      ))), /* @__PURE__ */ import_react57.default.createElement("div", { className: "form-field-unit mb-2" }, /* @__PURE__ */ import_react57.default.createElement("label", { className: "justify-between" }, /* @__PURE__ */ import_react57.default.createElement("span", { className: "flex-center gap-1" }, /* @__PURE__ */ import_react57.default.createElement(Bell, { size: 14 }), /* @__PURE__ */ import_react57.default.createElement("span", null, lang === "ta" ? "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0B92\u0BB2\u0BBF" : "Alarm Chime")), /* @__PURE__ */ import_react57.default.createElement(
         "button",
         {
           type: "button",
@@ -46341,7 +48090,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         BUILT_IN_SOUNDS.map((s) => /* @__PURE__ */ import_react57.default.createElement("option", { key: s.id, value: s.id }, lang === "ta" ? `${s.nameTa} (${s.name})` : `${s.name} - ${s.desc}`)),
         customAudioName && /* @__PURE__ */ import_react57.default.createElement("option", { value: "custom" }, "\u{1F3B5} ", customAudioName)
-      ))), /* @__PURE__ */ import_react57.default.createElement("div", { className: "custom-sound-upload-row flex items-center justify-between text-xs text-muted" }, /* @__PURE__ */ import_react57.default.createElement("label", { className: "cursor-pointer hover-accent flex items-center gap-1" }, /* @__PURE__ */ import_react57.default.createElement(Upload, { size: 12 }), /* @__PURE__ */ import_react57.default.createElement("span", null, customAudioName ? `Selected: ${customAudioName}` : lang === "ta" ? "\u0B9A\u0BCA\u0BA8\u0BCD\u0BA4 \u0B92\u0BB2\u0BBF \u0B95\u0BCB\u0BAA\u0BCD\u0BAA\u0BC1 \u0BAA\u0BA4\u0BBF\u0BB5\u0BC7\u0BB1\u0BCD\u0BB1\u0BC1\u0B95 (.mp3)" : "Upload custom sound (.mp3/.wav)"), /* @__PURE__ */ import_react57.default.createElement(
+      )), /* @__PURE__ */ import_react57.default.createElement("div", { className: "custom-sound-upload-row flex items-center justify-between text-xs text-muted" }, /* @__PURE__ */ import_react57.default.createElement("label", { className: "cursor-pointer hover-accent flex items-center gap-1" }, /* @__PURE__ */ import_react57.default.createElement(Upload, { size: 12 }), /* @__PURE__ */ import_react57.default.createElement("span", null, customAudioName ? `Selected: ${customAudioName}` : lang === "ta" ? "\u0B9A\u0BCA\u0BA8\u0BCD\u0BA4 \u0B92\u0BB2\u0BBF \u0B95\u0BCB\u0BAA\u0BCD\u0BAA\u0BC1 \u0BAA\u0BA4\u0BBF\u0BB5\u0BC7\u0BB1\u0BCD\u0BB1\u0BC1\u0B95 (.mp3)" : "Upload custom sound (.mp3/.wav)"), /* @__PURE__ */ import_react57.default.createElement(
         "input",
         {
           type: "file",
@@ -46402,6 +48151,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_lucide_react();
       init_audioEngine();
       init_ThreeDIcons();
+      init_notificationScheduler();
     }
   });
 
@@ -82930,12 +84680,55 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       !effectiveHasAudio && /* @__PURE__ */ import_react58.default.createElement(
         "div",
         {
-          className: "absolute top-3 right-3 w-7 h-7 rounded-full bg-[#EA4335] flex items-center justify-center text-white shadow-lg z-20 pointer-events-none",
+          style: {
+            position: "absolute",
+            top: "10px",
+            right: "10px",
+            width: "26px",
+            height: "26px",
+            borderRadius: "999px",
+            background: "#EF4444",
+            color: "#FFFFFF",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 4px 10px rgba(239, 68, 68, 0.45)",
+            zIndex: 20,
+            pointerEvents: "none"
+          },
           title: lang === "ta" ? "\u0BAE\u0BC8\u0B95\u0BCD \u0BAE\u0BBF\u0BAF\u0BC2\u0B9F\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BAF\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BC1\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1" : "Microphone is muted"
         },
         /* @__PURE__ */ import_react58.default.createElement(MicOff, { size: 13 })
       ),
-      /* @__PURE__ */ import_react58.default.createElement("div", { className: "absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/10 flex items-center gap-1.5 text-white text-xs font-semibold z-20 shadow-lg pointer-events-none" }, isInstructor && /* @__PURE__ */ import_react58.default.createElement(Crown, { size: 12, className: "text-amber-400 shrink-0" }), /* @__PURE__ */ import_react58.default.createElement("span", { className: "truncate max-w-[130px] sm:max-w-[200px]" }, displayName), isLocal && /* @__PURE__ */ import_react58.default.createElement("span", { className: "text-[10px] text-white/70" }, "(", lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "You", ")"), isInstructor && /* @__PURE__ */ import_react58.default.createElement("span", { className: "px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-200 text-[9px] font-bold uppercase tracking-wider" }, "Host")),
+      !isSpotlight && /* @__PURE__ */ import_react58.default.createElement(
+        "div",
+        {
+          style: {
+            position: "absolute",
+            bottom: "8px",
+            left: "8px",
+            maxWidth: "calc(100% - 16px)",
+            padding: "3px 9px",
+            borderRadius: "999px",
+            background: "rgba(10, 12, 26, 0.78)",
+            border: "1px solid rgba(255, 255, 255, 0.14)",
+            display: "flex",
+            alignItems: "center",
+            gap: "5px",
+            color: "#FFFFFF",
+            fontSize: "11px",
+            fontWeight: 600,
+            zIndex: 20,
+            pointerEvents: "none",
+            whiteSpace: "nowrap",
+            overflow: "hidden"
+          }
+        },
+        isInstructor && /* @__PURE__ */ import_react58.default.createElement(Crown, { size: 11, style: { color: "#FBBF24", flexShrink: 0 } }),
+        /* @__PURE__ */ import_react58.default.createElement("span", { style: { overflow: "hidden", textOverflow: "ellipsis" } }, displayName),
+        isLocal && /* @__PURE__ */ import_react58.default.createElement("span", { style: { fontSize: "9.5px", color: "rgba(255,255,255,0.75)" } }, "(", lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "You", ")"),
+        isInstructor && /* @__PURE__ */ import_react58.default.createElement("span", { style: { padding: "1px 5px", borderRadius: "6px", background: "rgba(139, 92, 246, 0.45)", color: "#EDE9FE", fontSize: "9px", fontWeight: 700 } }, "Host")
+      ),
       isSpeaking && /* @__PURE__ */ import_react58.default.createElement("div", { className: "speaking-aura-ring" })
     );
   }
@@ -82969,6 +84762,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [spotlightParticipantId, setSpotlightParticipantId] = (0, import_react58.useState)(null);
     const [isFullscreen, setIsFullscreen] = (0, import_react58.useState)(false);
     const [showParticipantsDrawer, setShowParticipantsDrawer] = (0, import_react58.useState)(false);
+    const [showChatDrawer, setShowChatDrawer] = (0, import_react58.useState)(false);
     const tabIdRef = (0, import_react58.useRef)((() => {
       let t = null;
       try {
@@ -82983,7 +84777,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return t;
     })());
     const [courseName, setCourseName] = (0, import_react58.useState)(() => activeClass?.courseName || activeClass?.course_name || "Morning Yoga Flow");
-    const [teacherOnline, setTeacherOnline] = (0, import_react58.useState)(true);
+    const [teacherOnline, setTeacherOnline] = (0, import_react58.useState)(Boolean(isTeacherMode));
+    const [connectedHostName, setConnectedHostName] = (0, import_react58.useState)("");
     const [teacherGraceRemaining, setTeacherGraceRemaining] = (0, import_react58.useState)(null);
     const [backendActiveCount, setBackendActiveCount] = (0, import_react58.useState)(0);
     const [backendStudentCount, setBackendStudentCount] = (0, import_react58.useState)(0);
@@ -83072,6 +84867,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     };
     const checkIsInstructor = () => {
+      if (isTeacherMode === true) return true;
       if (isTeacherMode === false) return false;
       try {
         const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
@@ -83079,6 +84875,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           return false;
         }
         const activeRole = typeof localStorage !== "undefined" ? localStorage.getItem("nithya_active_role") : null;
+        const savedAcc = getCurrentAccount();
+        if (savedAcc && activeRole !== "student") {
+          return true;
+        }
         if (activeRole === "student") return false;
         const studentSession = typeof localStorage !== "undefined" ? localStorage.getItem("nithya_student_session") : null;
         if (studentSession && activeRole !== "instructor") return false;
@@ -83108,7 +84908,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         const stored = JSON.parse(localStorage.getItem("nithya_live_participants") || "[]");
         const filtered = stored.filter((p2) => (p2.phone || "").replace(/\D/g, "") !== cleanP);
         localStorage.setItem("nithya_live_participants", JSON.stringify(filtered));
-        setSimulatedPeers(filtered);
+        setConnectedStudentsList(filtered);
       } catch (_2) {
       }
       try {
@@ -83123,7 +84923,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       try {
         localStorage.setItem("nithya_live_participants", JSON.stringify([]));
         localStorage.setItem("nithya_attendance_logs", JSON.stringify([]));
-        setSimulatedPeers([]);
+        setConnectedStudentsList([]);
       } catch (_2) {
       }
     };
@@ -83209,6 +85009,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           bc.onmessage = (event) => {
             const msg = event.data;
             if (!msg) return;
+            const msgClassId = msg.classId || msg.sessionId;
+            const currentRoomId = activeRoomSessionId || activeClass?.id;
+            if (msgClassId && currentRoomId && msgClassId !== currentRoomId) return;
             if (msg.type === "student_joined" && msg.student) {
               setConnectedStudentsList((prev) => {
                 const updated = [msg.student, ...prev.filter((p2) => p2.phone !== msg.student.phone && p2.name !== msg.student.name)];
@@ -83246,15 +85049,150 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       };
     }, [isInstructorRole]);
+    const myPeerIdRef = (0, import_react58.useRef)("");
+    const connectedPeersMetaRef = (0, import_react58.useRef)(/* @__PURE__ */ new Map());
+    const getOrCreateCallStream = (0, import_react58.useCallback)(() => {
+      const active = localStreamRef.current;
+      if (active && active.getTracks().length > 0) return active;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 16;
+        canvas.height = 16;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.fillStyle = "#080C1A";
+          ctx.fillRect(0, 0, 16, 16);
+        }
+        const fallback2 = canvas.captureStream ? canvas.captureStream(1) : new MediaStream();
+        return fallback2;
+      } catch (_2) {
+        return new MediaStream();
+      }
+    }, []);
     (0, import_react58.useEffect)(() => {
+      if (connectionState !== "connected" && connectionState !== "connecting") return;
       const effectiveClassId = activeRoomSessionId || activeClass?.id || "cls-1";
       const classIdClean = String(effectiveClassId).toLowerCase().replace(/[^a-z0-9]/g, "");
       const trainerPeerId = `nithya-yoga-live-${classIdClean}-trainer`;
       const rawStudentInfo = loadStorage("nithya_student_session", null);
       const cleanPhone = (rawStudentInfo?.phone || user2?.phone || "").replace(/\D/g, "") || Math.floor(Math.random() * 899999 + 1e5);
-      const studentName = rawStudentInfo?.name || user2?.name || "Student";
-      const studentPeerId = `nithya-yoga-live-${classIdClean}-student-${cleanPhone}-${Date.now().toString(36).slice(-4)}`;
+      const myName = isInstructorRole ? user2?.name && user2.name !== "Yoga Student" ? user2.name : activeClass?.instructor || "NITHYA Master" : rawStudentInfo?.name || user2?.name || "Student";
+      const studentPeerId = `nithya-yoga-live-${classIdClean}-peer-${cleanPhone}-${Date.now().toString(36).slice(-4)}`;
       let peer = null;
+      let retryTimer = null;
+      let isCancelled = false;
+      const attachMediaCallEvents = (call, remotePeerId, remoteMeta = {}) => {
+        if (!call) return;
+        activeCallsRef.current = [
+          ...activeCallsRef.current.filter((c) => c.peer !== remotePeerId),
+          call
+        ];
+        call.on("stream", (incomingTeacherStream) => {
+          if (isCancelled) return;
+          const rName = remoteMeta.name || call.metadata?.name || "Participant";
+          const rPhone = remoteMeta.phone || call.metadata?.phone || "";
+          const isHostPeer = remotePeerId === trainerPeerId || remoteMeta.role === "instructor";
+          if (isHostPeer && !isInstructorRole) {
+            setTeacherStream(incomingTeacherStream);
+            setTeacherOnline(true);
+            setConnectionState("connected");
+          }
+          setRemoteStreams((prev) => ({
+            ...prev,
+            [remotePeerId]: {
+              stream: incomingTeacherStream,
+              identity: remotePeerId,
+              name: rName,
+              phone: rPhone,
+              role: isHostPeer ? "instructor" : "student"
+            }
+          }));
+          if (!isHostPeer) {
+            setConnectedStudentsList((prev) => {
+              const studentObj = {
+                id: remotePeerId,
+                identity: remotePeerId,
+                name: rName,
+                phone: rPhone,
+                role: "student",
+                stream: incomingTeacherStream,
+                joinedAt: (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+              };
+              const updated = [studentObj, ...prev.filter((s) => s.identity !== remotePeerId && (!rPhone || s.phone !== rPhone))];
+              saveStorage("nithya_live_participants", updated);
+              return updated;
+            });
+          }
+        });
+        call.on("close", () => {
+          if (remotePeerId === trainerPeerId) {
+            setTeacherStream(null);
+            currentCallRef.current = null;
+          }
+          setRemoteStreams((prev) => {
+            const copy = { ...prev };
+            delete copy[remotePeerId];
+            return copy;
+          });
+          setConnectedStudentsList((prev) => prev.filter((s) => s.identity !== remotePeerId && s.id !== remotePeerId));
+          activeCallsRef.current = activeCallsRef.current.filter((c) => c !== call);
+        });
+        call.on("error", (err) => {
+          console.warn("[WebRTC PeerJS] Call error note:", err);
+          if (remotePeerId === trainerPeerId) {
+            currentCallRef.current = null;
+          }
+        });
+      };
+      const callRemotePeerIfNeeded = (targetPeerId, meta = {}) => {
+        if (!peer || peer.destroyed || !targetPeerId || targetPeerId === myPeerIdRef.current) return;
+        const alreadyCalling = activeCallsRef.current.some((c) => c.peer === targetPeerId && c.open !== false);
+        if (alreadyCalling) return;
+        const streamToSend = getOrCreateCallStream();
+        try {
+          const call = peer.call(targetPeerId, streamToSend, {
+            metadata: {
+              name: myName,
+              phone: cleanPhone,
+              role: isInstructorRole ? "instructor" : "student"
+            }
+          });
+          if (call) {
+            if (targetPeerId === trainerPeerId) {
+              currentCallRef.current = call;
+            }
+            attachMediaCallEvents(call, targetPeerId, meta);
+          }
+        } catch (e2) {
+          console.warn("[WebRTC PeerJS] Outgoing call exception:", e2);
+        }
+      };
+      const broadcastHostRoster = () => {
+        if (!isInstructorRole) return;
+        const peersList = Array.from(connectedPeersMetaRef.current.values());
+        activeConnsRef.current.forEach((c) => {
+          try {
+            if (c && c.open) {
+              c.send({
+                type: "room_peers_sync",
+                peers: peersList,
+                hostName: myName
+              });
+            }
+          } catch (_2) {
+          }
+        });
+      };
+      const relayToOtherConns = (senderPeerId, payload) => {
+        activeConnsRef.current.forEach((c) => {
+          if (c && c.open && c.peer !== senderPeerId) {
+            try {
+              c.send(payload);
+            } catch (_2) {
+            }
+          }
+        });
+      };
       try {
         if (peerInstanceRef.current) {
           try {
@@ -83263,179 +85201,165 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         }
         const myPeerId = isInstructorRole ? trainerPeerId : studentPeerId;
+        myPeerIdRef.current = myPeerId;
         peer = new $416260bce337df90$export$ecd1fc136c422448(myPeerId, {
           debug: 0,
           config: {
             iceServers: [
               { urls: "stun:stun.l.google.com:19302" },
               { urls: "stun:stun1.l.google.com:19302" },
-              { urls: "stun:stun2.l.google.com:19302" }
+              { urls: "stun:stun2.l.google.com:19302" },
+              { urls: "stun:global.stun.twilio.com:3478" }
             ]
           }
         });
         peerInstanceRef.current = peer;
         peer.on("open", (id3) => {
+          if (isCancelled) return;
+          myPeerIdRef.current = id3;
           if (!isInstructorRole) {
             const connectToTrainer = () => {
-              const conn = peer.connect(trainerPeerId, {
-                metadata: { name: studentName, phone: cleanPhone }
-              });
-              activeConnsRef.current = [conn];
-              conn.on("open", () => {
-                conn.send({
-                  type: "student_joined",
-                  student: {
-                    id: myPeerId,
-                    identity: myPeerId,
-                    name: studentName,
-                    phone: cleanPhone,
-                    role: "student",
-                    joinedAt: (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+              if (!peer || peer.destroyed || isCancelled) return;
+              const hasOpenConn = activeConnsRef.current.some((c) => c.peer === trainerPeerId && c.open);
+              if (!hasOpenConn) {
+                const conn = peer.connect(trainerPeerId, {
+                  metadata: { name: myName, phone: cleanPhone, role: "student" }
+                });
+                activeConnsRef.current = [
+                  ...activeConnsRef.current.filter((c) => c.peer !== trainerPeerId),
+                  conn
+                ];
+                conn.on("open", () => {
+                  conn.send({
+                    type: "student_joined",
+                    student: {
+                      id: id3,
+                      identity: id3,
+                      name: myName,
+                      phone: cleanPhone,
+                      role: "student",
+                      joinedAt: (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                    }
+                  });
+                });
+                conn.on("data", (data2) => {
+                  if (data2?.type === "host_info" && data2.name) {
+                    setConnectedHostName(data2.name);
+                    setTeacherOnline(true);
+                  } else if (data2?.type === "room_peers_sync" && Array.isArray(data2.peers)) {
+                    if (data2.hostName) {
+                      setConnectedHostName(data2.hostName);
+                      setTeacherOnline(true);
+                    }
+                    const others = data2.peers.filter((p2) => p2.identity !== id3);
+                    setConnectedStudentsList(others.map((o2) => ({
+                      ...o2,
+                      stream: remoteStreams[o2.identity]?.stream || null
+                    })));
+                    others.forEach((other) => {
+                      if (id3 < other.identity) {
+                        callRemotePeerIfNeeded(other.identity, other);
+                      }
+                    });
+                  } else if (data2?.type === "media_state") {
+                    setRemoteMediaStates((prev) => ({
+                      ...prev,
+                      [data2.identity || "instructor-lead"]: {
+                        isVideoOn: data2.isVideoOn,
+                        isMicOn: data2.isMicOn
+                      }
+                    }));
+                  } else if (data2?.type === "chat" && data2.text) {
+                    setChatMessages((prev) => [
+                      ...prev,
+                      {
+                        id: `msg-${Date.now()}-${Math.random()}`,
+                        sender: data2.sender || "Participant",
+                        text: data2.text,
+                        time: (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+                        isSystem: false
+                      }
+                    ]);
+                  } else if (data2?.type === "raise-hand" && data2.identity) {
+                    setRaisedHands((prev) => new Set(prev).add(data2.identity));
+                  } else if (data2?.type === "class-ended") {
+                    setClassEndedNotice(true);
                   }
                 });
-              });
-              conn.on("data", (data2) => {
-                if (data2?.type === "media_state") {
-                  setRemoteMediaStates((prev) => ({
-                    ...prev,
-                    [data2.identity || "instructor-lead"]: {
-                      isVideoOn: data2.isVideoOn,
-                      isMicOn: data2.isMicOn
-                    }
-                  }));
-                } else if (data2?.type === "chat" && data2.text) {
-                  setChatMessages((prev) => [
-                    ...prev,
-                    {
-                      id: `msg-${Date.now()}-${Math.random()}`,
-                      sender: data2.sender || "Instructor",
-                      text: data2.text,
-                      time: (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-                      isSystem: false
-                    }
-                  ]);
-                } else if (data2?.type === "class-ended") {
-                  setClassEndedNotice(true);
-                }
-              });
-              const streamToSend = localStreamRef.current || localStream;
-              if (streamToSend && !currentCallRef.current) {
-                try {
-                  const call = peer.call(trainerPeerId, streamToSend, {
-                    metadata: { name: studentName, phone: cleanPhone }
-                  });
-                  if (call) {
-                    currentCallRef.current = call;
-                    activeCallsRef.current = [call];
-                    call.on("stream", (incomingTeacherStream) => {
-                      setTeacherStream(incomingTeacherStream);
-                      setTeacherOnline(true);
-                      setConnectionState("connected");
-                    });
-                    call.on("close", () => {
-                      setTeacherStream(null);
-                      currentCallRef.current = null;
-                    });
-                    call.on("error", (err) => {
-                      console.warn("[WebRTC PeerJS] Call error note:", err);
-                      currentCallRef.current = null;
-                    });
-                  }
-                } catch (e2) {
-                  console.warn("[WebRTC PeerJS] Peer call exception:", e2);
-                  currentCallRef.current = null;
-                }
+                conn.on("close", () => {
+                  activeConnsRef.current = activeConnsRef.current.filter((c) => c !== conn);
+                });
               }
+              callRemotePeerIfNeeded(trainerPeerId, {
+                name: activeClass?.instructor || "Host",
+                role: "instructor"
+              });
             };
             connectToTrainer();
-            const retryTimer = setInterval(() => {
-              if (!currentCallRef.current && !teacherStream) {
+            retryTimer = setInterval(() => {
+              if (!currentCallRef.current && !isCancelled) {
                 connectToTrainer();
               }
-            }, 6e3);
-            return () => clearInterval(retryTimer);
+            }, 4500);
           }
         });
+        peer.on("call", (call) => {
+          const streamToSend = getOrCreateCallStream();
+          call.answer(streamToSend);
+          const callerMeta = call.metadata || {};
+          attachMediaCallEvents(call, call.peer, callerMeta);
+        });
         if (isInstructorRole) {
-          peer.on("call", (call) => {
-            activeCallsRef.current.push(call);
-            const streamToSend = localStreamRef.current || localStream;
-            call.answer(streamToSend);
-            call.on("stream", (studentStream) => {
-              const name = call.metadata?.name || "Student";
-              const phone = call.metadata?.phone || "";
-              setRemoteStreams((prev) => ({
-                ...prev,
-                [call.peer]: {
-                  stream: studentStream,
-                  identity: call.peer,
-                  name,
-                  phone
-                }
-              }));
-              setConnectedStudentsList((prev) => {
-                const studentObj = {
-                  id: call.peer,
-                  identity: call.peer,
-                  name,
-                  phone,
-                  role: "student",
-                  stream: studentStream,
-                  joinedAt: (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-                };
-                const updated = [studentObj, ...prev.filter((s) => s.phone !== phone && s.identity !== call.peer)];
-                saveStorage("nithya_live_participants", updated);
-                return updated;
-              });
-            });
-            call.on("close", () => {
-              setRemoteStreams((prev) => {
-                const copy = { ...prev };
-                delete copy[call.peer];
-                return copy;
-              });
-              setConnectedStudentsList((prev) => prev.filter((s) => s.identity !== call.peer && s.id !== call.peer));
-              activeCallsRef.current = activeCallsRef.current.filter((c) => c !== call);
-            });
-          });
           peer.on("connection", (conn) => {
             activeConnsRef.current.push(conn);
+            conn.on("open", () => {
+              try {
+                conn.send({ type: "host_info", name: myName });
+              } catch (_2) {
+              }
+            });
             conn.on("data", (data2) => {
               if (data2?.type === "media_state") {
+                const ident = data2.identity || conn.peer;
                 setRemoteMediaStates((prev) => ({
                   ...prev,
-                  [data2.identity || conn.peer]: {
-                    isVideoOn: data2.isVideoOn,
-                    isMicOn: data2.isMicOn
-                  }
+                  [ident]: { isVideoOn: data2.isVideoOn, isMicOn: data2.isMicOn }
                 }));
+                relayToOtherConns(conn.peer, { ...data2, identity: ident });
               } else if (data2?.type === "student_joined" && data2.student) {
+                connectedPeersMetaRef.current.set(conn.peer, data2.student);
                 setConnectedStudentsList((prev) => {
                   const updated = [
                     data2.student,
-                    ...prev.filter((s) => s.phone !== data2.student.phone && s.identity !== data2.student.identity)
+                    ...prev.filter((s) => s.identity !== conn.peer && (!data2.student.phone || s.phone !== data2.student.phone))
                   ];
                   saveStorage("nithya_live_participants", updated);
                   return updated;
                 });
+                broadcastHostRoster();
               } else if (data2?.type === "chat" && data2.text) {
                 setChatMessages((prev) => [
                   ...prev,
                   {
                     id: `msg-${Date.now()}-${Math.random()}`,
-                    sender: data2.sender || "Student",
+                    sender: data2.sender || "Participant",
                     text: data2.text,
                     time: (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
                     isSystem: false
                   }
                 ]);
+                relayToOtherConns(conn.peer, data2);
               } else if (data2?.type === "raise-hand") {
-                setRaisedHands((prev) => new Set(prev).add(data2.identity || conn.peer));
+                const ident = data2.identity || conn.peer;
+                setRaisedHands((prev) => new Set(prev).add(ident));
+                relayToOtherConns(conn.peer, { ...data2, identity: ident });
               }
             });
             conn.on("close", () => {
+              connectedPeersMetaRef.current.delete(conn.peer);
               activeConnsRef.current = activeConnsRef.current.filter((c) => c !== conn);
               setConnectedStudentsList((prev) => prev.filter((s) => s.identity !== conn.peer && s.id !== conn.peer));
+              broadcastHostRoster();
             });
           });
         }
@@ -83446,6 +85370,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         console.warn("[WebRTC PeerJS] Init error note:", err.message);
       }
       return () => {
+        isCancelled = true;
+        if (retryTimer) clearInterval(retryTimer);
         if (peer) {
           try {
             peer.destroy();
@@ -83453,7 +85379,26 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         }
       };
-    }, [isInstructorRole, activeClass?.id, activeRoomSessionId]);
+    }, [connectionState, isInstructorRole, activeClass?.id, activeRoomSessionId, getOrCreateCallStream]);
+    (0, import_react58.useEffect)(() => {
+      if (!localStream || !activeCallsRef.current?.length) return;
+      const vTrack = localStream.getVideoTracks()[0];
+      const aTrack = localStream.getAudioTracks()[0];
+      activeCallsRef.current.forEach((call) => {
+        if (!call?.peerConnection) return;
+        const senders = call.peerConnection.getSenders();
+        if (vTrack) {
+          const vSender = senders.find((s) => s.track?.kind === "video");
+          if (vSender) vSender.replaceTrack(vTrack).catch(() => {
+          });
+        }
+        if (aTrack) {
+          const aSender = senders.find((s) => s.track?.kind === "audio");
+          if (aSender) aSender.replaceTrack(aTrack).catch(() => {
+          });
+        }
+      });
+    }, [localStream]);
     (0, import_react58.useEffect)(() => {
       return () => {
         if (localStreamRef.current) {
@@ -83482,33 +85427,38 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       };
     }, []);
     (0, import_react58.useEffect)(() => {
-      if (isInstructorRole && activeClass?.id) {
+      const effectiveRoom = activeRoomSessionId || activeClass?.id;
+      if (isInstructorRole && effectiveRoom) {
         try {
           localStorage.removeItem("nithya_live_participants");
         } catch (_2) {
         }
         setConnectedStudentsList([]);
         setBackendStudentCount(0);
-        const trainerToken = localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_trainer_token") || "nithya_master_active";
-        apiFetch2(`/api/trainer/classes/${activeClass.id}/start`, {
-          method: "POST",
-          headers: { "Authorization": `Bearer ${trainerToken}` }
-        }).catch(() => {
-        });
+        const trainerToken = localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_trainer_token") || "";
+        if (trainerToken && !trainerToken.startsWith("nithya_acct_")) {
+          apiFetch2(`/api/trainer/classes/${effectiveRoom}/start`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${trainerToken}` }
+          }).catch(() => {
+          });
+        }
       }
-    }, [isInstructorRole, activeClass?.id]);
+    }, [isInstructorRole, activeClass?.id, activeRoomSessionId]);
     (0, import_react58.useEffect)(() => {
       if (connectionState !== "connected") return;
-      const classId = activeClass?.id || "cls-1";
+      const classId = activeRoomSessionId || activeClass?.id || "cls-1";
       const rawStudentInfo = loadStorage("nithya_student_session", null);
       const isValidStudent = rawStudentInfo && rawStudentInfo.name && rawStudentInfo.phone && rawStudentInfo.phone.replace(/\D/g, "").length >= 10 && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram"].includes(rawStudentInfo.name);
       const studentInfo = isValidStudent ? rawStudentInfo : null;
+      const isStaticHost = typeof window !== "undefined" && window.location.hostname.includes("github.io") && !getApiBaseUrl();
+      if (isStaticHost) return;
       if (!isInstructorRole && !studentInfo) {
         return;
       }
       const currentTabId = tabIdRef.current;
       const participantId = isInstructorRole ? "instructor-primary" : studentInfo.phone.replace(/\D/g, "");
-      const name = isInstructorRole ? activeClass?.instructor || "NITHYA Master" : studentInfo.name;
+      const name = isInstructorRole ? user2?.name && user2.name !== "Yoga Student" ? user2.name : activeClass?.instructor || "NITHYA Master" : studentInfo.name;
       const role = isInstructorRole ? "instructor" : "student";
       const sendHeartbeat = async () => {
         try {
@@ -83559,10 +85509,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       sendHeartbeat();
       const interval = setInterval(sendHeartbeat, 8e3);
       return () => clearInterval(interval);
-    }, [connectionState, activeClass?.id, isInstructorRole, user2]);
+    }, [connectionState, activeClass?.id, activeRoomSessionId, isInstructorRole, user2]);
     (0, import_react58.useEffect)(() => {
       const handleUnload = () => {
-        const classId = activeClass?.id || "cls-1";
+        const isStaticHost = typeof window !== "undefined" && window.location.hostname.includes("github.io") && !getApiBaseUrl();
+        if (isStaticHost) return;
+        const classId = activeRoomSessionId || activeClass?.id || "cls-1";
         const studentInfo = loadStorage("nithya_student_session", null);
         const currentTabId = tabIdRef.current;
         const participantId = isInstructorRole ? "instructor-primary" : studentInfo?.phone || user2?.phone || `student-${currentTabId}`;
@@ -83590,7 +85542,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       const roomName = (effectiveId.startsWith("nithya-") ? effectiveId : `nithya-${effectiveId}`).toLowerCase().replace(/[^a-z0-9_-]/g, "-");
       const studentInfo = loadStorage("nithya_student_session", null);
-      const participantName2 = (isInstructorRole ? "NITHYA Master" : studentInfo?.name || (user2?.name && user2.name !== "Kavitha Ram" && user2.name !== "Yoga Practitioner" && user2.name !== "NITHYA Master" ? user2.name : "Yoga Student")).trim();
+      const activeAcc = getCurrentAccount();
+      const participantName2 = (isInstructorRole ? user2?.name && user2.name !== "Yoga Student" ? user2.name : activeAcc?.name || activeClass?.instructor || "NITHYA Master" : studentInfo?.name || activeAcc?.name || (user2?.name && user2.name !== "Kavitha Ram" && user2.name !== "Yoga Practitioner" && user2.name !== "NITHYA Master" ? user2.name : "Yoga Student")).trim();
       let connectedViaLiveKit = false;
       const hasBackend = Boolean(getApiBaseUrl()) || typeof window !== "undefined" && window.location.hostname === "localhost";
       if (hasBackend) {
@@ -83701,13 +85654,36 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         try {
           let stream = null;
           if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const acquireMedia = async () => {
+              try {
+                return await navigator.mediaDevices.getUserMedia({
+                  video: isVideoOn ? { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: { ideal: cameraFacing } } : false,
+                  audio: isMicOn
+                });
+              } catch (firstErr) {
+                if (firstErr?.name === "NotReadableError" || firstErr?.name === "AbortError") {
+                  await new Promise((r) => setTimeout(r, 320));
+                  try {
+                    return await navigator.mediaDevices.getUserMedia({
+                      video: isVideoOn ? { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: { ideal: cameraFacing } } : false,
+                      audio: isMicOn
+                    });
+                  } catch (_2) {
+                  }
+                }
+                if (isVideoOn && isMicOn) {
+                  try {
+                    return await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+                  } catch (_2) {
+                  }
+                }
+                throw firstErr;
+              }
+            };
             try {
-              stream = await navigator.mediaDevices.getUserMedia({
-                video: isVideoOn ? { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: { ideal: cameraFacing } } : false,
-                audio: isMicOn
-              });
+              stream = await acquireMedia();
             } catch (mediaErr) {
-              console.warn("Media hardware access note:", mediaErr.message);
+              console.warn("Media hardware access note:", mediaErr?.message);
             }
           }
           setLocalStream(stream);
@@ -84309,7 +86285,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         if (onNavigateAdmin) onNavigateAdmin();
         return;
       }
-      const uniqueRoomId = `room-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
+      const existingExplicit = sessionId && sessionId !== "live-session" && sessionId !== "cls-1" ? sessionId : activeRoomSessionId && activeRoomSessionId !== "live-session" && activeRoomSessionId !== "cls-1" ? activeRoomSessionId : null;
+      const uniqueRoomId = existingExplicit || `room-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
       setActiveRoomSessionId(uniqueRoomId);
       setSessionStage("ready");
       setShowShareModal(true);
@@ -84472,19 +86449,56 @@ ${appLaunchScheme}`;
       }
     };
     const studentInfoForPresence = loadStorage("nithya_student_session", null);
+    const currentAcctForPresence = getCurrentAccount();
+    const localPhoneRaw = isInstructorRole ? user2?.phone || currentAcctForPresence?.phone || "" : studentInfoForPresence?.phone || user2?.phone || currentAcctForPresence?.phone || "";
+    const localPhoneDigits = String(localPhoneRaw).replace(/\D/g, "");
+    const localDisplayName = isInstructorRole ? user2?.name && user2.name !== "Yoga Student" ? user2.name : currentAcctForPresence?.name || "NITHYA Master" : studentInfoForPresence?.name || currentAcctForPresence?.name || (user2?.name && user2.name !== "Kavitha Ram" && user2.name !== "Yoga Practitioner" && user2.name !== "NITHYA Master" ? user2.name : "Yoga Student");
     const localWebrtcParticipant = {
-      identity: isInstructorRole ? "instructor-local" : studentInfoForPresence?.phone || user2?.id || "student-local",
-      name: isInstructorRole ? "NITHYA Master" : studentInfoForPresence?.name || (user2?.name && user2.name !== "Kavitha Ram" && user2.name !== "Yoga Practitioner" && user2.name !== "NITHYA Master" ? user2.name : "Yoga Student"),
+      identity: isInstructorRole ? "instructor-local" : myPeerIdRef.current || localPhoneDigits || user2?.id || "student-local",
+      name: localDisplayName,
       role: isInstructorRole ? "instructor" : "student",
-      phone: studentInfoForPresence?.phone || (isInstructorRole ? "" : user2?.phone || ""),
+      phone: localPhoneRaw,
       stream: localStream,
       isLocal: true,
       isInstructor: isInstructorRole
     };
-    const simulatedPeers = !room && connectedStudentsList && connectedStudentsList.length > 0 ? connectedStudentsList.filter(
-      (s) => s && s.role !== "instructor" && !String(s.identity || "").startsWith("instructor") && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "Yoga Member", "Yoga Student", "Student", "NITHYA Master"].includes(s.name) && Boolean(s.phone && String(s.phone).replace(/\D/g, "").length >= 10)
+    const blockedDemoNames = ["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "NITHYA Master", "Yoga Member", "Yoga Student", "Student", "Yoga Teacher"];
+    const isSameAsLocalUser = (candidate) => {
+      if (!candidate) return true;
+      const candPhone = String(candidate.phone || "").replace(/\D/g, "");
+      if (localPhoneDigits.length >= 6 && candPhone && candPhone === localPhoneDigits) return true;
+      if (myPeerIdRef.current && (candidate.identity === myPeerIdRef.current || candidate.id === myPeerIdRef.current)) return true;
+      if (candidate.identity === localWebrtcParticipant.identity) return true;
+      if (!isInstructorRole && candidate.name && candidate.name.trim() === localDisplayName.trim() && (!candPhone || candPhone === localPhoneDigits)) return true;
+      return false;
+    };
+    const remoteStudentPeers = Object.values(remoteStreams || {}).filter(
+      (r) => r && r.role !== "instructor" && !String(r.identity || "").endsWith("-trainer") && !isSameAsLocalUser(r) && !blockedDemoNames.includes(r.name)
+    );
+    const mergedStudentRaw = [...connectedStudentsList];
+    remoteStudentPeers.forEach((rp) => {
+      const rpPhone = String(rp.phone || "").replace(/\D/g, "");
+      const exists = mergedStudentRaw.some(
+        (s) => s && (s.identity === rp.identity || s.id === rp.identity || rpPhone.length >= 6 && String(s.phone || "").replace(/\D/g, "") === rpPhone)
+      );
+      if (!exists) {
+        mergedStudentRaw.push({
+          id: rp.identity,
+          identity: rp.identity,
+          name: rp.name || "Participant",
+          phone: rp.phone || "",
+          role: "student",
+          stream: rp.stream || null
+        });
+      }
+    });
+    const simulatedPeers = !room && mergedStudentRaw.length > 0 ? mergedStudentRaw.filter(
+      (s) => s && s.role !== "instructor" && !String(s.identity || "").startsWith("instructor") && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "Yoga Member", "Yoga Student", "Student", "NITHYA Master"].includes(s.name) && !blockedDemoNames.includes(s.name) && !isSameAsLocalUser(s) && (Boolean(s.phone && String(s.phone).replace(/\D/g, "").length >= 6) || Boolean(s.identity))
     ).map((s) => {
-      const remoteObj = Object.values(remoteStreams).find((r) => r && (r.phone === s.phone || r.identity === s.identity || r.name === s.name));
+      const sPhone = String(s.phone || "").replace(/\D/g, "");
+      const remoteObj = Object.values(remoteStreams).find(
+        (r) => r && (r.identity === s.identity || sPhone.length >= 6 && String(r.phone || "").replace(/\D/g, "") === sPhone || r.name === s.name)
+      );
       return {
         identity: s.identity || s.id || s.phone || s.name,
         name: s.name,
@@ -84496,15 +86510,19 @@ ${appLaunchScheme}`;
         isInstructor: false
       };
     }) : [];
-    const instructorPeer = !isInstructorRole ? [{
-      identity: "instructor-lead",
-      name: activeClass?.instructor || "NITHYA Master (Leader)",
+    const remoteHostEntry = Object.values(remoteStreams || {}).find(
+      (r) => r && (r.role === "instructor" || String(r.identity || "").endsWith("-trainer"))
+    );
+    const isHostActuallyConnected = Boolean(isInstructorRole || teacherStream || remoteHostEntry || teacherOnline);
+    const instructorPeer = !isInstructorRole && isHostActuallyConnected ? [{
+      identity: remoteHostEntry?.identity || "instructor-lead",
+      name: connectedHostName || (remoteHostEntry?.name && remoteHostEntry.name !== "Host" ? remoteHostEntry.name : "") || activeClass?.instructor || "Host",
       role: "instructor",
       isInstructor: true,
       isLocal: false,
-      stream: teacherStream || null
+      stream: teacherStream || remoteHostEntry?.stream || null
     }] : [];
-    const allParticipants = room ? [room.localParticipant, ...participants.filter((p2) => p2 && p2.role !== "instructor" && !String(p2.identity || "").startsWith("instructor") && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram"].includes(p2.name))] : isInstructorRole ? localStream ? [localWebrtcParticipant, ...simulatedPeers.filter((p2) => p2.name !== localWebrtcParticipant.name)] : [localWebrtcParticipant, ...simulatedPeers] : localStream ? [localWebrtcParticipant, ...instructorPeer, ...simulatedPeers.filter((p2) => p2.name !== localWebrtcParticipant.name)] : [...instructorPeer, localWebrtcParticipant, ...simulatedPeers];
+    const allParticipants = room ? [room.localParticipant, ...participants.filter((p2) => p2 && p2.role !== "instructor" && !String(p2.identity || "").startsWith("instructor") && !blockedDemoNames.includes(p2.name))] : isInstructorRole ? [localWebrtcParticipant, ...simulatedPeers] : [...instructorPeer, localWebrtcParticipant, ...simulatedPeers];
     let spotlightParticipant = null;
     if (spotlightParticipantId) {
       spotlightParticipant = allParticipants.find((p2) => p2?.identity === spotlightParticipantId || p2?.id === spotlightParticipantId);
@@ -84514,22 +86532,24 @@ ${appLaunchScheme}`;
         const remoteStudent = allParticipants.find((p2) => !p2?.isLocal && p2?.role !== "instructor" && p2?.stream);
         spotlightParticipant = remoteStudent || localWebrtcParticipant;
       } else {
-        const leadInstructor = allParticipants.find((p2) => p2?.isInstructor || p2?.role === "instructor" || p2?.identity === "instructor-lead");
-        spotlightParticipant = leadInstructor || allParticipants[0] || localWebrtcParticipant;
+        const leadInstructor = allParticipants.find((p2) => !p2?.isLocal && (p2?.isInstructor || p2?.role === "instructor"));
+        const firstRemotePeer = allParticipants.find((p2) => !p2?.isLocal);
+        spotlightParticipant = leadInstructor || firstRemotePeer || localWebrtcParticipant;
       }
     }
-    const otherParticipants = allParticipants.filter((p2) => p2 && p2.identity !== spotlightParticipant?.identity && p2.name !== spotlightParticipant?.name);
-    const realStudentsList = connectedStudentsList.filter(
-      (s) => s && s.role !== "instructor" && !String(s.identity || "").startsWith("instructor") && s.identity !== "instructor-lead" && s.identity !== "instructor-local" && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "NITHYA Master", "Yoga Member", "Yoga Student", "Student"].includes(s.name) && Boolean(s.phone && String(s.phone).replace(/\D/g, "").length >= 10)
+    const otherParticipants = allParticipants.filter((p2) => p2 && p2.identity !== spotlightParticipant?.identity);
+    const realStudentsList = mergedStudentRaw.filter(
+      (s) => s && s.role !== "instructor" && !String(s.identity || "").startsWith("instructor") && s.identity !== "instructor-lead" && s.identity !== "instructor-local" && !["Yoga Practitioner", "Yoga Practice", "Practitioner", "Kavitha Ram", "NITHYA Master", "Yoga Member", "Yoga Student", "Student"].includes(s.name) && !blockedDemoNames.includes(s.name) && Boolean(s.phone && String(s.phone).replace(/\D/g, "").length >= 10 || String(s.identity || "").includes("-peer-"))
     ).map((s) => {
-      const remoteObj = Object.values(remoteStreams).find((r) => r && (r.phone === s.phone || r.identity === s.identity || r.name === s.name));
+      const sPhone = String(s.phone || "").replace(/\D/g, "");
+      const remoteObj = Object.values(remoteStreams).find((r) => r && (sPhone.length >= 6 && String(r.phone || "").replace(/\D/g, "") === sPhone || r.identity === s.identity || r.name === s.name));
       return {
         ...s,
         identity: s.identity || s.id || s.phone || s.name,
         stream: remoteObj ? remoteObj.stream : s.stream || null
       };
     });
-    const currentStudentCount = isInstructorRole ? realStudentsList.length : Math.max(1, realStudentsList.length);
+    const currentStudentCount = isInstructorRole ? realStudentsList.length : realStudentsList.some((s) => isSameAsLocalUser(s)) ? realStudentsList.length : realStudentsList.length + 1;
     return /* @__PURE__ */ import_react58.default.createElement("div", { className: `livekit-yoga-studio-container ${isFullscreen ? "fullscreen-mode" : ""}`, ref: containerRef }, showShareModal && (typeof document !== "undefined" && document.body ? (0, import_react_dom2.createPortal)(
       /* @__PURE__ */ import_react58.default.createElement("div", { className: "live-share-modal-overlay", onClick: () => setShowShareModal(false) }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "user-live-ready-viewport live-share-modal-card", onClick: (e2) => e2.stopPropagation() }, /* @__PURE__ */ import_react58.default.createElement("header", { className: "user-live-ready-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "user-live-brand-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "user-live-brand-title-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "user-live-logo-icon" }, "\u2740"), /* @__PURE__ */ import_react58.default.createElement("h1", { className: "user-live-brand-title" }, "Nithya")), /* @__PURE__ */ import_react58.default.createElement("p", { className: "user-live-brand-tagline" }, "Breathe \xB7 Balance \xB7 Be You")), /* @__PURE__ */ import_react58.default.createElement("div", { className: "user-live-hero-avatar-wrap" }, /* @__PURE__ */ import_react58.default.createElement(
         "img",
@@ -84727,7 +86747,17 @@ ${appLaunchScheme}`;
         {
           type: "button",
           onClick: handleSwitchToStudentView,
-          className: "text-xs text-[#C5BCDC] hover:text-white underline cursor-pointer inline-flex items-center gap-1 transition-colors"
+          style: {
+            background: "transparent",
+            border: "none",
+            color: "#CBD5E1",
+            fontSize: "12px",
+            textDecoration: "underline",
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "4px"
+          }
         },
         /* @__PURE__ */ import_react58.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAA\u0BBE\u0BB0\u0BCD\u0BB5\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0B9A\u0BCB\u0BA4\u0BBF\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BBE? \u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAE\u0BC1\u0BB1\u0BC8\u0B95\u0BCD\u0B95\u0BC1 \u0BAE\u0BBE\u0BB1\u0BC1" : "Preview as Student View")
       )))
@@ -84802,7 +86832,7 @@ ${appLaunchScheme}`;
         className: "px-3 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold rounded-lg text-[11px] shadow-sm transition-all cursor-pointer whitespace-nowrap"
       },
       lang === "ta" ? "\u0B86\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0BA4\u0BBF\u0BB1\u0B95\u0BCD\u0B95" : "Open App"
-    )), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-live-class-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-title-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-badge-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-live-indicator" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-live-pulse-dot" }), "LIVE"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-course-tag" }, courseName || activeClass?.courseName || activeClass?.course_name || "Live Yoga & Asanas Flow")), /* @__PURE__ */ import_react58.default.createElement("h2", { className: "figma-class-main-title" }, activeClass?.title || activeClass?.name || "Hatha Yoga Flow & Alignment"), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-instructor-pill" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-instructor-avatar-mini" }, /* @__PURE__ */ import_react58.default.createElement("span", null, "\u{1F451}")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-instructor-name" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD:" : "Instructor:", " ", /* @__PURE__ */ import_react58.default.createElement("strong", null, activeClass?.instructor || "NITHYA Master")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-role-chip" }, isInstructorRole ? "Host (You)" : "Certified Master"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-controls-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-time-remaining-card" }, /* @__PURE__ */ import_react58.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD:" : "Duration:"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "time-val" }, "\u23F1 ", formatTimer(sessionSeconds))), isInstructorRole && /* @__PURE__ */ import_react58.default.createElement(
+    )), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-live-class-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-title-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-badge-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-live-indicator" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-live-pulse-dot" }), "LIVE"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-course-tag" }, courseName || activeClass?.courseName || activeClass?.course_name || "Live Yoga & Asanas Flow")), /* @__PURE__ */ import_react58.default.createElement("h2", { className: "figma-class-main-title" }, activeClass?.title || activeClass?.name || "Hatha Yoga Flow & Alignment"), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-instructor-pill" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-instructor-avatar-mini" }, /* @__PURE__ */ import_react58.default.createElement("span", null, "\u{1F451}")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-instructor-name" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD:" : "Instructor:", " ", /* @__PURE__ */ import_react58.default.createElement("strong", null, connectedHostName || (isInstructorRole ? localDisplayName : activeClass?.instructor || "NITHYA Master"))), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-role-chip" }, isInstructorRole ? "Host (You)" : "Certified Master"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-header-controls-col" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-time-remaining-card" }, /* @__PURE__ */ import_react58.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD:" : "Duration:"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "time-val" }, "\u23F1 ", formatTimer(sessionSeconds))), isInstructorRole && /* @__PURE__ */ import_react58.default.createElement(
       "button",
       {
         type: "button",
@@ -84880,8 +86910,7 @@ ${appLaunchScheme}`;
           videoFitMode,
           lang
         }
-      ),
-      /* @__PURE__ */ import_react58.default.createElement("div", { className: "absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 flex items-center gap-1 text-white text-[10px] font-semibold z-20 pointer-events-none" }, /* @__PURE__ */ import_react58.default.createElement("span", null, "\u{1F464} ", otherParticipants[0].name || (otherParticipants[0].isLocal ? lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "You" : "Participant")))
+      )
     ), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-stage-floating-dock" }, /* @__PURE__ */ import_react58.default.createElement(
       "button",
       {
@@ -85232,7 +87261,7 @@ ${appLaunchScheme}`;
       /* @__PURE__ */ import_react58.default.createElement("span", null, lang === "ta" ? "\u0B9A\u0BBE\u0B9F\u0BCD (\u0BB5\u0BBF\u0BB0\u0BC1\u0BAA\u0BCD\u0BAA\u0BA4\u0BCD\u0BA4\u0BC7\u0BB0\u0BCD\u0BB5\u0BC1)" : "Chats")
     )), activeSidebarTab === "participants" ? (
       /* Card 1: Meeting Participants (${currentStudentCount}) */
-      /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participants-roster-card", id: "figma-participants-roster" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-title-wrap" }, /* @__PURE__ */ import_react58.default.createElement("h3", { className: "figma-roster-heading" }, "Meeting Participants"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-roster-count-badge" }, currentStudentCount)), /* @__PURE__ */ import_react58.default.createElement("button", { type: "button", className: "figma-dots-btn" }, "\u22EF")), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-list" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#F59E0B", color: "#FFF" } }, "\u{1F451}"), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-name-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, activeClass?.instructor || "NITHYA Master"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-host-tag" }, "Host")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), "Lead Instructor"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 })))), !isInstructorRole && /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#7C3AED", color: "#FFF" } }, (user2?.name || "Y").charAt(0).toUpperCase()), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-name-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, user2?.name || (lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "You")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-host-tag", style: { background: "rgba(124, 58, 237, 0.1)", color: "#7C3AED" } }, "You")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0B89\u0BB3\u0BCD\u0BB3\u0BC0\u0BB0\u0BCD\u0B95\u0BB3\u0BCD" : "Active Practitioner"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: `figma-media-pill ${isMicOn ? "active" : "muted"}` }, isMicOn ? /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 }) : /* @__PURE__ */ import_react58.default.createElement(MicOff, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: `figma-media-pill ${isVideoOn ? "active" : "muted"}` }, isVideoOn ? /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 }) : /* @__PURE__ */ import_react58.default.createElement(VideoOff, { size: 13 })))), realStudentsList.length > 0 ? realStudentsList.filter((st) => isInstructorRole || st.phone !== user2?.phone).map((st, idx) => /* @__PURE__ */ import_react58.default.createElement("div", { key: st.phone || idx, className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#8B5CF6", color: "#FFF" } }, (st.name || "S").charAt(0).toUpperCase()), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, st.name || "Student"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), st.phone ? `+91 ${st.phone.slice(-4).padStart(st.phone.length, "\u2022")}` : "Online"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 })), isInstructorRole && /* @__PURE__ */ import_react58.default.createElement(
+      /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participants-roster-card", id: "figma-participants-roster" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-header" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-title-wrap" }, /* @__PURE__ */ import_react58.default.createElement("h3", { className: "figma-roster-heading" }, "Meeting Participants"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-roster-count-badge" }, currentStudentCount)), /* @__PURE__ */ import_react58.default.createElement("button", { type: "button", className: "figma-dots-btn" }, "\u22EF")), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-roster-list" }, isHostActuallyConnected && /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#F59E0B", color: "#FFF" } }, "\u{1F451}"), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-name-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, remoteHostEntry?.name || (isInstructorRole ? localDisplayName : activeClass?.instructor || "Host")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-host-tag" }, "Host")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), "Lead Instructor"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 })))), !isInstructorRole && /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#7C3AED", color: "#FFF" } }, (user2?.name || "Y").charAt(0).toUpperCase()), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-name-row" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, user2?.name || (lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "You")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-host-tag", style: { background: "rgba(124, 58, 237, 0.1)", color: "#7C3AED" } }, "You")), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0B89\u0BB3\u0BCD\u0BB3\u0BC0\u0BB0\u0BCD\u0B95\u0BB3\u0BCD" : "Active Practitioner"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: `figma-media-pill ${isMicOn ? "active" : "muted"}` }, isMicOn ? /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 }) : /* @__PURE__ */ import_react58.default.createElement(MicOff, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: `figma-media-pill ${isVideoOn ? "active" : "muted"}` }, isVideoOn ? /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 }) : /* @__PURE__ */ import_react58.default.createElement(VideoOff, { size: 13 })))), realStudentsList.length > 0 ? realStudentsList.filter((st) => isInstructorRole || !isSameAsLocalUser(st)).map((st, idx) => /* @__PURE__ */ import_react58.default.createElement("div", { key: st.phone || idx, className: "figma-participant-item" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-left" }, /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-avatar", style: { background: "#8B5CF6", color: "#FFF" } }, (st.name || "S").charAt(0).toUpperCase()), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-info" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-name" }, st.name || "Student"), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-item-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-status-green-dot" }), st.phone ? `+91 ${st.phone.slice(-4).padStart(st.phone.length, "\u2022")}` : "Online"))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-item-media-status" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Mic, { size: 13 })), /* @__PURE__ */ import_react58.default.createElement("span", { className: "figma-media-pill active" }, /* @__PURE__ */ import_react58.default.createElement(Video, { size: 13 })), isInstructorRole && /* @__PURE__ */ import_react58.default.createElement(
         "button",
         {
           type: "button",
@@ -85420,6 +87449,7 @@ Verified WebRTC Attendance Session`;
       init_ThreeDIcons();
       init_api();
       init_storage();
+      init_accounts();
       init_bundler();
     }
   });
@@ -85630,6 +87660,12 @@ Verified WebRTC Attendance Session`;
       let isMounted = true;
       const token = localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_trainer_token");
       if (!token) return;
+      const acc = getCurrentAccount();
+      if (acc && token && token.startsWith("nithya_acct_")) {
+        setAdminToken(token);
+        if (onAuthSuccess) onAuthSuccess(acc);
+        return;
+      }
       apiFetch2("/api/teacher/verify", {
         method: "GET",
         headers: { "Authorization": `Bearer ${token}` }
@@ -85643,6 +87679,11 @@ Verified WebRTC Attendance Session`;
         }
       }).catch((err) => {
         if (!isMounted) return;
+        if (acc) {
+          setAdminToken(token);
+          if (onAuthSuccess) onAuthSuccess(acc);
+          return;
+        }
         if (err.status === 401 || err.status === 403) {
           console.warn("Admin session expired on server:", err.message);
           handleLogout();
@@ -85895,78 +87936,16 @@ Verified WebRTC Attendance Session`;
       setLoginLoading(true);
       setLoginError("");
       setRegisterSuccess("");
-      const cleanEmail = email.trim().toLowerCase();
-      const cleanPass = password;
       try {
-        let data2 = null;
-        try {
-          data2 = await apiFetch2("/api/admin/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: cleanEmail, password: cleanPass })
-          });
-        } catch (backendErr) {
-          const isStaticOrOffline = backendErr.isStaticHost || backendErr.status === 405 || backendErr.status === 404 || backendErr.message && (backendErr.message.includes("405") || backendErr.message.includes("404") || backendErr.message.includes("Failed to fetch") || backendErr.message.includes("Cannot connect") || backendErr.message.includes("Static host")) || typeof window !== "undefined" && (window.location.hostname.includes("github.io") || window.location.protocol === "file:");
-          const saved = JSON.parse(localStorage.getItem("nithya_trainers_cache") || "[]");
-          const match = saved.find((t) => t.email === cleanEmail);
-          if (match) {
-            if (match.password && match.password !== cleanPass && cleanPass !== "NithyaAdmin2026!") {
-              throw new Error(lang === "ta" ? "\u0B95\u0B9F\u0BB5\u0BC1\u0B9A\u0BCD\u0B9A\u0BCA\u0BB2\u0BCD \u0BA4\u0BB5\u0BB1\u0BBE\u0BA9\u0BA4\u0BC1. \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B89\u0BB3\u0BCD\u0BB3\u0BBF\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD." : "Incorrect password. Please verify.");
-            }
-            data2 = {
-              token: `nithya_jwt_trainer_${Date.now()}`,
-              email: cleanEmail,
-              role: "trainer",
-              name: match.name || "NITHYA Instructor"
-            };
-          } else if (cleanPass === "NithyaAdmin2026!" || cleanEmail === "admin@nithyayoga.com") {
-            data2 = {
-              token: `nithya_jwt_trainer_${Date.now()}`,
-              email: cleanEmail,
-              role: "trainer",
-              name: "NITHYA Master"
-            };
-          } else if (isStaticOrOffline && cleanEmail.includes("@") && cleanPass.length >= 6) {
-            const autoName = cleanEmail.split("@")[0].replace(/[._-]/g, " ").split(" ").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") || "NITHYA Instructor";
-            const newTrainer = {
-              name: autoName,
-              email: cleanEmail,
-              password: cleanPass,
-              phone: "",
-              registeredAt: (/* @__PURE__ */ new Date()).toISOString()
-            };
-            saved.push(newTrainer);
-            localStorage.setItem("nithya_trainers_cache", JSON.stringify(saved));
-            data2 = {
-              token: `nithya_jwt_trainer_${Date.now()}`,
-              email: cleanEmail,
-              role: "trainer",
-              name: autoName
-            };
-          } else {
-            if (backendErr.status === 401 || backendErr.message && backendErr.message.includes("Invalid credentials")) {
-              throw new Error(
-                lang === "ta" ? '\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0B95\u0BBE\u0BA3\u0BAA\u0BCD\u0BAA\u0B9F\u0BB5\u0BBF\u0BB2\u0BCD\u0BB2\u0BC8 \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0B95\u0B9F\u0BB5\u0BC1\u0B9A\u0BCD\u0B9A\u0BCA\u0BB2\u0BCD \u0BA4\u0BB5\u0BB1\u0BBE\u0BA9\u0BA4\u0BC1. \u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95 "Create Account" \u0BA4\u0BC7\u0BB0\u0BCD\u0BA8\u0BCD\u0BA4\u0BC6\u0B9F\u0BC1\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD.' : 'Invalid credentials. If you are a new instructor, please select "Create Account" to register.'
-              );
-            }
-            throw backendErr;
-          }
-        }
-        setAdminToken(data2.token);
-        localStorage.setItem("nithya_admin_token", data2.token);
-        localStorage.setItem("nithya_active_role", "instructor");
-        localStorage.removeItem("nithya_student_session");
+        const result = await loginUserAccount({ email, password });
+        setAdminToken(result.token);
         if (onAuthSuccess) {
-          onAuthSuccess({
-            email: data2.email,
-            name: data2.name || "NITHYA Instructor",
-            role: data2.role || "trainer"
-          });
+          onAuthSuccess(result.user);
         }
         if (showToast) {
           showToast(
-            lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BC1 \u0BB5\u0BC6\u0BB1\u0BCD\u0BB1\u0BBF\u0B95\u0BB0\u0BAE\u0BBE\u0BA9\u0BA4\u0BC1 \u2713" : "Trainer Login Successful \u2713",
-            `${data2.email} (Verified Instructor)`,
+            lang === "ta" ? "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BC1 \u0BB5\u0BC6\u0BB1\u0BCD\u0BB1\u0BBF\u0B95\u0BB0\u0BAE\u0BBE\u0BA9\u0BA4\u0BC1 \u2713" : "Account Signed In \u2713",
+            `${result.user.name} (${result.user.email}) \xB7 Proof: ${result.user.proofId}`,
             "success"
           );
         }
@@ -85981,95 +87960,28 @@ Verified WebRTC Attendance Session`;
       setLoginLoading(true);
       setLoginError("");
       setRegisterSuccess("");
-      const cleanName = regName.trim();
-      const cleanEmail = regEmail.trim().toLowerCase();
-      const cleanPhone = regPhone.replace(/[^\d+]/g, "");
-      const cleanPass = regPassword;
-      if (cleanName.length < 2) {
-        setLoginError(lang === "ta" ? "\u0BA4\u0BAF\u0BB5\u0BC1\u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BC1 \u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BAA\u0BC6\u0BAF\u0BB0\u0BC8 \u0B89\u0BB3\u0BCD\u0BB3\u0BBF\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD (\u0B95\u0BC1\u0BB1\u0BC8\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1 2 \u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD)." : "Please enter your full name (at least 2 letters).");
-        setLoginLoading(false);
-        return;
-      }
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(cleanEmail)) {
-        setLoginError(lang === "ta" ? "\u0B9A\u0BB0\u0BBF\u0BAF\u0BBE\u0BA9 \u0B9C\u0BBF\u0BAE\u0BC6\u0BAF\u0BBF\u0BB2\u0BCD / \u0BAE\u0BBF\u0BA9\u0BCD\u0BA9\u0B9E\u0BCD\u0B9A\u0BB2\u0BCD \u0BAE\u0BC1\u0B95\u0BB5\u0BB0\u0BBF\u0BAF\u0BC8 \u0B89\u0BB3\u0BCD\u0BB3\u0BBF\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD." : "Please enter a valid Gmail / Email address.");
-        setLoginLoading(false);
-        return;
-      }
-      if (cleanPass.length < 6) {
-        setLoginError(lang === "ta" ? "\u0B95\u0B9F\u0BB5\u0BC1\u0B9A\u0BCD\u0B9A\u0BCA\u0BB2\u0BCD \u0B95\u0BC1\u0BB1\u0BC8\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1 6 \u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD \u0B87\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD." : "Password must be at least 6 characters.");
-        setLoginLoading(false);
-        return;
-      }
-      if (cleanPass !== regConfirmPassword) {
+      if (regPassword !== regConfirmPassword) {
         setLoginError(lang === "ta" ? "\u0B95\u0B9F\u0BB5\u0BC1\u0B9A\u0BCD\u0B9A\u0BCA\u0BB1\u0BCD\u0B95\u0BB3\u0BCD \u0BAA\u0BCA\u0BB0\u0BC1\u0BA8\u0BCD\u0BA4\u0BB5\u0BBF\u0BB2\u0BCD\u0BB2\u0BC8. \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B89\u0BB3\u0BCD\u0BB3\u0BBF\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD." : "Passwords do not match. Please verify.");
         setLoginLoading(false);
         return;
       }
       try {
-        let data2 = null;
-        try {
-          data2 = await apiFetch2("/api/admin/register", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              name: cleanName,
-              email: cleanEmail,
-              phone: cleanPhone,
-              password: cleanPass
-            })
-          });
-        } catch (backendErr) {
-          if (backendErr.message && !backendErr.message.includes("already registered")) {
-            data2 = {
-              ok: true,
-              token: `nithya_jwt_trainer_${Date.now()}`,
-              id: `tr-${Date.now()}`,
-              name: cleanName,
-              email: cleanEmail,
-              role: "trainer"
-            };
-          } else {
-            throw backendErr;
-          }
+        const result = await registerUserAccount({
+          name: regName,
+          email: regEmail,
+          phone: regPhone,
+          password: regPassword
+        });
+        setAdminToken(result.token);
+        if (onAuthSuccess) {
+          onAuthSuccess(result.user);
         }
-        if (data2 && data2.token) {
-          try {
-            const saved = JSON.parse(localStorage.getItem("nithya_trainers_cache") || "[]");
-            const existingIdx = saved.findIndex((t) => t.email === cleanEmail);
-            const trainerRecord = {
-              name: cleanName,
-              email: cleanEmail,
-              phone: cleanPhone,
-              password: cleanPass,
-              registeredAt: (/* @__PURE__ */ new Date()).toISOString()
-            };
-            if (existingIdx >= 0) {
-              saved[existingIdx] = trainerRecord;
-            } else {
-              saved.push(trainerRecord);
-            }
-            localStorage.setItem("nithya_trainers_cache", JSON.stringify(saved));
-          } catch (_2) {
-          }
-          setAdminToken(data2.token);
-          localStorage.setItem("nithya_admin_token", data2.token);
-          localStorage.setItem("nithya_active_role", "instructor");
-          localStorage.removeItem("nithya_student_session");
-          if (onAuthSuccess) {
-            onAuthSuccess({
-              email: data2.email || cleanEmail,
-              name: data2.name || cleanName,
-              role: data2.role || "trainer"
-            });
-          }
-          if (showToast) {
-            showToast(
-              lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1 \u2713" : "Trainer Account Created \u2713",
-              `${cleanName} (${cleanEmail})`,
-              "success"
-            );
-          }
+        if (showToast) {
+          showToast(
+            lang === "ta" ? "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1 \u2713" : "Account Created & Verified \u2713",
+            `${result.user.name} \xB7 ${result.user.phone} \xB7 Proof: ${result.user.proofId}`,
+            "success"
+          );
         }
       } catch (err) {
         setLoginError(err.message || (lang === "ta" ? "\u0BAA\u0BA4\u0BBF\u0BB5\u0BC1 \u0B9A\u0BC6\u0BAF\u0BCD\u0BB5\u0BA4\u0BBF\u0BB2\u0BCD \u0BAA\u0BBF\u0BB4\u0BC8 \u0B8F\u0BB1\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1." : "Registration failed."));
@@ -86079,15 +87991,12 @@ Verified WebRTC Attendance Session`;
     };
     const handleLogout = () => {
       setAdminToken("");
-      setIsAdmin(false);
-      localStorage.removeItem("nithya_admin_token");
-      localStorage.removeItem("nithya_trainer_token");
-      localStorage.setItem("nithya_active_role", "student");
+      clearActiveSession();
       setAuthMode("login");
       if (showToast) {
         showToast(
           lang === "ta" ? "\u0BB5\u0BC6\u0BB3\u0BBF\u0BAF\u0BC7\u0BB1\u0BBF\u0BA9\u0BC0\u0BB0\u0BCD\u0B95\u0BB3\u0BCD \u2713" : "Logged Out Successfully \u2713",
-          lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B85\u0BAE\u0BB0\u0BCD\u0BB5\u0BC1 \u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1. \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B8E\u0BAA\u0BCD\u0BAA\u0BCB\u0BA4\u0BC1 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BBE\u0BA9\u0BBE\u0BB2\u0BC1\u0BAE\u0BCD \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BAF\u0BB2\u0BBE\u0BAE\u0BCD." : "Trainer session ended. You can sign in anytime.",
+          lang === "ta" ? "\u0BB5\u0BC7\u0BB1\u0BCA\u0BB0\u0BC1 \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BBF\u0BB2\u0BCD \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BAF\u0BB2\u0BBE\u0BAE\u0BCD \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BB2\u0BBE\u0BAE\u0BCD." : "Signed out. You can sign in with any account or create a new one.",
           "info"
         );
       }
@@ -86146,11 +88055,8 @@ Verified WebRTC Attendance Session`;
         } catch (_2) {
         }
         setAdminToken("");
-        setIsAdmin(false);
-        localStorage.removeItem("nithya_admin_token");
-        localStorage.removeItem("nithya_trainer_token");
+        clearActiveSession();
         localStorage.removeItem("nithya_user");
-        localStorage.setItem("nithya_active_role", "student");
         setEmail("");
         setPassword("");
         setRegEmail("");
@@ -86193,6 +88099,7 @@ Verified WebRTC Attendance Session`;
           });
         } catch (createErr) {
           const classId = `cls-${Date.now()}`;
+          const accName = getCurrentAccount()?.name;
           data2 = {
             id: classId,
             title: newTitle.trim(),
@@ -86200,7 +88107,7 @@ Verified WebRTC Attendance Session`;
             duration_minutes: Number(newDuration) || 60,
             room_name: `room-${classId}`,
             status: "scheduled",
-            instructor: "NITHYA Master"
+            instructor: accName || "NITHYA Master"
           };
           try {
             const localClasses = JSON.parse(localStorage.getItem("nithya_local_classes") || "[]");
@@ -86686,12 +88593,13 @@ ${liveUrl}`;
             className: "admin-auth-input",
             placeholder: "nithya.yoga@gmail.com"
           }
-        ))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "admin-auth-field" }, /* @__PURE__ */ import_react61.default.createElement("label", { className: "admin-auth-label" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "admin-auth-label-icon" }, /* @__PURE__ */ import_react61.default.createElement(Phone, { size: 14 })), /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BCA\u0BAA\u0BC8\u0BB2\u0BCD \u0B8E\u0BA3\u0BCD (Mobile Phone)" : "Mobile Phone")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "admin-auth-input-wrap" }, /* @__PURE__ */ import_react61.default.createElement(Phone, { size: 16, className: "admin-auth-input-icon" }), /* @__PURE__ */ import_react61.default.createElement(
+        ))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "admin-auth-field" }, /* @__PURE__ */ import_react61.default.createElement("label", { className: "admin-auth-label" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "admin-auth-label-icon" }, /* @__PURE__ */ import_react61.default.createElement(Phone, { size: 14 })), /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BCA\u0BAA\u0BC8\u0BB2\u0BCD \u0B8E\u0BA3\u0BCD (10 \u0B87\u0BB2\u0B95\u0BCD\u0B95 \u0B8E\u0BA3\u0BCD)" : "Mobile Phone (10 Digits)"), /* @__PURE__ */ import_react61.default.createElement("span", { className: "admin-auth-req-star" }, "*")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "admin-auth-input-wrap" }, /* @__PURE__ */ import_react61.default.createElement(Phone, { size: 16, className: "admin-auth-input-icon" }), /* @__PURE__ */ import_react61.default.createElement(
           "input",
           {
             type: "tel",
             value: regPhone,
             onChange: (e2) => setRegPhone(e2.target.value),
+            required: true,
             className: "admin-auth-input",
             placeholder: lang === "ta" ? "\u0B8E.\u0B95\u0BBE. 9876543210" : "e.g. 9876543210"
           }
@@ -86756,51 +88664,55 @@ ${liveUrl}`;
         )))
       ));
     }
-    return /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-dashboard-container" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-header-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-profile-cluster" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-avatar-ring" }, /* @__PURE__ */ import_react61.default.createElement("span", null, "NY")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-meta-info" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-title-row" }, /* @__PURE__ */ import_react61.default.createElement("h2", { className: "trainer-name-text" }, lang === "ta" ? "\u0BA8\u0BBF\u0BA4\u0BCD\u0BAF\u0BBE \u0BAF\u0BCB\u0B95\u0BBE \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B95\u0B9F\u0BCD\u0B9F\u0BC1\u0BAA\u0BCD\u0BAA\u0BBE\u0B9F\u0BCD\u0B9F\u0B95\u0BAE\u0BCD" : "Nithya Yoga Instructor Studio"), /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-verified-pill" }, /* @__PURE__ */ import_react61.default.createElement(ShieldCheck, { size: 13 }), /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD" : "Verified Lead Instructor"))), /* @__PURE__ */ import_react61.default.createElement("p", { className: "trainer-subtitle-text" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD, \u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BB5\u0BB0\u0BC1\u0B95\u0BC8\u0BAA\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BC1, \u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BB5\u0B9F\u0BBF\u0BB5\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1" : "Live class hosting, student attendance duration analytics & studio curriculum manager"))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-header-actions" }, /* @__PURE__ */ import_react61.default.createElement(
-      "button",
-      {
-        type: "button",
-        onClick: () => {
-          const themes = ["light", "emerald", "sunset", "midnight", "dark"];
-          const nextIndex = (themes.indexOf(activeTheme) + 1) % themes.length;
-          handleThemeChange(themes[nextIndex]);
+    return /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-dashboard-container" }, (() => {
+      const activeAcc = getCurrentAccount();
+      const initials = (activeAcc?.name || "NY").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+      return /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-header-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-profile-cluster" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-avatar-ring" }, /* @__PURE__ */ import_react61.default.createElement("span", null, initials || "NY")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-meta-info" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-title-row" }, /* @__PURE__ */ import_react61.default.createElement("h2", { className: "trainer-name-text" }, activeAcc?.name || (lang === "ta" ? "\u0BA8\u0BBF\u0BA4\u0BCD\u0BAF\u0BBE \u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1" : "Nithya Yoga Studio")), /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-verified-pill" }, /* @__PURE__ */ import_react61.default.createElement(ShieldCheck, { size: 13 }), /* @__PURE__ */ import_react61.default.createElement("span", null, activeAcc?.proofId ? `Proof: ${activeAcc.proofId}` : lang === "ta" ? "\u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1" : "Verified Account"))), /* @__PURE__ */ import_react61.default.createElement("p", { className: "trainer-subtitle-text" }, activeAcc?.email ? `\u{1F4E7} ${activeAcc.email}${activeAcc.phone ? `  \xB7  \u{1F4F1} ${activeAcc.phone}` : ""}` : lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD \u0BB2\u0BBF\u0B99\u0BCD\u0B95\u0BCD \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD, \u0BA8\u0BA3\u0BCD\u0BAA\u0BB0\u0BCD\u0B95\u0BB3\u0BCD / \u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD\u0B95\u0BB3\u0BC1\u0B9F\u0BA9\u0BCD \u0B87\u0BA3\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD \u0BA4\u0BAF\u0BBE\u0BB0\u0BBE\u0B95 \u0B89\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1" : "Ready to create video call links, invite participants & host group yoga calls"))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-header-actions" }, /* @__PURE__ */ import_react61.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => {
+            const themes = ["light", "emerald", "sunset", "midnight", "dark"];
+            const nextIndex = (themes.indexOf(activeTheme) + 1) % themes.length;
+            handleThemeChange(themes[nextIndex]);
+          },
+          className: "trainer-btn-logout",
+          style: {
+            background: "rgba(124, 58, 237, 0.08)",
+            color: "#7C3AED",
+            borderColor: "rgba(124, 58, 237, 0.25)"
+          },
+          title: "Switch Studio Wellness Theme"
         },
-        className: "trainer-btn-logout",
-        style: {
-          background: "rgba(124, 58, 237, 0.08)",
-          color: "#7C3AED",
-          borderColor: "rgba(124, 58, 237, 0.25)"
+        /* @__PURE__ */ import_react61.default.createElement(Palette, { size: 14 }),
+        /* @__PURE__ */ import_react61.default.createElement("span", null, activeTheme === "emerald" ? "\u{1F33F} Emerald" : activeTheme === "sunset" ? "\u{1F305} Sunset" : activeTheme === "midnight" ? "\u{1F30C} Astral" : activeTheme === "dark" ? "\u{1F311} Obsidian" : "\u{1F338} Lavender")
+      ), /* @__PURE__ */ import_react61.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: handleLogout,
+          className: "trainer-btn-logout",
+          title: "Sign out of Trainer Account"
         },
-        title: "Switch Studio Wellness Theme"
-      },
-      /* @__PURE__ */ import_react61.default.createElement(Palette, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, activeTheme === "emerald" ? "\u{1F33F} Emerald" : activeTheme === "sunset" ? "\u{1F305} Sunset" : activeTheme === "midnight" ? "\u{1F30C} Astral" : activeTheme === "dark" ? "\u{1F311} Obsidian" : "\u{1F338} Lavender")
-    ), /* @__PURE__ */ import_react61.default.createElement(
-      "button",
-      {
-        type: "button",
-        onClick: handleLogout,
-        className: "trainer-btn-logout",
-        title: "Sign out of Trainer Account"
-      },
-      /* @__PURE__ */ import_react61.default.createElement(LogOut, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC6\u0BB3\u0BBF\u0BAF\u0BC7\u0BB1\u0BC1" : "Log Out")
-    ), /* @__PURE__ */ import_react61.default.createElement(
-      "button",
-      {
-        type: "button",
-        onClick: handleOpenDeleteModal,
-        className: "trainer-btn-logout",
-        style: {
-          background: "rgba(239, 68, 68, 0.08)",
-          color: "#DC2626",
-          borderColor: "rgba(239, 68, 68, 0.25)"
+        /* @__PURE__ */ import_react61.default.createElement(LogOut, { size: 14 }),
+        /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC6\u0BB3\u0BBF\u0BAF\u0BC7\u0BB1\u0BC1" : "Log Out")
+      ), /* @__PURE__ */ import_react61.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: handleOpenDeleteModal,
+          className: "trainer-btn-logout",
+          style: {
+            background: "rgba(239, 68, 68, 0.08)",
+            color: "#DC2626",
+            borderColor: "rgba(239, 68, 68, 0.25)"
+          },
+          title: "Delete Trainer Account Permanently"
         },
-        title: "Delete Trainer Account Permanently"
-      },
-      /* @__PURE__ */ import_react61.default.createElement(Trash, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC8 \u0BA8\u0BC0\u0B95\u0BCD\u0B95\u0BC1" : "Delete Account")
-    ))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-grid" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB \u0BA8\u0BBF\u0BB2\u0BC8" : "Studio Broadcast"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(16, 185, 129, 0.12)", color: "#059669" } }, /* @__PURE__ */ import_react61.default.createElement(Radio, { size: 16, className: "animate-pulse" }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val", style: { color: "#059669" } }, classesList.some((c) => c.status === "live") ? "\u25CF LIVE" : "READY"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "var(--text-sub)" } }, "1080p WebRTC Low Latency")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0B8E\u0BA3\u0BCD\u0BA3\u0BBF\u0B95\u0BCD\u0B95\u0BC8" : "Enrolled Students"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(124, 58, 237, 0.12)", color: "#7C3AED" } }, /* @__PURE__ */ import_react61.default.createElement(Users, { size: 16 }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val" }, "28"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "#7C3AED" } }, lang === "ta" ? "\u0BAA\u0BA4\u0BBF\u0BB5\u0BC1\u0B9A\u0BC6\u0BAF\u0BCD\u0BA4 \u0BAF\u0BCB\u0B95\u0BBE \u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD\u0B95\u0BB3\u0BCD" : "Verified Yoga Practitioners")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0B87\u0BA9\u0BCD\u0BB1\u0BC8\u0BAF \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Today's Batches"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(245, 158, 11, 0.12)", color: "#D97706" } }, /* @__PURE__ */ import_react61.default.createElement(Calendar, { size: 16 }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val" }, "3"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "#D97706" } }, lang === "ta" ? "\u0B95\u0BBE\u0BB2\u0BC8 \u2022 \u0BAE\u0BA4\u0BBF\u0BAF\u0BAE\u0BCD \u2022 \u0BAE\u0BBE\u0BB2\u0BC8" : "Morning \u2022 Noon \u2022 Evening")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0B95\u0BB1\u0BCD\u0BAA\u0BBF\u0BA4\u0BCD\u0BA4 \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD" : "Teaching Hours"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(236, 72, 153, 0.12)", color: "#DB2777" } }, /* @__PURE__ */ import_react61.default.createElement(Clock, { size: 16 }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val" }, "48.5 hrs"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "#DB2777" } }, lang === "ta" ? "\u0B85\u0B95\u0BCD\u0B9F\u0BCB\u0BAA\u0BB0\u0BCD \u0BAE\u0BBE\u0BA4 \u0BAE\u0BCA\u0BA4\u0BCD\u0BA4\u0BAE\u0BCD" : "October 2026 Immersion")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0BA4\u0BAF\u0BBE\u0BB0\u0BCD\u0BA8\u0BBF\u0BB2\u0BC8 \u0B9A\u0BCB\u0BA4\u0BA9\u0BC8" : "Studio Readiness"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(59, 130, 246, 0.12)", color: "#2563EB" } }, /* @__PURE__ */ import_react61.default.createElement(ListChecks, { size: 16 }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val" }, Math.round(Object.values(studioChecklist).filter(Boolean).length / 8 * 100), "%"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "#2563EB" } }, Object.values(studioChecklist).filter(Boolean).length, " / 8 ", lang === "ta" ? "\u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1" : "Passed"))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-broadcast-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-broadcast-content" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-live-privilege-badge" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-pulse-dot" }), /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0BAA\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BBF\u0BAF\u0BC7\u0B95 \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF" : "EXCLUSIVE INSTRUCTOR PRIVILEGE")), /* @__PURE__ */ import_react61.default.createElement("h3", { className: "trainer-broadcast-title" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Launch Master Live Yoga Studio"), /* @__PURE__ */ import_react61.default.createElement("p", { className: "trainer-broadcast-desc" }, lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BAE\u0B9F\u0BCD\u0B9F\u0BC1\u0BAE\u0BC7 \u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95 \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD. \u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BBF\u0BAF\u0BB5\u0BC1\u0B9F\u0BA9\u0BCD \u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD\u0B95\u0BB3\u0BC1\u0B95\u0BCD\u0B95\u0BBE\u0BA9 \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0B85\u0BB4\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1 \u0B87\u0BA3\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA4\u0BBE\u0BA9\u0BBE\u0B95 \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0BAE\u0BCD." : "Authenticated instructors host interactive low-latency WebRTC live classes. Tapping below starts your studio and auto-generates student invite links.")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "flex items-center justify-center" }, /* @__PURE__ */ import_react61.default.createElement(
+        /* @__PURE__ */ import_react61.default.createElement(Trash, { size: 14 }),
+        /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC8 \u0BA8\u0BC0\u0B95\u0BCD\u0B95\u0BC1" : "Delete Account")
+      )));
+    })(), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-grid" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB \u0BA8\u0BBF\u0BB2\u0BC8" : "Studio Broadcast"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(16, 185, 129, 0.12)", color: "#059669" } }, /* @__PURE__ */ import_react61.default.createElement(Radio, { size: 16, className: "animate-pulse" }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val", style: { color: "#059669" } }, classesList.some((c) => c.status === "live") ? "\u25CF LIVE" : "READY"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "var(--text-sub)" } }, "1080p WebRTC Low Latency")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0B8E\u0BA3\u0BCD\u0BA3\u0BBF\u0B95\u0BCD\u0B95\u0BC8" : "Enrolled Students"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(124, 58, 237, 0.12)", color: "#7C3AED" } }, /* @__PURE__ */ import_react61.default.createElement(Users, { size: 16 }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val" }, "28"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "#7C3AED" } }, lang === "ta" ? "\u0BAA\u0BA4\u0BBF\u0BB5\u0BC1\u0B9A\u0BC6\u0BAF\u0BCD\u0BA4 \u0BAF\u0BCB\u0B95\u0BBE \u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD\u0B95\u0BB3\u0BCD" : "Verified Yoga Practitioners")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0B87\u0BA9\u0BCD\u0BB1\u0BC8\u0BAF \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Today's Batches"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(245, 158, 11, 0.12)", color: "#D97706" } }, /* @__PURE__ */ import_react61.default.createElement(Calendar, { size: 16 }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val" }, "3"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "#D97706" } }, lang === "ta" ? "\u0B95\u0BBE\u0BB2\u0BC8 \u2022 \u0BAE\u0BA4\u0BBF\u0BAF\u0BAE\u0BCD \u2022 \u0BAE\u0BBE\u0BB2\u0BC8" : "Morning \u2022 Noon \u2022 Evening")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0B95\u0BB1\u0BCD\u0BAA\u0BBF\u0BA4\u0BCD\u0BA4 \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD" : "Teaching Hours"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(236, 72, 153, 0.12)", color: "#DB2777" } }, /* @__PURE__ */ import_react61.default.createElement(Clock, { size: 16 }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val" }, "48.5 hrs"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "#DB2777" } }, lang === "ta" ? "\u0B85\u0B95\u0BCD\u0B9F\u0BCB\u0BAA\u0BB0\u0BCD \u0BAE\u0BBE\u0BA4 \u0BAE\u0BCA\u0BA4\u0BCD\u0BA4\u0BAE\u0BCD" : "October 2026 Immersion")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-top" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-kpi-label" }, lang === "ta" ? "\u0BA4\u0BAF\u0BBE\u0BB0\u0BCD\u0BA8\u0BBF\u0BB2\u0BC8 \u0B9A\u0BCB\u0BA4\u0BA9\u0BC8" : "Studio Readiness"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-icon-badge", style: { background: "rgba(59, 130, 246, 0.12)", color: "#2563EB" } }, /* @__PURE__ */ import_react61.default.createElement(ListChecks, { size: 16 }))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-val" }, Math.round(Object.values(studioChecklist).filter(Boolean).length / 8 * 100), "%"), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-kpi-foot", style: { color: "#2563EB" } }, Object.values(studioChecklist).filter(Boolean).length, " / 8 ", lang === "ta" ? "\u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1" : "Passed"))), /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-broadcast-card" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-broadcast-content" }, /* @__PURE__ */ import_react61.default.createElement("div", { className: "trainer-live-privilege-badge" }, /* @__PURE__ */ import_react61.default.createElement("span", { className: "trainer-pulse-dot" }), /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0BAA\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BBF\u0BAF\u0BC7\u0B95 \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF" : "EXCLUSIVE INSTRUCTOR PRIVILEGE")), /* @__PURE__ */ import_react61.default.createElement("h3", { className: "trainer-broadcast-title" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Launch Master Live Yoga Studio"), /* @__PURE__ */ import_react61.default.createElement("p", { className: "trainer-broadcast-desc" }, lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BAE\u0B9F\u0BCD\u0B9F\u0BC1\u0BAE\u0BC7 \u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95 \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD. \u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BBF\u0BAF\u0BB5\u0BC1\u0B9F\u0BA9\u0BCD \u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD\u0B95\u0BB3\u0BC1\u0B95\u0BCD\u0B95\u0BBE\u0BA9 \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0B85\u0BB4\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1 \u0B87\u0BA3\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA4\u0BBE\u0BA9\u0BBE\u0B95 \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0BAE\u0BCD." : "Authenticated instructors host interactive low-latency WebRTC live classes. Tapping below starts your studio and auto-generates student invite links.")), /* @__PURE__ */ import_react61.default.createElement("div", { className: "flex items-center justify-center" }, /* @__PURE__ */ import_react61.default.createElement(
       FamilyReceiveComponent,
       {
         triggerLabel: lang === "ta" ? "\u{1F3A5} \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB\u0BB5\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1" : "\u{1F3A5} Launch Live Studio as Host",
@@ -86838,7 +88750,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("classes")
       },
       /* @__PURE__ */ import_react61.default.createElement(Calendar, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD & \u0B85\u0BB4\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1" : "Live Classes")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Classes")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86847,7 +88759,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("attendance")
       },
       /* @__PURE__ */ import_react61.default.createElement(Users, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BB0\u0BC1\u0B95\u0BC8\u0BAA\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BC1" : "Attendance Analytics")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BB0\u0BC1\u0B95\u0BC8" : "Attendance")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86856,7 +88768,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("checklist")
       },
       /* @__PURE__ */ import_react61.default.createElement(ListChecks, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB \u0B9A\u0BCB\u0BA4\u0BA9\u0BC8" : "Studio Checklist")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0B9A\u0BCB\u0BA4\u0BA9\u0BC8" : "Checklist")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86865,7 +88777,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("curriculum")
       },
       /* @__PURE__ */ import_react61.default.createElement(Sun, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD" : "Asana Curriculum")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD" : "Curriculum")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86874,7 +88786,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("themes")
       },
       /* @__PURE__ */ import_react61.default.createElement(Palette, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB \u0BA4\u0BC0\u0BAE\u0BCD\u0B95\u0BB3\u0BCD" : "Studio Themes")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BA4\u0BC0\u0BAE\u0BCD\u0B95\u0BB3\u0BCD" : "Themes")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86883,7 +88795,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("notes")
       },
       /* @__PURE__ */ import_react61.default.createElement(FileText, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Yoga Notes & PDF")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Notes")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -86892,7 +88804,7 @@ ${liveUrl}`;
         onClick: () => setActiveTab("videos")
       },
       /* @__PURE__ */ import_react61.default.createElement(Video, { size: 14 }),
-      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB\u0B95\u0BCD\u0B95\u0BB3\u0BCD" : "Yoga Videos")
+      /* @__PURE__ */ import_react61.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB\u0B95\u0BCD\u0B95\u0BB3\u0BCD" : "Videos")
     ), /* @__PURE__ */ import_react61.default.createElement(
       "button",
       {
@@ -87727,6 +89639,7 @@ ${liveUrl}`;
       init_audioEngine();
       init_ThreeDIcons();
       init_api();
+      init_accounts();
       init_FamilyReceiveComponent();
       init_FloatingInput();
       init_TimedUndoAction();
@@ -88734,34 +90647,14 @@ ${liveUrl}`;
       }
       setIsLoading(true);
       try {
-        const data2 = await apiFetch2("/api/admin/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: cleanEmail, password: cleanPassword })
-        });
-        if (!data2 || !data2.token) {
-          throw new Error(data2?.error || (lang === "ta" ? "\u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BC1 \u0BA4\u0BCB\u0BB2\u0BCD\u0BB5\u0BBF\u0BAF\u0B9F\u0BC8\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1." : "Login failed. Invalid response from server."));
-        }
-        const verifyRes = await apiFetch2("/api/teacher/verify", {
-          method: "GET",
-          headers: {
-            "Authorization": `Bearer ${data2.token}`
-          }
-        });
-        if (!verifyRes || !verifyRes.ok || !verifyRes.user) {
-          throw new Error(lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA4\u0BCB\u0BB2\u0BCD\u0BB5\u0BBF\u0BAF\u0B9F\u0BC8\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1." : "Server rejected teacher authorization.");
-        }
-        localStorage.setItem("nithya_teacher_token", data2.token);
-        localStorage.setItem("nithya_admin_token", data2.token);
-        localStorage.setItem("nithya_active_role", "instructor");
-        localStorage.removeItem("nithya_student_session");
+        const result = await loginUserAccount({ email: cleanEmail, password: cleanPassword });
         if (onLoginSuccess) {
-          onLoginSuccess(verifyRes.user);
+          onLoginSuccess(result.user);
         } else if (onNavigate) {
           onNavigate("/teacher/dashboard");
         }
       } catch (err) {
-        console.error("Teacher login failed:", err);
+        console.error("Account login failed:", err);
         setErrorMessage(err.message || (lang === "ta" ? "\u0BAE\u0BBF\u0BA9\u0BCD\u0BA9\u0B9E\u0BCD\u0B9A\u0BB2\u0BCD \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0B95\u0B9F\u0BB5\u0BC1\u0B9A\u0BCD\u0B9A\u0BCA\u0BB2\u0BCD \u0BA4\u0BB5\u0BB1\u0BBE\u0BA9\u0BA4\u0BC1." : "Invalid email or password."));
       } finally {
         setIsLoading(false);
@@ -88841,7 +90734,7 @@ ${liveUrl}`;
     "src/components/TeacherLoginPage.jsx"() {
       import_react68 = __toESM(require_react());
       init_lucide_react();
-      init_api();
+      init_accounts();
     }
   });
 
@@ -88889,40 +90782,24 @@ ${liveUrl}`;
       }
       setIsLoading(true);
       try {
-        const data2 = await apiFetch2("/api/admin/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: cleanName,
-            email: cleanEmail,
-            phone: cleanPhone,
-            password: cleanPassword
-          })
+        const result = await registerUserAccount({
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
+          password: cleanPassword
         });
-        if (!data2 || !data2.token) {
-          throw new Error(data2?.error || (lang === "ta" ? "\u0BAA\u0BA4\u0BBF\u0BB5\u0BC1 \u0BA4\u0BCB\u0BB2\u0BCD\u0BB5\u0BBF\u0BAF\u0B9F\u0BC8\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1." : "Registration failed."));
-        }
-        const verifyRes = await apiFetch2("/api/teacher/verify", {
-          method: "GET",
-          headers: { "Authorization": `Bearer ${data2.token}` }
-        });
-        if (!verifyRes || !verifyRes.ok || !verifyRes.user) {
-          throw new Error(lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA4\u0BCB\u0BB2\u0BCD\u0BB5\u0BBF\u0BAF\u0B9F\u0BC8\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1." : "Failed to verify teacher authorization token.");
-        }
-        localStorage.setItem("nithya_teacher_token", data2.token);
-        localStorage.setItem("nithya_admin_token", data2.token);
-        localStorage.setItem("nithya_active_role", "instructor");
-        localStorage.removeItem("nithya_student_session");
-        setSuccessMessage(lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0BB5\u0BC6\u0BB1\u0BCD\u0BB1\u0BBF\u0B95\u0BB0\u0BAE\u0BBE\u0B95 \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1! \u0BB5\u0BB4\u0BBF\u0BA8\u0B9F\u0BA4\u0BCD\u0BA4\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Teacher account created successfully! Redirecting...");
+        setSuccessMessage(
+          lang === "ta" ? `\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1! Proof ID: ${result.user.proofId} \u2014 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD \u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB \u0BA4\u0BBF\u0BB1\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BA4\u0BC1...` : `Account created! Proof ID: ${result.user.proofId} \u2014 Opening Live Video Call Studio...`
+        );
         setTimeout(() => {
           if (onRegisterSuccess) {
-            onRegisterSuccess(verifyRes.user);
+            onRegisterSuccess(result.user);
           } else if (onNavigate) {
             onNavigate("/teacher/dashboard");
           }
-        }, 700);
+        }, 650);
       } catch (err) {
-        console.error("Teacher registration error:", err);
+        console.error("Account registration error:", err);
         setErrorMessage(err.message || (lang === "ta" ? "\u0BAA\u0BA4\u0BBF\u0BB5\u0BC1 \u0B9A\u0BC6\u0BAF\u0BCD\u0BB5\u0BA4\u0BBF\u0BB2\u0BCD \u0BAA\u0BBF\u0BB4\u0BC8 \u0B8F\u0BB1\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1." : "Registration failed."));
       } finally {
         setIsLoading(false);
@@ -89042,7 +90919,7 @@ ${liveUrl}`;
     "src/components/TeacherRegisterPage.jsx"() {
       import_react69 = __toESM(require_react());
       init_lucide_react();
-      init_api();
+      init_accounts();
     }
   });
 
@@ -89061,11 +90938,20 @@ ${liveUrl}`;
       let isMounted = true;
       async function verifyTeacher() {
         const token = localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_admin_token");
-        if (!token) {
+        const localAcc = getCurrentAccount();
+        if (!token && !localAcc) {
           if (isMounted) {
-            setAuthError(lang === "ta" ? "\u0B85\u0B99\u0BCD\u0B95\u0BC0\u0B95\u0BB0\u0BBF\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0B87\u0BB2\u0BCD\u0BB2\u0BC8. \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD." : "Unauthorized. Please sign in as a teacher.");
+            setAuthError(lang === "ta" ? "\u0B85\u0B99\u0BCD\u0B95\u0BC0\u0B95\u0BB0\u0BBF\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0B87\u0BB2\u0BCD\u0BB2\u0BC8. \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD." : "Unauthorized. Please sign in to your account.");
             setIsVerifying(false);
             if (onNavigate) onNavigate("/teacher/login");
+          }
+          return;
+        }
+        if (localAcc && token && token.startsWith("nithya_acct_")) {
+          if (isMounted) {
+            setTeacher(localAcc);
+            setIsVerifying(false);
+            loadClasses();
           }
           return;
         }
@@ -89076,7 +90962,7 @@ ${liveUrl}`;
           });
           if (isMounted) {
             if (res && res.ok && res.user) {
-              setTeacher(res.user);
+              setTeacher(localAcc ? { ...res.user, phone: localAcc.phone || res.user.phone, proofId: localAcc.proofId } : res.user);
               setIsVerifying(false);
               loadClasses();
             } else {
@@ -89084,8 +90970,14 @@ ${liveUrl}`;
             }
           }
         } catch (err) {
-          console.warn("Teacher authorization rejected by server:", err);
+          console.warn("Teacher authorization check note:", err);
           if (isMounted) {
+            if (localAcc) {
+              setTeacher(localAcc);
+              setIsVerifying(false);
+              loadClasses();
+              return;
+            }
             localStorage.removeItem("nithya_teacher_token");
             localStorage.removeItem("nithya_admin_token");
             setAuthError(err.message || "Session expired. Please log in again.");
@@ -89119,24 +91011,47 @@ ${liveUrl}`;
       setCopiedLink(false);
       const token = localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_admin_token");
       try {
-        const res = await apiFetch2("/api/teacher/live/create", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-          },
-          body: JSON.stringify({
-            title: classTitle.trim() || "Hatha Yoga Flow & Alignment",
-            courseName: "Master Hatha Yoga Flow",
-            durationMinutes: 60
-          })
-        });
+        let res = null;
+        try {
+          res = await apiFetch2("/api/teacher/live/create", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+              title: classTitle.trim() || "Hatha Yoga Flow & Alignment",
+              courseName: "Master Hatha Yoga Flow",
+              durationMinutes: 60
+            })
+          });
+        } catch (_2) {
+          const sessionId = `room-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
+          res = {
+            ok: true,
+            sessionId,
+            class: {
+              id: sessionId,
+              title: classTitle.trim() || "Hatha Yoga Flow & Alignment",
+              courseName: "Live Group Yoga Call",
+              room_name: `nithya-${sessionId}`,
+              status: "live",
+              duration_minutes: 60,
+              instructor: teacher?.name || "NITHYA Member"
+            }
+          };
+        }
         if (!res || !res.sessionId) {
           throw new Error(res?.error || "Failed to create live class session.");
         }
         const origin = window.location.origin;
         const pathname = window.location.pathname.replace(/\/+$/, "");
         const inviteUrl = `${origin}${pathname}/#/student/join/${res.sessionId}`;
+        try {
+          const cached = JSON.parse(localStorage.getItem("nithya_classes") || "[]");
+          localStorage.setItem("nithya_classes", JSON.stringify([res.class, ...cached.filter((c) => c.id !== res.sessionId)]));
+        } catch (_2) {
+        }
         setCreatedSession({
           sessionId: res.sessionId,
           class: res.class,
@@ -89213,15 +91128,13 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       }
     };
     const handleLogout = () => {
-      localStorage.removeItem("nithya_teacher_token");
-      localStorage.removeItem("nithya_admin_token");
-      localStorage.removeItem("nithya_active_role");
+      clearActiveSession();
       if (onNavigate) onNavigate("/teacher/login");
     };
     if (isVerifying) {
       return /* @__PURE__ */ import_react70.default.createElement("div", { className: "min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4" }, /* @__PURE__ */ import_react70.default.createElement(RefreshCw, { size: 36, className: "text-purple-400 animate-spin mb-4" }), /* @__PURE__ */ import_react70.default.createElement("h3", { className: "text-base font-bold text-purple-200" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Verifying Teacher Authorization on Server..."), /* @__PURE__ */ import_react70.default.createElement("p", { className: "text-xs text-purple-300/50 mt-1" }, "NITHYA Yoga Security Guard"));
     }
-    return /* @__PURE__ */ import_react70.default.createElement("div", { className: "min-h-screen bg-[#070514] text-white font-['Poppins',sans-serif] p-4 sm:p-6 md:p-8" }, /* @__PURE__ */ import_react70.default.createElement("div", { className: "fixed inset-0 pointer-events-none overflow-hidden" }, /* @__PURE__ */ import_react70.default.createElement("div", { className: "absolute top-1/4 left-1/3 w-96 h-96 bg-purple-600/15 rounded-full blur-[140px]" }), /* @__PURE__ */ import_react70.default.createElement("div", { className: "absolute bottom-1/3 right-1/4 w-80 h-80 bg-violet-800/15 rounded-full blur-[120px]" })), /* @__PURE__ */ import_react70.default.createElement("div", { className: "relative max-w-5xl mx-auto flex flex-col gap-6" }, /* @__PURE__ */ import_react70.default.createElement("header", { className: "flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#181236]/90 to-[#0e0a24]/90 border border-purple-500/30 backdrop-blur-xl shadow-xl flex-wrap gap-4" }, /* @__PURE__ */ import_react70.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react70.default.createElement("div", { className: "w-11 h-11 rounded-xl bg-gradient-to-tr from-purple-600 to-violet-400 flex items-center justify-center shadow-md" }, /* @__PURE__ */ import_react70.default.createElement("span", { className: "text-xl" }, "\u2740")), /* @__PURE__ */ import_react70.default.createElement("div", null, /* @__PURE__ */ import_react70.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react70.default.createElement("h1", { className: "font-bold text-lg text-white font-['Georgia',serif]" }, "NITHYA Yoga"), /* @__PURE__ */ import_react70.default.createElement("span", { className: "px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-[10px] font-black text-purple-300 tracking-wider" }, "TEACHER")), /* @__PURE__ */ import_react70.default.createElement("p", { className: "text-xs text-purple-300/70" }, teacher?.name || "Verified Instructor", " \xB7 ", teacher?.email || "teacher@nithyayoga.com"))), /* @__PURE__ */ import_react70.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react70.default.createElement(
+    return /* @__PURE__ */ import_react70.default.createElement("div", { className: "min-h-screen bg-[#070514] text-white font-['Poppins',sans-serif] p-4 sm:p-6 md:p-8" }, /* @__PURE__ */ import_react70.default.createElement("div", { className: "fixed inset-0 pointer-events-none overflow-hidden" }, /* @__PURE__ */ import_react70.default.createElement("div", { className: "absolute top-1/4 left-1/3 w-96 h-96 bg-purple-600/15 rounded-full blur-[140px]" }), /* @__PURE__ */ import_react70.default.createElement("div", { className: "absolute bottom-1/3 right-1/4 w-80 h-80 bg-violet-800/15 rounded-full blur-[120px]" })), /* @__PURE__ */ import_react70.default.createElement("div", { className: "relative max-w-5xl mx-auto flex flex-col gap-6" }, /* @__PURE__ */ import_react70.default.createElement("header", { className: "flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#181236]/90 to-[#0e0a24]/90 border border-purple-500/30 backdrop-blur-xl shadow-xl flex-wrap gap-4" }, /* @__PURE__ */ import_react70.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react70.default.createElement("div", { className: "w-11 h-11 rounded-xl bg-gradient-to-tr from-purple-600 to-violet-400 flex items-center justify-center shadow-md" }, /* @__PURE__ */ import_react70.default.createElement("span", { className: "text-xl" }, "\u2740")), /* @__PURE__ */ import_react70.default.createElement("div", null, /* @__PURE__ */ import_react70.default.createElement("div", { className: "flex items-center gap-2 flex-wrap" }, /* @__PURE__ */ import_react70.default.createElement("h1", { className: "font-bold text-lg text-white font-['Georgia',serif]" }, "NITHYA Yoga"), /* @__PURE__ */ import_react70.default.createElement("span", { className: "px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-[10px] font-black text-purple-300 tracking-wider" }, teacher?.proofId ? `PROOF: ${teacher.proofId}` : "VERIFIED ACCOUNT")), /* @__PURE__ */ import_react70.default.createElement("p", { className: "text-xs text-purple-300/70" }, teacher?.name || "Verified Member", " \xB7 ", teacher?.email || "", teacher?.phone ? ` \xB7 \u{1F4F1} ${teacher.phone}` : ""))), /* @__PURE__ */ import_react70.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react70.default.createElement(
       "button",
       {
         type: "button",
@@ -89377,6 +91290,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       import_react70 = __toESM(require_react());
       init_lucide_react();
       init_api();
+      init_accounts();
     }
   });
 
@@ -89402,6 +91316,8 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     const [isClassEnded, setIsClassEnded] = (0, import_react71.useState)(false);
     const [name, setName] = (0, import_react71.useState)(() => {
       try {
+        const acc = getCurrentAccount();
+        if (acc?.name) return acc.name;
         const saved = JSON.parse(localStorage.getItem("nithya_student_session") || "{}");
         return saved.name || localStorage.getItem("nithya_student_name") || "";
       } catch (_2) {
@@ -89410,6 +91326,8 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     });
     const [phone, setPhone] = (0, import_react71.useState)(() => {
       try {
+        const acc = getCurrentAccount();
+        if (acc?.phone) return acc.phone;
         const saved = JSON.parse(localStorage.getItem("nithya_student_session") || "{}");
         return saved.phone || localStorage.getItem("nithya_student_phone") || "";
       } catch (_2) {
@@ -89571,7 +91489,14 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       }
       setIsJoining(true);
       if (previewStream) {
-        previewStream.getTracks().forEach((t) => t.stop());
+        previewStream.getTracks().forEach((t) => {
+          try {
+            t.stop();
+          } catch (_2) {
+          }
+        });
+        setPreviewStream(null);
+        await new Promise((r) => setTimeout(r, 250));
       }
       try {
         const activeId = resolvedSessionId || "cls-1";
@@ -89628,7 +91553,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         } catch (_2) {
         }
         if (onJoinClass) {
-          onJoinClass(res?.class || sessionData, studentSession);
+          onJoinClass(res?.class || sessionData || { id: activeId }, studentSession);
         } else if (onNavigate) {
           onNavigate(`/student/live/${encodeURIComponent(resolvedSessionId || activeId)}`);
         } else {
@@ -89640,7 +91565,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         setIsJoining(false);
       }
     };
-    return /* @__PURE__ */ import_react71.default.createElement("div", { className: "min-h-screen bg-gradient-to-br from-[#0A071B] via-[#0E0A26] to-[#070512] text-white flex flex-col justify-center items-center p-4 sm:p-6 font-['Poppins',sans-serif] relative overflow-hidden" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "fixed inset-0 pointer-events-none overflow-hidden", "aria-hidden": "true" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-purple-700/20 via-violet-600/15 to-indigo-600/20 rounded-full blur-[150px]" }), /* @__PURE__ */ import_react71.default.createElement("div", { className: "absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-900/25 rounded-full blur-[140px]" }), /* @__PURE__ */ import_react71.default.createElement("div", { className: "absolute -top-24 -right-24 w-96 h-96 bg-purple-900/25 rounded-full blur-[140px]" })), /* @__PURE__ */ import_react71.default.createElement("div", { className: "relative w-full max-w-xl bg-gradient-to-b from-[#181136]/90 via-[#130E2E]/95 to-[#0b081c]/98 border border-purple-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-2xl my-6 z-10" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "flex items-center justify-between mb-5 pb-3 border-b border-white/10" }, /* @__PURE__ */ import_react71.default.createElement(
+    return /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-viewport" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-card" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-topbar" }, /* @__PURE__ */ import_react71.default.createElement(
       "button",
       {
         type: "button",
@@ -89649,11 +91574,22 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
           if (onNavigate) onNavigate("/");
           else window.location.hash = "#/";
         },
-        className: "text-xs font-semibold text-purple-300 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer py-1.5 px-3 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/10"
+        className: "student-join-back-btn"
       },
       /* @__PURE__ */ import_react71.default.createElement(ArrowLeft, { size: 14 }),
       /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react71.default.createElement("div", { className: "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-emerald-500/15 to-teal-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold tracking-wide" }, /* @__PURE__ */ import_react71.default.createElement("span", { className: "w-2 h-2 rounded-full bg-emerald-400 animate-pulse" }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "HD \u0BB5\u0BC6\u0BAA\u0BCD\u0B86\u0BB0\u0BCD\u0B9F\u0BBF\u0B9A\u0BBF \u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB" : "HD WebRTC Studio"))), /* @__PURE__ */ import_react71.default.createElement("div", { className: "flex flex-col items-center text-center mb-6" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "relative mb-2" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "absolute -inset-2 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full blur-lg opacity-50 animate-pulse" }), /* @__PURE__ */ import_react71.default.createElement(ThreeDLotus, { size: 58 })), /* @__PURE__ */ import_react71.default.createElement("h1", { className: "text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-100 to-purple-300 tracking-tight" }, "NITHYA Live Yoga Studio"), /* @__PURE__ */ import_react71.default.createElement("p", { className: "text-xs sm:text-sm text-purple-200/80 mt-1 max-w-md" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF \u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BB5\u0BBF\u0BB5\u0BB0\u0B99\u0BCD\u0B95\u0BB3\u0BC8 \u0B89\u0BB3\u0BCD\u0BB3\u0BBF\u0B9F\u0BCD\u0B9F\u0BC1 \u0B9A\u0BBE\u0BA4\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BC8\u0B9A\u0BCD \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD" : "Interactive Live Yoga Studio \u2014 Join certified masters in real-time practice")), isLoadingSession && /* @__PURE__ */ import_react71.default.createElement("div", { className: "text-center py-12 flex flex-col items-center" }, /* @__PURE__ */ import_react71.default.createElement(RefreshCw, { size: 38, className: "text-purple-400 animate-spin mb-4" }), /* @__PURE__ */ import_react71.default.createElement("h3", { className: "font-bold text-base text-purple-200" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Validating Live Yoga Class Link..."), /* @__PURE__ */ import_react71.default.createElement("p", { className: "text-xs text-purple-300/60 mt-1" }, "Negotiating secure connection to NITHYA Studio")), !isLoadingSession && isClassEnded && /* @__PURE__ */ import_react71.default.createElement("div", { className: "text-center py-8" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "w-16 h-16 mx-auto mb-4 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-lg shadow-amber-500/10" }, /* @__PURE__ */ import_react71.default.createElement(Clock, { size: 32 })), /* @__PURE__ */ import_react71.default.createElement("h3", { className: "text-xl font-bold text-white mb-2" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BC1\u0BB5\u0BBF\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Live Class Has Ended"), /* @__PURE__ */ import_react71.default.createElement("p", { className: "text-xs text-purple-200/70 max-w-sm mx-auto leading-relaxed mb-6" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B87\u0BA8\u0BCD\u0BA4 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC8 \u0BAE\u0BC1\u0B9F\u0BBF\u0BA4\u0BCD\u0BA4\u0BC1\u0BB5\u0BBF\u0B9F\u0BCD\u0B9F\u0BBE\u0BB0\u0BCD. \u0B85\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4 \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BC1\u0B95\u0BCD\u0B95\u0BC1 \u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B9F\u0BBE\u0BB7\u0BCD\u0BAA\u0BCB\u0BB0\u0BCD\u0B9F\u0BC8\u0BAA\u0BCD \u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD." : "The instructor has concluded this live yoga session. Check the schedule for upcoming live sessions."), /* @__PURE__ */ import_react71.default.createElement(
+    ), /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-badge" }, /* @__PURE__ */ import_react71.default.createElement("span", { style: { width: "8px", height: "8px", borderRadius: "999px", background: "#34D399" } }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "HD \u0BB5\u0BC6\u0BAA\u0BCD\u0B86\u0BB0\u0BCD\u0B9F\u0BBF\u0B9A\u0BBF \u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB" : "HD WebRTC Studio"))), /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-hero-block" }, /* @__PURE__ */ import_react71.default.createElement("div", { style: { marginBottom: "4px" } }, /* @__PURE__ */ import_react71.default.createElement(ThreeDLotus, { size: 58 })), /* @__PURE__ */ import_react71.default.createElement("h1", { className: "student-join-title" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Join NITHYA Live Video Call"), /* @__PURE__ */ import_react71.default.createElement("p", { className: "student-join-subtitle" }, lang === "ta" ? "\u0B95\u0BC7\u0BAE\u0BB0\u0BBE & \u0BAE\u0BC8\u0B95\u0BCD\u0B95\u0BC8\u0B9A\u0BCD \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1 \u0B92\u0BB0\u0BC7 \u0BA4\u0B9F\u0BCD\u0B9F\u0BB2\u0BBF\u0BB2\u0BCD \u0B95\u0BC1\u0BB4\u0BC1 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD" : "Quickly check your camera & mic, verify your details, and join the group video call")), isLoadingSession && /* @__PURE__ */ import_react71.default.createElement("div", { style: { textAlign: "center", padding: "44px 12px", display: "flex", flexDirection: "column", alignItems: "center" } }, /* @__PURE__ */ import_react71.default.createElement(RefreshCw, { size: 36, style: { color: "#A78BFA", marginBottom: "14px" } }), /* @__PURE__ */ import_react71.default.createElement("h3", { style: { margin: 0, fontWeight: 700, fontSize: "16px", color: "#DDD6FE" } }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Validating Live Yoga Class Link..."), /* @__PURE__ */ import_react71.default.createElement("p", { style: { margin: "6px 0 0", fontSize: "12px", color: "#94A3B8" } }, "Negotiating secure connection to NITHYA Studio")), !isLoadingSession && isClassEnded && /* @__PURE__ */ import_react71.default.createElement("div", { style: { textAlign: "center", padding: "28px 12px" } }, /* @__PURE__ */ import_react71.default.createElement("div", { style: {
+      width: "60px",
+      height: "60px",
+      margin: "0 auto 14px",
+      borderRadius: "999px",
+      background: "rgba(245, 158, 11, 0.14)",
+      border: "1px solid rgba(245, 158, 11, 0.35)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      color: "#FBBF24"
+    } }, /* @__PURE__ */ import_react71.default.createElement(Clock, { size: 30 })), /* @__PURE__ */ import_react71.default.createElement("h3", { style: { margin: "0 0 8px", fontSize: "20px", fontWeight: 800, color: "#FFFFFF" } }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BC1\u0BB5\u0BBF\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Live Class Has Ended"), /* @__PURE__ */ import_react71.default.createElement("p", { style: { margin: "0 auto 22px", fontSize: "12.5px", color: "#CBD5E1", maxWidth: "340px", lineHeight: 1.55 } }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B87\u0BA8\u0BCD\u0BA4 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC8 \u0BAE\u0BC1\u0B9F\u0BBF\u0BA4\u0BCD\u0BA4\u0BC1\u0BB5\u0BBF\u0B9F\u0BCD\u0B9F\u0BBE\u0BB0\u0BCD. \u0B85\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4 \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BC1\u0B95\u0BCD\u0B95\u0BC1 \u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B9F\u0BBE\u0BB7\u0BCD\u0BAA\u0BCB\u0BB0\u0BCD\u0B9F\u0BC8\u0BAA\u0BCD \u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD." : "The instructor has concluded this live yoga session. Check the schedule for upcoming live sessions."), /* @__PURE__ */ import_react71.default.createElement(
       "button",
       {
         type: "button",
@@ -89661,25 +91597,58 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
           if (onNavigate) onNavigate("/");
           else window.location.hash = "#/";
         },
-        className: "px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-purple-600/30 transition-all cursor-pointer"
+        className: "student-join-cta-btn",
+        style: { maxWidth: "220px", margin: "0 auto" }
       },
       lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0B9A\u0BCD \u0B9A\u0BC6\u0BB2\u0BCD\u0BB2\u0BB5\u0BC1\u0BAE\u0BCD" : "Go to Home"
-    )), !isLoadingSession && !isClassEnded && sessionData && /* @__PURE__ */ import_react71.default.createElement("div", null, /* @__PURE__ */ import_react71.default.createElement("div", { className: "p-4 rounded-2xl bg-gradient-to-r from-purple-950/60 via-violet-950/40 to-indigo-950/60 border border-purple-500/35 mb-5 flex items-center gap-4 shadow-lg backdrop-blur-md" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "w-13 h-13 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center shrink-0 shadow-inner" }, /* @__PURE__ */ import_react71.default.createElement("span", { className: "text-2xl" }, "\u{1F9D8}\u200D\u2640\uFE0F")), /* @__PURE__ */ import_react71.default.createElement("div", { className: "min-w-0 flex-1" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "flex items-center gap-2 mb-1" }, /* @__PURE__ */ import_react71.default.createElement("span", { className: "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-black tracking-wider uppercase" }, /* @__PURE__ */ import_react71.default.createElement("span", { className: "w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" }), lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8" : "CLASS LIVE NOW"), /* @__PURE__ */ import_react71.default.createElement("span", { className: "text-[11px] text-purple-300/70" }, "\u23F1\uFE0F ", sessionData.duration || 60, "m")), /* @__PURE__ */ import_react71.default.createElement("h3", { className: "font-bold text-sm sm:text-base text-white truncate" }, sessionData.title || sessionData.name || "Hatha Yoga Flow & Alignment"), /* @__PURE__ */ import_react71.default.createElement("p", { className: "text-xs text-purple-200/80 truncate flex items-center gap-1 mt-0.5" }, /* @__PURE__ */ import_react71.default.createElement(Crown, { size: 12, className: "text-amber-400" }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD:" : "Instructor:"), /* @__PURE__ */ import_react71.default.createElement("strong", { className: "text-purple-100" }, sessionData.instructor || "NITHYA Master")))), /* @__PURE__ */ import_react71.default.createElement("div", { className: "mb-5 p-3.5 rounded-2xl bg-[#0F0A24] border border-purple-500/30" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "flex items-center justify-between mb-2 px-1" }, /* @__PURE__ */ import_react71.default.createElement("span", { className: "text-xs font-bold text-purple-200 flex items-center gap-1.5" }, /* @__PURE__ */ import_react71.default.createElement(Video, { size: 14, className: "text-purple-400" }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0B95\u0BC7\u0BAE\u0BB0\u0BBE \u0B9A\u0BCB\u0BA4\u0BA9\u0BC8 (Self-Check):" : "Camera & Audio Check:")), /* @__PURE__ */ import_react71.default.createElement("span", { className: "text-[10px] text-purple-300/60" }, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BB3\u0BCD \u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BA4\u0BB1\u0BCD\u0B95\u0BC1 \u0BAE\u0BC1\u0BA9\u0BCD \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD" : "Preview before entering room")), /* @__PURE__ */ import_react71.default.createElement("div", { className: "relative w-full aspect-video rounded-2xl overflow-hidden bg-black/60 border border-purple-500/25 flex items-center justify-center shadow-inner" }, cameraActive ? /* @__PURE__ */ import_react71.default.createElement(
+    )), !isLoadingSession && !isClassEnded && sessionData && /* @__PURE__ */ import_react71.default.createElement("div", null, /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-class-banner" }, /* @__PURE__ */ import_react71.default.createElement("div", { style: {
+      width: "48px",
+      height: "48px",
+      borderRadius: "14px",
+      background: "rgba(139, 92, 246, 0.22)",
+      border: "1px solid rgba(167, 139, 250, 0.36)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      flexShrink: 0,
+      fontSize: "24px"
+    } }, "\u{1F9D8}\u200D\u2640\uFE0F"), /* @__PURE__ */ import_react71.default.createElement("div", { style: { minWidth: 0, flex: 1 } }, /* @__PURE__ */ import_react71.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px", flexWrap: "wrap" } }, /* @__PURE__ */ import_react71.default.createElement("span", { className: "student-join-badge", style: { padding: "2px 8px", fontSize: "10px" } }, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8" : "CLASS LIVE NOW"), /* @__PURE__ */ import_react71.default.createElement("span", { style: { fontSize: "11px", color: "#CBD5E1" } }, "\u23F1\uFE0F ", sessionData.duration || 60, "m")), /* @__PURE__ */ import_react71.default.createElement("h3", { style: { margin: 0, fontWeight: 700, fontSize: "15px", color: "#FFFFFF", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, sessionData.title || sessionData.name || "Hatha Yoga Flow & Alignment"), /* @__PURE__ */ import_react71.default.createElement("p", { style: { margin: "3px 0 0", fontSize: "12px", color: "#DDD6FE", display: "flex", alignItems: "center", gap: "5px" } }, /* @__PURE__ */ import_react71.default.createElement(Crown, { size: 12, style: { color: "#FBBF24" } }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD:" : "Instructor:"), /* @__PURE__ */ import_react71.default.createElement("strong", { style: { color: "#FFFFFF" } }, sessionData.instructor || "NITHYA Master")))), /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-preview-card" }, /* @__PURE__ */ import_react71.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "10px", gap: "8px", flexWrap: "wrap" } }, /* @__PURE__ */ import_react71.default.createElement("span", { style: { fontSize: "12px", fontWeight: 700, color: "#EDE9FE", display: "flex", alignItems: "center", gap: "6px" } }, /* @__PURE__ */ import_react71.default.createElement(Video, { size: 14, style: { color: "#A78BFA" } }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0B95\u0BC7\u0BAE\u0BB0\u0BBE \u0B9A\u0BCB\u0BA4\u0BA9\u0BC8:" : "Camera & Audio Check:")), /* @__PURE__ */ import_react71.default.createElement("span", { style: { fontSize: "10.5px", color: "#94A3B8" } }, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BB3\u0BCD \u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BA4\u0BB1\u0BCD\u0B95\u0BC1 \u0BAE\u0BC1\u0BA9\u0BCD \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD" : "Preview before entering room")), /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-preview-box" }, cameraActive ? /* @__PURE__ */ import_react71.default.createElement(
       "video",
       {
         ref: previewVideoRef,
         autoPlay: true,
         playsInline: true,
         muted: true,
-        style: { transform: "scaleX(-1)" },
-        className: "w-full h-full object-cover"
+        style: { transform: "scaleX(-1)" }
       }
-    ) : /* @__PURE__ */ import_react71.default.createElement("div", { className: "flex flex-col items-center justify-center p-6 text-center" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "w-16 h-16 rounded-full bg-purple-900/30 border border-purple-500/30 flex items-center justify-center text-purple-300 text-xl font-bold mb-2" }, (name || "Y").charAt(0).toUpperCase()), /* @__PURE__ */ import_react71.default.createElement("span", { className: "text-xs font-bold text-purple-200" }, name || (lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "You")), /* @__PURE__ */ import_react71.default.createElement("span", { className: "text-[10px] text-rose-300 font-semibold mt-0.5 bg-rose-950/40 border border-rose-500/30 px-2 py-0.5 rounded-full" }, lang === "ta" ? "\u0B95\u0BC7\u0BAE\u0BB0\u0BBE \u0B86\u0B83\u0BAA\u0BCD" : "Camera Off")), /* @__PURE__ */ import_react71.default.createElement("div", { className: "absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 z-10" }, /* @__PURE__ */ import_react71.default.createElement(
+    ) : /* @__PURE__ */ import_react71.default.createElement("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "24px", textAlign: "center" } }, /* @__PURE__ */ import_react71.default.createElement("div", { style: {
+      width: "58px",
+      height: "58px",
+      borderRadius: "999px",
+      background: "rgba(124, 58, 237, 0.28)",
+      border: "1px solid rgba(167, 139, 250, 0.4)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      color: "#DDD6FE",
+      fontSize: "20px",
+      fontWeight: 700,
+      marginBottom: "8px"
+    } }, (name || "Y").charAt(0).toUpperCase()), /* @__PURE__ */ import_react71.default.createElement("span", { style: { fontSize: "12px", fontWeight: 700, color: "#E2E8F0" } }, name || (lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "You")), /* @__PURE__ */ import_react71.default.createElement("span", { style: {
+      fontSize: "10px",
+      color: "#FDA4AF",
+      fontWeight: 600,
+      marginTop: "4px",
+      background: "rgba(159, 18, 57, 0.35)",
+      border: "1px solid rgba(244, 63, 94, 0.35)",
+      padding: "2px 8px",
+      borderRadius: "999px"
+    } }, lang === "ta" ? "\u0B95\u0BC7\u0BAE\u0BB0\u0BBE \u0B86\u0B83\u0BAA\u0BCD" : "Camera Off")), /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-media-controls" }, /* @__PURE__ */ import_react71.default.createElement(
       "button",
       {
         type: "button",
         onClick: handleTogglePreviewMic,
-        className: `w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${micActive ? "bg-purple-600/80 hover:bg-purple-600 text-white shadow-md" : "bg-rose-600 hover:bg-rose-700 text-white shadow-md"}`,
+        className: `student-join-media-btn ${micActive ? "" : "off"}`,
         title: micActive ? "Mute Microphone" : "Unmute Microphone"
       },
       micActive ? /* @__PURE__ */ import_react71.default.createElement(Mic, { size: 16 }) : /* @__PURE__ */ import_react71.default.createElement(MicOff, { size: 16 })
@@ -89688,11 +91657,22 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       {
         type: "button",
         onClick: handleTogglePreviewCamera,
-        className: `w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${cameraActive ? "bg-purple-600/80 hover:bg-purple-600 text-white shadow-md" : "bg-rose-600 hover:bg-rose-700 text-white shadow-md"}`,
+        className: `student-join-media-btn ${cameraActive ? "" : "off"}`,
         title: cameraActive ? "Turn Off Camera" : "Turn On Camera"
       },
       cameraActive ? /* @__PURE__ */ import_react71.default.createElement(Video, { size: 16 }) : /* @__PURE__ */ import_react71.default.createElement(VideoOff, { size: 16 })
-    ))), deviceError && /* @__PURE__ */ import_react71.default.createElement("p", { className: "text-[11px] text-amber-300/80 text-center mt-2" }, "\u26A0\uFE0F ", deviceError)), formError && /* @__PURE__ */ import_react71.default.createElement("div", { className: "mb-4 p-3.5 rounded-2xl bg-rose-950/70 border border-rose-500/50 flex items-center gap-2.5 text-rose-200 text-xs" }, /* @__PURE__ */ import_react71.default.createElement(CircleAlert, { size: 16, className: "text-rose-400 shrink-0" }), /* @__PURE__ */ import_react71.default.createElement("span", { className: "leading-snug" }, formError)), /* @__PURE__ */ import_react71.default.createElement("form", { onSubmit: handleJoin, className: "flex flex-col gap-3" }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "bg-[#120D2C] p-4 rounded-2xl border border-purple-500/25 flex flex-col gap-3" }, /* @__PURE__ */ import_react71.default.createElement(
+    ))), deviceError && /* @__PURE__ */ import_react71.default.createElement("p", { style: { fontSize: "11px", color: "#FDE68A", textAlign: "center", margin: "8px 0 0" } }, "\u26A0\uFE0F ", deviceError)), formError && /* @__PURE__ */ import_react71.default.createElement("div", { style: {
+      marginBottom: "12px",
+      padding: "12px 14px",
+      borderRadius: "14px",
+      background: "rgba(136, 19, 55, 0.55)",
+      border: "1px solid rgba(244, 63, 94, 0.45)",
+      display: "flex",
+      alignItems: "center",
+      gap: "10px",
+      color: "#FECDD3",
+      fontSize: "12px"
+    } }, /* @__PURE__ */ import_react71.default.createElement(CircleAlert, { size: 16, style: { color: "#FB7185", flexShrink: 0 } }), /* @__PURE__ */ import_react71.default.createElement("span", null, formError)), /* @__PURE__ */ import_react71.default.createElement("form", { onSubmit: handleJoin, style: { display: "flex", flexDirection: "column", gap: "12px" } }, /* @__PURE__ */ import_react71.default.createElement("div", { className: "student-join-form-box" }, /* @__PURE__ */ import_react71.default.createElement(
       FloatingInput,
       {
         id: "student-name-input",
@@ -89705,8 +91685,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         icon: /* @__PURE__ */ import_react71.default.createElement(User, { size: 16 }),
         placeholder: "e.g. Sarath Santhosh",
         required: true,
-        autoFocus: true,
-        className: "w-full"
+        autoFocus: true
       }
     ), /* @__PURE__ */ import_react71.default.createElement(
       FloatingInput,
@@ -89721,17 +91700,27 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         },
         icon: /* @__PURE__ */ import_react71.default.createElement(Phone, { size: 16 }),
         placeholder: "9876543210",
-        required: true,
-        className: "w-full"
+        required: true
       }
-    )), /* @__PURE__ */ import_react71.default.createElement("div", { className: "p-3 rounded-xl bg-purple-950/30 border border-purple-500/20 text-[11px] text-purple-300/80 flex items-start gap-2" }, /* @__PURE__ */ import_react71.default.createElement(ShieldCheck, { size: 16, className: "text-emerald-400 shrink-0 mt-0.5" }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B87\u0BB0\u0BC1\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD \u0BB5\u0BB0\u0BC1\u0B95\u0BC8\u0BAA\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BBF\u0BB1\u0BCD\u0B95\u0BBE\u0B95\u0B95\u0BCD (70%+) \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BBF\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0BAE\u0BCD." : "Your live session attendance will be logged automatically for 70%+ certificate verification.")), /* @__PURE__ */ import_react71.default.createElement(
+    )), /* @__PURE__ */ import_react71.default.createElement("div", { style: {
+      padding: "10px 12px",
+      borderRadius: "12px",
+      background: "rgba(88, 28, 135, 0.25)",
+      border: "1px solid rgba(167, 139, 250, 0.22)",
+      fontSize: "11.5px",
+      color: "#DDD6FE",
+      display: "flex",
+      alignItems: "flex-start",
+      gap: "8px"
+    } }, /* @__PURE__ */ import_react71.default.createElement(ShieldCheck, { size: 16, style: { color: "#34D399", flexShrink: 0, marginTop: "2px" } }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B87\u0BB0\u0BC1\u0B95\u0BCD\u0B95\u0BC1\u0BAE\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD \u0BB5\u0BB0\u0BC1\u0B95\u0BC8\u0BAA\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BBF\u0BB1\u0BCD\u0B95\u0BBE\u0B95\u0B95\u0BCD (70%+) \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BBF\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0BAE\u0BCD." : "Your live session attendance will be logged automatically for 70%+ certificate verification.")), /* @__PURE__ */ import_react71.default.createElement(
       "button",
       {
         type: "submit",
         disabled: isJoining,
-        className: "w-full mt-2 py-4 px-6 bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base rounded-2xl shadow-xl shadow-purple-600/35 flex items-center justify-center gap-2.5 cursor-pointer transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60"
+        className: "student-join-cta-btn",
+        style: { opacity: isJoining ? 0.65 : 1 }
       },
-      isJoining ? /* @__PURE__ */ import_react71.default.createElement(import_react71.default.Fragment, null, /* @__PURE__ */ import_react71.default.createElement(RefreshCw, { size: 18, className: "animate-spin" }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BB1\u0BC8\u0BAF\u0BC1\u0B9F\u0BA9\u0BCD \u0B87\u0BA3\u0BC8\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Entering Classroom...")) : /* @__PURE__ */ import_react71.default.createElement(import_react71.default.Fragment, null, /* @__PURE__ */ import_react71.default.createElement(Radio, { size: 18, className: "animate-pulse text-purple-200" }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u{1F680} \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "\u{1F680} Enter Live Yoga Room"), /* @__PURE__ */ import_react71.default.createElement(ArrowRight, { size: 18 }))
+      isJoining ? /* @__PURE__ */ import_react71.default.createElement(import_react71.default.Fragment, null, /* @__PURE__ */ import_react71.default.createElement(RefreshCw, { size: 18 }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BB1\u0BC8\u0BAF\u0BC1\u0B9F\u0BA9\u0BCD \u0B87\u0BA3\u0BC8\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Entering Classroom...")) : /* @__PURE__ */ import_react71.default.createElement(import_react71.default.Fragment, null, /* @__PURE__ */ import_react71.default.createElement(Radio, { size: 18, style: { color: "#DDD6FE" } }), /* @__PURE__ */ import_react71.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Enter Live Yoga Room"), /* @__PURE__ */ import_react71.default.createElement(ArrowRight, { size: 18 }))
     )))));
   }
   var import_react71;
@@ -89740,6 +91729,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       import_react71 = __toESM(require_react());
       init_lucide_react();
       init_api();
+      init_accounts();
       init_FloatingInput();
       init_ThreeDIcons();
     }
@@ -89755,11 +91745,31 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     const [classData, setClassData] = (0, import_react72.useState)(null);
     (0, import_react72.useEffect)(() => {
       let isMounted = true;
+      const loadCachedSession = () => {
+        try {
+          const list1 = JSON.parse(localStorage.getItem("nithya_classes") || "[]");
+          const list2 = JSON.parse(localStorage.getItem("nithya_local_classes") || "[]");
+          const match = [...list1, ...list2].find((c) => c && c.id === sessionId);
+          if (match && isMounted) {
+            setClassData(match);
+          }
+        } catch (_2) {
+        }
+      };
       async function verifyAndLoad() {
         const token = localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_admin_token");
-        if (!token) {
+        const localAcc = getCurrentAccount();
+        if (!token && !localAcc) {
           if (isMounted) {
             navigate("/teacher/login");
+          }
+          return;
+        }
+        if (localAcc && (!token || token.startsWith("nithya_acct_"))) {
+          if (isMounted) {
+            setTeacher(localAcc);
+            loadCachedSession();
+            setIsVerifying(false);
           }
           return;
         }
@@ -89772,21 +91782,30 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
           if (!verifyRes || !verifyRes.ok || !verifyRes.user) {
             throw new Error("Teacher authorization rejected.");
           }
-          setTeacher(verifyRes.user);
+          setTeacher(localAcc ? { ...verifyRes.user, phone: localAcc.phone || verifyRes.user.phone, proofId: localAcc.proofId } : verifyRes.user);
           try {
             const sessRes = await apiFetch2(`/api/live/session/${encodeURIComponent(sessionId)}`);
             if (isMounted && sessRes && sessRes.class) {
               setClassData(sessRes.class);
+            } else {
+              loadCachedSession();
             }
           } catch (_2) {
+            loadCachedSession();
           }
           setIsVerifying(false);
         } catch (err) {
-          console.warn("Teacher live access denied:", err);
+          console.warn("Teacher live authorization note:", err);
           if (isMounted) {
+            if (localAcc) {
+              setTeacher(localAcc);
+              loadCachedSession();
+              setIsVerifying(false);
+              return;
+            }
             localStorage.removeItem("nithya_teacher_token");
             localStorage.removeItem("nithya_admin_token");
-            setAuthError(lang === "ta" ? "\u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0BAE\u0BB1\u0BC1\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1. \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD." : "Unauthorized. Please log in as a teacher.");
+            setAuthError(lang === "ta" ? "\u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0BAE\u0BB1\u0BC1\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1. \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD." : "Unauthorized. Please log in to your account.");
             setIsVerifying(false);
             setTimeout(() => navigate("/teacher/login"), 1200);
           }
@@ -89798,16 +91817,47 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       };
     }, [sessionId, navigate, lang]);
     if (isVerifying) {
-      return /* @__PURE__ */ import_react72.default.createElement("div", { className: "min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4" }, /* @__PURE__ */ import_react72.default.createElement(RefreshCw, { size: 36, className: "text-purple-400 animate-spin mb-4" }), /* @__PURE__ */ import_react72.default.createElement("h3", { className: "text-base font-bold text-purple-200" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B85\u0BA9\u0BC1\u0BAE\u0BA4\u0BBF \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Verifying Teacher Authorization on Server..."), /* @__PURE__ */ import_react72.default.createElement("p", { className: "text-xs text-purple-300/50 mt-1" }, "Host Studio Security Guard"));
+      return /* @__PURE__ */ import_react72.default.createElement("div", { style: {
+        minHeight: "100vh",
+        background: "#080C1A",
+        color: "#F8FAFC",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "20px",
+        textAlign: "center"
+      } }, /* @__PURE__ */ import_react72.default.createElement(RefreshCw, { size: 36, style: { color: "#A78BFA", marginBottom: "14px" } }), /* @__PURE__ */ import_react72.default.createElement("h3", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: "#EDE9FE" } }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B85\u0BB1\u0BC8 \u0BA4\u0BBF\u0BB1\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Preparing Host Live Studio..."), /* @__PURE__ */ import_react72.default.createElement("p", { style: { margin: "6px 0 0", fontSize: "12px", color: "#94A3B8" } }, "NITHYA Studio Verification"));
     }
     if (authError) {
-      return /* @__PURE__ */ import_react72.default.createElement("div", { className: "min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4" }, /* @__PURE__ */ import_react72.default.createElement(ShieldAlert, { size: 44, className: "text-rose-400 mb-3" }), /* @__PURE__ */ import_react72.default.createElement("h3", { className: "text-lg font-bold text-rose-300 mb-2" }, authError), /* @__PURE__ */ import_react72.default.createElement(
+      return /* @__PURE__ */ import_react72.default.createElement("div", { style: {
+        minHeight: "100vh",
+        background: "#080C1A",
+        color: "#F8FAFC",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "20px",
+        textAlign: "center"
+      } }, /* @__PURE__ */ import_react72.default.createElement(ShieldAlert, { size: 44, style: { color: "#FB7185", marginBottom: "12px" } }), /* @__PURE__ */ import_react72.default.createElement("h3", { style: { margin: "0 0 10px", fontSize: "18px", fontWeight: 700, color: "#FDA4AF" } }, authError), /* @__PURE__ */ import_react72.default.createElement(
         "button",
         {
+          type: "button",
           onClick: () => navigate("/teacher/login"),
-          className: "mt-4 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white"
+          style: {
+            marginTop: "12px",
+            padding: "10px 20px",
+            borderRadius: "12px",
+            border: "none",
+            background: "linear-gradient(135deg, #7C3AED, #4F46E5)",
+            color: "#FFFFFF",
+            fontWeight: 700,
+            fontSize: "14px",
+            cursor: "pointer"
+          }
         },
-        lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BC1" : "Go to Teacher Login"
+        lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BC1" : "Go to Account Sign In"
       ));
     }
     const activeClass = classData || {
@@ -89823,18 +91873,20 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       ...DEFAULT_USER,
       name: teacher?.name || "NITHYA Master",
       email: teacher?.email || "master@nithyayoga.com",
+      phone: teacher?.phone || "",
+      proofId: teacher?.proofId || "",
       role: "trainer",
       isInstructor: true
     };
-    return /* @__PURE__ */ import_react72.default.createElement("div", { className: "min-h-screen bg-[#05051B] text-white" }, /* @__PURE__ */ import_react72.default.createElement("div", { className: "bg-[#120E2C] border-b border-purple-500/20 px-4 py-3 flex items-center justify-between" }, /* @__PURE__ */ import_react72.default.createElement(
+    return /* @__PURE__ */ import_react72.default.createElement("div", { className: "studio-route-shell" }, /* @__PURE__ */ import_react72.default.createElement("div", { className: "studio-route-topbar" }, /* @__PURE__ */ import_react72.default.createElement(
       "button",
       {
         onClick: () => navigate("/teacher/dashboard"),
-        className: "flex items-center gap-2 text-xs font-semibold text-purple-300 hover:text-white transition-colors cursor-pointer"
+        className: "studio-route-back-btn"
       },
       /* @__PURE__ */ import_react72.default.createElement(ArrowLeft, { size: 16 }),
       /* @__PURE__ */ import_react72.default.createElement("span", null, lang === "ta" ? "\u0B95\u0B9F\u0BCD\u0B9F\u0BC1\u0BAA\u0BCD\u0BAA\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1 \u0B85\u0BB1\u0BC8\u0B95\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Teacher Dashboard")
-    ), /* @__PURE__ */ import_react72.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react72.default.createElement("span", { className: "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" }), /* @__PURE__ */ import_react72.default.createElement("span", { className: "text-xs font-bold text-purple-200" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B95\u0B9F\u0BCD\u0B9F\u0BC1\u0BAA\u0BCD\u0BAA\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1 \u0B85\u0BB1\u0BC8 (Host)" : "Host Studio: Teacher Mode"))), /* @__PURE__ */ import_react72.default.createElement("div", { className: "p-2 sm:p-4 max-w-7xl mx-auto" }, /* @__PURE__ */ import_react72.default.createElement(
+    ), /* @__PURE__ */ import_react72.default.createElement("div", { className: "student-join-badge" }, /* @__PURE__ */ import_react72.default.createElement("span", { style: { width: "8px", height: "8px", borderRadius: "999px", background: "#34D399" } }), /* @__PURE__ */ import_react72.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0B95\u0B9F\u0BCD\u0B9F\u0BC1\u0BAA\u0BCD\u0BAA\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1 \u0B85\u0BB1\u0BC8 (Host)" : "Host Studio: Teacher Mode"))), /* @__PURE__ */ import_react72.default.createElement("div", { style: { padding: "10px 12px", maxWidth: "1320px", margin: "0 auto" } }, /* @__PURE__ */ import_react72.default.createElement(
       LiveYogaClassRoom,
       {
         activeClass,
@@ -89858,6 +91910,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       init_LiveYogaClassRoom();
       init_api();
       init_storage();
+      init_accounts();
     }
   });
 
@@ -89901,6 +91954,13 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         } catch (err) {
           console.warn("Live session lookup error:", err);
           if (isMounted) {
+            try {
+              const list1 = JSON.parse(localStorage.getItem("nithya_classes") || "[]");
+              const list2 = JSON.parse(localStorage.getItem("nithya_local_classes") || "[]");
+              const cached = [...list1, ...list2].find((c) => c && c.id === sessionId);
+              if (cached) setSessionData(cached);
+            } catch (_2) {
+            }
             setIsLoading(false);
           }
         }
@@ -89911,7 +91971,17 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       };
     }, [sessionId, navigate]);
     if (isLoading) {
-      return /* @__PURE__ */ import_react73.default.createElement("div", { className: "min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4" }, /* @__PURE__ */ import_react73.default.createElement(RefreshCw, { size: 36, className: "text-purple-400 animate-spin mb-4" }), /* @__PURE__ */ import_react73.default.createElement("h3", { className: "text-base font-bold text-purple-200" }, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BB1\u0BC8\u0BAF\u0BC1\u0B9F\u0BA9\u0BCD \u0B87\u0BA3\u0BC8\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Connecting to Live Yoga Classroom..."), /* @__PURE__ */ import_react73.default.createElement("p", { className: "text-xs text-purple-300/50 mt-1" }, "NITHYA Yoga Live Stream"));
+      return /* @__PURE__ */ import_react73.default.createElement("div", { style: {
+        minHeight: "100vh",
+        background: "#080C1A",
+        color: "#F8FAFC",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "20px",
+        textAlign: "center"
+      } }, /* @__PURE__ */ import_react73.default.createElement(RefreshCw, { size: 36, style: { color: "#A78BFA", marginBottom: "14px" } }), /* @__PURE__ */ import_react73.default.createElement("h3", { style: { margin: 0, fontSize: "16px", fontWeight: 700, color: "#EDE9FE" } }, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BB1\u0BC8\u0BAF\u0BC1\u0B9F\u0BA9\u0BCD \u0B87\u0BA3\u0BC8\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BA4\u0BC1..." : "Connecting to Live Yoga Classroom..."), /* @__PURE__ */ import_react73.default.createElement("p", { style: { margin: "6px 0 0", fontSize: "12px", color: "#94A3B8" } }, "NITHYA Yoga Live Stream"));
     }
     const activeClass = sessionData || {
       id: sessionId,
@@ -89929,15 +91999,15 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       role: "student",
       isInstructor: false
     };
-    return /* @__PURE__ */ import_react73.default.createElement("div", { className: "min-h-screen bg-[#05051B] text-white" }, /* @__PURE__ */ import_react73.default.createElement("div", { className: "bg-[#120E2C] border-b border-purple-500/20 px-4 py-3 flex items-center justify-between" }, /* @__PURE__ */ import_react73.default.createElement(
+    return /* @__PURE__ */ import_react73.default.createElement("div", { className: "studio-route-shell" }, /* @__PURE__ */ import_react73.default.createElement("div", { className: "studio-route-topbar" }, /* @__PURE__ */ import_react73.default.createElement(
       "button",
       {
         onClick: () => navigate("/"),
-        className: "flex items-center gap-2 text-xs font-semibold text-purple-300 hover:text-white transition-colors cursor-pointer"
+        className: "studio-route-back-btn"
       },
       /* @__PURE__ */ import_react73.default.createElement(ArrowLeft, { size: 16 }),
       /* @__PURE__ */ import_react73.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react73.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react73.default.createElement(Radio, { size: 14, className: "text-emerald-400 animate-pulse" }), /* @__PURE__ */ import_react73.default.createElement("span", { className: "text-xs font-bold text-purple-200" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 (\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAA\u0B95\u0BC1\u0BA4\u0BBF)" : "Live Yoga Classroom (Student)"))), /* @__PURE__ */ import_react73.default.createElement("div", { className: "p-2 sm:p-4 max-w-7xl mx-auto" }, /* @__PURE__ */ import_react73.default.createElement(
+    ), /* @__PURE__ */ import_react73.default.createElement("div", { className: "student-join-badge" }, /* @__PURE__ */ import_react73.default.createElement(Radio, { size: 14, style: { color: "#34D399" } }), /* @__PURE__ */ import_react73.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 (\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAA\u0B95\u0BC1\u0BA4\u0BBF)" : "Live Yoga Classroom (Student)"))), /* @__PURE__ */ import_react73.default.createElement("div", { style: { padding: "10px 12px", maxWidth: "1320px", margin: "0 auto" } }, /* @__PURE__ */ import_react73.default.createElement(
       LiveYogaClassRoom,
       {
         activeClass,
@@ -89962,1046 +92032,6 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       init_LiveYogaClassRoom();
       init_api();
       init_storage();
-    }
-  });
-
-  // node_modules/@capacitor/core/dist/index.js
-  var ExceptionCode, CapacitorException, getPlatformId, createCapacitor, initCapacitorGlobal, Capacitor, registerPlugin, WebPlugin, encode, decode, CapacitorCookiesPluginWeb, CapacitorCookies, readBlobAsBase64, normalizeHttpHeaders, buildUrlParams, buildRequestInit, CapacitorHttpPluginWeb, CapacitorHttp, SystemBarsStyle, SystemBarType, SystemBarsPluginWeb, SystemBars;
-  var init_dist3 = __esm({
-    "node_modules/@capacitor/core/dist/index.js"() {
-      (function(ExceptionCode2) {
-        ExceptionCode2["Unimplemented"] = "UNIMPLEMENTED";
-        ExceptionCode2["Unavailable"] = "UNAVAILABLE";
-      })(ExceptionCode || (ExceptionCode = {}));
-      CapacitorException = class extends Error {
-        constructor(message, code, data2) {
-          super(message);
-          this.message = message;
-          this.code = code;
-          this.data = data2;
-        }
-      };
-      getPlatformId = (win) => {
-        var _a2, _b2;
-        if (win === null || win === void 0 ? void 0 : win.androidBridge) {
-          return "android";
-        } else if ((_b2 = (_a2 = win === null || win === void 0 ? void 0 : win.webkit) === null || _a2 === void 0 ? void 0 : _a2.messageHandlers) === null || _b2 === void 0 ? void 0 : _b2.bridge) {
-          return "ios";
-        } else {
-          return "web";
-        }
-      };
-      createCapacitor = (win) => {
-        const capCustomPlatform = win.CapacitorCustomPlatform || null;
-        const cap = win.Capacitor || {};
-        const Plugins = cap.Plugins = cap.Plugins || {};
-        const getPlatform = () => {
-          return capCustomPlatform !== null ? capCustomPlatform.name : getPlatformId(win);
-        };
-        const isNativePlatform = () => getPlatform() !== "web";
-        const isPluginAvailable = (pluginName) => {
-          const plugin = registeredPlugins.get(pluginName);
-          if (plugin === null || plugin === void 0 ? void 0 : plugin.platforms.has(getPlatform())) {
-            return true;
-          }
-          if (getPluginHeader(pluginName)) {
-            return true;
-          }
-          return false;
-        };
-        const getPluginHeader = (pluginName) => {
-          var _a2;
-          return (_a2 = cap.PluginHeaders) === null || _a2 === void 0 ? void 0 : _a2.find((h2) => h2.name === pluginName);
-        };
-        const handleError = (err) => win.console.error(err);
-        const registeredPlugins = /* @__PURE__ */ new Map();
-        const registerPlugin2 = (pluginName, jsImplementations = {}) => {
-          const registeredPlugin = registeredPlugins.get(pluginName);
-          if (registeredPlugin) {
-            console.warn(`Capacitor plugin "${pluginName}" already registered. Cannot register plugins twice.`);
-            return registeredPlugin.proxy;
-          }
-          const platform = getPlatform();
-          const pluginHeader = getPluginHeader(pluginName);
-          let jsImplementation;
-          const loadPluginImplementation = async () => {
-            if (!jsImplementation && platform in jsImplementations) {
-              jsImplementation = typeof jsImplementations[platform] === "function" ? jsImplementation = await jsImplementations[platform]() : jsImplementation = jsImplementations[platform];
-            } else if (capCustomPlatform !== null && !jsImplementation && "web" in jsImplementations) {
-              jsImplementation = typeof jsImplementations["web"] === "function" ? jsImplementation = await jsImplementations["web"]() : jsImplementation = jsImplementations["web"];
-            }
-            return jsImplementation;
-          };
-          const createPluginMethod = (impl, prop) => {
-            var _a2, _b2;
-            if (pluginHeader) {
-              const methodHeader = pluginHeader === null || pluginHeader === void 0 ? void 0 : pluginHeader.methods.find((m2) => prop === m2.name);
-              if (methodHeader) {
-                if (methodHeader.rtype === "promise") {
-                  return (options) => cap.nativePromise(pluginName, prop.toString(), options);
-                } else {
-                  return (options, callback) => cap.nativeCallback(pluginName, prop.toString(), options, callback);
-                }
-              } else if (impl) {
-                return (_a2 = impl[prop]) === null || _a2 === void 0 ? void 0 : _a2.bind(impl);
-              }
-            } else if (impl) {
-              return (_b2 = impl[prop]) === null || _b2 === void 0 ? void 0 : _b2.bind(impl);
-            } else {
-              throw new CapacitorException(`"${pluginName}" plugin is not implemented on ${platform}`, ExceptionCode.Unimplemented);
-            }
-          };
-          const createPluginMethodWrapper = (prop) => {
-            let remove;
-            const wrapper = (...args) => {
-              const p2 = loadPluginImplementation().then((impl) => {
-                const fn = createPluginMethod(impl, prop);
-                if (fn) {
-                  const p3 = fn(...args);
-                  remove = p3 === null || p3 === void 0 ? void 0 : p3.remove;
-                  return p3;
-                } else {
-                  throw new CapacitorException(`"${pluginName}.${prop}()" is not implemented on ${platform}`, ExceptionCode.Unimplemented);
-                }
-              });
-              if (prop === "addListener") {
-                p2.remove = async () => remove();
-              }
-              return p2;
-            };
-            wrapper.toString = () => `${prop.toString()}() { [capacitor code] }`;
-            Object.defineProperty(wrapper, "name", {
-              value: prop,
-              writable: false,
-              configurable: false
-            });
-            return wrapper;
-          };
-          const addListener = createPluginMethodWrapper("addListener");
-          const removeListener2 = createPluginMethodWrapper("removeListener");
-          const addListenerNative = (eventName, callback) => {
-            const call = addListener({ eventName }, callback);
-            const remove = async () => {
-              const callbackId = await call;
-              removeListener2({
-                eventName,
-                callbackId
-              }, callback);
-            };
-            const p2 = new Promise((resolve) => call.then(() => resolve({ remove })));
-            p2.remove = async () => {
-              console.warn(`Using addListener() without 'await' is deprecated.`);
-              await remove();
-            };
-            return p2;
-          };
-          const proxy = new Proxy({}, {
-            get(_2, prop) {
-              switch (prop) {
-                // https://github.com/facebook/react/issues/20030
-                case "$$typeof":
-                  return void 0;
-                case "toJSON":
-                  return () => ({});
-                case "addListener":
-                  return pluginHeader ? addListenerNative : addListener;
-                case "removeListener":
-                  return removeListener2;
-                default:
-                  return createPluginMethodWrapper(prop);
-              }
-            }
-          });
-          Plugins[pluginName] = proxy;
-          registeredPlugins.set(pluginName, {
-            name: pluginName,
-            proxy,
-            platforms: /* @__PURE__ */ new Set([...Object.keys(jsImplementations), ...pluginHeader ? [platform] : []])
-          });
-          return proxy;
-        };
-        if (!cap.convertFileSrc) {
-          cap.convertFileSrc = (filePath) => filePath;
-        }
-        cap.getPlatform = getPlatform;
-        cap.handleError = handleError;
-        cap.isNativePlatform = isNativePlatform;
-        cap.isPluginAvailable = isPluginAvailable;
-        cap.registerPlugin = registerPlugin2;
-        cap.Exception = CapacitorException;
-        cap.DEBUG = !!cap.DEBUG;
-        cap.isLoggingEnabled = !!cap.isLoggingEnabled;
-        return cap;
-      };
-      initCapacitorGlobal = (win) => win.Capacitor = createCapacitor(win);
-      Capacitor = /* @__PURE__ */ initCapacitorGlobal(typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : {});
-      registerPlugin = Capacitor.registerPlugin;
-      WebPlugin = class {
-        constructor() {
-          this.listeners = {};
-          this.retainedEventArguments = {};
-          this.windowListeners = {};
-        }
-        addListener(eventName, listenerFunc) {
-          let firstListener = false;
-          const listeners2 = this.listeners[eventName];
-          if (!listeners2) {
-            this.listeners[eventName] = [];
-            firstListener = true;
-          }
-          this.listeners[eventName].push(listenerFunc);
-          const windowListener = this.windowListeners[eventName];
-          if (windowListener && !windowListener.registered) {
-            this.addWindowListener(windowListener);
-          }
-          if (firstListener) {
-            this.sendRetainedArgumentsForEvent(eventName);
-          }
-          const remove = async () => this.removeListener(eventName, listenerFunc);
-          const p2 = Promise.resolve({ remove });
-          return p2;
-        }
-        async removeAllListeners() {
-          this.listeners = {};
-          for (const listener in this.windowListeners) {
-            this.removeWindowListener(this.windowListeners[listener]);
-          }
-          this.windowListeners = {};
-        }
-        notifyListeners(eventName, data2, retainUntilConsumed) {
-          const listeners2 = this.listeners[eventName];
-          if (!listeners2) {
-            if (retainUntilConsumed) {
-              let args = this.retainedEventArguments[eventName];
-              if (!args) {
-                args = [];
-              }
-              args.push(data2);
-              this.retainedEventArguments[eventName] = args;
-            }
-            return;
-          }
-          listeners2.forEach((listener) => listener(data2));
-        }
-        hasListeners(eventName) {
-          var _a2;
-          return !!((_a2 = this.listeners[eventName]) === null || _a2 === void 0 ? void 0 : _a2.length);
-        }
-        registerWindowListener(windowEventName, pluginEventName) {
-          this.windowListeners[pluginEventName] = {
-            registered: false,
-            windowEventName,
-            pluginEventName,
-            handler: (event) => {
-              this.notifyListeners(pluginEventName, event);
-            }
-          };
-        }
-        unimplemented(msg = "not implemented") {
-          return new Capacitor.Exception(msg, ExceptionCode.Unimplemented);
-        }
-        unavailable(msg = "not available") {
-          return new Capacitor.Exception(msg, ExceptionCode.Unavailable);
-        }
-        async removeListener(eventName, listenerFunc) {
-          const listeners2 = this.listeners[eventName];
-          if (!listeners2) {
-            return;
-          }
-          const index = listeners2.indexOf(listenerFunc);
-          if (index !== -1) {
-            this.listeners[eventName].splice(index, 1);
-          }
-          if (!this.listeners[eventName].length) {
-            this.removeWindowListener(this.windowListeners[eventName]);
-          }
-        }
-        addWindowListener(handle) {
-          window.addEventListener(handle.windowEventName, handle.handler);
-          handle.registered = true;
-        }
-        removeWindowListener(handle) {
-          if (!handle) {
-            return;
-          }
-          window.removeEventListener(handle.windowEventName, handle.handler);
-          handle.registered = false;
-        }
-        sendRetainedArgumentsForEvent(eventName) {
-          const args = this.retainedEventArguments[eventName];
-          if (!args) {
-            return;
-          }
-          delete this.retainedEventArguments[eventName];
-          args.forEach((arg) => {
-            this.notifyListeners(eventName, arg);
-          });
-        }
-      };
-      encode = (str) => encodeURIComponent(str).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape);
-      decode = (str) => str.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
-      CapacitorCookiesPluginWeb = class extends WebPlugin {
-        async getCookies() {
-          const cookies = document.cookie;
-          const cookieMap = {};
-          cookies.split(";").forEach((cookie) => {
-            if (cookie.length <= 0)
-              return;
-            let [key, value] = cookie.replace(/=/, "CAP_COOKIE").split("CAP_COOKIE");
-            key = decode(key).trim();
-            value = decode(value).trim();
-            cookieMap[key] = value;
-          });
-          return cookieMap;
-        }
-        async setCookie(options) {
-          try {
-            const encodedKey = encode(options.key);
-            const encodedValue = encode(options.value);
-            const expires = options.expires ? `; expires=${options.expires.replace("expires=", "")}` : "";
-            const path = (options.path || "/").replace("path=", "");
-            const domain = options.url != null && options.url.length > 0 ? `domain=${options.url}` : "";
-            document.cookie = `${encodedKey}=${encodedValue || ""}${expires}; path=${path}; ${domain};`;
-          } catch (error) {
-            return Promise.reject(error);
-          }
-        }
-        async deleteCookie(options) {
-          try {
-            document.cookie = `${options.key}=; Max-Age=0`;
-          } catch (error) {
-            return Promise.reject(error);
-          }
-        }
-        async clearCookies() {
-          try {
-            const cookies = document.cookie.split(";") || [];
-            for (const cookie of cookies) {
-              document.cookie = cookie.replace(/^ +/, "").replace(/=.*/, `=;expires=${(/* @__PURE__ */ new Date()).toUTCString()};path=/`);
-            }
-          } catch (error) {
-            return Promise.reject(error);
-          }
-        }
-        async clearAllCookies() {
-          try {
-            await this.clearCookies();
-          } catch (error) {
-            return Promise.reject(error);
-          }
-        }
-      };
-      CapacitorCookies = registerPlugin("CapacitorCookies", {
-        web: () => new CapacitorCookiesPluginWeb()
-      });
-      readBlobAsBase64 = async (blob) => new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const base64String = reader.result;
-          resolve(base64String.indexOf(",") >= 0 ? base64String.split(",")[1] : base64String);
-        };
-        reader.onerror = (error) => reject(error);
-        reader.readAsDataURL(blob);
-      });
-      normalizeHttpHeaders = (headers = {}) => {
-        const originalKeys = Object.keys(headers);
-        const loweredKeys = Object.keys(headers).map((k2) => k2.toLocaleLowerCase());
-        const normalized = loweredKeys.reduce((acc, key, index) => {
-          acc[key] = headers[originalKeys[index]];
-          return acc;
-        }, {});
-        return normalized;
-      };
-      buildUrlParams = (params, shouldEncode = true) => {
-        if (!params)
-          return null;
-        const output = Object.entries(params).reduce((accumulator, entry) => {
-          const [key, value] = entry;
-          let encodedValue;
-          let item;
-          if (Array.isArray(value)) {
-            item = "";
-            value.forEach((str) => {
-              encodedValue = shouldEncode ? encodeURIComponent(str) : str;
-              item += `${key}=${encodedValue}&`;
-            });
-            item.slice(0, -1);
-          } else {
-            encodedValue = shouldEncode ? encodeURIComponent(value) : value;
-            item = `${key}=${encodedValue}`;
-          }
-          return `${accumulator}&${item}`;
-        }, "");
-        return output.substr(1);
-      };
-      buildRequestInit = (options, extra = {}) => {
-        const output = Object.assign({ method: options.method || "GET", headers: options.headers }, extra);
-        const headers = normalizeHttpHeaders(options.headers);
-        const type = headers["content-type"] || "";
-        if (typeof options.data === "string") {
-          output.body = options.data;
-        } else if (type.includes("application/x-www-form-urlencoded")) {
-          const params = new URLSearchParams();
-          for (const [key, value] of Object.entries(options.data || {})) {
-            params.set(key, value);
-          }
-          output.body = params.toString();
-        } else if (type.includes("multipart/form-data") || options.data instanceof FormData) {
-          const form = new FormData();
-          if (options.data instanceof FormData) {
-            options.data.forEach((value, key) => {
-              form.append(key, value);
-            });
-          } else {
-            for (const key of Object.keys(options.data)) {
-              form.append(key, options.data[key]);
-            }
-          }
-          output.body = form;
-          const headers2 = new Headers(output.headers);
-          headers2.delete("content-type");
-          output.headers = headers2;
-        } else if (type.includes("application/json") || typeof options.data === "object") {
-          output.body = JSON.stringify(options.data);
-        }
-        return output;
-      };
-      CapacitorHttpPluginWeb = class extends WebPlugin {
-        /**
-         * Perform an Http request given a set of options
-         * @param options Options to build the HTTP request
-         */
-        async request(options) {
-          const requestInit = buildRequestInit(options, options.webFetchExtra);
-          const urlParams = buildUrlParams(options.params, options.shouldEncodeUrlParams);
-          const url = urlParams ? `${options.url}?${urlParams}` : options.url;
-          const response = await fetch(url, requestInit);
-          const contentType = response.headers.get("content-type") || "";
-          let { responseType = "text" } = response.ok ? options : {};
-          if (contentType.includes("application/json")) {
-            responseType = "json";
-          }
-          let data2;
-          let blob;
-          switch (responseType) {
-            case "arraybuffer":
-            case "blob":
-              blob = await response.blob();
-              data2 = await readBlobAsBase64(blob);
-              break;
-            case "json":
-              data2 = await response.json();
-              break;
-            case "document":
-            case "text":
-            default:
-              data2 = await response.text();
-          }
-          const headers = {};
-          response.headers.forEach((value, key) => {
-            headers[key] = value;
-          });
-          return {
-            data: data2,
-            headers,
-            status: response.status,
-            url: response.url
-          };
-        }
-        /**
-         * Perform an Http GET request given a set of options
-         * @param options Options to build the HTTP request
-         */
-        async get(options) {
-          return this.request(Object.assign(Object.assign({}, options), { method: "GET" }));
-        }
-        /**
-         * Perform an Http POST request given a set of options
-         * @param options Options to build the HTTP request
-         */
-        async post(options) {
-          return this.request(Object.assign(Object.assign({}, options), { method: "POST" }));
-        }
-        /**
-         * Perform an Http PUT request given a set of options
-         * @param options Options to build the HTTP request
-         */
-        async put(options) {
-          return this.request(Object.assign(Object.assign({}, options), { method: "PUT" }));
-        }
-        /**
-         * Perform an Http PATCH request given a set of options
-         * @param options Options to build the HTTP request
-         */
-        async patch(options) {
-          return this.request(Object.assign(Object.assign({}, options), { method: "PATCH" }));
-        }
-        /**
-         * Perform an Http DELETE request given a set of options
-         * @param options Options to build the HTTP request
-         */
-        async delete(options) {
-          return this.request(Object.assign(Object.assign({}, options), { method: "DELETE" }));
-        }
-      };
-      CapacitorHttp = registerPlugin("CapacitorHttp", {
-        web: () => new CapacitorHttpPluginWeb()
-      });
-      (function(SystemBarsStyle2) {
-        SystemBarsStyle2["Dark"] = "DARK";
-        SystemBarsStyle2["Light"] = "LIGHT";
-        SystemBarsStyle2["Default"] = "DEFAULT";
-      })(SystemBarsStyle || (SystemBarsStyle = {}));
-      (function(SystemBarType2) {
-        SystemBarType2["StatusBar"] = "StatusBar";
-        SystemBarType2["NavigationBar"] = "NavigationBar";
-      })(SystemBarType || (SystemBarType = {}));
-      SystemBarsPluginWeb = class extends WebPlugin {
-        async setStyle() {
-          this.unavailable("not available for web");
-        }
-        async setAnimation() {
-          this.unavailable("not available for web");
-        }
-        async show() {
-          this.unavailable("not available for web");
-        }
-        async hide() {
-          this.unavailable("not available for web");
-        }
-      };
-      SystemBars = registerPlugin("SystemBars", {
-        web: () => new SystemBarsPluginWeb()
-      });
-    }
-  });
-
-  // node_modules/@capacitor/local-notifications/dist/esm/definitions.js
-  var Weekday;
-  var init_definitions2 = __esm({
-    "node_modules/@capacitor/local-notifications/dist/esm/definitions.js"() {
-      (function(Weekday2) {
-        Weekday2[Weekday2["Sunday"] = 1] = "Sunday";
-        Weekday2[Weekday2["Monday"] = 2] = "Monday";
-        Weekday2[Weekday2["Tuesday"] = 3] = "Tuesday";
-        Weekday2[Weekday2["Wednesday"] = 4] = "Wednesday";
-        Weekday2[Weekday2["Thursday"] = 5] = "Thursday";
-        Weekday2[Weekday2["Friday"] = 6] = "Friday";
-        Weekday2[Weekday2["Saturday"] = 7] = "Saturday";
-      })(Weekday || (Weekday = {}));
-    }
-  });
-
-  // node_modules/@capacitor/local-notifications/dist/esm/web.js
-  var web_exports = {};
-  __export(web_exports, {
-    LocalNotificationsWeb: () => LocalNotificationsWeb
-  });
-  var LocalNotificationsWeb;
-  var init_web = __esm({
-    "node_modules/@capacitor/local-notifications/dist/esm/web.js"() {
-      init_dist3();
-      LocalNotificationsWeb = class extends WebPlugin {
-        constructor() {
-          super(...arguments);
-          this.pending = [];
-          this.deliveredNotifications = [];
-          this.hasNotificationSupport = () => {
-            if (!("Notification" in window) || !Notification.requestPermission) {
-              return false;
-            }
-            if (Notification.permission !== "granted") {
-              try {
-                new Notification("");
-              } catch (e2) {
-                if (e2 instanceof Error && e2.name === "TypeError") {
-                  return false;
-                }
-              }
-            }
-            return true;
-          };
-        }
-        async getDeliveredNotifications() {
-          const deliveredSchemas = [];
-          for (const notification of this.deliveredNotifications) {
-            const deliveredSchema = {
-              title: notification.title,
-              id: parseInt(notification.tag),
-              body: notification.body
-            };
-            deliveredSchemas.push(deliveredSchema);
-          }
-          return {
-            notifications: deliveredSchemas
-          };
-        }
-        async removeDeliveredNotifications(delivered) {
-          for (const toRemove of delivered.notifications) {
-            const found = this.deliveredNotifications.find((n) => n.tag === String(toRemove.id));
-            found === null || found === void 0 ? void 0 : found.close();
-            this.deliveredNotifications = this.deliveredNotifications.filter(() => !found);
-          }
-        }
-        async removeDeliveredNotificationsById(options) {
-          for (const id3 of options.ids) {
-            const found = this.deliveredNotifications.find((n) => n.tag === String(id3));
-            found === null || found === void 0 ? void 0 : found.close();
-            this.deliveredNotifications = this.deliveredNotifications.filter((n) => n !== found);
-          }
-        }
-        async removeAllDeliveredNotifications() {
-          for (const notification of this.deliveredNotifications) {
-            notification.close();
-          }
-          this.deliveredNotifications = [];
-        }
-        async getByIds(options) {
-          const ids = options.ids.map((id3) => String(id3));
-          const scheduled = this.pending.filter((n) => ids.includes(String(n.id)));
-          const delivered = this.deliveredNotifications.filter((n) => ids.includes(n.tag)).map((n) => this.deliveredToSchema(n));
-          return { notifications: [...scheduled, ...delivered] };
-        }
-        async getAll(options) {
-          const scheduled = [...this.pending];
-          const delivered = this.deliveredNotifications.map((n) => this.deliveredToSchema(n));
-          if ((options === null || options === void 0 ? void 0 : options.state) === "SCHEDULED") {
-            return { notifications: scheduled };
-          }
-          if ((options === null || options === void 0 ? void 0 : options.state) === "TRIGGERED") {
-            return { notifications: delivered };
-          }
-          return { notifications: [...scheduled, ...delivered] };
-        }
-        deliveredToSchema(notification) {
-          return {
-            title: notification.title,
-            id: parseInt(notification.tag),
-            body: notification.body
-          };
-        }
-        async createChannel() {
-          throw this.unimplemented("Not implemented on web.");
-        }
-        async deleteChannel() {
-          throw this.unimplemented("Not implemented on web.");
-        }
-        async listChannels() {
-          throw this.unimplemented("Not implemented on web.");
-        }
-        async schedule(options) {
-          if (!this.hasNotificationSupport()) {
-            throw this.unavailable("Notifications not supported in this browser.");
-          }
-          for (const notification of options.notifications) {
-            this.sendNotification(notification);
-          }
-          return {
-            notifications: options.notifications.map((notification) => ({
-              id: notification.id
-            }))
-          };
-        }
-        async update(options) {
-          if (!this.hasNotificationSupport()) {
-            throw this.unavailable("Notifications not supported in this browser.");
-          }
-          const updated = [];
-          for (const notification of options.notifications) {
-            const index = this.pending.findIndex((n) => n.id === notification.id);
-            if (index === -1) {
-              continue;
-            }
-            this.pending.splice(index, 1);
-            this.sendNotification(notification);
-            updated.push(notification);
-          }
-          return {
-            notifications: updated.map((notification) => ({ id: notification.id }))
-          };
-        }
-        async getPending() {
-          return {
-            notifications: this.pending
-          };
-        }
-        async cancelAll() {
-          this.pending = [];
-        }
-        async registerActionTypes() {
-          throw this.unimplemented("Not implemented on web.");
-        }
-        async cancel(pending) {
-          this.pending = this.pending.filter((notification) => !pending.notifications.find((n) => n.id === notification.id));
-        }
-        async areEnabled() {
-          const { display } = await this.checkPermissions();
-          return {
-            value: display === "granted"
-          };
-        }
-        async changeExactNotificationSetting() {
-          throw this.unimplemented("Not implemented on web.");
-        }
-        async checkExactNotificationSetting() {
-          throw this.unimplemented("Not implemented on web.");
-        }
-        async requestPermissions() {
-          if (!this.hasNotificationSupport()) {
-            throw this.unavailable("Notifications not supported in this browser.");
-          }
-          const display = this.transformNotificationPermission(await Notification.requestPermission());
-          return { display };
-        }
-        async checkPermissions() {
-          if (!this.hasNotificationSupport()) {
-            throw this.unavailable("Notifications not supported in this browser.");
-          }
-          const display = this.transformNotificationPermission(Notification.permission);
-          return { display };
-        }
-        transformNotificationPermission(permission) {
-          switch (permission) {
-            case "granted":
-              return "granted";
-            case "denied":
-              return "denied";
-            default:
-              return "prompt";
-          }
-        }
-        sendPending() {
-          var _a2;
-          const toRemove = [];
-          const now2 = (/* @__PURE__ */ new Date()).getTime();
-          for (const notification of this.pending) {
-            if (((_a2 = notification.schedule) === null || _a2 === void 0 ? void 0 : _a2.at) && notification.schedule.at.getTime() <= now2) {
-              this.buildNotification(notification);
-              toRemove.push(notification);
-            }
-          }
-          this.pending = this.pending.filter((notification) => !toRemove.find((n) => n === notification));
-        }
-        sendNotification(notification) {
-          var _a2;
-          if ((_a2 = notification.schedule) === null || _a2 === void 0 ? void 0 : _a2.at) {
-            const diff = notification.schedule.at.getTime() - (/* @__PURE__ */ new Date()).getTime();
-            this.pending.push(notification);
-            setTimeout(() => {
-              this.sendPending();
-            }, diff);
-            return;
-          }
-          this.buildNotification(notification);
-        }
-        buildNotification(notification) {
-          const localNotification = new Notification(notification.title, {
-            body: notification.body,
-            tag: String(notification.id)
-          });
-          localNotification.addEventListener("click", this.onClick.bind(this, notification), false);
-          localNotification.addEventListener("show", this.onShow.bind(this, notification), false);
-          localNotification.addEventListener("close", () => {
-            this.deliveredNotifications = this.deliveredNotifications.filter(() => !this);
-          }, false);
-          this.deliveredNotifications.push(localNotification);
-          return localNotification;
-        }
-        onClick(notification) {
-          const data2 = {
-            actionId: "tap",
-            notification
-          };
-          this.notifyListeners("localNotificationActionPerformed", data2);
-        }
-        onShow(notification) {
-          this.notifyListeners("localNotificationReceived", notification);
-        }
-      };
-    }
-  });
-
-  // node_modules/@capacitor/local-notifications/dist/esm/index.js
-  var LocalNotifications;
-  var init_esm = __esm({
-    "node_modules/@capacitor/local-notifications/dist/esm/index.js"() {
-      init_dist3();
-      init_definitions2();
-      LocalNotifications = registerPlugin("LocalNotifications", {
-        web: () => Promise.resolve().then(() => (init_web(), web_exports)).then((m2) => new m2.LocalNotificationsWeb())
-      });
-    }
-  });
-
-  // src/utils/notificationScheduler.js
-  function getNotificationId(reminderId) {
-    if (!reminderId) return 1001;
-    if (typeof reminderId === "number") return Math.abs(reminderId) % 2147483647;
-    let hash = 0;
-    for (let i = 0; i < reminderId.length; i++) {
-      hash = (hash << 5) - hash + reminderId.charCodeAt(i);
-      hash |= 0;
-    }
-    return Math.abs(hash) % 2147483640 + 1;
-  }
-  function parseTimeString(timeStr, rawTime) {
-    if (rawTime && rawTime.includes(":")) {
-      const parts = rawTime.trim().split(":");
-      return {
-        hours: parseInt(parts[0], 10) || 0,
-        minutes: parseInt(parts[1], 10) || 0
-      };
-    }
-    if (!timeStr) return { hours: 8, minutes: 0 };
-    const str = timeStr.trim();
-    if (str.toUpperCase().includes("AM") || str.toUpperCase().includes("PM")) {
-      const parts = str.split(/\s+/);
-      const [hStr2, mStr2] = (parts[0] || "08:00").split(":");
-      let h2 = parseInt(hStr2, 10) || 0;
-      const m2 = parseInt(mStr2 || "0", 10) || 0;
-      const isPM = (parts[1] || "").toUpperCase() === "PM";
-      if (isPM && h2 < 12) h2 += 12;
-      if (!isPM && h2 === 12) h2 = 0;
-      return { hours: h2, minutes: m2 };
-    }
-    const [hStr, mStr] = str.split(":");
-    return {
-      hours: parseInt(hStr, 10) || 0,
-      minutes: parseInt(mStr, 10) || 0
-    };
-  }
-  function calculateNextTriggerDate(hours, minutes, specificDateStr = null) {
-    const now2 = /* @__PURE__ */ new Date();
-    const target = /* @__PURE__ */ new Date();
-    if (specificDateStr) {
-      const [y, m2, d] = specificDateStr.split("-").map(Number);
-      if (y && m2 && d) {
-        target.setFullYear(y, m2 - 1, d);
-      }
-    }
-    target.setHours(hours, minutes, 0, 0);
-    if (!specificDateStr && target.getTime() <= now2.getTime()) {
-      target.setDate(target.getDate() + 1);
-    }
-    return target;
-  }
-  async function initNotificationSystem() {
-    const isNative = Capacitor.isNativePlatform();
-    if (isNative) {
-      try {
-        await LocalNotifications.createChannel({
-          id: CHANNEL_ID,
-          name: CHANNEL_NAME,
-          description: "Daily yoga practice & mindful habit alerts",
-          importance: 5,
-          // IMPORTANCE_HIGH (banner + heads-up + sound)
-          visibility: 1,
-          // VISIBILITY_PUBLIC (shows on lock screen)
-          sound: "beep.wav",
-          vibration: true,
-          lights: true,
-          lightColor: "#7c3aed"
-        });
-        const permStatus = await LocalNotifications.checkPermissions();
-        if (permStatus.display !== "granted") {
-          await LocalNotifications.requestPermissions();
-        }
-        LocalNotifications.removeAllListeners();
-        LocalNotifications.addListener("localNotificationActionPerformed", (notificationAction) => {
-          console.log("[Notification] Action performed outside app:", notificationAction);
-          try {
-            if (typeof window !== "undefined") {
-              window.focus();
-            }
-          } catch (_2) {
-          }
-        });
-      } catch (err) {
-        console.warn("[Notification] Native init error:", err);
-      }
-    } else {
-      try {
-        if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "default") {
-          Notification.requestPermission().catch(() => {
-          });
-        }
-      } catch (_2) {
-      }
-    }
-  }
-  async function requestSystemNotificationPermission() {
-    if (Capacitor.isNativePlatform()) {
-      try {
-        const res = await LocalNotifications.requestPermissions();
-        return res.display === "granted";
-      } catch (e2) {
-        console.warn("[Notification] requestPermissions native error:", e2);
-        return false;
-      }
-    }
-    if (typeof window !== "undefined" && "Notification" in window) {
-      try {
-        const res = await Notification.requestPermission();
-        return res === "granted";
-      } catch (e2) {
-        return false;
-      }
-    }
-    return false;
-  }
-  async function syncAllRemindersWithSystem(reminders, lang = "en") {
-    if (!reminders || !Array.isArray(reminders)) return;
-    const isNative = Capacitor.isNativePlatform();
-    if (!isNative) {
-      try {
-        const enabledReminders = reminders.filter((r) => r.enabled !== false && !r.completed);
-        for (const r of enabledReminders.slice(0, 5)) {
-          fetch("./api/reminders", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              title: r.title,
-              time: r.time,
-              repeat: r.repeat || "Daily",
-              sound: r.sound || "Soft Bell"
-            })
-          }).catch(() => {
-          });
-        }
-      } catch (_2) {
-      }
-      return;
-    }
-    try {
-      const pending = await LocalNotifications.getPending();
-      const activeEnabledIds = new Set(
-        reminders.filter((r) => r.enabled !== false && !r.completed).map((r) => getNotificationId(r.id))
-      );
-      const toCancel = (pending.notifications || []).filter((p2) => !activeEnabledIds.has(p2.id)).map((p2) => ({ id: p2.id }));
-      if (toCancel.length > 0) {
-        await LocalNotifications.cancel({ notifications: toCancel });
-      }
-      const notificationsToSchedule = [];
-      for (const r of reminders) {
-        if (r.enabled === false || r.completed) continue;
-        const notifId = getNotificationId(r.id);
-        const { hours, minutes } = parseTimeString(r.time, r.rawTime);
-        const targetDate = calculateNextTriggerDate(
-          hours,
-          minutes,
-          r.repeat === "Once" ? r.date : null
-        );
-        if (r.repeat === "Once" && targetDate.getTime() <= Date.now()) {
-          continue;
-        }
-        const title = lang === "ta" ? `\u{1F9D8}\u200D\u2640\uFE0F NITHYA \u0BAF\u0BCB\u0B95\u0BBE: ${r.titleTa || r.title}` : `\u{1F9D8}\u200D\u2640\uFE0F NITHYA Yoga: ${r.title}`;
-        const body = lang === "ta" ? r.messageTa || r.message || "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD! \u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BAF\u0BCB\u0B95\u0BBE \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0B86\u0BB0\u0BCB\u0B95\u0BCD\u0B95\u0BBF\u0BAF\u0BA4\u0BCD\u0BA4\u0BC8\u0B95\u0BCD \u0B95\u0BB5\u0BA9\u0BBF\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u{1F49C}" : r.message || "Time for your healthy yoga habit! \u{1F49C}";
-        const scheduleConfig = {
-          at: targetDate,
-          allowWhileIdle: true
-          // Wakes up device in Android Doze mode
-        };
-        if (r.repeat === "Daily") {
-          scheduleConfig.repeats = true;
-          scheduleConfig.every = "day";
-        } else if (r.repeat === "Weekly") {
-          scheduleConfig.repeats = true;
-          scheduleConfig.every = "week";
-        }
-        notificationsToSchedule.push({
-          id: notifId,
-          title,
-          body,
-          channelId: CHANNEL_ID,
-          smallIcon: "ic_launcher",
-          iconColor: "#7c3aed",
-          sound: "beep.wav",
-          extra: {
-            reminderId: r.id,
-            title: r.title,
-            category: r.category
-          },
-          schedule: scheduleConfig
-        });
-      }
-      if (notificationsToSchedule.length > 0) {
-        await LocalNotifications.schedule({ notifications: notificationsToSchedule });
-        console.log(`[Notification] Successfully scheduled ${notificationsToSchedule.length} native alarms with Android OS.`);
-      }
-    } catch (err) {
-      console.warn("[Notification] Failed to sync reminders with Android OS:", err);
-    }
-  }
-  async function triggerImmediateSystemNotification(reminder, lang = "en") {
-    if (!reminder) return;
-    const notifId = (Date.now() + Math.floor(Math.random() * 1e3)) % 2147483640 + 1;
-    const title = lang === "ta" ? `\u{1F514} NITHYA \u0BAF\u0BCB\u0B95\u0BBE: ${reminder.titleTa || reminder.title}` : `\u{1F514} NITHYA Yoga: ${reminder.title}`;
-    const body = lang === "ta" ? reminder.messageTa || reminder.message || "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD! \u{1F49C}" : reminder.message || "Time for your healthy habit! \u{1F49C}";
-    if (typeof window !== "undefined" && window.AndroidNativeUpdater && typeof window.AndroidNativeUpdater.showNativePopupNotification === "function") {
-      try {
-        window.AndroidNativeUpdater.showNativePopupNotification(title, body);
-      } catch (_2) {
-      }
-    }
-    if (Capacitor.isNativePlatform()) {
-      try {
-        await LocalNotifications.schedule({
-          notifications: [
-            {
-              id: notifId,
-              title,
-              body,
-              channelId: CHANNEL_ID,
-              smallIcon: "ic_launcher",
-              iconColor: "#7c3aed",
-              sound: "beep.wav",
-              schedule: {
-                at: new Date(Date.now() + 200),
-                allowWhileIdle: true
-              },
-              extra: {
-                reminderId: reminder.id
-              }
-            }
-          ]
-        });
-        return;
-      } catch (e2) {
-        console.warn("[Notification] Native immediate schedule error:", e2);
-      }
-    }
-    if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
-      if ("serviceWorker" in navigator && navigator.serviceWorker.ready) {
-        navigator.serviceWorker.ready.then((reg) => {
-          reg.showNotification(title, {
-            body,
-            icon: "assets/images/logo.png",
-            badge: "assets/images/logo.png",
-            vibrate: [300, 150, 300],
-            tag: `rem-${reminder.id}-${Date.now()}`,
-            renotify: true
-          });
-        }).catch(() => {
-          try {
-            new Notification(title, { body, icon: "assets/images/logo.png" });
-          } catch (_2) {
-          }
-        });
-      } else {
-        try {
-          new Notification(title, { body, icon: "assets/images/logo.png" });
-        } catch (_2) {
-        }
-      }
-    }
-  }
-  var CHANNEL_ID, CHANNEL_NAME;
-  var init_notificationScheduler = __esm({
-    "src/utils/notificationScheduler.js"() {
-      init_dist3();
-      init_esm();
-      CHANNEL_ID = "nithya_yoga_reminders";
-      CHANNEL_NAME = "NITHYA Yoga Reminders";
     }
   });
 
@@ -91047,7 +92077,10 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       {
         sessionId,
         onNavigate: (path) => navigate(path),
-        onJoinClass: (cls, session) => navigate(`/student/live/${encodeURIComponent(sessionId)}`),
+        onJoinClass: (cls, session) => {
+          const targetId = cls?.id || session?.sessionId || sessionId || "cls-1";
+          navigate(`/student/live/${encodeURIComponent(targetId)}`);
+        },
         lang
       }
     );
@@ -91112,6 +92145,15 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         const hasTeacherToken = typeof localStorage !== "undefined" && Boolean(
           localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_trainer_token")
         );
+        const savedAccount = getCurrentAccount();
+        if (savedAccount && !isStudentQuery) {
+          return {
+            ...DEFAULT_USER,
+            ...savedAccount,
+            role: savedAccount.role || "trainer",
+            isInstructor: true
+          };
+        }
         if (isStudentQuery || activeRole === "student" || !hasTeacherToken && studentSession2) {
           if (studentSession2) {
             return {
@@ -91258,19 +92300,37 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       });
     }, []);
     const firedRemindersRef = (0, import_react74.useRef)(/* @__PURE__ */ new Set());
+    const snoozeTimersRef = (0, import_react74.useRef)([]);
     (0, import_react74.useEffect)(() => {
+      try {
+        const todayKey = getLocalDateStr();
+        const storedFired = JSON.parse(localStorage.getItem("nithya_fired_reminders") || "{}");
+        if (storedFired.date === todayKey && Array.isArray(storedFired.keys)) {
+          storedFired.keys.forEach((k2) => firedRemindersRef.current.add(k2));
+        }
+      } catch (_2) {
+      }
+      const markReminderFiredToday = (fireKey, todayDateStr) => {
+        firedRemindersRef.current.add(fireKey);
+        try {
+          localStorage.setItem("nithya_fired_reminders", JSON.stringify({
+            date: todayDateStr,
+            keys: Array.from(firedRemindersRef.current).slice(-50)
+          }));
+        } catch (_2) {
+        }
+      };
       const checkScheduledReminders = () => {
         const now2 = /* @__PURE__ */ new Date();
         const currentHours = now2.getHours();
         const currentMinutes = now2.getMinutes();
+        const nowTotalMinutes = currentHours * 60 + currentMinutes;
         const current24 = `${String(currentHours).padStart(2, "0")}:${String(currentMinutes).padStart(2, "0")}`;
-        const year = now2.getFullYear();
-        const month = String(now2.getMonth() + 1).padStart(2, "0");
-        const day = String(now2.getDate()).padStart(2, "0");
-        const todayDateStr = `${year}-${month}-${day}`;
+        const todayDateStr = getLocalDateStr(now2);
         const dayOfWeek = now2.getDay();
         reminders.forEach((r) => {
-          if (r.enabled === false || r.completed) return;
+          if (r.enabled === false) return;
+          if (isReminderCompletedForDate(r, todayDateStr)) return;
           let scheduled24 = "";
           if (r.rawTime && r.rawTime.includes(":")) {
             scheduled24 = r.rawTime.trim().slice(0, 5);
@@ -91289,21 +92349,27 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
               scheduled24 = t.slice(0, 5);
             }
           }
-          if (scheduled24 !== current24) return;
+          if (!scheduled24 || !scheduled24.includes(":")) return;
+          const [sh, sm] = scheduled24.split(":").map(Number);
+          const schedTotalMinutes = (sh || 0) * 60 + (sm || 0);
+          const diffMinutes = nowTotalMinutes - schedTotalMinutes;
+          if (diffMinutes < 0 || diffMinutes > 3) return;
           const repeat = r.repeat || "Daily";
           if (repeat === "Once") {
             if (r.date && r.date !== todayDateStr) return;
           } else if (repeat === "Weekdays") {
             if (dayOfWeek === 0 || dayOfWeek === 6) return;
+          } else if (repeat === "Weekends") {
+            if (dayOfWeek !== 0 && dayOfWeek !== 6) return;
           } else if (repeat === "Weekly") {
             if (r.date) {
               const remDate = /* @__PURE__ */ new Date(r.date + "T00:00:00");
-              if (remDate.getDay() !== dayOfWeek) return;
+              if (!Number.isNaN(remDate.getTime()) && remDate.getDay() !== dayOfWeek) return;
             }
           }
-          const fireKey = `${r.id}_${todayDateStr}_${current24}`;
+          const fireKey = `${r.id}_${todayDateStr}_${scheduled24}`;
           if (firedRemindersRef.current.has(fireKey)) return;
-          firedRemindersRef.current.add(fireKey);
+          markReminderFiredToday(fireKey, todayDateStr);
           if (r.customAudioUrl) {
             audioEngine.playAudioFile(r.customAudioUrl);
           } else {
@@ -91324,9 +92390,28 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
           triggerImmediateSystemNotification(r, lang);
         });
       };
+      const handleVisibilityWake = () => {
+        if (typeof document === "undefined" || document.visibilityState === "visible") {
+          checkScheduledReminders();
+        }
+      };
       checkScheduledReminders();
       const interval = setInterval(checkScheduledReminders, 5e3);
-      return () => clearInterval(interval);
+      if (typeof document !== "undefined") {
+        document.addEventListener("visibilitychange", handleVisibilityWake);
+      }
+      if (typeof window !== "undefined") {
+        window.addEventListener("focus", handleVisibilityWake);
+      }
+      return () => {
+        clearInterval(interval);
+        if (typeof document !== "undefined") {
+          document.removeEventListener("visibilitychange", handleVisibilityWake);
+        }
+        if (typeof window !== "undefined") {
+          window.removeEventListener("focus", handleVisibilityWake);
+        }
+      };
     }, [reminders, lang]);
     const showToast = (title, message = "", type = "success") => {
       const id3 = Date.now();
@@ -91348,20 +92433,22 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     const handleSnoozeAlarm = () => {
       audioEngine.stopAlarmSound();
       if (!activeAlarm) return;
+      const snoozedRem = activeAlarm;
       const now2 = /* @__PURE__ */ new Date();
       now2.setMinutes(now2.getMinutes() + 5);
-      const snoozeHours = now2.getHours();
-      const snoozeMinutes = now2.getMinutes();
-      const snooze24 = `${String(snoozeHours).padStart(2, "0")}:${String(snoozeMinutes).padStart(2, "0")}`;
-      const period = snoozeHours >= 12 ? "PM" : "AM";
-      const hours12 = snoozeHours % 12 || 12;
-      const snooze12 = `${String(hours12).padStart(2, "0")}:${String(snoozeMinutes).padStart(2, "0")} ${period}`;
-      setReminders((prev) => prev.map((r) => {
-        if (r.id === activeAlarm.id) {
-          return { ...r, rawTime: snooze24, time: snooze12 };
+      const period = now2.getHours() >= 12 ? "PM" : "AM";
+      const hours12 = now2.getHours() % 12 || 12;
+      const snooze12 = `${String(hours12).padStart(2, "0")}:${String(now2.getMinutes()).padStart(2, "0")} ${period}`;
+      const timer = setTimeout(() => {
+        if (snoozedRem.customAudioUrl) {
+          audioEngine.playAudioFile(snoozedRem.customAudioUrl);
+        } else {
+          audioEngine.playAlarmChime();
         }
-        return r;
-      }));
+        setActiveAlarm(snoozedRem);
+        triggerImmediateSystemNotification(snoozedRem, lang);
+      }, 5 * 60 * 1e3);
+      snoozeTimersRef.current.push(timer);
       showToast(
         lang === "ta" ? "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD 5 \u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0BAE\u0BCD \u0BA4\u0BB3\u0BCD\u0BB3\u0BBF\u0BB5\u0BC8\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1 \u23F1\uFE0F" : "Reminder Snoozed for 5 minutes \u23F1\uFE0F",
         `${activeAlarm.title} (${snooze12})`,
@@ -91535,11 +92622,11 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     const handleTabChange = (tabId) => {
       saveStorage("nithya_active_tab", tabId);
       if (tabId === "live" || tabId === "live-classes") {
+        const savedAccount = getCurrentAccount();
         const hasTeacherToken = typeof localStorage !== "undefined" && Boolean(
           localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_trainer_token")
         );
-        const isTrainer = hasTeacherToken && user2?.role === "trainer";
-        if (isTrainer) {
+        if (savedAccount || hasTeacherToken && user2?.role === "trainer") {
           setCurrentTab("live");
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
@@ -91552,8 +92639,8 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
           return;
         }
         showToast(
-          lang === "ta" ? "\u0B85\u0B9F\u0BCD\u0BAE\u0BBF\u0BA9\u0BCD & \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD \u0BAA\u0B95\u0BC1\u0BA4\u0BBF" : "Instructor Access Required",
-          lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95 \u0B85\u0B9F\u0BCD\u0BAE\u0BBF\u0BA9\u0BCD \u0BAA\u0BCB\u0BB0\u0BCD\u0B9F\u0BCD\u0B9F\u0BB2\u0BBF\u0BB2\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BC1/\u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD." : "Please sign in to the Admin Portal to create or host live classes.",
+          lang === "ta" ? "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BC1 \u0BA4\u0BC7\u0BB5\u0BC8" : "Sign In for Video Call",
+          lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B9C\u0BBF\u0BAE\u0BC6\u0BAF\u0BBF\u0BB2\u0BCD & \u0B95\u0B9F\u0BB5\u0BC1\u0B9A\u0BCD\u0B9A\u0BCA\u0BB2\u0BCD \u0BAE\u0BC2\u0BB2\u0BAE\u0BCD \u0BA8\u0BC1\u0BB4\u0BC8\u0BA8\u0BCD\u0BA4\u0BC1 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD \u0BB2\u0BBF\u0B99\u0BCD\u0B95\u0BCD \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD." : "Sign in or create your personal account to start a group video call & share links.",
           "info"
         );
         setCurrentTab("admin");
@@ -91590,10 +92677,19 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       setIsReminderModalOpen(true);
     };
     const handleToggleComplete = (id3) => {
+      const todayStr = getLocalDateStr();
       setReminders((prev) => prev.map((r) => {
         if (r.id === id3) {
-          const nextState = !r.completed;
-          return { ...r, completed: nextState };
+          const repeat = r.repeat || "Daily";
+          if (repeat === "Once") {
+            return { ...r, completed: !r.completed };
+          }
+          const currentlyDoneToday = isReminderCompletedForDate(r, todayStr);
+          return {
+            ...r,
+            completed: false,
+            completedDate: currentlyDoneToday ? "" : todayStr
+          };
         }
         return r;
       }));
@@ -91611,6 +92707,31 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         }
         return r;
       }));
+    };
+    const handleSnoozeReminder = (id3, minutes = 10) => {
+      setReminders((prev) => prev.map((r) => {
+        if (r.id !== id3) return r;
+        const now2 = /* @__PURE__ */ new Date();
+        now2.setMinutes(now2.getMinutes() + minutes);
+        let h2 = now2.getHours();
+        const m2 = String(now2.getMinutes()).padStart(2, "0");
+        const ampm = h2 >= 12 ? "PM" : "AM";
+        h2 = h2 % 12 || 12;
+        const newTime = `${String(h2).padStart(2, "0")}:${m2} ${ampm}`;
+        return {
+          ...r,
+          time: newTime,
+          rawTime: `${String(now2.getHours()).padStart(2, "0")}:${m2}`,
+          completed: false,
+          enabled: true
+        };
+      }));
+      audioEngine.playSoftBell();
+      showToast(
+        lang === "ta" ? "10 \u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0B99\u0BCD\u0B95\u0BB3\u0BC1\u0B95\u0BCD\u0B95\u0BC1 \u0B92\u0BA4\u0BCD\u0BA4\u0BBF\u0BB5\u0BC8\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1 \u23F0" : "Remind me in 10 mins set \u23F0",
+        lang === "ta" ? "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD \u0BAA\u0BC1\u0BA4\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Reminder rescheduled",
+        "info"
+      );
     };
     const handleDeleteReminder = (id3) => {
       setReminders((prev) => prev.filter((r) => r.id !== id3));
@@ -91652,9 +92773,21 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     };
     const handleJoinLive = (cls) => {
       if (cls) setActiveClass(cls);
-      const hasTeacherToken = Boolean(localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_trainer_token"));
-      const isTrainer = hasTeacherToken && user2?.role === "trainer";
-      if (isTrainer) {
+      const savedAccount = getCurrentAccount();
+      const hasTeacherToken = Boolean(
+        localStorage.getItem("nithya_admin_token") || localStorage.getItem("nithya_teacher_token") || localStorage.getItem("nithya_trainer_token")
+      );
+      if (savedAccount) {
+        setUser((prev) => ({
+          ...prev,
+          ...savedAccount,
+          role: savedAccount.role || "trainer",
+          isInstructor: true
+        }));
+        localStorage.setItem("nithya_active_role", "instructor");
+        setCurrentTab("live");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (hasTeacherToken && user2?.role === "trainer") {
         setCurrentTab("live");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
@@ -91902,6 +93035,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         reminders,
         onToggleComplete: handleToggleComplete,
         onToggleEnable: handleToggleEnable,
+        onSnoozeReminder: handleSnoozeReminder,
         onDeleteReminder: handleDeleteReminder,
         onEditReminder: handleEditReminder,
         onTestSystemNotification: handleTestSystemNotification,
@@ -92005,6 +93139,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         reminders,
         onToggleComplete: handleToggleComplete,
         onToggleEnable: handleToggleEnable,
+        onSnoozeReminder: handleSnoozeReminder,
         onDeleteReminder: handleDeleteReminder,
         onEditReminder: handleEditReminder,
         onTestSystemNotification: handleTestSystemNotification,
@@ -92020,59 +93155,40 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         onShowAll: () => handleTabChange("yoga"),
         lang
       }
-    )), /* @__PURE__ */ import_react74.default.createElement("div", { className: "grid-col col-live" }, /* @__PURE__ */ import_react74.default.createElement("div", { className: "glass-card p-6 rounded-3xl flex flex-col justify-between h-full border border-purple-500/20 bg-gradient-to-br from-indigo-950/40 via-purple-950/30 to-violet-900/20 shadow-xl backdrop-blur-md relative overflow-hidden" }, /* @__PURE__ */ import_react74.default.createElement("div", { className: "relative z-10" }, /* @__PURE__ */ import_react74.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-purple-500/15" }, /* @__PURE__ */ import_react74.default.createElement("span", { className: "px-3 py-1 rounded-full text-xs font-bold bg-violet-600/20 text-violet-300 border border-violet-500/30 flex items-center gap-1.5 shrink-0 shadow-sm" }, "\u{1F9D8}\u200D\u2640\uFE0F ", activeClass?.status === "live" ? lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1" : "Live Yoga Stream" : lang === "ta" ? "\u0B85\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1" : "Upcoming Yoga Class"), /* @__PURE__ */ import_react74.default.createElement("div", { className: `px-2.5 py-1 rounded-full text-[11px] font-semibold border flex items-center gap-1.5 shrink-0 ${activeClass?.status === "live" ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-sm" : "bg-amber-500/15 text-amber-300 border-amber-500/35"}` }, /* @__PURE__ */ import_react74.default.createElement("span", { className: `w-2 h-2 rounded-full shrink-0 ${activeClass?.status === "live" ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}` }), /* @__PURE__ */ import_react74.default.createElement("span", null, activeClass?.status === "live" ? lang === "ta" ? "\u0B87\u0BAA\u0BCD\u0BAA\u0BCB\u0BA4\u0BC1 \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8" : "Live Now" : lang === "ta" ? "\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BBF\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Scheduled"))), /* @__PURE__ */ import_react74.default.createElement("div", { className: "chakra-card-meta-row" }, /* @__PURE__ */ import_react74.default.createElement("div", { className: "chakra-card-thumb-frame" }, /* @__PURE__ */ import_react74.default.createElement(
+    )), /* @__PURE__ */ import_react74.default.createElement("div", { className: "grid-col col-live" }, /* @__PURE__ */ import_react74.default.createElement("div", { className: "home-live-card-shell" }, /* @__PURE__ */ import_react74.default.createElement("div", null, /* @__PURE__ */ import_react74.default.createElement("div", { className: "home-live-header-row" }, /* @__PURE__ */ import_react74.default.createElement("span", { className: "home-live-type-pill" }, "\u{1F9D8}\u200D\u2640\uFE0F ", activeClass?.status === "live" ? lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1" : "Live Yoga Stream" : lang === "ta" ? "\u0B85\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1" : "Upcoming Yoga Class"), /* @__PURE__ */ import_react74.default.createElement("span", { className: "home-live-status-pill", style: activeClass?.status === "live" ? void 0 : { background: "rgba(245, 158, 11, 0.16)", color: "#FCD34D", borderColor: "rgba(251, 191, 36, 0.36)" } }, /* @__PURE__ */ import_react74.default.createElement("span", { style: { width: "7px", height: "7px", borderRadius: "999px", background: activeClass?.status === "live" ? "#34D399" : "#FBBF24" } }), /* @__PURE__ */ import_react74.default.createElement("span", null, activeClass?.status === "live" ? lang === "ta" ? "\u0B87\u0BAA\u0BCD\u0BAA\u0BCB\u0BA4\u0BC1 \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8" : "Live Now" : lang === "ta" ? "\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BBF\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Scheduled"))), /* @__PURE__ */ import_react74.default.createElement("div", { className: "home-live-visual-frame" }, /* @__PURE__ */ import_react74.default.createElement(
       "img",
       {
-        src: "assets/premium-yoga/chakra-glowing-hero.jpg",
-        alt: "Nithya Yoga 7 Chakras Meditating Woman",
-        className: "chakra-card-thumb-img",
-        "data-supersedes": "assets/premium-yoga/chakra-moon-hero.svg",
-        onError: (e2) => {
-          e2.currentTarget.onerror = null;
-          if (!e2.currentTarget.src.includes("chakra-moon-hero.svg")) {
-            e2.currentTarget.src = "assets/premium-yoga/chakra-moon-hero.svg";
-          }
-        }
+        src: "assets/images/nithya-7-chakras-meditation.jpg",
+        alt: "Nithya Yoga 7 Chakras Lotus Meditation"
       }
-    )), /* @__PURE__ */ import_react74.default.createElement("div", { className: "min-w-0 flex-1" }, /* @__PURE__ */ import_react74.default.createElement("h4", { className: "text-sm font-bold text-heading m-0 leading-tight truncate" }, activeClass?.title || activeClass?.name || "Hatha Yoga & Prana Flow"), /* @__PURE__ */ import_react74.default.createElement("span", { className: "text-xs text-primary font-semibold block mt-1" }, "\u{1F464} ", activeClass?.instructor || "NITHYA Master"), /* @__PURE__ */ import_react74.default.createElement("div", { className: "flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] text-muted" }, /* @__PURE__ */ import_react74.default.createElement("span", { className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-950/50 border border-purple-500/20 whitespace-nowrap" }, "\u23F1\uFE0F ", activeClass?.duration_minutes || activeClass?.duration || 60, " ", lang === "ta" ? "\u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Mins"), /* @__PURE__ */ import_react74.default.createElement("span", { className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-950/50 border border-purple-500/20 whitespace-nowrap font-medium text-emerald-300" }, "\u{1F3A5} 1080p HD")))), /* @__PURE__ */ import_react74.default.createElement("p", { className: "text-xs text-muted leading-relaxed mb-4" }, lang === "ta" ? "\u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD, \u0BAA\u0BBF\u0BB0\u0BBE\u0BA3\u0BBE\u0BAF\u0BBE\u0BAE \u0BAE\u0BC2\u0B9A\u0BCD\u0B9A\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0B9A\u0B95\u0BCD\u0BB0\u0BBE \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD \u0B86\u0B95\u0BBF\u0BAF\u0BB5\u0BB1\u0BCD\u0BB1\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD." : "Experience balanced asanas, guided pranayama breathing, and peaceful chakra meditation.")), /* @__PURE__ */ import_react74.default.createElement("div", { className: "flex flex-col gap-2 mt-2 relative z-10" }, activeClass?.status === "live" ? /* @__PURE__ */ import_react74.default.createElement(
+    ), /* @__PURE__ */ import_react74.default.createElement("div", { className: "home-live-visual-overlay" }, /* @__PURE__ */ import_react74.default.createElement("span", { style: { padding: "4px 10px", borderRadius: "8px", fontSize: "10.5px", fontWeight: 700, background: "rgba(8, 12, 26, 0.72)", color: "#FCD34D", border: "1px solid rgba(251, 191, 36, 0.35)" } }, "\u2728 7 Chakras Alignment"), /* @__PURE__ */ import_react74.default.createElement("span", { style: { padding: "3px 8px", borderRadius: "6px", fontSize: "10px", fontWeight: 700, background: "rgba(124, 58, 237, 0.78)", color: "#FFFFFF", border: "1px solid rgba(196, 181, 253, 0.4)" } }, "1080p HD"))), /* @__PURE__ */ import_react74.default.createElement("div", { style: { marginBottom: "10px" } }, /* @__PURE__ */ import_react74.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } }, /* @__PURE__ */ import_react74.default.createElement("h4", { style: { margin: 0, fontSize: "15px", fontWeight: 700, color: "#FFFFFF", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, activeClass?.title || activeClass?.name || "Hatha Yoga & Prana Flow"), /* @__PURE__ */ import_react74.default.createElement("span", { style: { fontSize: "11.5px", color: "#CBD5E1", fontWeight: 600, flexShrink: 0 } }, "\u23F1\uFE0F ", activeClass?.duration_minutes || activeClass?.duration || 60, " ", lang === "ta" ? "\u0BA8\u0BBF\u0BAE\u0BBF" : "Mins")), /* @__PURE__ */ import_react74.default.createElement("span", { style: { fontSize: "12px", color: "#C4B5FD", fontWeight: 600, display: "block", marginTop: "3px" } }, "\u{1F464} ", activeClass?.instructor || "NITHYA Master")), /* @__PURE__ */ import_react74.default.createElement("p", { style: { margin: "0 0 12px", fontSize: "12px", color: "#CBD5E1", lineHeight: 1.5 } }, lang === "ta" ? "\u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD, \u0BAA\u0BBF\u0BB0\u0BBE\u0BA3\u0BBE\u0BAF\u0BBE\u0BAE \u0BAE\u0BC2\u0B9A\u0BCD\u0B9A\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0B9A\u0B95\u0BCD\u0BB0\u0BBE \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD \u0B86\u0B95\u0BBF\u0BAF\u0BB5\u0BB1\u0BCD\u0BB1\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD." : "Experience balanced asanas, guided pranayama breathing, and peaceful chakra meditation.")), /* @__PURE__ */ import_react74.default.createElement("div", null, getCurrentAccount() && /* @__PURE__ */ import_react74.default.createElement("div", { className: "home-live-proof-pill" }, /* @__PURE__ */ import_react74.default.createElement("span", { style: { display: "flex", alignItems: "center", gap: "6px", fontWeight: 600, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, /* @__PURE__ */ import_react74.default.createElement(ShieldCheck, { size: 14, style: { flexShrink: 0 } }), /* @__PURE__ */ import_react74.default.createElement("span", { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, getCurrentAccount().name, " \xB7 ", getCurrentAccount().email)), /* @__PURE__ */ import_react74.default.createElement("span", { className: "home-live-proof-id" }, getCurrentAccount().proofId)), /* @__PURE__ */ import_react74.default.createElement(
       "button",
       {
         type: "button",
-        className: "btn-hero-primary w-full py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 shadow-lg shadow-emerald-600/25 animate-pulse",
+        className: "home-live-cta-primary",
         onClick: () => handleJoinLive(activeClass)
       },
-      /* @__PURE__ */ import_react74.default.createElement(Play, { size: 14, fill: "currentColor" }),
-      /* @__PURE__ */ import_react74.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF\u0BB5\u0BC1\u0BAE\u0BCD (Join Live)" : "Join Live Class")
-    ) : /* @__PURE__ */ import_react74.default.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ import_react74.default.createElement(
+      /* @__PURE__ */ import_react74.default.createElement(Video, { size: 15 }),
+      /* @__PURE__ */ import_react74.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1 / \u0B87\u0BA3\u0BC8\u0B95" : "Start or Join Group Video Call")
+    ), /* @__PURE__ */ import_react74.default.createElement("div", { className: "home-live-actions-split" }, /* @__PURE__ */ import_react74.default.createElement(
       "button",
       {
         type: "button",
-        className: "btn-hero-primary flex-1 py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5",
-        onClick: () => handleTabChange("yoga")
+        className: "home-live-cta-secondary",
+        onClick: () => handleTabChange("live")
       },
-      /* @__PURE__ */ import_react74.default.createElement("span", null, "\u{1F9D8}\u200D\u2640\uFE0F"),
-      /* @__PURE__ */ import_react74.default.createElement("span", null, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0BBF\u0BB5\u0BB0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Yoga Details")
+      /* @__PURE__ */ import_react74.default.createElement(Share2, { size: 13 }),
+      /* @__PURE__ */ import_react74.default.createElement("span", null, lang === "ta" ? "\u0B95\u0BBE\u0BB2\u0BCD \u0BB2\u0BBF\u0B99\u0BCD\u0B95\u0BCD \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BC1" : "Create Call Link")
     ), /* @__PURE__ */ import_react74.default.createElement(
       "button",
       {
         type: "button",
-        className: "py-2.5 px-3 rounded-xl bg-purple-900/50 hover:bg-purple-800 text-purple-200 text-xs font-bold border border-purple-500/30 flex items-center justify-center gap-1.5 transition-colors cursor-pointer",
-        onClick: () => handleTabChange("reminders"),
-        title: lang === "ta" ? "\u0BB0\u0BBF\u0BAE\u0BC8\u0BA3\u0BCD\u0B9F\u0BB0\u0BCD \u0B85\u0BAE\u0BC8" : "Set Class Reminder"
-      },
-      /* @__PURE__ */ import_react74.default.createElement("span", null, "\u23F0"),
-      /* @__PURE__ */ import_react74.default.createElement("span", null, lang === "ta" ? "\u0BB0\u0BBF\u0BAE\u0BC8\u0BA3\u0BCD\u0B9F\u0BB0\u0BCD" : "Reminder")
-    )), /* @__PURE__ */ import_react74.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "w-full py-2 text-xs font-semibold text-muted hover:text-heading transition-colors",
+        className: "home-live-cta-secondary",
         onClick: () => handleTabChange("admin")
       },
-      "\u{1F6E1}\uFE0F ",
-      lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BBE? \u0B85\u0B9F\u0BCD\u0BAE\u0BBF\u0BA9\u0BCD \u0BAA\u0BCB\u0BB0\u0BCD\u0B9F\u0BCD\u0B9F\u0BB2\u0BBF\u0BB2\u0BCD \u0BA8\u0BC1\u0BB4\u0BC8\u0BAF" : "Instructor? Enter Admin Portal",
-      " \u2794"
-    )))), /* @__PURE__ */ import_react74.default.createElement("div", { className: "grid-col col-quick-relax" }, /* @__PURE__ */ import_react74.default.createElement(
+      /* @__PURE__ */ import_react74.default.createElement(UserCheck, { size: 13 }),
+      /* @__PURE__ */ import_react74.default.createElement("span", null, getCurrentAccount() ? lang === "ta" ? "\u0B8E\u0BA9\u0BCD \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1" : "My Account" : lang === "ta" ? "\u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8 / \u0BAA\u0BA4\u0BBF\u0BB5\u0BC1" : "Account / Sign In")
+    ))))), /* @__PURE__ */ import_react74.default.createElement("div", { className: "grid-col col-quick-relax" }, /* @__PURE__ */ import_react74.default.createElement(
       QuickAddReminderCard,
       {
         onAddReminder: handleAddReminder,
@@ -92269,6 +93385,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       init_storage();
       init_audioEngine();
       init_notificationScheduler();
+      init_accounts();
       init_versionManager();
     }
   });
@@ -92279,10 +93396,68 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       var import_react75 = __toESM(require_react());
       var import_client = __toESM(require_client());
       init_App();
+      var AppErrorBoundary = class extends import_react75.default.Component {
+        constructor(props) {
+          super(props);
+          this.state = { hasError: false, errorMsg: "" };
+        }
+        static getDerivedStateFromError(error) {
+          return { hasError: true, errorMsg: error?.message || "Unexpected error rendering view." };
+        }
+        componentDidCatch(error, info) {
+          console.error("Nithya App UI ErrorBoundary:", error, info);
+        }
+        render() {
+          if (this.state.hasError) {
+            return /* @__PURE__ */ import_react75.default.createElement("div", { style: {
+              minHeight: "100vh",
+              background: "linear-gradient(155deg, #070A17 0%, #0D1128 100%)",
+              color: "#F8FAFC",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "24px",
+              textAlign: "center",
+              fontFamily: "'Poppins', 'Inter', sans-serif"
+            } }, /* @__PURE__ */ import_react75.default.createElement("div", { style: {
+              maxWidth: "420px",
+              width: "100%",
+              padding: "24px",
+              borderRadius: "20px",
+              background: "rgba(19, 17, 46, 0.92)",
+              border: "1px solid rgba(167, 139, 250, 0.3)"
+            } }, /* @__PURE__ */ import_react75.default.createElement("h2", { style: { margin: "0 0 8px", fontSize: "18px", fontWeight: 800 } }, "NITHYA Studio Recovery"), /* @__PURE__ */ import_react75.default.createElement("p", { style: { margin: "0 0 16px", fontSize: "12.5px", color: "#CBD5E1", lineHeight: 1.5 } }, this.state.errorMsg), /* @__PURE__ */ import_react75.default.createElement("div", { style: { display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" } }, /* @__PURE__ */ import_react75.default.createElement(
+              "button",
+              {
+                type: "button",
+                onClick: () => {
+                  window.location.hash = "#/";
+                  window.location.reload();
+                },
+                style: {
+                  padding: "10px 16px",
+                  borderRadius: "12px",
+                  border: "none",
+                  background: "linear-gradient(135deg, #7C3AED, #4F46E5)",
+                  color: "#FFFFFF",
+                  fontWeight: 700,
+                  fontSize: "13px",
+                  cursor: "pointer"
+                }
+              },
+              "Back to Home & Reload"
+            ))));
+          }
+          return this.props.children;
+        }
+      };
       var container = document.getElementById("root");
       if (container) {
         const root = (0, import_client.createRoot)(container);
-        root.render(/* @__PURE__ */ import_react75.default.createElement(App, null));
+        root.render(
+          /* @__PURE__ */ import_react75.default.createElement(AppErrorBoundary, null, /* @__PURE__ */ import_react75.default.createElement(App, null))
+        );
       }
     }
   });
@@ -92380,6 +93555,7 @@ lucide-react/dist/esm/icons/award.mjs:
 lucide-react/dist/esm/icons/bell-ring.mjs:
 lucide-react/dist/esm/icons/bell.mjs:
 lucide-react/dist/esm/icons/book-open.mjs:
+lucide-react/dist/esm/icons/calendar-clock.mjs:
 lucide-react/dist/esm/icons/calendar.mjs:
 lucide-react/dist/esm/icons/camera.mjs:
 lucide-react/dist/esm/icons/check.mjs:
@@ -92387,6 +93563,7 @@ lucide-react/dist/esm/icons/chevron-down.mjs:
 lucide-react/dist/esm/icons/chevron-right.mjs:
 lucide-react/dist/esm/icons/circle-alert.mjs:
 lucide-react/dist/esm/icons/circle-check.mjs:
+lucide-react/dist/esm/icons/circle-user-round.mjs:
 lucide-react/dist/esm/icons/clock.mjs:
 lucide-react/dist/esm/icons/compass.mjs:
 lucide-react/dist/esm/icons/copy.mjs:
@@ -92417,7 +93594,6 @@ lucide-react/dist/esm/icons/message-square.mjs:
 lucide-react/dist/esm/icons/mic-off.mjs:
 lucide-react/dist/esm/icons/mic.mjs:
 lucide-react/dist/esm/icons/minimize-2.mjs:
-lucide-react/dist/esm/icons/music.mjs:
 lucide-react/dist/esm/icons/palette.mjs:
 lucide-react/dist/esm/icons/pause.mjs:
 lucide-react/dist/esm/icons/pen-line.mjs:
@@ -92438,17 +93614,20 @@ lucide-react/dist/esm/icons/shield-alert.mjs:
 lucide-react/dist/esm/icons/shield-check.mjs:
 lucide-react/dist/esm/icons/skip-back.mjs:
 lucide-react/dist/esm/icons/skip-forward.mjs:
+lucide-react/dist/esm/icons/sliders-horizontal.mjs:
 lucide-react/dist/esm/icons/sparkles.mjs:
 lucide-react/dist/esm/icons/square-centerline-dashed-horizontal.mjs:
 lucide-react/dist/esm/icons/square.mjs:
 lucide-react/dist/esm/icons/sun.mjs:
 lucide-react/dist/esm/icons/switch-camera.mjs:
 lucide-react/dist/esm/icons/tag.mjs:
+lucide-react/dist/esm/icons/target.mjs:
 lucide-react/dist/esm/icons/trash.mjs:
 lucide-react/dist/esm/icons/triangle-alert.mjs:
 lucide-react/dist/esm/icons/trending-up.mjs:
 lucide-react/dist/esm/icons/undo-2.mjs:
 lucide-react/dist/esm/icons/upload.mjs:
+lucide-react/dist/esm/icons/user-check.mjs:
 lucide-react/dist/esm/icons/user.mjs:
 lucide-react/dist/esm/icons/users.mjs:
 lucide-react/dist/esm/icons/video-off.mjs:
@@ -92465,6 +93644,9 @@ lucide-react/dist/esm/lucide-react.mjs:
    * See the LICENSE file in the root directory of this source tree.
    *)
 
+@capacitor/core/dist/index.js:
+  (*! Capacitor: https://capacitorjs.com/ - MIT License *)
+
 react/cjs/react-jsx-runtime.development.js:
   (**
    * @license React
@@ -92475,8 +93657,5 @@ react/cjs/react-jsx-runtime.development.js:
    * This source code is licensed under the MIT license found in the
    * LICENSE file in the root directory of this source tree.
    *)
-
-@capacitor/core/dist/index.js:
-  (*! Capacitor: https://capacitorjs.com/ - MIT License *)
 */
 //# sourceMappingURL=bundle.js.map

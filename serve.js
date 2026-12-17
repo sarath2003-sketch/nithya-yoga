@@ -432,6 +432,7 @@ app.post('/api/admin/register', async (req, res) => {
       id: trainerId,
       name,
       email,
+      phone,
       role: 'trainer',
       expiresIn: '8h'
     });
@@ -471,6 +472,7 @@ const handleTrainerLogin = async (req, res) => {
           role: 'trainer',
           email: trainer.email,
           name: trainer.name,
+          phone: trainer.phone || '',
           expiresIn: '8h'
         });
       }

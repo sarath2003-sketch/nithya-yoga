@@ -30,7 +30,7 @@ import TeacherDashboardPage from './components/TeacherDashboardPage';
 import StudentJoinPage from './components/StudentJoinPage';
 import TeacherLiveStudioRoute from './components/TeacherLiveStudioRoute';
 import StudentLiveStudioRoute from './components/StudentLiveStudioRoute';
-import { ArrowLeft, Play } from 'lucide-react';
+import { ArrowLeft, Play, Video, ShieldCheck, Share2, UserCheck, Sparkles } from 'lucide-react';
 
 import { 
   loadStorage, 
@@ -46,8 +46,11 @@ import {
   initNotificationSystem, 
   syncAllRemindersWithSystem, 
   triggerImmediateSystemNotification, 
-  requestSystemNotificationPermission 
+  requestSystemNotificationPermission,
+  getLocalDateStr,
+  isReminderCompletedForDate
 } from './utils/notificationScheduler';
+import { getCurrentAccount, clearActiveSession } from './utils/accounts';
 import { 
   APP_VERSION, 
   APP_BUILD_NUMBER, 
@@ -95,7 +98,10 @@ function StudentJoinRoute({ lang }) {
     <StudentJoinPage
       sessionId={sessionId}
       onNavigate={(path) => navigate(path)}
-      onJoinClass={(cls, session) => navigate(`/student/live/${encodeURIComponent(sessionId)}`)}
+      onJoinClass={(cls, session) => {
+        const targetId = cls?.id || session?.sessionId || sessionId || 'cls-1';
+        navigate(`/student/live/${encodeURIComponent(targetId)}`);
+      }}
       lang={lang}
     />
   );
@@ -172,6 +178,17 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
         localStorage.getItem('nithya_trainer_token')
       );
       
+      // If user has a verified signed-in account and is not in explicit student invite URL, keep account session active
+      const savedAccount = getCurrentAccount();
+      if (savedAccount && !isStudentQuery) {
+        return {
+          ...DEFAULT_USER,
+          ...savedAccount,
+          role: savedAccount.role || 'trainer',
+          isInstructor: true
+        };
+      }
+
       // If arriving via live link or explicitly in student mode, strictly initialize as student
       if (isStudentQuery || activeRole === 'student' || (!hasTeacherToken && studentSession)) {
         if (studentSession) {
@@ -191,7 +208,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
         };
       }
 
-      // If user has verified teacher credentials and is not in student mode
       if (hasTeacherToken && activeRole !== 'student') {
         const stored = loadStorage('nithya_user', null);
         if (stored && stored.role === 'trainer') return stored;
@@ -350,24 +366,42 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
       .catch(() => {});
   }, []);
 
-  // Active reminder scheduler loop - checks device clock & triggers alarms without duplicates
+  // Active reminder scheduler loop - checks device clock, handles background tab catch-up & triggers alarms without duplicates
   const firedRemindersRef = useRef(new Set());
+  const snoozeTimersRef = useRef([]);
 
   useEffect(() => {
+    // Hydrate today's fired reminder keys from localStorage so page reloads don't duplicate alarms
+    try {
+      const todayKey = getLocalDateStr();
+      const storedFired = JSON.parse(localStorage.getItem('nithya_fired_reminders') || '{}');
+      if (storedFired.date === todayKey && Array.isArray(storedFired.keys)) {
+        storedFired.keys.forEach(k => firedRemindersRef.current.add(k));
+      }
+    } catch (_) {}
+
+    const markReminderFiredToday = (fireKey, todayDateStr) => {
+      firedRemindersRef.current.add(fireKey);
+      try {
+        localStorage.setItem('nithya_fired_reminders', JSON.stringify({
+          date: todayDateStr,
+          keys: Array.from(firedRemindersRef.current).slice(-50)
+        }));
+      } catch (_) {}
+    };
+
     const checkScheduledReminders = () => {
       const now = new Date();
       const currentHours = now.getHours();
       const currentMinutes = now.getMinutes();
+      const nowTotalMinutes = currentHours * 60 + currentMinutes;
       const current24 = `${String(currentHours).padStart(2, '0')}:${String(currentMinutes).padStart(2, '0')}`;
-      
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const day = String(now.getDate()).padStart(2, '0');
-      const todayDateStr = `${year}-${month}-${day}`;
+      const todayDateStr = getLocalDateStr(now);
       const dayOfWeek = now.getDay(); // 0 is Sunday, 6 is Saturday
 
       reminders.forEach(r => {
-        if (r.enabled === false || r.completed) return;
+        if (r.enabled === false) return;
+        if (isReminderCompletedForDate(r, todayDateStr)) return;
 
         // Determine scheduled 24h time ("HH:MM")
         let scheduled24 = '';
@@ -389,7 +423,13 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           }
         }
 
-        if (scheduled24 !== current24) return;
+        if (!scheduled24 || !scheduled24.includes(':')) return;
+        const [sh, sm] = scheduled24.split(':').map(Number);
+        const schedTotalMinutes = (sh || 0) * 60 + (sm || 0);
+        const diffMinutes = nowTotalMinutes - schedTotalMinutes;
+
+        // Match exact minute OR catch up within 3 minutes if browser tab woke from sleep
+        if (diffMinutes < 0 || diffMinutes > 3) return;
 
         // Check Repeat pattern
         const repeat = r.repeat || 'Daily';
@@ -397,18 +437,20 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           if (r.date && r.date !== todayDateStr) return;
         } else if (repeat === 'Weekdays') {
           if (dayOfWeek === 0 || dayOfWeek === 6) return;
+        } else if (repeat === 'Weekends') {
+          if (dayOfWeek !== 0 && dayOfWeek !== 6) return;
         } else if (repeat === 'Weekly') {
           if (r.date) {
             const remDate = new Date(r.date + 'T00:00:00');
-            if (remDate.getDay() !== dayOfWeek) return;
+            if (!Number.isNaN(remDate.getTime()) && remDate.getDay() !== dayOfWeek) return;
           }
         }
 
-        // Deduplication key: only fire once per reminder per date per minute
-        const fireKey = `${r.id}_${todayDateStr}_${current24}`;
+        // Deduplication key: only fire once per reminder per date per scheduled time
+        const fireKey = `${r.id}_${todayDateStr}_${scheduled24}`;
         if (firedRemindersRef.current.has(fireKey)) return;
 
-        firedRemindersRef.current.add(fireKey);
+        markReminderFiredToday(fireKey, todayDateStr);
 
         // 1. Play repeating alarm chime & mobile hardware vibration
         if (r.customAudioUrl) {
@@ -436,10 +478,30 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
       });
     };
 
-    // Run check immediately and every 5 seconds
+    const handleVisibilityWake = () => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+        checkScheduledReminders();
+      }
+    };
+
+    // Run check immediately and every 5 seconds, plus on tab wake
     checkScheduledReminders();
     const interval = setInterval(checkScheduledReminders, 5000);
-    return () => clearInterval(interval);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', handleVisibilityWake);
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('focus', handleVisibilityWake);
+    }
+    return () => {
+      clearInterval(interval);
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleVisibilityWake);
+      }
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('focus', handleVisibilityWake);
+      }
+    };
   }, [reminders, lang]);
 
   const showToast = (title, message = '', type = 'success') => {
@@ -465,21 +527,24 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
   const handleSnoozeAlarm = () => {
     audioEngine.stopAlarmSound();
     if (!activeAlarm) return;
+    const snoozedRem = activeAlarm;
     const now = new Date();
     now.setMinutes(now.getMinutes() + 5);
-    const snoozeHours = now.getHours();
-    const snoozeMinutes = now.getMinutes();
-    const snooze24 = `${String(snoozeHours).padStart(2, '0')}:${String(snoozeMinutes).padStart(2, '0')}`;
-    const period = snoozeHours >= 12 ? 'PM' : 'AM';
-    const hours12 = snoozeHours % 12 || 12;
-    const snooze12 = `${String(hours12).padStart(2, '0')}:${String(snoozeMinutes).padStart(2, '0')} ${period}`;
+    const period = now.getHours() >= 12 ? 'PM' : 'AM';
+    const hours12 = now.getHours() % 12 || 12;
+    const snooze12 = `${String(hours12).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} ${period}`;
 
-    setReminders(prev => prev.map(r => {
-      if (r.id === activeAlarm.id) {
-        return { ...r, rawTime: snooze24, time: snooze12 };
+    // Schedule temporary 5-minute snooze timer without altering permanent daily schedule
+    const timer = setTimeout(() => {
+      if (snoozedRem.customAudioUrl) {
+        audioEngine.playAudioFile(snoozedRem.customAudioUrl);
+      } else {
+        audioEngine.playAlarmChime();
       }
-      return r;
-    }));
+      setActiveAlarm(snoozedRem);
+      triggerImmediateSystemNotification(snoozedRem, lang);
+    }, 5 * 60 * 1000);
+    snoozeTimersRef.current.push(timer);
 
     showToast(
       lang === 'ta' ? 'நினைவூட்டல் 5 நிமிடம் தள்ளிவைக்கப்பட்டது ⏱️' : 'Reminder Snoozed for 5 minutes ⏱️',
@@ -684,15 +749,16 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
   const handleTabChange = (tabId) => {
     saveStorage('nithya_active_tab', tabId);
 
-    // Live Class tab security & routing:
+    // Live Class / Video Call routing:
+    // Any signed-in user (Gmail account OR guest student with valid session) can enter Live Video Studio directly!
     if (tabId === 'live' || tabId === 'live-classes') {
+      const savedAccount = getCurrentAccount();
       const hasTeacherToken = typeof localStorage !== 'undefined' && Boolean(
         localStorage.getItem('nithya_admin_token') || 
         localStorage.getItem('nithya_teacher_token') || 
         localStorage.getItem('nithya_trainer_token')
       );
-      const isTrainer = hasTeacherToken && user?.role === 'trainer';
-      if (isTrainer) {
+      if (savedAccount || (hasTeacherToken && user?.role === 'trainer')) {
         setCurrentTab('live');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
@@ -707,10 +773,10 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
         return;
       }
 
-      // General public visitor: live class creation is teacher-only in Admin Portal
+      // Not signed in yet: route cleanly to Account Portal to sign in / create individual account
       showToast(
-        lang === 'ta' ? 'அட்மின் & பயிற்றுநர் பகுதி' : 'Instructor Access Required',
-        lang === 'ta' ? 'நேரலை வகுப்பைத் தொடங்க அட்மின் போர்ட்டலில் பதிவு/உள்நுழையவும்.' : 'Please sign in to the Admin Portal to create or host live classes.',
+        lang === 'ta' ? 'கணக்கு உள்நுழைவு தேவை' : 'Sign In for Video Call',
+        lang === 'ta' ? 'உங்கள் ஜிமெயில் & கடவுச்சொல் மூலம் நுழைந்து வீடியோ கால் லிங்க் உருவாக்குங்கள்.' : 'Sign in or create your personal account to start a group video call & share links.',
         'info'
       );
       setCurrentTab('admin');
@@ -752,10 +818,20 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
   };
 
   const handleToggleComplete = (id) => {
+    const todayStr = getLocalDateStr();
     setReminders(prev => prev.map(r => {
       if (r.id === id) {
-        const nextState = !r.completed;
-        return { ...r, completed: nextState };
+        const repeat = r.repeat || 'Daily';
+        if (repeat === 'Once') {
+          return { ...r, completed: !r.completed };
+        }
+        // For Everyday / recurring reminders, only mark done for TODAY so tomorrow's alarm stays active!
+        const currentlyDoneToday = isReminderCompletedForDate(r, todayStr);
+        return {
+          ...r,
+          completed: false,
+          completedDate: currentlyDoneToday ? '' : todayStr
+        };
       }
       return r;
     }));
@@ -776,6 +852,32 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
       }
       return r;
     }));
+  };
+
+  const handleSnoozeReminder = (id, minutes = 10) => {
+    setReminders(prev => prev.map(r => {
+      if (r.id !== id) return r;
+      const now = new Date();
+      now.setMinutes(now.getMinutes() + minutes);
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      const newTime = `${String(h).padStart(2, '0')}:${m} ${ampm}`;
+      return { 
+        ...r, 
+        time: newTime, 
+        rawTime: `${String(now.getHours()).padStart(2, '0')}:${m}`, 
+        completed: false,
+        enabled: true 
+      };
+    }));
+    audioEngine.playSoftBell();
+    showToast(
+      lang === 'ta' ? '10 நிமிடங்களுக்கு ஒத்திவைக்கப்பட்டது ⏰' : 'Remind me in 10 mins set ⏰',
+      lang === 'ta' ? 'நினைவூட்டல் நேரம் புதுப்பிக்கப்பட்டது' : 'Reminder rescheduled',
+      'info'
+    );
   };
 
   const handleDeleteReminder = (id) => {
@@ -822,9 +924,23 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
 
   const handleJoinLive = (cls) => {
     if (cls) setActiveClass(cls);
-    const hasTeacherToken = Boolean(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_trainer_token'));
-    const isTrainer = hasTeacherToken && user?.role === 'trainer';
-    if (isTrainer) {
+    const savedAccount = getCurrentAccount();
+    const hasTeacherToken = Boolean(
+      localStorage.getItem('nithya_admin_token') ||
+      localStorage.getItem('nithya_teacher_token') ||
+      localStorage.getItem('nithya_trainer_token')
+    );
+    if (savedAccount) {
+      setUser(prev => ({
+        ...prev,
+        ...savedAccount,
+        role: savedAccount.role || 'trainer',
+        isInstructor: true
+      }));
+      localStorage.setItem('nithya_active_role', 'instructor');
+      setCurrentTab('live');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (hasTeacherToken && user?.role === 'trainer') {
       setCurrentTab('live');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
@@ -1145,6 +1261,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                   reminders={reminders}
                   onToggleComplete={handleToggleComplete}
                   onToggleEnable={handleToggleEnable}
+                  onSnoozeReminder={handleSnoozeReminder}
                   onDeleteReminder={handleDeleteReminder}
                   onEditReminder={handleEditReminder}
                   onTestSystemNotification={handleTestSystemNotification}
@@ -1287,6 +1404,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                 reminders={reminders}
                 onToggleComplete={handleToggleComplete}
                 onToggleEnable={handleToggleEnable}
+                onSnoozeReminder={handleSnoozeReminder}
                 onDeleteReminder={handleDeleteReminder}
                 onEditReminder={handleEditReminder}
                 onTestSystemNotification={handleTestSystemNotification}
@@ -1309,107 +1427,104 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
 
                 {/* Col 2: Student-facing Live Class & Mindful Habits Showcase with 7-Chakra Visual Asset */}
                 <div className="grid-col col-live">
-                  <div className="glass-card p-6 rounded-3xl flex flex-col justify-between h-full border border-purple-500/20 bg-gradient-to-br from-indigo-950/40 via-purple-950/30 to-violet-900/20 shadow-xl backdrop-blur-md relative overflow-hidden">
-                    <div className="relative z-10">
-                      {/* Header with separated heading badge & distinct status pill */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-purple-500/15">
-                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-violet-600/20 text-violet-300 border border-violet-500/30 flex items-center gap-1.5 shrink-0 shadow-sm">
+                  <div className="home-live-card-shell">
+                    <div>
+                      <div className="home-live-header-row">
+                        <span className="home-live-type-pill">
                           🧘‍♀️ {activeClass?.status === 'live' ? (lang === 'ta' ? 'நேரலை யோகா வகுப்பு' : 'Live Yoga Stream') : (lang === 'ta' ? 'அடுத்த யோகா வகுப்பு' : 'Upcoming Yoga Class')}
                         </span>
-                        <div className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border flex items-center gap-1.5 shrink-0 ${
-                          activeClass?.status === 'live' 
-                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-sm' 
-                            : 'bg-amber-500/15 text-amber-300 border-amber-500/35'
-                        }`}>
-                          <span className={`w-2 h-2 rounded-full shrink-0 ${activeClass?.status === 'live' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
+                        <span className="home-live-status-pill" style={activeClass?.status === 'live' ? undefined : { background: 'rgba(245, 158, 11, 0.16)', color: '#FCD34D', borderColor: 'rgba(251, 191, 36, 0.36)' }}>
+                          <span style={{ width: '7px', height: '7px', borderRadius: '999px', background: activeClass?.status === 'live' ? '#34D399' : '#FBBF24' }}></span>
                           <span>
-                            {activeClass?.status === 'live' 
-                              ? (lang === 'ta' ? 'இப்போது நேரலை' : 'Live Now') 
+                            {activeClass?.status === 'live'
+                              ? (lang === 'ta' ? 'இப்போது நேரலை' : 'Live Now')
                               : (lang === 'ta' ? 'திட்டமிடப்பட்டது' : 'Scheduled')}
                           </span>
+                        </span>
+                      </div>
+
+                      <div className="home-live-visual-frame">
+                        <img
+                          src="assets/images/nithya-7-chakras-meditation.jpg"
+                          alt="Nithya Yoga 7 Chakras Lotus Meditation"
+                        />
+                        <div className="home-live-visual-overlay">
+                          <span style={{ padding: '4px 10px', borderRadius: '8px', fontSize: '10.5px', fontWeight: 700, background: 'rgba(8, 12, 26, 0.72)', color: '#FCD34D', border: '1px solid rgba(251, 191, 36, 0.35)' }}>
+                            ✨ 7 Chakras Alignment
+                          </span>
+                          <span style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: 700, background: 'rgba(124, 58, 237, 0.78)', color: '#FFFFFF', border: '1px solid rgba(196, 181, 253, 0.4)' }}>
+                            1080p HD
+                          </span>
                         </div>
                       </div>
 
-                      {/* Featured 7-Chakra Visual Artwork & Non-wrapping Metadata */}
-                      <div className="chakra-card-meta-row">
-                        <div className="chakra-card-thumb-frame">
-                          <img 
-                            src="assets/premium-yoga/chakra-glowing-hero.jpg" 
-                            alt="Nithya Yoga 7 Chakras Meditating Woman" 
-                            className="chakra-card-thumb-img" 
-                            data-supersedes="assets/premium-yoga/chakra-moon-hero.svg"
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              if (!e.currentTarget.src.includes('chakra-moon-hero.svg')) {
-                                e.currentTarget.src = "assets/premium-yoga/chakra-moon-hero.svg";
-                              }
-                            }}
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <h4 className="text-sm font-bold text-heading m-0 leading-tight truncate">
+                      <div style={{ marginBottom: '10px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                          <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: '#FFFFFF', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             {activeClass?.title || activeClass?.name || 'Hatha Yoga & Prana Flow'}
                           </h4>
-                          <span className="text-xs text-primary font-semibold block mt-1">
-                            👤 {activeClass?.instructor || 'NITHYA Master'}
+                          <span style={{ fontSize: '11.5px', color: '#CBD5E1', fontWeight: 600, flexShrink: 0 }}>
+                            ⏱️ {activeClass?.duration_minutes || activeClass?.duration || 60} {lang === 'ta' ? 'நிமி' : 'Mins'}
                           </span>
-                          <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] text-muted">
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-950/50 border border-purple-500/20 whitespace-nowrap">
-                              ⏱️ {activeClass?.duration_minutes || activeClass?.duration || 60} {lang === 'ta' ? 'நிமிடங்கள்' : 'Mins'}
-                            </span>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-950/50 border border-purple-500/20 whitespace-nowrap font-medium text-emerald-300">
-                              🎥 1080p HD
-                            </span>
-                          </div>
                         </div>
+                        <span style={{ fontSize: '12px', color: '#C4B5FD', fontWeight: 600, display: 'block', marginTop: '3px' }}>
+                          👤 {activeClass?.instructor || 'NITHYA Master'}
+                        </span>
                       </div>
 
-                      <p className="text-xs text-muted leading-relaxed mb-4">
+                      <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#CBD5E1', lineHeight: 1.5 }}>
                         {lang === 'ta'
                           ? 'ஆசனங்கள், பிராணாயாம மூச்சுப் பயிற்சி மற்றும் சக்ரா தியானம் ஆகியவற்றில் இணையுங்கள்.'
                           : 'Experience balanced asanas, guided pranayama breathing, and peaceful chakra meditation.'}
                       </p>
                     </div>
 
-                    <div className="flex flex-col gap-2 mt-2 relative z-10">
-                      {activeClass?.status === 'live' ? (
-                        <button
-                          type="button"
-                          className="btn-hero-primary w-full py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 shadow-lg shadow-emerald-600/25 animate-pulse"
-                          onClick={() => handleJoinLive(activeClass)}
-                        >
-                          <Play size={14} fill="currentColor" />
-                          <span>{lang === 'ta' ? 'நேரலை வகுப்பில் இணையவும் (Join Live)' : 'Join Live Class'}</span>
-                        </button>
-                      ) : (
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            className="btn-hero-primary flex-1 py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5"
-                            onClick={() => handleTabChange('yoga')}
-                          >
-                            <span>🧘‍♀️</span>
-                            <span>{lang === 'ta' ? 'யோகா விவரங்கள்' : 'Yoga Details'}</span>
-                          </button>
-                          <button
-                            type="button"
-                            className="py-2.5 px-3 rounded-xl bg-purple-900/50 hover:bg-purple-800 text-purple-200 text-xs font-bold border border-purple-500/30 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                            onClick={() => handleTabChange('reminders')}
-                            title={lang === 'ta' ? 'ரிமைண்டர் அமை' : 'Set Class Reminder'}
-                          >
-                            <span>⏰</span>
-                            <span>{lang === 'ta' ? 'ரிமைண்டர்' : 'Reminder'}</span>
-                          </button>
+                    <div>
+                      {getCurrentAccount() && (
+                        <div className="home-live-proof-pill">
+                          <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <ShieldCheck size={14} style={{ flexShrink: 0 }} />
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              {getCurrentAccount().name} · {getCurrentAccount().email}
+                            </span>
+                          </span>
+                          <span className="home-live-proof-id">
+                            {getCurrentAccount().proofId}
+                          </span>
                         </div>
                       )}
 
                       <button
                         type="button"
-                        className="w-full py-2 text-xs font-semibold text-muted hover:text-heading transition-colors"
-                        onClick={() => handleTabChange('admin')}
+                        className="home-live-cta-primary"
+                        onClick={() => handleJoinLive(activeClass)}
                       >
-                        🛡️ {lang === 'ta' ? 'பயிற்றுநரா? அட்மின் போர்ட்டலில் நுழைய' : 'Instructor? Enter Admin Portal'} ➔
+                        <Video size={15} />
+                        <span>
+                          {lang === 'ta'
+                            ? 'நேரலை வீடியோ கால் தொடங்கு / இணைக'
+                            : 'Start or Join Group Video Call'}
+                        </span>
                       </button>
+
+                      <div className="home-live-actions-split">
+                        <button
+                          type="button"
+                          className="home-live-cta-secondary"
+                          onClick={() => handleTabChange('live')}
+                        >
+                          <Share2 size={13} />
+                          <span>{lang === 'ta' ? 'கால் லிங்க் உருவாக்கு' : 'Create Call Link'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="home-live-cta-secondary"
+                          onClick={() => handleTabChange('admin')}
+                        >
+                          <UserCheck size={13} />
+                          <span>{getCurrentAccount() ? (lang === 'ta' ? 'என் கணக்கு' : 'My Account') : (lang === 'ta' ? 'உள்நுழை / பதிவு' : 'Account / Sign In')}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>

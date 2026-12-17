@@ -1,6 +1,6 @@
 import React from 'react';
-import { Play, Calendar, Sparkles } from 'lucide-react';
-import { Stat3DMusicNote, Stat3DHeart, Stat3DClock, Stat3DFlame } from './ThreeDIcons';
+import { Play, Video, Sparkles, BellRing, Headphones, BookOpen } from 'lucide-react';
+import { Stat3DMusicNote, Stat3DHeart, Stat3DClock, ThreeDVideoCall } from './ThreeDIcons';
 
 export default function HeroSection({
   user,
@@ -57,21 +57,21 @@ export default function HeroSection({
             <button 
               type="button" 
               className="btn-pastel-cta-secondary ya-ripple"
-              onClick={onViewSchedule}
+              onClick={() => (onJoinLive ? onJoinLive() : (onTabChange ? onTabChange('live') : onViewSchedule()))}
             >
-              <Calendar size={15} />
-              <span>{lang === 'ta' ? "அட்டவணை" : "Schedule"}</span>
+              <Video size={15} />
+              <span>{lang === 'ta' ? "வீடியோ கால்" : "Video Call"}</span>
             </button>
           </div>
         </div>
 
-        {/* Right: Featured Chakra Moon Vector Artwork + Preserved Test Elements */}
+        {/* Right: Featured Chakra Meditation Artwork with Glowing Halo */}
         <div className="welcome-banner-art-wrap hero-right-visual-wrapper">
           <div className="chakra-moon-hero-frame">
             <div className="chakra-hero-halo-ring" aria-hidden="true"></div>
             <img 
-              src="assets/premium-yoga/chakra-glowing-hero.jpg" 
-              alt="Nithya Yoga Glowing 7 Chakras Meditating Woman" 
+              src="assets/images/nithya-7-chakras-meditation.jpg" 
+              alt="Nithya Yoga 7 Chakras Lotus Meditation" 
               className="chakra-moon-hero-img" 
               onError={(e) => {
                 e.currentTarget.onerror = null;
@@ -83,7 +83,7 @@ export default function HeroSection({
           </div>
           {/* Preserved cross-device test element */}
           <img 
-            src="assets/images/chakra-meditation.jpg" 
+            src="assets/images/nithya-7-chakras-meditation.jpg" 
             alt="Nithya Yoga 7 Chakras Meditation Visual" 
             className="hero-chakra-visual-img" 
             style={{ display: 'none' }}
@@ -103,8 +103,9 @@ export default function HeroSection({
             <span className="stat-card-icon-pill icon-lavender icon-3d-wrap">
               <Stat3DMusicNote size={28} />
             </span>
-            <span className="stat-trend-tag tag-lavender font-bold">
-              🔔 {lang === 'ta' ? 'நினைவூட்டல்' : 'Reminders'}
+            <span className="stat-trend-tag tag-lavender font-bold inline-flex items-center gap-1">
+              <BellRing size={11} />
+              <span>{lang === 'ta' ? 'நினைவூட்டல்' : 'Reminders'}</span>
             </span>
           </div>
           <div className="stat-card-meta">
@@ -130,8 +131,9 @@ export default function HeroSection({
             <span className="stat-card-icon-pill icon-pink icon-3d-wrap">
               <Stat3DHeart size={28} />
             </span>
-            <span className="stat-trend-tag tag-pink font-bold">
-              🌿 {lang === 'ta' ? 'இசை' : 'Audio'}
+            <span className="stat-trend-tag tag-pink font-bold inline-flex items-center gap-1">
+              <Headphones size={11} />
+              <span>{lang === 'ta' ? 'இசை' : 'Audio'}</span>
             </span>
           </div>
           <div className="stat-card-meta">
@@ -157,8 +159,9 @@ export default function HeroSection({
             <span className="stat-card-icon-pill icon-yellow icon-3d-wrap">
               <Stat3DClock size={28} />
             </span>
-            <span className="stat-trend-tag tag-yellow font-bold">
-              📝 {lang === 'ta' ? 'குறிப்புகள்' : 'Journal'}
+            <span className="stat-trend-tag tag-yellow font-bold inline-flex items-center gap-1">
+              <BookOpen size={11} />
+              <span>{lang === 'ta' ? 'குறிப்புகள்' : 'Journal'}</span>
             </span>
           </div>
           <div className="stat-card-meta">
@@ -174,29 +177,30 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* Card 4: Soft Sky Blue - Reminders & Alarms Shortcut */}
+        {/* Card 4: Soft Sky Blue - Group Live Video Call Shortcut */}
         <div 
           className="pastel-stat-card card-tone-blue ya-ripple cursor-pointer transition-all hover:scale-[1.02] active:scale-95"
-          onClick={() => (onTabChange ? onTabChange('reminders') : null)}
-          title={lang === 'ta' ? 'பயிற்சி நினைவூட்டல் அமைப்புகள்' : 'Practice Reminder Alarms'}
+          onClick={() => (onJoinLive ? onJoinLive() : (onTabChange ? onTabChange('live') : null))}
+          title={lang === 'ta' ? 'நேரலை வீடியோ காலில் இணைய அல்லது லிங்க் உருவாக்க' : 'Start or join group live video call'}
         >
           <div className="stat-card-top-row">
             <span className="stat-card-icon-pill icon-blue icon-3d-wrap">
-              <Stat3DFlame size={28} />
+              <ThreeDVideoCall size={30} />
             </span>
-            <span className="stat-trend-tag tag-blue font-bold">
-              ⏰ {lang === 'ta' ? 'அலாரம்' : 'Alarms'}
+            <span className="stat-trend-tag tag-blue font-bold inline-flex items-center gap-1">
+              <Video size={11} />
+              <span>{lang === 'ta' ? 'வீடியோ கால்' : 'Live Call'}</span>
             </span>
           </div>
           <div className="stat-card-meta">
             <span className="stat-card-title">
-              {lang === 'ta' ? 'பயிற்சி நினைவூட்டல்' : 'Daily Reminders'}
+              {lang === 'ta' ? 'குழு வீடியோ கால்' : 'Group Video Call'}
             </span>
             <strong className="stat-card-value text-base">
-              {lang === 'ta' ? 'அமைப்புகள் தயார்' : 'Schedule Alarms'}
+              {lang === 'ta' ? 'லிங்க் & நேரலை' : 'Join or Host'}
             </strong>
             <span className="stat-card-subtext font-semibold text-blue-500 flex items-center gap-1 mt-1">
-              {lang === 'ta' ? 'அமைக்க தட்டவும் ➔' : 'Tap to set ➔'}
+              {lang === 'ta' ? 'தொடங்க தட்டவும் ➔' : 'Start / Join Call ➔'}
             </span>
           </div>
         </div>

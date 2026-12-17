@@ -4,28 +4,29 @@ import {
   GraduationCap,
   Flower2, 
   Video, 
-  Bell, 
+  BellRing, 
   FileText, 
   Calendar, 
-  Music, 
-  User,
+  Headphones, 
+  UserCheck,
   ShieldCheck,
   Heart,
   Radio,
   Activity,
-  Settings
+  SlidersHorizontal
 } from 'lucide-react';
 
 export default function Sidebar({ currentTab, setCurrentTab, lang = 'en', user = { name: 'Nithya' } }) {
   const navItems = [
-    { id: 'home', label: 'Public Portal', labelTa: 'பொதுப்பகுதி', icon: Home },
-    { id: 'reminders', label: 'Reminders', labelTa: 'நினைவூட்டல்', icon: Bell },
-    { id: 'classes', label: 'My Music & Yoga', labelTa: 'யோகா & இசை', icon: Music },
-    { id: 'notes', label: 'Favorites & Notes', labelTa: 'விருப்பங்கள்', icon: Heart },
-    { id: 'student', label: 'Student Playlists', labelTa: 'பயிற்சிப் பட்டியல்', icon: Flower2 },
+    { id: 'home', label: 'Public Portal', labelTa: 'முகப்பு', icon: Home },
+    { id: 'live', label: 'Live Video Call', labelTa: 'நேரலை வீடியோ கால்', icon: Video },
+    { id: 'reminders', label: 'Smart Alarms', labelTa: 'அலாரம் & நினைவூட்டல்', icon: BellRing },
+    { id: 'classes', label: 'Yoga & Audio', labelTa: 'யோகா & இசை', icon: Headphones },
+    { id: 'notes', label: 'Practice Notes', labelTa: 'யோகா குறிப்புகள்', icon: Heart },
+    { id: 'student', label: 'Student Portal', labelTa: 'மாணவர் பகுதி', icon: Flower2 },
     { id: 'attendance', label: 'Activity & Progress', labelTa: 'செயல்பாடுகள்', icon: Activity },
-    { id: 'profile', label: 'Settings', labelTa: 'அமைப்புகள்', icon: Settings },
-    { id: 'admin', label: 'Admin Portal', labelTa: 'அட்மின் போர்டல்', icon: ShieldCheck },
+    { id: 'profile', label: 'Account & Profile', labelTa: 'சுயவிவரம் & சான்று', icon: SlidersHorizontal },
+    { id: 'admin', label: 'Account / Studio', labelTa: 'கணக்கு & ஸ்டுடியோ', icon: UserCheck },
   ];
 
   const displayName = user?.name ? user.name.split(' ')[0] : 'Nithya';

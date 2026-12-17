@@ -10759,12 +10759,16 @@ button:active,
   background: rgba(124, 58, 237, 0.07) !important;
   border: 1px solid rgba(124, 58, 237, 0.16) !important;
   border-radius: 20px !important;
-  padding: 6px !important;
+  padding: 5px !important;
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
   overflow-x: auto !important;
   scrollbar-width: none !important;
+  -webkit-overflow-scrolling: touch !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-behavior: smooth !important;
+  max-width: 100% !important;
 }
 
 .trainer-tabs-dock::-webkit-scrollbar {
@@ -10772,11 +10776,11 @@ button:active,
 }
 
 .trainer-tab-btn {
-  flex: 1 !important;
-  min-width: 140px !important;
-  padding: 10px 14px !important;
-  border-radius: 15px !important;
-  font-size: 12px !important;
+  flex: 0 0 auto !important;
+  min-width: auto !important;
+  padding: 8px 14px !important;
+  border-radius: 9999px !important;
+  font-size: 11.5px !important;
   font-weight: 700 !important;
   color: var(--text-sub, #62468F) !important;
   background: transparent !important;
@@ -10784,10 +10788,12 @@ button:active,
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 6px !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
   white-space: nowrap !important;
+  scroll-snap-align: start !important;
+  user-select: none !important;
 }
 
 .trainer-tab-btn:hover {
@@ -10795,10 +10801,14 @@ button:active,
   color: var(--text-heading, #29233D) !important;
 }
 
+.trainer-tab-btn:active {
+  transform: scale(0.96) !important;
+}
+
 .trainer-tab-btn.active {
   background: #7C3AED !important;
   color: #FFFFFF !important;
-  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35) !important;
 }
 
 /* 5. Schedule & Create Live Class Form Card */
@@ -10884,6 +10894,7 @@ button:active,
 
 .trainer-input-styled {
   width: 100% !important;
+  box-sizing: border-box !important;
   height: 48px !important;
   padding: 0 16px 0 42px !important;
   border-radius: 14px !important;
@@ -11270,4 +11281,678 @@ button:active,
 [data-theme="dark"] .trainer-invite-url-text {
   color: #DDD6FE !important;
 }
+
+/* ==========================================================================
+   MOBILE SCREEN-OUT PREVENTION & EMIL KOWALSKI MOTION POLISH
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 0. Header Tool Buttons: Hide text label on mobile so icons never overlap */
+  .theme-cycle-btn span {
+    display: none !important;
+  }
+
+  /* 1. Toast Tray: Centered at top, never covered or pushed off-screen */
+  .toast-floating-tray {
+    top: calc(env(safe-area-inset-top, 12px) + 8px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 380px !important;
+    z-index: 99999 !important;
+  }
+
+  .toast-notification-unit {
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    font-size: 12px !important;
+  }
+
+  /* 2. Trainer Broadcast Hero Card: Mobile Ergonomics */
+  .trainer-broadcast-card {
+    padding: 22px 18px !important;
+    border-radius: 22px !important;
+    gap: 16px !important;
+  }
+
+  .trainer-broadcast-title {
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+  }
+
+  .trainer-broadcast-desc {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .trainer-live-privilege-badge {
+    font-size: 10px !important;
+    padding: 3px 10px !important;
+  }
+
+  /* 3. Academy Stats Grid: Clean 2-column mobile cards */
+  .trainer-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .trainer-kpi-card {
+    padding: 14px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .trainer-kpi-val {
+    font-size: 19px !important;
+  }
+
+  .trainer-kpi-label {
+    font-size: 11px !important;
+  }
+
+  /* 4. Trainer Form Card & Stacking */
+  .trainer-form-card {
+    padding: 18px 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .trainer-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .trainer-field-group {
+    grid-column: span 1 !important;
+  }
+
+  /* 5. Mobile Bottom Nav - Zero Text Truncation & Perfect Glass Dock */
+  .mobile-bottom-nav-container {
+    padding: 0 10px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .pill-highlight-dock,
+  .mobile-bottom-nav-dock {
+    max-width: 410px !important;
+    padding: 4px 6px !important;
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.2), 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .pill-nav-btn,
+  .mobile-dock-item,
+  .mobile-nav-btn {
+    padding: 4px 2px !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+
+  .pill-nav-label,
+  .dock-label-text,
+  .mobile-nav-label {
+    font-size: 10.5px !important;
+    font-weight: 650 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    max-width: none !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  /* 6. Live Classroom Video Stage: Responsive Containment & Controls */
+  .figma-video-viewport-wrapper {
+    min-height: 240px !important;
+    max-height: 52vh !important;
+    aspect-ratio: 16 / 9 !important;
+    width: 100% !important;
+  }
+
+  .figma-video-viewport-wrapper video {
+    object-fit: contain !important;
+  }
+
+  .figma-stage-floating-dock {
+    bottom: 12px !important;
+    gap: 8px !important;
+    padding: 8px 14px !important;
+    background: rgba(12, 16, 39, 0.88) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+  }
+}
+
+/* Micro-Interaction Tap Feedback (Emil Kowalski Philosophy) */
+.pill-nav-btn:active,
+.mobile-nav-btn:active,
+.trainer-tab-btn:active,
+.figma-dock-round-btn:active,
+.ya-btn:active,
+button.btn-live-flow-primary:active {
+  transform: scale(0.96) !important;
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* ==========================================================================
+   REMINDER MODE PILLS (EVERYDAY VS ONE-TIME), JOIN PAGE & HOME VIDEO CARD
+   Explicit CSS (No Tailwind dependency) + 3D Deep Navy Glass Polish
+   ========================================================================== */
+.reminder-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reminder-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.5px solid var(--border-subtle, rgba(139, 92, 246, 0.2));
+  background: var(--bg-subtle, rgba(139, 92, 246, 0.08));
+  color: var(--text-sub, #64748B);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reminder-mode-btn.is-active-everyday {
+  background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  border-color: rgba(167, 139, 250, 0.7);
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.3);
+}
+
+.reminder-mode-btn.is-active-onetime {
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+  color: #FFFFFF;
+  border-color: rgba(251, 191, 36, 0.7);
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.28);
+}
+
+.reminder-subfreq-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.reminder-subfreq-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle, rgba(139, 92, 246, 0.25));
+  background: var(--bg-card, #FFFFFF);
+  color: var(--text-sub, #64748B);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.reminder-subfreq-chip.active {
+  background: #7C3AED;
+  color: #FFFFFF;
+  border-color: #7C3AED;
+}
+
+.reminder-repeat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(124, 58, 237, 0.14);
+  color: #6D28D9;
+  border: 1px solid rgba(124, 58, 237, 0.28);
+}
+
+[data-theme="dark"] .reminder-repeat-pill,
+[data-theme="midnight"] .reminder-repeat-pill {
+  background: rgba(139, 92, 246, 0.22);
+  color: #DDD6FE;
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.reminder-perm-banner {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.reminder-perm-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+/* Home Page Column 2: Clean 3D Live Video Call Card */
+.home-live-card-shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 20px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #0D122A 0%, #151136 55%, #1E1448 100%);
+  border: 1.5px solid rgba(167, 139, 250, 0.28);
+  box-shadow: 0 18px 40px rgba(10, 12, 32, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-live-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.home-live-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(124, 58, 237, 0.28);
+  color: #EDE9FE;
+  border: 1px solid rgba(167, 139, 250, 0.42);
+}
+
+.home-live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6EE7B7;
+  border: 1px solid rgba(52, 211, 153, 0.38);
+}
+
+.home-live-visual-frame {
+  position: relative;
+  width: 100%;
+  height: 196px;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: #090C1C;
+}
+
+.home-live-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-live-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 12, 26, 0.88) 0%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.home-live-proof-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  font-size: 11px;
+  color: #A7F3D0;
+  margin-bottom: 8px;
+}
+
+.home-live-proof-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.22);
+  color: #ECFDF5;
+  flex-shrink: 0;
+}
+
+.home-live-cta-primary {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 50%, #4338CA 100%);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.home-live-cta-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(109, 40, 217, 0.48);
+}
+
+.home-live-actions-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.home-live-cta-secondary {
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  background: rgba(30, 24, 72, 0.65);
+  color: #E2D9F3;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.home-live-cta-secondary:hover {
+  background: rgba(67, 56, 202, 0.55);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   STUDENT JOIN PAGE & STUDIO ROUTE SHELL (3D DEEP NAVY GLASS DESIGN)
+   ========================================================================== */
+.student-join-viewport {
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.22), transparent 45%),
+              radial-gradient(circle at 80% 85%, rgba(139, 92, 246, 0.22), transparent 45%),
+              linear-gradient(155deg, #070A17 0%, #0D1128 50%, #09071A 100%);
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px;
+  box-sizing: border-box;
+  font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+.student-join-card {
+  width: 100%;
+  max-width: 560px;
+  background: linear-gradient(160deg, rgba(20, 18, 48, 0.94) 0%, rgba(11, 14, 34, 0.97) 100%);
+  border: 1.5px solid rgba(167, 139, 250, 0.32);
+  border-radius: 26px;
+  padding: 22px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-sizing: border-box;
+}
+
+.student-join-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.student-join-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #DDD6FE;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.student-join-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: #6EE7B7;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.student-join-hero-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.student-join-title {
+  margin: 8px 0 4px 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.student-join-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  color: #CBD5E1;
+  max-width: 420px;
+}
+
+.student-join-class-banner {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(91, 33, 182, 0.22);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.student-join-preview-card {
+  padding: 12px;
+  border-radius: 20px;
+  background: #090C1C;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  margin-bottom: 16px;
+}
+
+.student-join-preview-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 190px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #050711;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.student-join-preview-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.student-join-media-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(10, 12, 26, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  z-index: 10;
+}
+
+.student-join-media-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  cursor: pointer;
+  background: linear-gradient(135deg, #7C3AED, #5B21B6);
+}
+
+.student-join-media-btn.off {
+  background: linear-gradient(135deg, #EF4444, #B91C1C);
+}
+
+.student-join-form-box {
+  background: rgba(17, 21, 46, 0.85);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 18px;
+  padding: 16px 14px 6px 14px;
+  margin-bottom: 12px;
+}
+
+.student-join-cta-btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 8px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 50%, #4F46E5 100%);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(109, 40, 217, 0.42);
+}
+
+.studio-route-shell {
+  min-height: 100vh;
+  background: #080C1A;
+  color: #F8FAFC;
+}
+
+.studio-route-topbar {
+  background: rgba(13, 17, 40, 0.92);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.22);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.studio-route-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #EDE9FE;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .figma-stage-name-badge {
+    top: 12px !important;
+    bottom: auto !important;
+    left: 12px !important;
+    max-width: calc(100% - 140px);
+  }
+
+  .figma-stage-floating-dock {
+    bottom: 10px;
+    max-width: calc(100% - 14px);
+    gap: 6px;
+    padding: 6px 10px;
+    overflow-x: auto;
+  }
+
+  .figma-dock-round-btn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .figma-dock-end-pill-btn {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 11.5px;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+}
+
+
 

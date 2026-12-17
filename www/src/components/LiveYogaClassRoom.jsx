@@ -41,6 +41,7 @@ import {
   SwitchCamera,
   Trash2,
   ArrowRight,
+  LayoutGrid,
   X
 } from 'lucide-react';
 import { audioEngine } from '../utils/audioEngine';
@@ -49,6 +50,8 @@ import { apiFetch, getApiBaseUrl, setApiBaseUrl, getProductionLiveUrl } from '..
 import { loadStorage, saveStorage } from '../utils/storage';
 import { getCurrentAccount } from '../utils/accounts';
 import { Peer } from 'peerjs';
+
+const TRANSPARENT_VIDEO_POSTER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 // Single Participant Video Tile with real track attachment
 function ParticipantTile({
@@ -60,6 +63,7 @@ function ParticipantTile({
   isLocalVideoOn = true,
   isMirrored = true,
   videoFitMode = 'contain',
+  remoteMediaState = null,
   lang = 'en',
   onPin
 }) {
@@ -67,6 +71,7 @@ function ParticipantTile({
   const audioRef = useRef(null);
   const [hasVideo, setHasVideo] = useState(false);
   const [hasAudio, setHasAudio] = useState(false);
+  const [hasRealVideoFrame, setHasRealVideoFrame] = useState(false);
   const [videoTrack, setVideoTrack] = useState(null);
   const [audioTrack, setAudioTrack] = useState(null);
 
@@ -135,38 +140,73 @@ function ParticipantTile({
       el.setAttribute('x5-playsinline', 'true');
     } catch (e) {}
 
+    const syncVideoDimensions = () => {
+      try {
+        const w = el.videoWidth || 0;
+        const h = el.videoHeight || 0;
+        // Dummy keep-alive canvas streams are 16x16; real camera streams are > 24px
+        setHasRealVideoFrame(w > 24 && h > 24);
+        if (w > 0 && el.paused) {
+          el.play().catch(() => {});
+        }
+      } catch (_) {}
+    };
+
+    el.addEventListener('loadedmetadata', syncVideoDimensions);
+    el.addEventListener('resize', syncVideoDimensions);
+    el.addEventListener('playing', syncVideoDimensions);
+
     if (videoTrack) {
       videoTrack.attach(el);
+      syncVideoDimensions();
       return () => {
+        el.removeEventListener('loadedmetadata', syncVideoDimensions);
+        el.removeEventListener('resize', syncVideoDimensions);
+        el.removeEventListener('playing', syncVideoDimensions);
         try {
           videoTrack.detach(el);
         } catch (e) {}
       };
     } else if (participant?.stream) {
-      el.srcObject = participant.stream;
+      if (el.srcObject !== participant.stream) {
+        el.srcObject = participant.stream;
+      }
       el.play().catch(() => {});
       const checkTracks = () => {
         const vTrack = participant.stream.getVideoTracks()[0];
         const aTrack = participant.stream.getAudioTracks()[0];
         setHasVideo(Boolean(vTrack && vTrack.enabled && vTrack.readyState !== 'ended'));
         setHasAudio(Boolean(aTrack && aTrack.enabled && aTrack.readyState !== 'ended'));
+        syncVideoDimensions();
       };
       checkTracks();
       participant.stream.addEventListener('addtrack', checkTracks);
       participant.stream.addEventListener('removetrack', checkTracks);
       return () => {
+        el.removeEventListener('loadedmetadata', syncVideoDimensions);
+        el.removeEventListener('resize', syncVideoDimensions);
+        el.removeEventListener('playing', syncVideoDimensions);
         try {
           participant.stream.removeEventListener('addtrack', checkTracks);
           participant.stream.removeEventListener('removetrack', checkTracks);
         } catch (_) {}
       };
     }
-  }, [videoTrack, participant?.stream, isLocalVideoOn, isLocal]);
+
+    setHasRealVideoFrame(false);
+    return () => {
+      el.removeEventListener('loadedmetadata', syncVideoDimensions);
+      el.removeEventListener('resize', syncVideoDimensions);
+      el.removeEventListener('playing', syncVideoDimensions);
+    };
+  }, [videoTrack, participant?.stream, isLocalVideoOn, isLocal, remoteMediaState?.isVideoOn]);
 
   // Attach audio for remote participants to DOM
   useEffect(() => {
     const el = audioRef.current;
     if (el && !isLocal) {
+      el.muted = false;
+      el.volume = 1;
       if (audioTrack) {
         audioTrack.attach(el);
         return () => {
@@ -175,11 +215,22 @@ function ParticipantTile({
           } catch (e) {}
         };
       } else if (participant?.stream) {
-        el.srcObject = participant.stream;
+        if (el.srcObject !== participant.stream) {
+          el.srcObject = participant.stream;
+        }
         el.play().catch(() => {});
+        const retryPlay = () => {
+          el.muted = false;
+          el.volume = 1;
+          el.play().catch(() => {});
+        };
+        participant.stream.addEventListener('addtrack', retryPlay);
+        return () => {
+          try { participant.stream.removeEventListener('addtrack', retryPlay); } catch (_) {}
+        };
       }
     }
-  }, [audioTrack, participant?.stream, isLocal]);
+  }, [audioTrack, participant?.stream, isLocal, remoteMediaState?.isMicOn]);
 
   // Meta info from metadata JSON
   let meta = {};
@@ -197,12 +248,42 @@ function ParticipantTile({
     participant.stream.getVideoTracks().some(t => t.enabled !== false && t.readyState !== 'ended')
   );
 
+  const remoteAllowsVideo = !remoteMediaState || remoteMediaState.isVideoOn !== false;
+  const remoteAllowsAudio = !remoteMediaState || remoteMediaState.isMicOn !== false;
+
   const effectiveHasVideo = isLocal
-    ? (isLocalVideoOn && Boolean(videoTrack || hasVideoTracks || participant?.stream))
-    : (Boolean(videoTrack) || hasVideoTracks || hasVideo || Boolean(participant?.stream?.getVideoTracks()?.some(t => t.enabled !== false)));
+    ? Boolean(isLocalVideoOn && (videoTrack || hasVideoTracks))
+    : Boolean(videoTrack || (remoteAllowsVideo && hasVideoTracks && hasRealVideoFrame));
   const effectiveHasAudio = isLocal
     ? isLocalMicOn
-    : (hasAudio || Boolean(participant?.stream?.getAudioTracks()?.some(t => t.enabled !== false)));
+    : Boolean(remoteAllowsAudio && (hasAudio || participant?.stream?.getAudioTracks()?.some(t => t.enabled !== false && t.readyState !== 'ended')));
+
+  const shouldDecodeHidden = !effectiveHasVideo && !isLocal && remoteAllowsVideo && hasVideoTracks;
+  const videoStyle = effectiveHasVideo
+    ? {
+        display: 'block',
+        opacity: 1,
+        objectFit: videoFitMode || 'contain',
+        width: '100%',
+        height: '100%',
+        background: '#0B0819'
+      }
+    : shouldDecodeHidden
+      ? {
+          position: 'absolute',
+          inset: 0,
+          width: '2px',
+          height: '2px',
+          opacity: 0,
+          pointerEvents: 'none',
+          zIndex: -1
+        }
+      : {
+          display: 'none',
+          width: '100%',
+          height: '100%',
+          background: '#0B0819'
+        };
 
   return (
     <div
@@ -210,22 +291,18 @@ function ParticipantTile({
       onClick={onPin}
       title={isSpotlight ? undefined : `Click to spotlight ${displayName}`}
     >
-      {/* Video element - completely hidden when video is off to prevent Android WebView play overlay */}
+      {/* Video element - hidden / poster-safe when camera is off so Android WebView never shows a play icon */}
       <video
         ref={videoRef}
         autoPlay
         playsInline
+        poster={TRANSPARENT_VIDEO_POSTER}
+        disablePictureInPicture
         webkit-playsinline="true"
         x5-playsinline="true"
         muted={Boolean(isLocal)}
         className={`participant-video-stream ${effectiveHasVideo ? 'visible' : 'hidden'} ${isLocal && isMirrored ? 'is-mirrored' : ''}`}
-        style={{
-          display: effectiveHasVideo ? 'block' : 'none',
-          objectFit: videoFitMode || 'contain',
-          width: '100%',
-          height: '100%',
-          background: '#0B0819'
-        }}
+        style={videoStyle}
         onClick={(e) => {
           if (e.target && typeof e.target.play === 'function') {
             e.target.play().catch(() => {});
@@ -234,7 +311,7 @@ function ParticipantTile({
       />
 
       {/* Hidden audio element for remote stream */}
-      {!isLocal && <audio ref={audioRef} autoPlay />}
+      {!isLocal && <audio ref={audioRef} autoPlay playsInline />}
 
       {/* Google Meet Avatar Fallback when camera is off */}
       {!effectiveHasVideo && (
@@ -344,10 +421,22 @@ export default function LiveYogaClassRoom({
   // Participants & Media state
   const [participants, setParticipants] = useState([]);
   const [activeSpeakers, setActiveSpeakers] = useState([]);
-  const [isMicOn, setIsMicOn] = useState(true);
-  const [isVideoOn, setIsVideoOn] = useState(true);
+  const [isMicOn, setIsMicOn] = useState(() => {
+    try {
+      const ss = JSON.parse(localStorage.getItem('nithya_student_session') || 'null');
+      if (ss && typeof ss.micActive === 'boolean' && !isTeacherMode) return ss.micActive;
+    } catch (_) {}
+    return true;
+  });
+  const [isVideoOn, setIsVideoOn] = useState(() => {
+    try {
+      const ss = JSON.parse(localStorage.getItem('nithya_student_session') || 'null');
+      if (ss && typeof ss.cameraActive === 'boolean' && !isTeacherMode) return ss.cameraActive;
+    } catch (_) {}
+    return true;
+  });
   const [isScreenSharing, setIsScreenSharing] = useState(false);
-  const [layoutMode, setLayoutMode] = useState('spotlight'); // 'spotlight' | 'grid'
+  const [layoutMode, setLayoutMode] = useState('split'); // 'split' (WhatsApp double screen) | 'spotlight'
   const [spotlightParticipantId, setSpotlightParticipantId] = useState(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showParticipantsDrawer, setShowParticipantsDrawer] = useState(false);
@@ -565,6 +654,11 @@ export default function LiveYogaClassRoom({
   const currentCallRef = useRef(null);
   const localStreamRef = useRef(null);
   localStreamRef.current = localStream;
+  const isMicOnRef = useRef(isMicOn);
+  isMicOnRef.current = isMicOn;
+  const isVideoOnRef = useRef(isVideoOn);
+  isVideoOnRef.current = isVideoOn;
+  const dummyTracksRef = useRef({ video: null, audio: null, audioCtx: null });
   const [videoFitMode, setVideoFitMode] = useState('contain'); // 'contain' for full-body uncropped posture | 'cover' for cropped fill
 
   // Class session timer
@@ -687,26 +781,132 @@ export default function LiveYogaClassRoom({
   const myPeerIdRef = useRef('');
   const connectedPeersMetaRef = useRef(new Map());
 
-  // Creates a silent 1fps black canvas stream only when a participant has camera/mic off so PeerJS
-  // can still negotiate WebRTC SDP and receive remote video/audio from Host and other participants.
+  const resolveLocalPhoneDigits = useCallback(() => {
+    try {
+      const ss = loadStorage('nithya_student_session', null);
+      return String(ss?.phone || user?.phone || '').replace(/\D/g, '');
+    } catch (_) {
+      return '';
+    }
+  }, [user?.phone]);
+
+  // Ensures silent 16x16 video + silent audio fallback tracks exist so WebRTC always negotiates both m=video and m=audio transceivers.
+  const ensureDummyTracks = useCallback(() => {
+    const cache = dummyTracksRef.current;
+    try {
+      if (!cache.video || cache.video.readyState === 'ended') {
+        const canvas = document.createElement('canvas');
+        canvas.width = 16;
+        canvas.height = 16;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#080C1A';
+          ctx.fillRect(0, 0, 16, 16);
+        }
+        const vStream = canvas.captureStream ? canvas.captureStream(1) : null;
+        const vTrack = vStream ? vStream.getVideoTracks()[0] : null;
+        if (vTrack) {
+          vTrack._isNithyaDummy = true;
+          cache.video = vTrack;
+        }
+      }
+    } catch (_) {}
+
+    try {
+      if (!cache.audio || cache.audio.readyState === 'ended') {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          if (!cache.audioCtx || cache.audioCtx.state === 'closed') {
+            cache.audioCtx = new AudioCtx();
+          }
+          if (cache.audioCtx.state === 'suspended') {
+            cache.audioCtx.resume().catch(() => {});
+          }
+          const dest = cache.audioCtx.createMediaStreamDestination();
+          const osc = cache.audioCtx.createOscillator();
+          const gain = cache.audioCtx.createGain();
+          gain.gain.value = 0;
+          osc.connect(gain);
+          gain.connect(dest);
+          osc.start();
+          const aTrack = dest.stream.getAudioTracks()[0] || null;
+          if (aTrack) {
+            aTrack._isNithyaDummy = true;
+            aTrack.enabled = false;
+            cache.audio = aTrack;
+          }
+        }
+      }
+    } catch (_) {}
+
+    return cache;
+  }, []);
+
+  // Creates/combines a dual-track MediaStream (real camera/mic if active, silent dummy tracks otherwise)
+  // so joining muted/cam-off still pre-allocates both audio & video WebRTC senders for later toggling.
   const getOrCreateCallStream = useCallback(() => {
     const active = localStreamRef.current;
-    if (active && active.getTracks().length > 0) return active;
+    const dummy = ensureDummyTracks();
+    const tracks = [];
+
+    const liveVideo = active?.getVideoTracks()?.find(t => t.readyState === 'live' && !t._isNithyaDummy);
+    const liveAudio = active?.getAudioTracks()?.find(t => t.readyState === 'live' && !t._isNithyaDummy);
+
+    if (liveVideo) tracks.push(liveVideo);
+    else if (dummy.video) tracks.push(dummy.video);
+
+    if (liveAudio) tracks.push(liveAudio);
+    else if (dummy.audio) tracks.push(dummy.audio);
+
     try {
-      const canvas = document.createElement('canvas');
-      canvas.width = 16;
-      canvas.height = 16;
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        ctx.fillStyle = '#080C1A';
-        ctx.fillRect(0, 0, 16, 16);
-      }
-      const fallback = canvas.captureStream ? canvas.captureStream(1) : new MediaStream();
-      return fallback;
+      return new MediaStream(tracks);
     } catch (_) {
       return new MediaStream();
     }
+  }, [ensureDummyTracks]);
+
+  const syncTrackToPeers = useCallback((kind, track) => {
+    if (!track || !activeCallsRef.current?.length) return;
+    activeCallsRef.current.forEach(call => {
+      const pc = call?.peerConnection;
+      if (!pc) return;
+      try {
+        const senders = pc.getSenders() || [];
+        let targetSender = senders.find(s => s.track && s.track.kind === kind);
+        if (!targetSender && typeof pc.getTransceivers === 'function') {
+          const matchingTransceiver = pc.getTransceivers().find(t => t?.receiver?.track?.kind === kind);
+          targetSender = matchingTransceiver?.sender || null;
+        }
+        if (targetSender) {
+          targetSender.replaceTrack(track).catch(() => {});
+        } else {
+          try {
+            const s = localStreamRef.current || new MediaStream([track]);
+            pc.addTrack(track, s);
+          } catch (_) {}
+        }
+      } catch (_) {}
+    });
   }, []);
+
+  const broadcastMediaState = useCallback((nextVideoOn, nextMicOn) => {
+    const myIdent = myPeerIdRef.current || (isInstructorRole ? 'instructor-lead' : 'student');
+    const phoneDigits = resolveLocalPhoneDigits();
+    const payload = {
+      type: 'media_state',
+      identity: myIdent,
+      phone: phoneDigits,
+      isVideoOn: Boolean(nextVideoOn),
+      isMicOn: Boolean(nextMicOn)
+    };
+    activeConnsRef.current.forEach(conn => {
+      try {
+        if (conn && conn.open) {
+          conn.send(payload);
+        }
+      } catch (_) {}
+    });
+  }, [isInstructorRole, resolveLocalPhoneDigits]);
 
   useEffect(() => {
     if (connectionState !== 'connected' && connectionState !== 'connecting') return;
@@ -897,6 +1097,13 @@ export default function LiveYogaClassRoom({
                     joinedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                   }
                 });
+                conn.send({
+                  type: 'media_state',
+                  identity: id,
+                  phone: cleanPhone,
+                  isVideoOn: isVideoOnRef.current,
+                  isMicOn: isMicOnRef.current
+                });
               });
 
               conn.on('data', (data) => {
@@ -920,13 +1127,17 @@ export default function LiveYogaClassRoom({
                     }
                   });
                 } else if (data?.type === 'media_state') {
-                  setRemoteMediaStates(prev => ({
-                    ...prev,
-                    [data.identity || 'instructor-lead']: {
-                      isVideoOn: data.isVideoOn,
-                      isMicOn: data.isMicOn
-                    }
-                  }));
+                  const ident = data.identity || conn.peer || 'instructor-lead';
+                  const peerPhone = String(data.phone || '').replace(/\D/g, '');
+                  const nextState = {
+                    isVideoOn: Boolean(data.isVideoOn),
+                    isMicOn: Boolean(data.isMicOn)
+                  };
+                  setRemoteMediaStates(prev => {
+                    const updated = { ...prev, [ident]: nextState };
+                    if (peerPhone.length >= 6) updated[`phone:${peerPhone}`] = nextState;
+                    return updated;
+                  });
                 } else if (data?.type === 'chat' && data.text) {
                   setChatMessages(prev => [
                     ...prev,
@@ -981,16 +1192,29 @@ export default function LiveYogaClassRoom({
           conn.on('open', () => {
             try {
               conn.send({ type: 'host_info', name: myName });
+              conn.send({
+                type: 'media_state',
+                identity: myPeerIdRef.current || myPeerId,
+                phone: cleanPhone,
+                isVideoOn: isVideoOnRef.current,
+                isMicOn: isMicOnRef.current
+              });
             } catch (_) {}
           });
 
           conn.on('data', (data) => {
             if (data?.type === 'media_state') {
               const ident = data.identity || conn.peer;
-              setRemoteMediaStates(prev => ({
-                ...prev,
-                [ident]: { isVideoOn: data.isVideoOn, isMicOn: data.isMicOn }
-              }));
+              const peerPhone = String(data.phone || '').replace(/\D/g, '');
+              const nextState = {
+                isVideoOn: Boolean(data.isVideoOn),
+                isMicOn: Boolean(data.isMicOn)
+              };
+              setRemoteMediaStates(prev => {
+                const updated = { ...prev, [ident]: nextState };
+                if (peerPhone.length >= 6) updated[`phone:${peerPhone}`] = nextState;
+                return updated;
+              });
               relayToOtherConns(conn.peer, { ...data, identity: ident });
             } else if (data?.type === 'student_joined' && data.student) {
               connectedPeersMetaRef.current.set(conn.peer, data.student);
@@ -1077,6 +1301,12 @@ export default function LiveYogaClassRoom({
             track.enabled = false;
           });
         } catch (_) {}
+      }
+      if (dummyTracksRef.current) {
+        try { dummyTracksRef.current.video?.stop(); } catch (_) {}
+        try { dummyTracksRef.current.audio?.stop(); } catch (_) {}
+        try { dummyTracksRef.current.audioCtx?.close(); } catch (_) {}
+        dummyTracksRef.current = { video: null, audio: null, audioCtx: null };
       }
       if (activeCallsRef.current) {
         activeCallsRef.current.forEach(c => {
@@ -1354,8 +1584,9 @@ export default function LiveYogaClassRoom({
     // Resilient Fallback: NITHYA WebRTC Native Studio (zero HTTP 405 error on static GitHub Pages)
     if (!connectedViaLiveKit) {
       try {
+        ensureDummyTracks();
         let stream = null;
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        if ((isVideoOn || isMicOn) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           const acquireMedia = async () => {
             try {
               return await navigator.mediaDevices.getUserMedia({
@@ -1376,7 +1607,9 @@ export default function LiveYogaClassRoom({
               // Audio-only graceful fallback if camera hardware is unavailable or denied
               if (isVideoOn && isMicOn) {
                 try {
-                  return await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+                  const audioFallback = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+                  setIsVideoOn(false);
+                  return audioFallback;
                 } catch (_) {}
               }
               throw firstErr;
@@ -1386,6 +1619,8 @@ export default function LiveYogaClassRoom({
             stream = await acquireMedia();
           } catch (mediaErr) {
             console.warn('Media hardware access note:', mediaErr?.message);
+            if (isVideoOn) setIsVideoOn(false);
+            if (isMicOn && !stream) setIsMicOn(false);
           }
         }
 
@@ -1455,6 +1690,7 @@ export default function LiveYogaClassRoom({
   const handleToggleMic = async () => {
     const nextState = !isMicOn;
     setIsMicOn(nextState);
+    isMicOnRef.current = nextState;
 
     if (room?.localParticipant) {
       try {
@@ -1464,71 +1700,59 @@ export default function LiveYogaClassRoom({
       }
     }
 
+    const dummy = ensureDummyTracks();
     const currentStream = localStreamRef.current || localStream;
     if (nextState) {
-      const audioTracks = currentStream ? currentStream.getAudioTracks() : [];
-      const hasLiveTrack = audioTracks.some(t => t.readyState === 'live');
-      if (hasLiveTrack) {
+      const audioTracks = currentStream ? currentStream.getAudioTracks().filter(t => !t._isNithyaDummy && t.readyState === 'live') : [];
+      if (audioTracks.length > 0) {
         audioTracks.forEach(track => { track.enabled = true; });
-        if (currentStream) {
-          const freshStream = new MediaStream([
-            ...currentStream.getVideoTracks(),
-            ...audioTracks
-          ]);
-          localStreamRef.current = freshStream;
-          setLocalStream(freshStream);
-        }
+        const freshStream = new MediaStream([
+          ...currentStream.getVideoTracks().filter(t => t.readyState === 'live'),
+          ...audioTracks
+        ]);
+        localStreamRef.current = freshStream;
+        setLocalStream(freshStream);
+        syncTrackToPeers('audio', audioTracks[0]);
       } else if (navigator.mediaDevices?.getUserMedia) {
         try {
           const micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
           const newAudioTrack = micStream.getAudioTracks()[0];
           if (newAudioTrack) {
+            const latestStream = localStreamRef.current || currentStream;
             const freshStream = new MediaStream([
-              ...(currentStream ? currentStream.getVideoTracks() : []),
+              ...(latestStream ? latestStream.getVideoTracks().filter(t => t.readyState === 'live' && !t._isNithyaDummy) : []),
               newAudioTrack
             ]);
             localStreamRef.current = freshStream;
             setLocalStream(freshStream);
-
-            activeCallsRef.current.forEach(call => {
-              if (call?.peerConnection) {
-                const sender = call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'audio');
-                if (sender) {
-                  sender.replaceTrack(newAudioTrack).catch(() => {});
-                } else {
-                  try { call.peerConnection.addTrack(newAudioTrack, freshStream); } catch (_) {}
-                }
-              }
-            });
+            syncTrackToPeers('audio', newAudioTrack);
           }
         } catch (err) {
           console.warn('Mic acquisition error:', err);
           setIsMicOn(false);
+          isMicOnRef.current = false;
+          setErrorMessage(lang === 'ta' ? 'மைக்கை இயக்க முடியவில்லை. அனுமதியைச் சரிபார்க்கவும்.' : 'Could not enable microphone. Please check permissions.');
+          broadcastMediaState(isVideoOnRef.current, false);
+          return;
         }
       }
     } else {
       if (currentStream) {
         currentStream.getAudioTracks().forEach(track => { track.enabled = false; });
       }
+      if (dummy.audio) {
+        syncTrackToPeers('audio', dummy.audio);
+      }
     }
 
-    // Broadcast audio state to peer connections
-    activeConnsRef.current.forEach(conn => {
-      try {
-        conn.send({
-          type: 'media_state',
-          identity: isInstructorRole ? 'instructor-lead' : (user?.phone || 'student'),
-          isVideoOn: isVideoOn,
-          isMicOn: nextState
-        });
-      } catch (_) {}
-    });
+    broadcastMediaState(isVideoOnRef.current, nextState);
   };
 
   // Handle Turn On/Off Camera
   const handleToggleVideo = async () => {
     const nextState = !isVideoOn;
     setIsVideoOn(nextState);
+    isVideoOnRef.current = nextState;
 
     if (room?.localParticipant) {
       try {
@@ -1538,73 +1762,82 @@ export default function LiveYogaClassRoom({
       }
     }
 
+    const dummy = ensureDummyTracks();
     const currentStream = localStreamRef.current || localStream;
     if (nextState) {
-      const videoTracks = currentStream ? currentStream.getVideoTracks() : [];
-      const hasLiveTrack = videoTracks.some(t => t.readyState === 'live');
-      if (hasLiveTrack) {
+      const videoTracks = currentStream ? currentStream.getVideoTracks().filter(t => !t._isNithyaDummy && t.readyState === 'live') : [];
+      if (videoTracks.length > 0) {
         videoTracks.forEach(track => { track.enabled = true; });
-        if (currentStream) {
-          const freshStream = new MediaStream([
-            ...videoTracks,
-            ...currentStream.getAudioTracks()
-          ]);
-          localStreamRef.current = freshStream;
-          setLocalStream(freshStream);
-        }
+        const freshStream = new MediaStream([
+          ...videoTracks,
+          ...currentStream.getAudioTracks().filter(t => t.readyState === 'live')
+        ]);
+        localStreamRef.current = freshStream;
+        setLocalStream(freshStream);
+        syncTrackToPeers('video', videoTracks[0]);
       } else if (navigator.mediaDevices?.getUserMedia) {
+        const acquireCam = async () => {
+          try {
+            return await navigator.mediaDevices.getUserMedia({
+              video: {
+                width: { ideal: 1280 },
+                height: { ideal: 720 },
+                facingMode: { ideal: cameraFacing }
+              },
+              audio: false
+            });
+          } catch (e) {
+            if (e?.name === 'NotReadableError' || e?.name === 'AbortError') {
+              await new Promise(r => setTimeout(r, 320));
+              return await navigator.mediaDevices.getUserMedia({
+                video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: { ideal: cameraFacing } },
+                audio: false
+              });
+            }
+            throw e;
+          }
+        };
         try {
-          const camStream = await navigator.mediaDevices.getUserMedia({
-            video: {
-              width: { ideal: 1280 },
-              height: { ideal: 720 },
-              facingMode: { ideal: cameraFacing }
-            },
-            audio: false
-          });
+          const camStream = await acquireCam();
           const newVideoTrack = camStream.getVideoTracks()[0];
           if (newVideoTrack) {
+            const latestStream = localStreamRef.current || currentStream;
             const freshStream = new MediaStream([
               newVideoTrack,
-              ...(currentStream ? currentStream.getAudioTracks() : [])
+              ...(latestStream ? latestStream.getAudioTracks().filter(t => t.readyState === 'live' && !t._isNithyaDummy) : [])
             ]);
             localStreamRef.current = freshStream;
             setLocalStream(freshStream);
-
-            activeCallsRef.current.forEach(call => {
-              if (call?.peerConnection) {
-                const sender = call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
-                if (sender) {
-                  sender.replaceTrack(newVideoTrack).catch(() => {});
-                } else {
-                  try { call.peerConnection.addTrack(newVideoTrack, freshStream); } catch (_) {}
-                }
-              }
-            });
+            syncTrackToPeers('video', newVideoTrack);
           }
         } catch (err) {
           console.warn('Camera acquisition error:', err);
           setIsVideoOn(false);
+          isVideoOnRef.current = false;
           setErrorMessage(lang === 'ta' ? 'கேமராவை ஆன் செய்ய முடியவில்லை. அனுமதியைச் சரிபார்க்கவும்.' : 'Could not turn on camera. Please check permissions.');
+          broadcastMediaState(false, isMicOnRef.current);
+          return;
         }
       }
     } else {
       if (currentStream) {
-        currentStream.getVideoTracks().forEach(track => { track.enabled = false; });
+        currentStream.getVideoTracks().forEach(track => {
+          track.enabled = false;
+          if (!track._isNithyaDummy) {
+            try { track.stop(); } catch (_) {}
+          }
+        });
+        const remainingAudio = currentStream.getAudioTracks().filter(t => t.readyState === 'live' && !t._isNithyaDummy);
+        const stripped = remainingAudio.length > 0 ? new MediaStream(remainingAudio) : null;
+        localStreamRef.current = stripped;
+        setLocalStream(stripped);
+      }
+      if (dummy.video) {
+        syncTrackToPeers('video', dummy.video);
       }
     }
 
-    // Broadcast video state to peer connections
-    activeConnsRef.current.forEach(conn => {
-      try {
-        conn.send({
-          type: 'media_state',
-          identity: isInstructorRole ? 'instructor-lead' : (user?.phone || 'student'),
-          isVideoOn: nextState,
-          isMicOn: isMicOn
-        });
-      } catch (_) {}
-    });
+    broadcastMediaState(nextState, isMicOnRef.current);
   };
 
   // Toggle Camera Mirroring (கண்ணாடி வியூ: ஆன்/ஆஃப் - Natural Studio Reflection)
@@ -1659,7 +1892,10 @@ export default function LiveYogaClassRoom({
               track.stop();
             });
             localStream.addTrack(newVTrack);
-            setLocalStream(new MediaStream(localStream.getTracks()));
+            const updatedStream = new MediaStream(localStream.getTracks());
+            localStreamRef.current = updatedStream;
+            setLocalStream(updatedStream);
+            syncTrackToPeers('video', newVTrack);
           }
         } else if (!isVideoOn) {
           oldTracks.forEach(track => track.stop());
@@ -2322,6 +2558,18 @@ export default function LiveYogaClassRoom({
   // Other non-spotlighted participants
   const otherParticipants = allParticipants.filter(p => p && p.identity !== spotlightParticipant?.identity);
 
+  const getRemoteMediaState = (p) => {
+    if (!p || p.isLocal) return null;
+    const pPhone = String(p.phone || '').replace(/\D/g, '');
+    if (p.identity && remoteMediaStates[p.identity]) return remoteMediaStates[p.identity];
+    if (p.id && remoteMediaStates[p.id]) return remoteMediaStates[p.id];
+    if (pPhone.length >= 6 && remoteMediaStates[`phone:${pPhone}`]) return remoteMediaStates[`phone:${pPhone}`];
+    if ((p.isInstructor || p.role === 'instructor') && remoteMediaStates['instructor-lead']) {
+      return remoteMediaStates['instructor-lead'];
+    }
+    return null;
+  };
+
   // Student count calculation: strictly genuine connected students only
   const realStudentsList = mergedStudentRaw
     .filter(s =>
@@ -2942,63 +3190,57 @@ export default function LiveYogaClassRoom({
             </div>
           )}
 
-          {/* Header Bar matching Figma Frame 2955 */}
-          <div className="figma-live-class-header">
+          {/* Clean Simplified Live Class Header */}
+          <div className="figma-live-class-header figma-live-header-clean">
             <div className="figma-header-title-col">
               <div className="figma-header-badge-row">
                 <span className="figma-live-indicator">
                   <span className="figma-live-pulse-dot"></span>
                   LIVE
                 </span>
-                <span className="figma-course-tag">
-                  {courseName || activeClass?.courseName || activeClass?.course_name || 'Live Yoga & Asanas Flow'}
-                </span>
+                <h2 className="figma-class-main-title">
+                  {activeClass?.title || activeClass?.name || 'Hatha Yoga'}
+                </h2>
               </div>
-              <h2 className="figma-class-main-title">
-                {activeClass?.title || activeClass?.name || 'Hatha Yoga Flow & Alignment'}
-              </h2>
               <div className="figma-instructor-pill">
-                <div className="figma-instructor-avatar-mini">
-                  <span>👑</span>
-                </div>
                 <span className="figma-instructor-name">
-                  {lang === 'ta' ? 'பயிற்றுநர்:' : 'Instructor:'} <strong>{connectedHostName || (isInstructorRole ? localDisplayName : (activeClass?.instructor || 'NITHYA Master'))}</strong>
+                  {lang === 'ta' ? 'ஹோஸ்ட்:' : 'Host:'} <strong>{connectedHostName || (isInstructorRole ? localDisplayName : (activeClass?.instructor || 'NITHYA'))}</strong>
                 </span>
-                <span className="figma-role-chip">{isInstructorRole ? 'Host (You)' : 'Certified Master'}</span>
+                <span className="figma-role-chip">
+                  {isInstructorRole ? 'Host' : `${allParticipants.length} Live`}
+                </span>
               </div>
             </div>
 
             <div className="figma-header-controls-col">
-              {/* Live Session Elapsed Time */}
               <div className="figma-time-remaining-card">
-                <span>{lang === 'ta' ? 'வகுப்பு நேரம்:' : 'Duration:'}</span>
                 <span className="time-val">⏱ {formatTimer(sessionSeconds)}</span>
               </div>
 
-              {/* Share Live Link Button for Teacher */}
-              {isInstructorRole && (
+              {allParticipants.length >= 2 && (
                 <button
                   type="button"
-                  className="figma-share-link-pill-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#9B7AE8] to-[#7C3AED] text-white font-bold text-xs shadow-md shadow-purple-500/20 hover:shadow-purple-500/35 cursor-pointer shrink-0"
-                  onClick={() => setShowShareModal(true)}
-                  title={lang === 'ta' ? 'மாணவர்களுடன் லிங்க் பகிர்க' : 'Share Link with Students'}
+                  className="figma-layout-switch-pill"
+                  onClick={() => setLayoutMode(prev => (prev === 'split' ? 'spotlight' : 'split'))}
+                  title={layoutMode === 'split'
+                    ? (lang === 'ta' ? 'பெரிய திரைக்கு மாற்று' : 'Switch to Spotlight View')
+                    : (lang === 'ta' ? 'இருவர் திரைக்கு மாற்று' : 'Switch to Double Screen')}
                 >
-                  <Share2 size={13} />
-                  <span>{lang === 'ta' ? 'மாணவர்களுக்கு பகிர்' : 'Share Link'}</span>
+                  {layoutMode === 'split' ? <Maximize2 size={13} /> : <LayoutGrid size={13} />}
+                  <span>{layoutMode === 'split' ? (lang === 'ta' ? 'பெரிய திரை' : 'Spotlight') : (lang === 'ta' ? 'இருவர் திரை' : 'Double View')}</span>
                 </button>
               )}
 
-              {/* Attendance Progress Pill */}
-              <div
-                className={`figma-attendance-pill ${currentAttendancePct >= 70 ? 'present' : ''}`}
-                onClick={() => handleVerifyAttendance(false)}
-                title="Class Attendance Status"
+              <button
+                type="button"
+                className="figma-share-link-pill-btn"
+                onClick={() => setShowShareModal(true)}
+                title={lang === 'ta' ? 'நண்பர்களுக்கு லிங்க் பகிர்' : 'Share Invite Link'}
               >
-                <Award size={15} />
-                <span>{currentAttendancePct >= 70 ? '✓ Present (70%+)' : `${currentAttendancePct}% Attendance`}</span>
-              </div>
+                <Share2 size={13} />
+                <span>{lang === 'ta' ? 'லிங்க் பகிர்' : 'Share Link'}</span>
+              </button>
 
-              {/* Fullscreen Toggle */}
               <button
                 type="button"
                 className="figma-glass-icon-btn"
@@ -3007,18 +3249,6 @@ export default function LiveYogaClassRoom({
               >
                 {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
               </button>
-
-              {/* Server Config Button (Instructor) */}
-              {isInstructorRole && (
-                <button
-                  type="button"
-                  className="figma-glass-icon-btn"
-                  onClick={() => setShowConfigModal(true)}
-                  title="Server Configuration"
-                >
-                  <Settings size={16} />
-                </button>
-              )}
             </div>
           </div>
 
@@ -3039,76 +3269,129 @@ export default function LiveYogaClassRoom({
             {/* Left Column (Stage, Tiles, Actions, Meeting Cards) */}
             <div className="figma-left-stage-column">
               {/* Featured Primary Stage Card (Widescreen Teacher Video) */}
-              <div className="figma-featured-video-card">
+              <div className={`figma-featured-video-card ${(layoutMode === 'split' && allParticipants.length >= 2) ? 'is-split-mode' : ''}`}>
                 <div className="figma-video-viewport-wrapper">
-                  {spotlightParticipant ? (
-                    <ParticipantTile
-                      participant={spotlightParticipant}
-                      isLocal={spotlightParticipant === room?.localParticipant || spotlightParticipant.isLocal}
-                      isSpotlight={true}
-                      isSpeaking={activeSpeakers.includes(spotlightParticipant.identity)}
-                      isLocalMicOn={isMicOn}
-                      isLocalVideoOn={isVideoOn}
-                      isMirrored={isMirrored}
-                      videoFitMode={videoFitMode}
-                      lang={lang}
-                    />
+                  {layoutMode === 'split' && allParticipants.length >= 2 ? (
+                    <div className="figma-double-screen-grid" data-participant-count={allParticipants.length}>
+                      {allParticipants.slice(0, 6).map((p, idx) => {
+                        const isLocalTile = p === room?.localParticipant || Boolean(p.isLocal);
+                        return (
+                          <div
+                            key={p.identity || p.id || `double-tile-${idx}`}
+                            className={`figma-double-tile ${isLocalTile ? 'is-local-tile' : ''}`}
+                            onClick={() => {
+                              setSpotlightParticipantId(p.identity || p.id);
+                              setLayoutMode('spotlight');
+                            }}
+                            title={lang === 'ta' ? 'பெரிதாக்க தட்டவும்' : 'Tap screen to expand'}
+                          >
+                            <div className="figma-double-expand-chip">
+                              <Maximize2 size={10} />
+                              <span>{lang === 'ta' ? 'பெரிதாக்க' : 'Expand'}</span>
+                            </div>
+                            <ParticipantTile
+                              participant={p}
+                              isLocal={isLocalTile}
+                              isSpotlight={false}
+                              isSpeaking={activeSpeakers.includes(p.identity)}
+                              isLocalMicOn={isMicOn}
+                              isLocalVideoOn={isVideoOn}
+                              isMirrored={isMirrored}
+                              videoFitMode={videoFitMode}
+                              remoteMediaState={getRemoteMediaState(p)}
+                              lang={lang}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
                   ) : (
-                    <div className="figma-live-connecting-placeholder">
-                      <div className="figma-ambient-orbit-bg-layer" aria-hidden="true"></div>
-                      <div className="figma-placeholder-content">
-                        <div className="flex justify-center mb-3">
-                          <ThreeDLotus size={64} />
+                    <>
+                      {spotlightParticipant ? (
+                        <ParticipantTile
+                          participant={spotlightParticipant}
+                          isLocal={spotlightParticipant === room?.localParticipant || spotlightParticipant.isLocal}
+                          isSpotlight={true}
+                          isSpeaking={activeSpeakers.includes(spotlightParticipant.identity)}
+                          isLocalMicOn={isMicOn}
+                          isLocalVideoOn={isVideoOn}
+                          isMirrored={isMirrored}
+                          videoFitMode={videoFitMode}
+                          remoteMediaState={getRemoteMediaState(spotlightParticipant)}
+                          lang={lang}
+                          onPin={() => {
+                            if (allParticipants.length >= 2) {
+                              setLayoutMode('split');
+                            }
+                          }}
+                        />
+                      ) : (
+                        <div className="figma-live-connecting-placeholder">
+                          <div className="figma-ambient-orbit-bg-layer" aria-hidden="true"></div>
+                          <div className="figma-placeholder-content">
+                            <div className="flex justify-center mb-3">
+                              <ThreeDLotus size={64} />
+                            </div>
+                            <h4 className="font-bold text-base text-white mb-1">
+                              {lang === 'ta' ? 'பயிற்றுநர் வீடியோ தயாராகிறது...' : 'Connecting to Live Teacher Video...'}
+                            </h4>
+                            <p className="text-xs text-slate-300">
+                              {lang === 'ta' ? 'நித்யா யோகா ஸ்டுடியோ நேரலை ஸ்ட்ரீம்' : 'Low-latency peer-to-peer WebRTC video active'}
+                            </p>
+                          </div>
                         </div>
-                        <h4 className="font-bold text-base text-white mb-1">
-                          {lang === 'ta' ? 'பயிற்றுநர் வீடியோ தயாராகிறது...' : 'Connecting to Live Teacher Video...'}
-                        </h4>
-                        <p className="text-xs text-slate-300">
-                          {lang === 'ta' ? 'நித்யா யோகா ஸ்டுடியோ நேரலை ஸ்ட்ரீம்' : 'Low-latency peer-to-peer WebRTC video active'}
-                        </p>
-                      </div>
-                    </div>
-                  )}
+                      )}
 
-                  {/* Spotlight Name Tag Overlay at Bottom-Left */}
-                  <div className="figma-stage-name-badge">
-                    <span>👤</span>
-                    <span>{spotlightParticipant?.name || (spotlightParticipant?.isInstructor ? 'NITHYA Master' : 'Student')}</span>
-                    {spotlightParticipant?.isInstructor && <span className="figma-badge-role-tag">Host</span>}
-                    {spotlightParticipant?.isLocal && <span className="figma-badge-role-tag" style={{ background: 'rgba(124, 58, 237, 0.4)' }}>You</span>}
-                    <span className="text-[10px] text-purple-300/80 ml-1 font-mono">📌 Spotlight</span>
-                  </div>
-
-                  {/* 1-on-1 Floating Picture-in-Picture (PIP) Card: Tapping it swaps to big stage */}
-                  {otherParticipants.length === 1 && (
-                    <div
-                      className="figma-pip-floating-tile"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSpotlightParticipantId(otherParticipants[0].identity);
-                      }}
-                      onDoubleClick={(e) => {
-                        e.stopPropagation();
-                        setSpotlightParticipantId(otherParticipants[0].identity);
-                      }}
-                      title={lang === 'ta' ? `${otherParticipants[0].name} திரையை பெரிதாக்க தட்டவும்` : `Click to swap ${otherParticipants[0].name} to Main Stage`}
-                    >
-                      <div className="figma-pip-swap-badge">
-                        <RefreshCw size={10} />
-                        <span>{lang === 'ta' ? 'மாற்ற தட்டவும்' : 'Tap to Swap'}</span>
+                      {/* Spotlight Name Tag Overlay at Bottom-Left */}
+                      <div
+                        className="figma-stage-name-badge"
+                        onClick={() => {
+                          if (allParticipants.length >= 2) setLayoutMode('split');
+                        }}
+                        style={{ cursor: allParticipants.length >= 2 ? 'pointer' : 'default' }}
+                      >
+                        <span>👤</span>
+                        <span>{spotlightParticipant?.name || (spotlightParticipant?.isInstructor ? 'Host' : 'Student')}</span>
+                        {spotlightParticipant?.isInstructor && <span className="figma-badge-role-tag">Host</span>}
+                        {spotlightParticipant?.isLocal && <span className="figma-badge-role-tag" style={{ background: 'rgba(124, 58, 237, 0.4)' }}>You</span>}
+                        {allParticipants.length >= 2 && (
+                          <span style={{ fontSize: '10px', color: '#DDD6FE', marginLeft: '4px', whiteSpace: 'nowrap' }}>· {lang === 'ta' ? 'இருவர்' : 'Double View'}</span>
+                        )}
                       </div>
-                      <ParticipantTile
-                        participant={otherParticipants[0]}
-                        isLocal={Boolean(otherParticipants[0].isLocal)}
-                        isSpotlight={false}
-                        isSpeaking={activeSpeakers.includes(otherParticipants[0].identity)}
-                        isLocalMicOn={isMicOn}
-                        isLocalVideoOn={isVideoOn}
-                        isMirrored={isMirrored}
-                        videoFitMode={videoFitMode}
-                        lang={lang}
-                      />
-                    </div>
+
+                      {/* 1-on-1 Floating Picture-in-Picture (PIP) Card: Tapping it swaps to big stage */}
+                      {otherParticipants.length === 1 && (
+                        <div
+                          className="figma-pip-floating-tile"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSpotlightParticipantId(otherParticipants[0].identity);
+                          }}
+                          onDoubleClick={(e) => {
+                            e.stopPropagation();
+                            setSpotlightParticipantId(otherParticipants[0].identity);
+                          }}
+                          title={lang === 'ta' ? `${otherParticipants[0].name} திரையை பெரிதாக்க தட்டவும்` : `Click to swap ${otherParticipants[0].name} to Main Stage`}
+                        >
+                          <div className="figma-pip-swap-badge">
+                            <RefreshCw size={10} />
+                            <span>{lang === 'ta' ? 'மாற்ற தட்டவும்' : 'Tap to Swap'}</span>
+                          </div>
+                          <ParticipantTile
+                            participant={otherParticipants[0]}
+                            isLocal={Boolean(otherParticipants[0].isLocal)}
+                            isSpotlight={false}
+                            isSpeaking={activeSpeakers.includes(otherParticipants[0].identity)}
+                            isLocalMicOn={isMicOn}
+                            isLocalVideoOn={isVideoOn}
+                            isMirrored={isMirrored}
+                            videoFitMode={videoFitMode}
+                            remoteMediaState={getRemoteMediaState(otherParticipants[0])}
+                            lang={lang}
+                          />
+                        </div>
+                      )}
+                    </>
                   )}
 
                   {/* Floating Glassy Dock Centered at Bottom of Video */}
@@ -3175,6 +3458,18 @@ export default function LiveYogaClassRoom({
                         title="Raise Hand"
                       >
                         <Hand size={18} />
+                      </button>
+                    )}
+
+                    {/* Toggle Double Screen / Spotlight when 2+ in call */}
+                    {allParticipants.length >= 2 && (
+                      <button
+                        type="button"
+                        className={`figma-dock-round-btn ${layoutMode === 'split' ? 'btn-active' : ''}`}
+                        onClick={() => setLayoutMode(prev => (prev === 'split' ? 'spotlight' : 'split'))}
+                        title={layoutMode === 'split' ? 'Spotlight View' : 'Double Screen View'}
+                      >
+                        <LayoutGrid size={18} />
                       </button>
                     )}
 
@@ -3360,8 +3655,8 @@ export default function LiveYogaClassRoom({
                 </div>
               </div>
 
-              {/* Multi-Participant Filmstrip (When 2+ other participants exist) */}
-              {otherParticipants.length > 1 && (
+              {/* Multi-Participant Filmstrip (When in Spotlight with 2+ other participants) */}
+              {layoutMode === 'spotlight' && otherParticipants.length > 1 && (
                 <div className="figma-participant-tiles-grid" style={{ marginTop: '12px' }}>
                   {otherParticipants.map((p, idx) => (
                     <div
@@ -3385,11 +3680,9 @@ export default function LiveYogaClassRoom({
                         isLocalVideoOn={isVideoOn}
                         isMirrored={isMirrored}
                         videoFitMode={videoFitMode}
+                        remoteMediaState={getRemoteMediaState(p)}
                         lang={lang}
                       />
-                      <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/10 flex items-center gap-1.5 text-white text-xs font-semibold z-10 shadow-lg pointer-events-none">
-                        <span>👤 {p.name || (p.isLocal ? (lang === 'ta' ? 'நீங்கள்' : 'You') : 'Student')}</span>
-                      </div>
                     </div>
                   ))}
                 </div>

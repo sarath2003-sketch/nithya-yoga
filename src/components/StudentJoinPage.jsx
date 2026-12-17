@@ -468,6 +468,8 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
                     ref={previewVideoRef}
                     autoPlay
                     playsInline
+                    disablePictureInPicture
+                    poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                     muted
                     style={{ transform: 'scaleX(-1)' }}
                   />

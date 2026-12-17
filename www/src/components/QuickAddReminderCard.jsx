@@ -127,11 +127,11 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
         )}
 
         {/* 3D Category Badges Quick Picker */}
-        <div className="form-group-item mb-3">
-          <label className="form-label-sub block text-xs font-semibold mb-1.5 text-muted">
+        <div className="form-group-item" style={{ marginBottom: '12px' }}>
+          <label className="reminder-field-label">
             {lang === 'ta' ? 'வகை தேர்ந்தெடு (3D பிரிவுகள்)' : 'Quick Category Preset'}
           </label>
-          <div className="quick-category-3d-row grid grid-cols-5 gap-1.5">
+          <div className="reminder-category-grid">
             {categoryPresets.map((preset) => {
               const IconComp = preset.Icon;
               const isSelected = category === preset.id;
@@ -139,14 +139,12 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
                 <button
                   key={preset.id}
                   type="button"
-                  className={`category-preset-btn flex flex-col items-center justify-center p-1.5 rounded-xl transition-all cursor-pointer border ${isSelected ? 'border-primary bg-primary-subtle shadow-sm scale-105' : 'border-subtle bg-card hover:bg-subtle'}`}
+                  className={`reminder-cat-chip ${isSelected ? 'active' : ''}`}
                   onClick={() => handleSelectCategory(preset)}
                   title={preset.name}
                 >
                   <IconComp size={24} />
-                  <span className="text-[10px] font-medium mt-1 truncate max-w-full">
-                    {lang === 'ta' ? preset.nameTa : preset.name}
-                  </span>
+                  <span>{lang === 'ta' ? preset.nameTa : preset.name}</span>
                 </button>
               );
             })}
@@ -154,13 +152,14 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
         </div>
 
         {/* Title input */}
-        <div className="form-group-item mb-3">
-          <label className="form-label-sub block text-xs font-semibold mb-1 text-muted">
+        <div className="form-group-item" style={{ marginBottom: '12px' }}>
+          <label className="reminder-field-label">
             {lang === 'ta' ? 'நினைவூட்டல் தலைப்பு' : 'Reminder Title'}
           </label>
           <input
             type="text"
-            className="input-field-custom w-full"
+            className="input-field-custom"
+            style={{ width: '100%', boxSizing: 'border-box' }}
             placeholder={lang === 'ta' ? 'எ.கா. தண்ணீர் குடிக்கவும்' : 'e.g. Drink water / Morning Yoga'}
             value={title}
             onChange={(e) => { setTitle(e.target.value); setErrorMsg(''); }}
@@ -169,9 +168,9 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
         </div>
 
         {/* Clear 2-Option Schedule Mode: Everyday vs One-Time */}
-        <div className="form-group-item mb-3">
-          <label className="form-label-sub block text-xs font-semibold mb-1.5 text-muted">
-            {lang === 'ta' ? 'அலாரம் முறை (ஒரு முறை அமைத்தால் போதும்)' : 'Schedule Type (Set Once)'}
+        <div className="form-group-item" style={{ marginBottom: '12px' }}>
+          <label className="reminder-field-label">
+            {lang === 'ta' ? 'அலாரம் முறை (ஒரு முறை அமைத்தால் போதும்)' : 'Schedule Type (Auto-Repeat)'}
           </label>
           <div className="reminder-mode-grid">
             <button
@@ -180,7 +179,7 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
               className={`reminder-mode-btn ${repeat !== 'Once' ? 'is-active-everyday' : ''}`}
             >
               <Repeat size={14} />
-              <span>{lang === 'ta' ? 'தினமும் (Everyday)' : 'Everyday'}</span>
+              <span>{lang === 'ta' ? 'தினமும் (Everyday)' : 'Everyday (Auto)'}</span>
             </button>
             <button
               type="button"
@@ -213,15 +212,16 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
         </div>
 
         {/* Time (and Date only when One Time or Weekly) */}
-        <div className={`form-grid-2col grid ${repeat === 'Once' || repeat === 'Weekly' ? 'grid-cols-2' : 'grid-cols-1'} gap-2 mb-3`}>
+        <div className={`reminder-time-date-grid ${(repeat === 'Once' || repeat === 'Weekly') ? 'two-col' : ''}`}>
           {(repeat === 'Once' || repeat === 'Weekly') && (
             <div className="form-group-item">
-              <label className="form-label-sub block text-xs font-semibold mb-1 text-muted">
+              <label className="reminder-field-label">
                 {lang === 'ta' ? 'தேதி' : 'Date'}
               </label>
               <input
                 type="date"
-                className="input-field-custom w-full"
+                className="input-field-custom"
+                style={{ width: '100%', boxSizing: 'border-box' }}
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 required
@@ -230,12 +230,13 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
           )}
 
           <div className="form-group-item">
-            <label className="form-label-sub block text-xs font-semibold mb-1 text-muted">
+            <label className="reminder-field-label">
               {lang === 'ta' ? 'அலாரம் நேரம்' : 'Alarm Time'}
             </label>
             <input
               type="time"
-              className="input-field-custom w-full"
+              className="input-field-custom"
+              style={{ width: '100%', boxSizing: 'border-box' }}
               value={time}
               onChange={(e) => setTime(e.target.value)}
               required
@@ -244,13 +245,13 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
         </div>
 
         {/* Quick Time Presets Pills */}
-        <div className="time-presets-pill-row flex items-center gap-1.5 mb-3 flex-wrap">
-          <span className="text-[10px] text-muted font-medium mr-1">{lang === 'ta' ? 'நேரம்:' : 'Presets:'}</span>
+        <div className="reminder-preset-chips">
+          <span className="reminder-preset-label">{lang === 'ta' ? 'நேரம்:' : 'Presets:'}</span>
           {timePresets.map((tp) => (
             <button
               key={tp.val}
               type="button"
-              className={`pill-mini-btn text-[10px] px-2 py-0.5 rounded-full border transition-all cursor-pointer ${time === tp.val ? 'bg-primary text-white border-primary' : 'bg-subtle text-muted border-subtle hover:text-heading'}`}
+              className={`reminder-preset-chip ${time === tp.val ? 'active' : ''}`}
               onClick={() => setTime(tp.val)}
             >
               {lang === 'ta' ? `${tp.labelTa} (${tp.val})` : `${tp.label} (${tp.val})`}
@@ -259,13 +260,14 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
         </div>
 
         {/* Caring Message */}
-        <div className="form-group-item mb-3">
-          <label className="form-label-sub block text-xs font-semibold mb-1 text-muted">
+        <div className="form-group-item" style={{ marginBottom: '12px' }}>
+          <label className="reminder-field-label">
             {lang === 'ta' ? 'அக்கறை வாசகம் (விருப்பத்தேர்வு)' : 'Care Message (Optional)'}
           </label>
           <input
             type="text"
-            className="input-field-custom w-full"
+            className="input-field-custom"
+            style={{ width: '100%', boxSizing: 'border-box' }}
             placeholder={lang === 'ta' ? 'ஒரு அன்பான செய்தி...' : 'Write an encouraging reminder...'}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
@@ -273,21 +275,25 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
         </div>
 
         {/* Chime Selection */}
-        <div className="form-group-item mb-3">
-          <div className="flex-between-label flex justify-between items-center mb-1">
-            <label className="form-label-sub text-xs font-semibold text-muted">{lang === 'ta' ? 'அலாரம் ஒலி' : 'Alarm Chime'}</label>
-            <button 
-              type="button" 
-              className="test-sound-link flex items-center gap-1 text-[11px] text-primary cursor-pointer hover:underline" 
+        <div className="form-group-item" style={{ marginBottom: '10px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+            <label className="reminder-field-label" style={{ marginBottom: 0 }}>
+              {lang === 'ta' ? 'அலாரம் ஒலி' : 'Alarm Chime'}
+            </label>
+            <button
+              type="button"
+              className="test-sound-link"
               onClick={handleTestSound}
               title="Preview Sound"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer', background: 'transparent', border: 'none' }}
             >
-              <Volume2 size={12} />
+              <Volume2 size={13} />
               <span>{lang === 'ta' ? 'கேட்க' : 'Test'}</span>
             </button>
           </div>
           <select
-            className="select-field-custom w-full"
+            className="select-field-custom"
+            style={{ width: '100%', boxSizing: 'border-box' }}
             value={customAudioName ? 'custom' : sound}
             onChange={(e) => {
               if (e.target.value !== 'custom') {
@@ -309,22 +315,22 @@ export default function QuickAddReminderCard({ onAddReminder, lang = 'en' }) {
         </div>
 
         {/* Optional Custom Audio Upload */}
-        <div className="custom-sound-upload-row flex items-center justify-between text-xs text-muted mb-3 pt-1">
-          <label className="cursor-pointer hover-accent flex items-center gap-1.5">
-            <Upload size={13} className="text-primary" />
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', marginBottom: '12px' }}>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+            <Upload size={13} />
             <span>{customAudioName ? `Selected: ${customAudioName}` : (lang === 'ta' ? 'சொந்த ஒலி பதிவேற்றுக (.mp3)' : 'Upload custom chime (.mp3/.wav)')}</span>
-            <input 
-              type="file" 
-              accept="audio/*" 
-              className="hidden-file-input hidden" 
-              onChange={handleCustomAudioUpload} 
+            <input
+              type="file"
+              accept="audio/*"
+              style={{ display: 'none' }}
+              onChange={handleCustomAudioUpload}
             />
           </label>
         </div>
 
-        {/* Modern Flagship Floating Pill Save Button */}
-        <button type="submit" className="btn-save-reminder-main modern-save-pill w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full font-bold text-xs text-white shadow-md active:scale-95 transition-all cursor-pointer">
-          <Save size={15} />
+        {/* Save Pill Button */}
+        <button type="submit" className="btn-save-reminder-main reminder-save-cta">
+          <Save size={16} />
           <span>{lang === 'ta' ? 'நினைவூட்டலை சேமிக்கவும்' : 'Save Reminder'}</span>
         </button>
       </form>

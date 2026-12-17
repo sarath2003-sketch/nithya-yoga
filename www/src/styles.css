@@ -11954,5 +11954,1014 @@ button.btn-live-flow-primary:active {
   }
 }
 
+/* ==========================================================================
+   V5.4.0: Safe-Area Notch Clearance + Instagram Auth Gate + Smart Reminders
+   + WhatsApp-Style Double Screen Live Call Layout
+   ========================================================================== */
+
+/* 1. Safe-Area Top Inset Protection (Prevents Android status bar overlapping buttons) */
+.dashboard-top-header {
+  padding-top: max(12px, env(safe-area-inset-top, 0px));
+}
+
+.dedicated-live-class-viewport {
+  padding-top: max(16px, calc(env(safe-area-inset-top, 0px) + 10px));
+}
+
+.studio-route-topbar {
+  padding-top: max(12px, calc(env(safe-area-inset-top, 0px) + 8px));
+}
+
+.student-join-viewport {
+  padding-top: max(22px, calc(env(safe-area-inset-top, 0px) + 12px));
+}
+
+@media (max-width: 768px) {
+  .dashboard-top-header,
+  .dedicated-live-class-viewport,
+  .studio-route-topbar,
+  .student-join-viewport {
+    padding-top: max(30px, calc(env(safe-area-inset-top, 24px) + 10px)) !important;
+  }
+}
+
+/* 2. Instagram-Style Mandatory Login / Sign-Up Gate */
+.auth-gate-viewport {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(28px, calc(env(safe-area-inset-top, 20px) + 12px)) 16px 32px 16px;
+  background: radial-gradient(circle at 18% 14%, rgba(139, 92, 246, 0.28) 0%, transparent 45%),
+              radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.16) 0%, transparent 46%),
+              linear-gradient(155deg, #070B19 0%, #111530 52%, #191338 100%);
+  color: #F8FAFC;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.auth-gate-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(15, 20, 44, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 26px;
+  padding: 24px 22px;
+  box-shadow: 0 28px 65px rgba(4, 6, 18, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.auth-gate-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.auth-gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.auth-gate-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  padding: 4px;
+}
+
+.auth-gate-brand-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.auth-gate-brand-sub {
+  font-size: 11px;
+  color: #C4B5FD;
+  font-weight: 500;
+}
+
+.auth-gate-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  color: #EDE9FE;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-gate-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(7, 10, 25, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  margin-bottom: 12px;
+}
+
+.auth-gate-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #94A3B8;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-gate-tab.active {
+  background: linear-gradient(135deg, #8B5CF6, #6366F1);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.42);
+}
+
+.auth-gate-desc {
+  margin: 0 0 14px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #CBD5E1;
+  text-align: center;
+}
+
+.auth-gate-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #FECDD3;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auth-gate-avatar-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.auth-gate-avatar-btn {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 999px;
+  padding: 3px;
+  border: 2px dashed rgba(167, 139, 250, 0.72);
+  background: rgba(139, 92, 246, 0.14);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-gate-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.auth-gate-avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(79, 70, 229, 0.3));
+  color: #DDD6FE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-gate-avatar-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #8B5CF6;
+  border: 2px solid #0F142C;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-gate-avatar-hint {
+  font-size: 11px;
+  color: #C4B5FD;
+  font-weight: 600;
+}
+
+.auth-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.auth-gate-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.auth-gate-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #DDD6FE;
+}
+
+.auth-gate-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-gate-input-icon {
+  position: absolute;
+  left: 13px;
+  color: #A78BFA;
+  pointer-events: none;
+}
+
+.auth-gate-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 10px 14px 10px 40px;
+  border-radius: 13px;
+  border: 1px solid rgba(167, 139, 250, 0.26);
+  background: rgba(7, 10, 26, 0.72);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-gate-input.has-eye {
+  padding-right: 42px;
+}
+
+.auth-gate-input:focus {
+  border-color: #A78BFA;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+}
+
+.auth-gate-eye-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.auth-gate-submit-btn {
+  margin-top: 6px;
+  width: 100%;
+  height: 46px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 52%, #4F46E5 100%);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(109, 40, 217, 0.42);
+}
+
+.auth-gate-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-gate-footer-note {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #94A3B8;
+}
+
+/* 3. Smart Reminders & Quick Add Reminder Polish (No raw HTML controls) */
+.reminders-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.reminders-header-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reminders-main-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.reminders-sub-caption {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.reminders-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reminder-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reminder-action-pill--alert {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.14);
+  color: #B45309;
+}
+
+[data-theme="dark"] .reminder-action-pill--alert,
+[data-theme="midnight"] .reminder-action-pill--alert {
+  color: #FCD34D;
+}
+
+.reminders-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.reminder-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+}
+
+.reminder-search-icon {
+  position: absolute;
+  left: 13px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.reminder-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 8px 14px 8px 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-heading);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.reminder-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+}
+
+.reminder-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.reminder-filter-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reminder-filter-chip.active {
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28);
+}
+
+.reminders-empty-card {
+  width: 100%;
+  padding: 22px 16px;
+  border-radius: 16px;
+  border: 1px dashed var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.reminder-repeat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(124, 58, 237, 0.14);
+  color: var(--primary);
+}
+
+.reminder-card-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(124, 58, 237, 0.12);
+}
+
+.reminder-mini-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--text-heading);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .reminder-mini-chip,
+[data-theme="midnight"] .reminder-mini-chip {
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.reminder-mini-chip.is-done {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #059669;
+}
+
+[data-theme="dark"] .reminder-mini-chip.is-done,
+[data-theme="midnight"] .reminder-mini-chip.is-done {
+  color: #6EE7B7;
+}
+
+.reminder-perm-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--text-heading);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reminder-perm-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reminder-info-hint-banner {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* Quick Add Reminder Card Controls */
+.reminder-field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.reminder-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reminder-cat-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-heading);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.reminder-cat-chip.active {
+  border-color: var(--primary);
+  background: rgba(124, 58, 237, 0.14);
+  color: var(--primary);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.18);
+}
+
+.reminder-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reminder-mode-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reminder-mode-btn.is-active-everyday {
+  border-color: rgba(124, 58, 237, 0.55);
+  background: rgba(124, 58, 237, 0.16);
+  color: var(--primary);
+}
+
+.reminder-mode-btn.is-active-onetime {
+  border-color: rgba(14, 165, 233, 0.55);
+  background: rgba(14, 165, 233, 0.14);
+  color: #0284C7;
+}
+
+.reminder-subfreq-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.reminder-subfreq-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reminder-subfreq-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.reminder-time-date-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.reminder-time-date-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.reminder-preset-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.reminder-preset-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.reminder-preset-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-heading);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reminder-preset-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.reminder-save-cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* 4. Clean Live Class Topbar & WhatsApp-Style Double Screen Split Stage */
+.live-studio-topbar-clean {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: rgba(15, 19, 44, 0.92);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.figma-live-header-clean {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px !important;
+}
+
+.figma-layout-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: rgba(139, 92, 246, 0.24);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.figma-share-link-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #9B7AE8, #7C3AED);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
+}
+
+.figma-featured-video-card.is-split-mode,
+.figma-featured-video-card.is-split-mode .figma-video-viewport-wrapper {
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.figma-double-screen-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #070A18;
+}
+
+.figma-featured-video-card.is-split-mode .figma-stage-floating-dock {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  margin: 4px auto 12px auto !important;
+}
+
+.figma-double-tile {
+  position: relative;
+  min-height: 360px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(167, 139, 250, 0.32);
+  background: #0F142C;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.figma-double-tile:hover {
+  border-color: rgba(167, 139, 250, 0.72);
+}
+
+.figma-double-tile.is-local-tile {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.figma-double-expand-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(8, 12, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #EDE9FE;
+  font-size: 10.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.figma-stage-name-badge {
+  white-space: nowrap !important;
+  flex-wrap: nowrap !important;
+}
+
+@media (max-width: 720px) {
+  .figma-stage-name-badge {
+    max-width: calc(100% - 24px) !important;
+    font-size: 11px !important;
+    padding: 4px 10px !important;
+  }
+
+  .figma-double-screen-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .figma-double-tile {
+    min-height: 205px;
+    height: 27vh;
+  }
+}
+
+/* 5. Profile Confirm / Logout / Delete Account Portaled Modals */
+.profile-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 9, 22, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.profile-confirm-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #13183A 0%, #0E1028 100%);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  color: #F8FAFC;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.profile-confirm-card.is-warning {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.profile-confirm-card.is-danger {
+  border-color: rgba(244, 63, 94, 0.48);
+}
+
+.profile-confirm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.profile-confirm-header.is-danger {
+  border-bottom-color: rgba(244, 63, 94, 0.22);
+}
+
+.profile-confirm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-confirm-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-confirm-icon.is-warning {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #FBBF24;
+}
+
+.profile-confirm-icon.is-danger {
+  background: rgba(244, 63, 94, 0.2);
+  border: 1px solid rgba(244, 63, 94, 0.42);
+  color: #FB7185;
+}
+
+.profile-confirm-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.profile-confirm-sub {
+  font-size: 11px;
+  color: #94A3B8;
+  display: block;
+}
+
+.profile-confirm-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 999px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #CBD5E1;
+  cursor: pointer;
+}
+
+.profile-confirm-body {
+  margin: 0 0 18px 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #CBD5E1;
+}
+
+.profile-confirm-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(159, 18, 57, 0.35);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  color: #FECDD3;
+  font-size: 12px;
+}
+
+.profile-confirm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-confirm-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.profile-confirm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+}
+
+.profile-confirm-btn.is-cancel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #F8FAFC;
+}
+
+.profile-confirm-btn.is-warning {
+  background: linear-gradient(135deg, #D97706, #DC2626);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.32);
+}
+
+.profile-confirm-btn.is-danger {
+  background: linear-gradient(135deg, #E11D48, #BE123C);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.34);
+}
+
+
 
 

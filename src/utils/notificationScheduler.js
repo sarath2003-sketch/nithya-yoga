@@ -115,6 +115,21 @@ export async function initNotificationSystem() {
         await LocalNotifications.requestPermissions();
       }
 
+      // Immediately re-sync stored reminders after permissions check so alarms register without reopening app
+      try {
+        const curAcctRaw = localStorage.getItem('nithya_current_account');
+        const curAcct = curAcctRaw ? JSON.parse(curAcctRaw) : null;
+        const acctKey = curAcct?.email ? `nithya_reminders_${String(curAcct.email).toLowerCase()}` : null;
+        const storedRaw = (acctKey && localStorage.getItem(acctKey)) || localStorage.getItem('nithya_reminders');
+        if (storedRaw) {
+          const parsedReminders = JSON.parse(storedRaw);
+          if (Array.isArray(parsedReminders) && parsedReminders.length > 0) {
+            const langStored = (localStorage.getItem('nithya_lang') || 'en').replace(/"/g, '');
+            syncAllRemindersWithSystem(parsedReminders, langStored).catch(() => {});
+          }
+        }
+      } catch (_) {}
+
       // 3. Register tap listener: when user taps notification outside app
       LocalNotifications.removeAllListeners();
       LocalNotifications.addListener('localNotificationActionPerformed', (notificationAction) => {

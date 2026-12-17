@@ -28,7 +28,7 @@ import { TimedUndoAction } from './TimedUndoAction';
 import { FloatingInput } from './FloatingInput';
 import { apiFetch } from '../utils/api';
 import { DEFAULT_USER } from '../utils/storage';
-import { getCurrentAccount, clearActiveSession } from '../utils/accounts';
+import { getCurrentAccount, clearActiveSession, updateAccountProfile } from '../utils/accounts';
 
 export default function ProfileSection({ 
   user, 
@@ -82,13 +82,14 @@ export default function ProfileSection({
 
   const [formData, setFormData] = useState({
     name: currentAccount?.name || user?.name || (user?.role === 'trainer' ? 'NITHYA Master' : 'Yoga Student'),
+    username: currentAccount?.username || user?.username || '',
     email: currentAccount?.email || user?.email || 'student@nithyayoga.com',
     phone: currentAccount?.phone || user?.phone || '',
     proofId: currentAccount?.proofId || user?.proofId || '',
     age: user?.age || 28,
     goal: user?.goal || 'Better Health & Peace',
     joined: user?.joined || 'Oct 1, 2026',
-    avatar: user?.avatar || ''
+    avatar: currentAccount?.avatar || user?.avatar || ''
   });
 
   const profileTabs = ['Personal Info', 'Preferences', 'Settings'];
@@ -225,7 +226,7 @@ export default function ProfileSection({
     }, 500);
   };
 
-  // Log Out and Redirect to Home Page
+  // Log Out and Redirect to Auth Gate
   const handleLogout = () => {
     clearActiveSession();
     try {
@@ -243,6 +244,9 @@ export default function ProfileSection({
         isInstructor: false
       });
     }
+    try {
+      window.dispatchEvent(new Event('nithya-auth-changed'));
+    } catch (_) {}
 
     if (showToast) {
       showToast(
@@ -318,6 +322,7 @@ export default function ProfileSection({
       }
 
       // Purge all user tokens and data locally
+      clearActiveSession();
       try {
         localStorage.removeItem('nithya_admin_token');
         localStorage.removeItem('nithya_teacher_token');
@@ -339,6 +344,9 @@ export default function ProfileSection({
           isInstructor: false
         });
       }
+      try {
+        window.dispatchEvent(new Event('nithya-auth-changed'));
+      } catch (_) {}
 
       setShowDeleteModal(false);
       setCountdownActive(false);
@@ -374,7 +382,10 @@ export default function ProfileSection({
       setFormData(prev => ({
         ...prev,
         name: user.name || prev.name,
+        username: user.username || prev.username,
         email: user.email || prev.email,
+        phone: user.phone || prev.phone,
+        proofId: user.proofId || prev.proofId,
         age: user.age || prev.age,
         goal: user.goal || prev.goal,
         joined: user.joined || prev.joined,
@@ -394,6 +405,7 @@ export default function ProfileSection({
       reader.onload = (event) => {
         const base64Img = event.target.result;
         setFormData(prev => ({ ...prev, avatar: base64Img }));
+        updateAccountProfile({ avatar: base64Img });
         if (onUpdateUser) {
           onUpdateUser({ avatar: base64Img });
         }
@@ -404,6 +416,7 @@ export default function ProfileSection({
 
   const handleRemovePhoto = () => {
     setFormData(prev => ({ ...prev, avatar: '' }));
+    updateAccountProfile({ avatar: '' });
     if (onUpdateUser) {
       onUpdateUser({ avatar: '' });
     }
@@ -411,6 +424,7 @@ export default function ProfileSection({
 
   const handleSave = (e) => {
     e.preventDefault();
+    updateAccountProfile(formData);
     if (onUpdateUser) onUpdateUser(formData);
     setIsEditing(false);
   };
@@ -801,6 +815,13 @@ export default function ProfileSection({
                 <strong className="field-val-text">{formData.name}</strong>
               </div>
 
+              {formData.username && (
+                <div className="detail-field-row">
+                  <span className="field-key-label">{lang === 'ta' ? 'பயனர் பெயர்:' : 'Username:'}</span>
+                  <strong className="field-val-text font-mono">@{formData.username}</strong>
+                </div>
+              )}
+
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'ஜிமெயில்:' : 'Gmail / Email:'}</span>
                 <span className="field-val-text email-val">{formData.email}</span>
@@ -856,8 +877,8 @@ export default function ProfileSection({
 
       {/* Account Deletion Confirmation Modal via Portal */}
       {showDeleteModal && typeof document !== 'undefined' && ReactDOM.createPortal(
-        <div 
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md ya-reveal"
+        <div
+          className="profile-confirm-overlay ya-reveal"
           onClick={() => {
             if (!countdownActive && !isDeleting) {
               setShowDeleteModal(false);
@@ -866,21 +887,21 @@ export default function ProfileSection({
             }
           }}
         >
-          <div 
-            className="relative w-full max-w-md p-6 sm:p-7 rounded-3xl bg-[#130E2E] border border-rose-500/40 shadow-2xl text-white font-['Poppins',sans-serif]"
+          <div
+            className="profile-confirm-card is-danger"
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-rose-500/20 mb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400">
+            <div className="profile-confirm-header is-danger">
+              <div className="profile-confirm-title-row">
+                <div className="profile-confirm-icon is-danger">
                   <Trash2 size={18} />
                 </div>
                 <div>
-                  <h3 className="font-black text-base text-rose-100">
+                  <h3 className="profile-confirm-title">
                     {lang === 'ta' ? 'கணக்கை நிரந்தரமாக நீக்கு' : 'Permanently Delete Account'}
                   </h3>
-                  <span className="text-[11px] text-rose-300/70 block">
+                  <span className="profile-confirm-sub">
                     {lang === 'ta' ? 'அனைத்து தரவுகளும் நிரந்தரமாக அழிக்கப்படும்' : 'Irreversible permanent account purge'}
                   </span>
                 </div>
@@ -893,7 +914,7 @@ export default function ProfileSection({
                     setDeletePassword('');
                     setDeleteError('');
                   }}
-                  className="p-1 rounded-full text-rose-300/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="profile-confirm-close"
                 >
                   <X size={18} />
                 </button>
@@ -902,23 +923,23 @@ export default function ProfileSection({
 
             {/* Error Message */}
             {deleteError && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-950/80 border border-rose-500/50 flex items-center gap-2 text-rose-200 text-xs">
-                <AlertTriangle size={15} className="text-rose-400 shrink-0" />
+              <div className="profile-confirm-error">
+                <AlertTriangle size={15} style={{ flexShrink: 0 }} />
                 <span>{deleteError}</span>
               </div>
             )}
 
             {!countdownActive ? (
-              <form onSubmit={handleStartDeleteCountdown} className="flex flex-col gap-3">
-                <p className="text-xs text-rose-200/80 leading-relaxed">
+              <form onSubmit={handleStartDeleteCountdown} className="profile-confirm-form">
+                <p className="profile-confirm-body">
                   {lang === 'ta'
                     ? 'எச்சரிக்கை: இந்தச் செயல் உங்கள் வகுப்புகள், குறிப்புகள், வருகைப் பதிவுகள் மற்றும் சுயவிவரத் தரவுகள் அனைத்தையும் தரவுத்தளத்திலிருந்து நிரந்தரமாக அழிக்கும். இதை மீட்டெடுக்க முடியாது.'
                     : 'Warning: This action will permanently wipe all your hosted classes, attendance logs, and profile records from the database. This cannot be undone.'}
                 </p>
 
                 {(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token') || user?.role === 'trainer') && (
-                  <div className="mt-1">
-                    <label className="block text-xs font-semibold text-rose-200 mb-1">
+                  <div>
+                    <label className="auth-gate-label" style={{ marginBottom: '6px', display: 'block' }}>
                       {lang === 'ta' ? 'கடவுச்சொல்லை உள்ளிடவும் (Verify Password):' : 'Enter Password to Confirm:'}
                     </label>
                     <FloatingInput
@@ -932,12 +953,11 @@ export default function ProfileSection({
                       icon={<Lock size={15} />}
                       required
                       placeholder="••••••••"
-                      className="w-full"
                     />
                   </div>
                 )}
 
-                <div className="flex items-center gap-2.5 mt-3">
+                <div className="profile-confirm-actions">
                   <button
                     type="button"
                     onClick={() => {
@@ -945,14 +965,14 @@ export default function ProfileSection({
                       setDeletePassword('');
                       setDeleteError('');
                     }}
-                    className="flex-1 py-3 px-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-xs cursor-pointer transition-all"
+                    className="profile-confirm-btn is-cancel"
                   >
                     {lang === 'ta' ? 'ரத்து செய்' : 'Cancel'}
                   </button>
 
                   <button
                     type="submit"
-                    className="flex-1 py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs cursor-pointer shadow-lg shadow-rose-600/30 transition-all flex items-center justify-center gap-1.5"
+                    className="profile-confirm-btn is-danger"
                   >
                     <Trash2 size={14} />
                     <span>{lang === 'ta' ? 'தொடரவும் (10s Countdown)' : 'Proceed to Delete'}</span>
@@ -960,8 +980,8 @@ export default function ProfileSection({
                 </div>
               </form>
             ) : (
-              <div className="flex flex-col items-center justify-center py-4 text-center">
-                <div className="w-full mb-4">
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '16px 0', textAlign: 'center', gap: '12px' }}>
+                <div style={{ width: '100%' }}>
                   <TimedUndoAction
                     duration={10}
                     initialText={lang === 'ta' ? 'கணக்கு 10 விநாடிகளில் அழிக்கப்படும்...' : 'Account will be permanently deleted in 10s...'}
@@ -975,7 +995,7 @@ export default function ProfileSection({
                     }}
                   />
                 </div>
-                <p className="text-[11px] text-rose-300/70">
+                <p className="profile-confirm-sub">
                   {lang === 'ta'
                     ? '10 விநாடிகளுக்குள் நீங்கள் "Undo" அழுத்தினால் கணக்கு நீக்கப்படாது.'
                     : 'Tap Undo within 10 seconds to stop account deletion.'}
@@ -989,25 +1009,25 @@ export default function ProfileSection({
 
       {/* Logout Confirmation Dialog Modal (Portaled) */}
       {showLogoutModal && typeof document !== 'undefined' && ReactDOM.createPortal(
-        <div 
-          className="modal-backdrop-scrim ya-reveal z-50 flex items-center justify-center p-4 fixed inset-0 bg-black/75 backdrop-blur-sm"
+        <div
+          className="profile-confirm-overlay ya-reveal"
           onClick={() => setShowLogoutModal(false)}
         >
-          <div 
-            className="relative w-full max-w-md p-6 sm:p-7 rounded-3xl bg-[#130E2E] border border-amber-500/40 shadow-2xl text-white font-['Poppins',sans-serif]"
+          <div
+            className="profile-confirm-card is-warning"
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
-                  <LogOut size={20} />
+            <div className="profile-confirm-header">
+              <div className="profile-confirm-title-row">
+                <div className="profile-confirm-icon is-warning">
+                  <LogOut size={19} />
                 </div>
                 <div>
-                  <h3 className="font-black text-base text-amber-100">
+                  <h3 className="profile-confirm-title">
                     {lang === 'ta' ? 'வெளியேறுவதை உறுதிப்படுத்தவும்' : 'Confirm Sign Out'}
                   </h3>
-                  <span className="text-[11px] text-amber-200/70 block">
+                  <span className="profile-confirm-sub">
                     {lang === 'ta' ? 'அமர்வு பாதுகாப்பு' : 'Session Security & Sign Out'}
                   </span>
                 </div>
@@ -1015,23 +1035,23 @@ export default function ProfileSection({
               <button
                 type="button"
                 onClick={() => setShowLogoutModal(false)}
-                className="p-1 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="profile-confirm-close"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <p className="text-xs text-slate-200 leading-relaxed mb-6">
+            <p className="profile-confirm-body">
               {lang === 'ta'
                 ? 'உங்கள் தற்போதைய அமர்விலிருந்து வெளியேற விரும்புகிறீர்களா? உங்கள் கணக்குத் தரவுகள் அனைத்தும் பாதுகாப்பாக இருக்கும், நீங்கள் எப்போது வேண்டுமானாலும் மீண்டும் உள்நுழையலாம்.'
                 : 'Are you sure you want to log out of your session? Your profile and class data remain safe, and you can sign in anytime.'}
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="profile-confirm-actions">
               <button
                 type="button"
                 onClick={() => setShowLogoutModal(false)}
-                className="flex-1 py-3 px-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-xs cursor-pointer transition-all"
+                className="profile-confirm-btn is-cancel"
               >
                 {lang === 'ta' ? 'ரத்து செய்' : 'Cancel'}
               </button>
@@ -1042,7 +1062,7 @@ export default function ProfileSection({
                   setShowLogoutModal(false);
                   handleLogout();
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white font-black text-xs cursor-pointer shadow-lg shadow-amber-600/30 transition-all flex items-center justify-center gap-1.5"
+                className="profile-confirm-btn is-warning"
               >
                 <LogOut size={14} />
                 <span>{lang === 'ta' ? 'ஆம், வெளியேறு' : 'Yes, Sign Out'}</span>

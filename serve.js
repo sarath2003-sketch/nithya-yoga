@@ -1020,16 +1020,16 @@ app.post('/api/trainer/login', handleTrainerLogin);
 app.post('/api/teacher/login', handleTrainerLogin);
 
 // Delete Trainer Account Endpoint (Permanent Deletion with Password Verification)
-app.post(['/api/admin/delete-account', '/api/trainer/delete-account'], async (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
+app.post(['/api/admin/delete-account', '/api/trainer/delete-account'], optionalAuth, async (req, res) => {
+  const rawIdentifier = String(req.body?.email || req.body?.identifier || req.actor?.email || '').trim();
   const password = String(req.body?.password || '');
 
-  if (!email || !password) {
+  if (!rawIdentifier || !password) {
     return res.status(400).json({ error: 'Please provide Email and Password to confirm account deletion.' });
   }
 
   try {
-    const trainer = db.prepare('SELECT * FROM trainers WHERE LOWER(email) = LOWER(?)').get(email);
+    const trainer = findAccountByIdentifier(rawIdentifier);
     if (!trainer) {
       return res.status(404).json({ error: 'Trainer account not found.' });
     }
@@ -1046,20 +1046,25 @@ app.post(['/api/admin/delete-account', '/api/trainer/delete-account'], async (re
       return res.status(401).json({ error: 'Incorrect password. Account deletion aborted.' });
     }
 
-    // Permanently remove trainer from SQLite database
-    db.prepare('DELETE FROM trainers WHERE LOWER(email) = LOWER(?)').run(email);
+    // Permanently remove trainer, classes, private history/notes & OTP records from SQLite database
+    const normalizedEmail = String(trainer.email || '').trim().toLowerCase();
+    const phone10 = normalizePhone10(trainer.phone || '');
+    db.prepare('DELETE FROM trainers WHERE id = ? OR LOWER(email) = LOWER(?)').run(trainer.id, normalizedEmail);
     try {
       db.prepare('DELETE FROM classes WHERE trainer_id = ?').run(trainer.id);
+      db.prepare('DELETE FROM user_notes WHERE user_id = ?').run(trainer.id);
+      db.prepare('DELETE FROM call_history WHERE user_id = ?').run(trainer.id);
+      db.prepare('DELETE FROM otp_codes WHERE target = ? OR target = ?').run(normalizedEmail, phone10);
     } catch (_) {}
 
     try {
       backupDatabase();
     } catch (_) {}
 
-    console.log(`[AUTH] Permanently deleted trainer account: ${email}`);
-    return res.json({ 
-      ok: true, 
-      message: `Trainer account ${email} has been permanently deleted from database and backups.` 
+    console.log(`[AUTH] Permanently deleted trainer account: ${normalizedEmail}`);
+    return res.json({
+      ok: true,
+      message: `Account ${normalizedEmail} has been permanently deleted from database and backups.`
     });
   } catch (err) {
     console.error('Account deletion error:', err);

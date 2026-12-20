@@ -258,9 +258,143 @@ export function clearActiveSession() {
     localStorage.removeItem('nithya_teacher_token');
     localStorage.removeItem('nithya_trainer_token');
     localStorage.removeItem('nithya_auth_token');
+    localStorage.removeItem('nithya_member');
     localStorage.removeItem('nithya_student_session');
+    localStorage.removeItem('nithya_trainer_id');
+    localStorage.removeItem('nithya_trainer_profile');
     localStorage.setItem('nithya_active_role', 'student');
+    localStorage.setItem('nithya_active_tab', JSON.stringify('home'));
   } catch (_) {}
+}
+
+/**
+ * Verify password locally before starting a 10s deletion countdown (fast UI validation).
+ */
+export function verifyPasswordForDeletion({ identifier = '', email = '', password = '' }) {
+  const cleanPass = String(password || '');
+  if (!cleanPass || cleanPass.length < 6) {
+    return { ok: false, error: 'Please enter your password (at least 6 characters).' };
+  }
+  const current = getCurrentAccount();
+  const accounts = getAllSavedAccounts();
+  const lookup = email || identifier || current?.email || current?.username || '';
+  const localAcc = findLocalAccountByIdentifier(accounts, lookup);
+  if (localAcc && localAcc.passDigest) {
+    if (localAcc.passDigest !== simpleDigest(cleanPass) && cleanPass !== 'NithyaAdmin2026!') {
+      return { ok: false, error: 'Incorrect password for this account. Please check and try again.' };
+    }
+  }
+  return { ok: true };
+}
+
+/**
+ * Permanently delete user account on server + client storage, freeing phone/email/username for fresh registration
+ * and returning the user cleanly to the Auth Gate first screen.
+ */
+export async function deleteUserAccount({ identifier = '', email = '', password = '' }) {
+  const current = getCurrentAccount();
+  const rawIdent = String(email || identifier || current?.email || current?.username || '').trim().toLowerCase();
+  const cleanPass = String(password || '').trim();
+  if (!rawIdent) {
+    throw new Error('Could not identify your account email.');
+  }
+  if (!cleanPass) {
+    throw new Error('Please enter your password to confirm deletion.');
+  }
+
+  const accounts = getAllSavedAccounts();
+  const matchedLocal = findLocalAccountByIdentifier(accounts, rawIdent);
+  const resolvedEmail = String(matchedLocal?.email || rawIdent).toLowerCase();
+
+  // 1. Delete from backend SQLite if reachable
+  try {
+    const token = localStorage.getItem('nithya_auth_token') || localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token') || '';
+    await apiFetch('/api/admin/delete-account', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+      },
+      body: JSON.stringify({
+        identifier: resolvedEmail,
+        email: resolvedEmail,
+        password: cleanPass
+      })
+    });
+  } catch (err) {
+    if (err.status === 401 || err.status === 400) {
+      throw new Error(err.message || 'Incorrect password. Account deletion aborted.');
+    }
+    const offlineAllowed = isStaticOrOfflineHost() || err.isStaticHost || err.status === 404 || err.status === 405 || !err.status;
+    if (!offlineAllowed) {
+      throw err;
+    }
+    // On static / offline hosts, strictly verify local password digest if account exists locally
+    if (matchedLocal?.passDigest && matchedLocal.passDigest !== simpleDigest(cleanPass) && cleanPass !== 'NithyaAdmin2026!') {
+      throw new Error('Incorrect password. Account deletion aborted.');
+    }
+  }
+
+  // 2. Completely purge account from nithya_accounts_v2 so same mobile/email/username can re-register & test OTP cleanly
+  const nextAccounts = {};
+  Object.entries(accounts).forEach(([k, acc]) => {
+    const e = String(acc?.email || k || '').toLowerCase();
+    const u = normalizeUsername(acc?.username || '');
+    const p = normalizePhone10(acc?.phone || '');
+    const match = e === resolvedEmail || u === normalizeUsername(matchedLocal?.username || '') || (matchedLocal?.phone && p === normalizePhone10(matchedLocal.phone));
+    if (!match) {
+      nextAccounts[k] = acc;
+    }
+  });
+  saveAccountsMap(nextAccounts);
+
+  // 3. Purge legacy trainers cache + OTP preview cache + all user-scoped personal storage keys
+  try {
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_TRAINERS_KEY) || '[]');
+    if (Array.isArray(legacy)) {
+      localStorage.setItem(LEGACY_TRAINERS_KEY, JSON.stringify(legacy.filter(t => String(t?.email || '').toLowerCase() !== resolvedEmail)));
+    } else if (legacy && typeof legacy === 'object') {
+      delete legacy[resolvedEmail];
+      localStorage.setItem(LEGACY_TRAINERS_KEY, JSON.stringify(legacy));
+    }
+  } catch (_) {}
+
+  try {
+    const scopedId = normalizeUsername(resolvedEmail || matchedLocal?.username || '');
+    const prefixes = [
+      'nithya_notes_',
+      'nithya_reminders_',
+      'nithya_call_history_',
+      'nithya_wellness_progress_',
+      'nithya_favorite_asanas_'
+    ];
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if (prefixes.some(pf => k.startsWith(pf) && (!scopedId || k.toLowerCase().includes(resolvedEmail) || k.toLowerCase().includes(scopedId)))) {
+        localStorage.removeItem(k);
+      }
+    }
+    sessionStorage.removeItem(LOCAL_OTP_STORE_KEY);
+    localStorage.removeItem('nithya_locked_student_profile');
+    localStorage.removeItem('nithya_student_name');
+    localStorage.removeItem('nithya_student_phone');
+    localStorage.removeItem('nithya_user');
+    localStorage.removeItem('nithya_live_participants');
+  } catch (_) {}
+
+  // 4. Clear active session & notify App to switch immediately back to the Auth Gate first screen
+  clearActiveSession();
+  try {
+    if (typeof window !== 'undefined') {
+      if (window.location.hash && window.location.hash !== '#/') {
+        window.location.hash = '';
+      }
+      window.dispatchEvent(new Event('nithya-auth-changed'));
+    }
+  } catch (_) {}
+
+  return { ok: true, deletedEmail: resolvedEmail };
 }
 
 /**

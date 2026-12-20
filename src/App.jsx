@@ -348,6 +348,15 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           isInstructor: true
         }));
         setReminders(loadAccountReminders(nextAcct));
+      } else {
+        setUser({
+          ...DEFAULT_USER,
+          name: 'Yoga Student',
+          role: 'student',
+          isInstructor: false
+        });
+        setCurrentTab('home');
+        saveStorage('nithya_active_tab', 'home');
       }
     };
     window.addEventListener('nithya-auth-changed', handleAuthChanged);
@@ -554,7 +563,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
   }, [reminders, lang]);
 
   const showToast = (title, message = '', type = 'success') => {
-    const id = Date.now();
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     setToasts(prev => [...prev, { id, title, message, type }]);
     setTimeout(() => {
       setToasts(prev => prev.filter(t => t.id !== id));
@@ -1370,6 +1379,9 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                 onUpdateUser={handleUpdateUser}
                 onNavigateAdmin={() => handleTabChange('admin')}
                 onNavigateHome={() => handleTabChange('home')}
+                onNavigateHistory={() => handleTabChange('attendance')}
+                theme={theme}
+                setTheme={setTheme}
                 showToast={showToast}
                 lang={lang}
               />
@@ -1392,7 +1404,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
               </div>
               <YogaNotesSection user={user} lang={lang} />
             </main>
-          ) : (currentTab === 'attendance') ? (
+          ) : (currentTab === 'attendance' || currentTab === 'history') ? (
             <main className="dedicated-page-viewport dedicated-attendance-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
                 <button 
@@ -1405,7 +1417,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                 </button>
                 <div className="h-4 w-px bg-subtle hidden sm:block"></div>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
-                  📊 {lang === 'ta' ? 'வருகை புள்ளிவிவரங்கள்' : 'Attendance Analytics'}
+                  📊 {lang === 'ta' ? 'வகுப்பு & நேரலை கால் வரலாறு' : 'Class & Live Call History'}
                 </span>
               </div>
               <AttendanceProgressSection
@@ -1633,6 +1645,9 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                   onUpdateUser={handleUpdateUser}
                   onNavigateAdmin={() => handleTabChange('admin')}
                   onNavigateHome={() => handleTabChange('home')}
+                  onNavigateHistory={() => handleTabChange('attendance')}
+                  theme={theme}
+                  setTheme={setTheme}
                   showToast={showToast}
                   lang={lang}
                 />

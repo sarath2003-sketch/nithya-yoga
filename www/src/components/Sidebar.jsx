@@ -24,9 +24,9 @@ export default function Sidebar({ currentTab, setCurrentTab, lang = 'en', user =
     { id: 'classes', label: 'Yoga & Audio', labelTa: 'யோகா & இசை', icon: Headphones },
     { id: 'notes', label: 'Practice Notes', labelTa: 'யோகா குறிப்புகள்', icon: Heart },
     { id: 'student', label: 'Student Portal', labelTa: 'மாணவர் பகுதி', icon: Flower2 },
-    { id: 'attendance', label: 'Activity & Progress', labelTa: 'செயல்பாடுகள்', icon: Activity },
-    { id: 'profile', label: 'Account & Profile', labelTa: 'சுயவிவரம் & சான்று', icon: SlidersHorizontal },
-    { id: 'admin', label: 'Account / Studio', labelTa: 'கணக்கு & ஸ்டுடியோ', icon: UserCheck },
+    { id: 'attendance', label: 'Class & Live History', labelTa: 'வகுப்பு & கால் வரலாறு', icon: Activity },
+    { id: 'profile', label: 'Account & Settings', labelTa: 'கணக்கு & அமைப்புகள்', icon: SlidersHorizontal },
+    { id: 'admin', label: 'Teacher Live Studio', labelTa: 'ஆசிரியர் ஸ்டுடியோ', icon: UserCheck },
   ];
 
   const displayName = user?.name ? user.name.split(' ')[0] : 'Nithya';

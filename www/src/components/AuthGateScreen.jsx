@@ -697,6 +697,14 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
                   </button>
                 </div>
               </div>
+              <div className="auth-otp-helper-hint">
+                <ShieldCheck size={13} style={{ color: '#34D399', flexShrink: 0 }} />
+                <span>
+                  {lang === 'ta'
+                    ? 'கீழே உள்ள பட்டனை அழுத்தியவுடன் 2 நிமிட பாதுகாப்பான OTP உடனே உருவாக்கப்படும்.'
+                    : 'Tap below to auto-generate your time-limited 6-digit OTP & resend anytime.'}
+                </span>
+              </div>
             </>
           )}
 
@@ -774,6 +782,14 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
                     <span>{lang === 'ta' ? 'ஜிமெயில்' : 'Gmail'}</span>
                   </button>
                 </div>
+              </div>
+              <div className="auth-otp-helper-hint">
+                <ShieldCheck size={13} style={{ color: '#34D399', flexShrink: 0 }} />
+                <span>
+                  {lang === 'ta'
+                    ? 'கீழே உள்ள பட்டனை அழுத்தியவுடன் 2 நிமிட பாதுகாப்பான OTP உடனே உருவாக்கப்படும்.'
+                    : 'Tap below to auto-generate your time-limited 6-digit OTP & resend anytime.'}
+                </span>
               </div>
             </>
           )}
@@ -909,14 +925,14 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
                 <KeyRound size={16} />
                 <span>
                   {resetStep === 1
-                    ? (lang === 'ta' ? 'OTP குறியீடு அனுப்பு' : 'Send Reset OTP')
+                    ? (lang === 'ta' ? 'OTP உருவாக்கி அனுப்பு' : 'Generate & Send Reset OTP')
                     : (lang === 'ta' ? 'கடவுச்சொல்லை மாற்றுக' : 'Update New Password')}
                 </span>
               </>
             ) : regStep === 1 ? (
               <>
                 <ShieldCheck size={16} />
-                <span>{lang === 'ta' ? 'OTP அனுப்பி சரிபார்க்கவும்' : 'Send Verification OTP →'}</span>
+                <span>{lang === 'ta' ? 'OTP உருவாக்கி சரிபார்க்கவும்' : 'Generate & Send OTP →'}</span>
               </>
             ) : (
               <>

@@ -55,7 +55,7 @@ import {
 import { audioEngine } from '../utils/audioEngine';
 import { ThreeDLotus } from './ThreeDIcons';
 import { apiFetch, getProductionLiveUrl } from '../utils/api';
-import { registerUserAccount, loginUserAccount, getCurrentAccount, clearActiveSession, fetchRegisteredAccountsDirectory } from '../utils/accounts';
+import { registerUserAccount, loginUserAccount, getCurrentAccount, clearActiveSession, fetchRegisteredAccountsDirectory, deleteUserAccount, verifyPasswordForDeletion } from '../utils/accounts';
 import { FamilyReceiveComponent } from './FamilyReceiveComponent';
 import { FloatingInput } from './FloatingInput';
 import { TimedUndoAction } from './TimedUndoAction';
@@ -509,6 +509,16 @@ export default function AdminPortalSection({
       return;
     }
 
+    const pwCheck = verifyPasswordForDeletion({
+      identifier: deleteEmail.trim().toLowerCase(),
+      email: deleteEmail.trim().toLowerCase(),
+      password: deletePassword
+    });
+    if (!pwCheck.ok) {
+      setDeleteError(lang === 'ta' ? 'கடவுச்சொல் தவறானது. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.' : pwCheck.error);
+      return;
+    }
+
     // Credentials passed verification, trigger the 10-second TimedUndoAction button
     setDeleteVerified(true);
   };
@@ -519,37 +529,14 @@ export default function AdminPortalSection({
     const targetEmail = deleteEmail.trim().toLowerCase();
 
     try {
-      try {
-        await apiFetch('/api/admin/delete-account', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(adminToken ? { 'Authorization': `Bearer ${adminToken}` } : {})
-          },
-          body: JSON.stringify({
-            email: targetEmail,
-            password: deletePassword
-          })
-        });
-      } catch (err) {
-        if (!err.isStaticHost) {
-          console.warn('Backend delete notification:', err);
-        }
-      }
-
-      // Purge all offline / client caches and backups for this user
-      try {
-        const trainersCache = JSON.parse(localStorage.getItem('nithya_trainers_cache') || '{}');
-        delete trainersCache[targetEmail];
-        localStorage.setItem('nithya_trainers_cache', JSON.stringify(trainersCache));
-      } catch (_) {}
-
-      // Clear all auth tokens & reset session completely
-      setAdminToken('');
-      clearActiveSession();
-      localStorage.removeItem('nithya_user');
+      await deleteUserAccount({
+        identifier: targetEmail,
+        email: targetEmail,
+        password: deletePassword
+      });
 
       // Clear input fields
+      setAdminToken('');
       setEmail('');
       setPassword('');
       setRegEmail('');
@@ -557,18 +544,20 @@ export default function AdminPortalSection({
 
       setShowDeleteModal(false);
       setDeleteVerified(false);
-      setAuthMode('register'); // Go to register view so they can test creating a new account freshly!
+      setDeletePassword('');
+      setAuthMode('login');
 
       audioEngine.playSoftBell();
       if (showToast) {
         showToast(
           lang === 'ta' ? 'கணக்கு நிரந்தரமாக நீக்கப்பட்டது ✓' : 'Account Permanently Deleted ✓',
-          lang === 'ta' ? 'உங்கள் கணக்கு மற்றும் தகவல்கள் முற்றிலும் அழிக்கப்பட்டன. இப்போது நீங்கள் புதிதாக பதிவு செய்யலாம்.' : 'All account records purged. You can now register freshly.',
+          lang === 'ta' ? 'உங்கள் கணக்கு மற்றும் தகவல்கள் முற்றிலும் அழிக்கப்பட்டன. முதல் பக்கத்திற்குத் திரும்பியது.' : 'All account records purged. Returned to Sign In / Create Account.',
           'success'
         );
       }
     } catch (err) {
       setDeleteError(err.message || (lang === 'ta' ? 'கணக்கை நீக்குவதில் பிழை ஏற்பட்டது.' : 'Failed to delete account.'));
+      setDeleteVerified(false);
     } finally {
       setIsDeletingLoading(false);
     }
@@ -1312,56 +1301,10 @@ export default function AdminPortalSection({
 
         <div className="trainer-header-actions">
           {/* Quick Theme Cycle Button */}
-          <button
-            type="button"
-            onClick={() => {
-              const themes = ['light', 'emerald', 'sunset', 'midnight', 'dark'];
-              const nextIndex = (themes.indexOf(activeTheme) + 1) % themes.length;
-              handleThemeChange(themes[nextIndex]);
-            }}
-            className="trainer-btn-logout"
-            style={{ 
-              background: 'rgba(124, 58, 237, 0.08)', 
-              color: '#7C3AED', 
-              borderColor: 'rgba(124, 58, 237, 0.25)' 
-            }}
-            title="Switch Studio Wellness Theme"
-          >
-            <Palette size={14} />
-            <span>
-              {activeTheme === 'emerald' ? '🌿 Emerald' :
-               activeTheme === 'sunset' ? '🌅 Sunset' :
-               activeTheme === 'midnight' ? '🌌 Astral' :
-               activeTheme === 'dark' ? '🌑 Obsidian' : '🌸 Lavender'}
-            </span>
-          </button>
-
-          {/* Trainer Sign Out */}
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="trainer-btn-logout"
-            title="Sign out of Trainer Account"
-          >
-            <LogOut size={14} />
-            <span>{lang === 'ta' ? 'வெளியேறு' : 'Log Out'}</span>
-          </button>
-
-          {/* Trainer Delete Account with 10s Timed Undo */}
-          <button
-            type="button"
-            onClick={handleOpenDeleteModal}
-            className="trainer-btn-logout"
-            style={{
-              background: 'rgba(239, 68, 68, 0.08)',
-              color: '#DC2626',
-              borderColor: 'rgba(239, 68, 68, 0.25)'
-            }}
-            title="Delete Trainer Account Permanently"
-          >
-            <Trash2 size={14} />
-            <span>{lang === 'ta' ? 'கணக்கை நீக்கு' : 'Delete Account'}</span>
-          </button>
+          <div className="trainer-status-pill" style={{ background: 'rgba(139, 92, 246, 0.14)', border: '1px solid rgba(167, 139, 250, 0.3)', borderRadius: '999px', padding: '6px 12px', fontSize: '12px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#E9D5FF' }}>
+            <ShieldCheck size={14} style={{ color: '#34D399' }} />
+            <span>{lang === 'ta' ? 'நேரலை ஸ்டுடியோ தயார்' : 'Live Studio Ready'}</span>
+          </div>
         </div>
       </div>
         );
@@ -2894,6 +2837,54 @@ export default function AdminPortalSection({
                 <span>Save LiveKit Configuration</span>
               </button>
             </form>
+          </div>
+
+          <div className="p-4 rounded-xl border border-subtle bg-card flex flex-col gap-3">
+            <h3 className="text-sm font-bold text-heading flex items-center gap-2 m-0">
+              <Palette size={16} className="text-primary" />
+              <span>{lang === 'ta' ? 'தீம் & கணக்கு பாதுகாப்பு அமைப்புகள்' : 'Studio Theme & Account Session'}</span>
+            </h3>
+            <p className="text-xs text-muted m-0">
+              {lang === 'ta'
+                ? 'தீம் மாற்றம், வெளியேறுதல் மற்றும் கணக்கு நீக்குதல் இங்கே நிர்வகிக்கப்படும்.'
+                : 'Change color theme or manage your studio account session safely.'}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { id: 'light', label: '🌸 Lavender' },
+                { id: 'emerald', label: '🌿 Emerald' },
+                { id: 'sunset', label: '🌅 Sunset' },
+                { id: 'midnight', label: '🌌 Astral' },
+                { id: 'dark', label: '🌑 Obsidian' }
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => handleThemeChange(t.id)}
+                  className={`ya-btn text-xs ${activeTheme === t.id ? 'ya-btn--primary' : 'ya-btn--soft'}`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-subtle">
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="ya-btn ya-btn--soft text-xs flex items-center gap-1.5"
+              >
+                <LogOut size={14} />
+                <span>{lang === 'ta' ? 'வெளியேறு' : 'Log Out'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenDeleteModal}
+                className="ya-btn profile-btn-danger text-xs flex items-center gap-1.5"
+              >
+                <Trash2 size={14} />
+                <span>{lang === 'ta' ? 'கணக்கை நீக்கு' : 'Delete Account'}</span>
+              </button>
+            </div>
           </div>
         </div>
       )}

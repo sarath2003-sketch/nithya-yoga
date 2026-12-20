@@ -1722,6 +1722,22 @@ export default function LiveYogaClassRoom({
         setConnectionState('connected');
         setSessionStage('live');
 
+        // Immediately persist active live call start into private user history
+        const activeStartAcc = getCurrentAccount();
+        if (activeStartAcc) {
+          saveUserCallRecord({
+            sessionId: (typeof roomSessionId !== 'undefined' && roomSessionId) || activeClass?.id || 'live-session',
+            title: activeClass?.title || activeClass?.name || 'Live Yoga Session',
+            role: isInstructorRole ? 'host' : 'student',
+            status: 'Live',
+            partners: [],
+            chatMessages: [],
+            durationSeconds: 0,
+            startedAt: callStartIsoRef.current,
+            endedAt: null
+          }, activeStartAcc);
+        }
+
         // Register participant in live roster
         if (!isInstructorRole) {
           const newStudent = {
@@ -2269,6 +2285,7 @@ export default function LiveYogaClassRoom({
         sessionId: resolvedRoomId,
         title: activeClass?.title || activeClass?.name || 'Live Yoga Session',
         role: isInstructorRole ? 'host' : 'student',
+        status: 'Completed',
         partners: connectedStudentsList.map(s => s?.name).filter(Boolean),
         chatMessages: chatMessages.filter(m => !m.isSystem),
         durationSeconds: sessionSeconds,
@@ -3175,7 +3192,13 @@ export default function LiveYogaClassRoom({
       {connectionState === 'idle' && (
         <div className="livekit-lobby-card live-lobby-card-shell">
           <div className="lobby-artwork-wrap">
-            <ThreeDLotus size={64} />
+            <div className="lobby-yoga-emblem-frame">
+              <img
+                src="assets/images/yoga-lotus-emblem.png"
+                alt={lang === 'ta' ? 'நித்யா யோகா தியான முத்திரை' : 'Nithya Yoga Padmasana'}
+                className="lobby-yoga-emblem-img"
+              />
+            </div>
           </div>
 
           {mediaErrorMsg && (
@@ -3343,7 +3366,13 @@ export default function LiveYogaClassRoom({
       {connectionState === 'connecting' && (
         <div className="livekit-loading-state p-12 text-center max-w-md mx-auto my-12 bg-gradient-to-b from-[#1E153E] to-[#120D27] text-white rounded-3xl border border-violet-500/30 shadow-2xl">
           <div className="spinner-lotus-wrap flex justify-center mb-4">
-            <ThreeDLotus size={56} />
+            <div className="lobby-yoga-emblem-frame is-compact">
+              <img
+                src="assets/images/yoga-lotus-emblem.png"
+                alt="Yoga Emblem"
+                className="lobby-yoga-emblem-img"
+              />
+            </div>
           </div>
           <h4 className="loading-title font-bold text-lg text-white mb-2 font-['Poppins']">
             {lang === 'ta' ? 'யோகா ஸ்டுடியோவுடன் இணைகிறது...' : 'Connecting to Live Studio...'}
@@ -3540,7 +3569,13 @@ export default function LiveYogaClassRoom({
                           <div className="figma-ambient-orbit-bg-layer" aria-hidden="true"></div>
                           <div className="figma-placeholder-content">
                             <div className="flex justify-center mb-3">
-                              <ThreeDLotus size={64} />
+                              <div className="lobby-yoga-emblem-frame is-compact">
+                                <img
+                                  src="assets/images/yoga-lotus-emblem.png"
+                                  alt="Yoga Studio Emblem"
+                                  className="lobby-yoga-emblem-img"
+                                />
+                              </div>
                             </div>
                             <h4 className="font-bold text-base text-white mb-1">
                               {lang === 'ta' ? 'பயிற்றுநர் வீடியோ தயாராகிறது...' : 'Connecting to Live Teacher Video...'}

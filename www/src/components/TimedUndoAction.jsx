@@ -63,25 +63,36 @@ function AnimatedText({
 
 export const TimedUndoAction = ({
   initialSeconds = 10,
+  duration,
   deleteLabel = 'Delete Account',
   undoLabel = 'Cancel Delete',
   icon,
   onDelete,
+  onComplete,
   onCancel,
+  onUndo,
   autoStart = false,
   className = '',
 }) => {
+  const effectiveSeconds = Number(duration || initialSeconds || 10);
+  const effectiveOnDelete = onDelete || onComplete;
+  const effectiveOnCancel = onCancel || onUndo;
+
   const [isDeleting, setIsDeleting] = useState(autoStart);
-  const [countDown, setCountDown] = useState(initialSeconds);
+  const [countDown, setCountDown] = useState(effectiveSeconds);
   const [ref, bounds] = useMeasure({ offsetSize: true });
+  const deleteCbRef = React.useRef(effectiveOnDelete);
+  const cancelCbRef = React.useRef(effectiveOnCancel);
+  deleteCbRef.current = effectiveOnDelete;
+  cancelCbRef.current = effectiveOnCancel;
 
   const handleDelete = () => {
     setIsDeleting((prev) => {
       const next = !prev;
       if (next) {
-        setCountDown(initialSeconds);
+        setCountDown(effectiveSeconds);
       } else {
-        onCancel?.();
+        cancelCbRef.current?.();
       }
       return next;
     });
@@ -95,7 +106,9 @@ export const TimedUndoAction = ({
         if (prev <= 1) {
           clearInterval(interval);
           setIsDeleting(false);
-          onDelete?.();
+          try {
+            deleteCbRef.current?.();
+          } catch (_) {}
           return 0;
         }
         return prev - 1;
@@ -105,7 +118,7 @@ export const TimedUndoAction = ({
     return () => {
       clearInterval(interval);
     };
-  }, [isDeleting, initialSeconds, onDelete]);
+  }, [isDeleting, effectiveSeconds]);
 
   return (
     <div 

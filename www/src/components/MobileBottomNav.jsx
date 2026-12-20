@@ -10,7 +10,7 @@ export default function MobileBottomNav({ currentTab, setCurrentTab, lang = 'en'
     { id: 'reminders', labelEn: 'Alarms', labelTa: 'அலாரம்', icon: BellRing },
     { id: 'live', labelEn: 'Video Call', labelTa: 'வீடியோ கால்', icon: Video },
     { id: 'yoga', labelEn: 'Classes', labelTa: 'யோகா', icon: Flower2 },
-    { id: 'admin', labelEn: 'Account', labelTa: 'கணக்கு', icon: CircleUserRound }
+    { id: 'profile', labelEn: 'Account', labelTa: 'கணக்கு', icon: CircleUserRound }
   ];
 
   return (

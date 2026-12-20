@@ -112,15 +112,16 @@ export function saveUserCallRecord(record, account = null) {
     partners: Array.isArray(record.partners) ? record.partners : [],
     chatMessages: Array.isArray(record.chatMessages) ? record.chatMessages.filter(m => m && !m.isSystem) : [],
     durationSeconds: Math.max(0, Number(record.durationSeconds || 0)),
+    status: record.status || (record.endedAt ? 'Completed' : 'Live'),
     startedAt: record.startedAt || new Date().toISOString(),
-    endedAt: record.endedAt || new Date().toISOString()
+    endedAt: record.status === 'Live' ? null : (record.endedAt || new Date().toISOString())
   };
 
   const existing = getUserCallHistory(acct);
   const updated = [cleanRecord, ...existing.filter(item => item.id !== cleanRecord.id && item.sessionId !== cleanRecord.sessionId)].slice(0, 60);
   saveUserScopedData('nithya_call_history', updated, acct);
 
-  const token = localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token');
+  const token = localStorage.getItem('nithya_auth_token') || localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token');
   if (token && !token.startsWith('nithya_acct_')) {
     apiFetch('/api/account/history', {
       method: 'POST',
@@ -135,7 +136,7 @@ export function saveUserCallRecord(record, account = null) {
 export async function syncUserCallHistoryFromBackend(account = null) {
   const acct = account || getCurrentAccount();
   if (!acct) return [];
-  const token = localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token');
+  const token = localStorage.getItem('nithya_auth_token') || localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token');
   if (token && !token.startsWith('nithya_acct_')) {
     try {
       const serverList = await apiFetch('/api/account/history', {

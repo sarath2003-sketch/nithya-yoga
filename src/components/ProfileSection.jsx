@@ -20,7 +20,9 @@ import {
   Key,
   Lock,
   AlertTriangle,
-  ArrowRight
+  ArrowRight,
+  Palette,
+  Clock
 } from 'lucide-react';
 import { audioEngine } from '../utils/audioEngine';
 import { CURRENT_APP_VERSION, CURRENT_BUILD_NUMBER, triggerApkDownload } from './InAppUpdateBanner';
@@ -32,6 +34,8 @@ import {
   getCurrentAccount,
   clearActiveSession,
   updateAccountProfile,
+  deleteUserAccount,
+  verifyPasswordForDeletion,
   requestAccountOtp,
   verifyAccountOtp,
   resetAccountPassword,
@@ -44,6 +48,9 @@ export default function ProfileSection({
   onUpdateUser, 
   onNavigateAdmin, 
   onNavigateHome,
+  onNavigateHistory,
+  theme,
+  setTheme,
   showToast, 
   lang = 'en' 
 }) {
@@ -292,14 +299,18 @@ export default function ProfileSection({
   const handleStartDeleteCountdown = (e) => {
     if (e) e.preventDefault();
     setDeleteError('');
-    const isTrainerOrAdmin = Boolean(
-      localStorage.getItem('nithya_admin_token') ||
-      localStorage.getItem('nithya_teacher_token') ||
-      user?.role === 'trainer'
-    );
-
-    if (isTrainerOrAdmin && !deletePassword.trim()) {
-      setDeleteError(lang === 'ta' ? 'தயவுசெய்து உங்கள் கடவுச்சொல்லை உள்ளிடவும்.' : 'Please enter your password to confirm account deletion.');
+    const targetEmail = currentAccount?.email || formData.email || user?.email || '';
+    const check = verifyPasswordForDeletion({
+      identifier: targetEmail,
+      email: targetEmail,
+      password: deletePassword
+    });
+    if (!check.ok) {
+      setDeleteError(
+        lang === 'ta'
+          ? 'கடவுச்சொல் தவறானது அல்லது 6 எழுத்துகளுக்குக் குறைவாக உள்ளது.'
+          : check.error
+      );
       return;
     }
 
@@ -311,53 +322,12 @@ export default function ProfileSection({
     setDeleteError('');
 
     try {
-      const isTrainerOrAdmin = Boolean(
-        localStorage.getItem('nithya_admin_token') ||
-        localStorage.getItem('nithya_teacher_token') ||
-        user?.role === 'trainer'
-      );
-
-      if (isTrainerOrAdmin) {
-        const token = localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token');
-        const res = await apiFetch('/api/admin/delete-account', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-          },
-          body: JSON.stringify({
-            password: deletePassword.trim()
-          })
-        }).catch(async () => {
-          return await apiFetch('/api/trainer/delete-account', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-            },
-            body: JSON.stringify({ password: deletePassword.trim() })
-          });
-        });
-
-        if (res && res.error) {
-          throw new Error(res.error);
-        }
-      }
-
-      // Purge all user tokens and data locally
-      clearActiveSession();
-      try {
-        localStorage.removeItem('nithya_admin_token');
-        localStorage.removeItem('nithya_teacher_token');
-        localStorage.removeItem('nithya_auth_token');
-        localStorage.removeItem('nithya_member');
-        localStorage.removeItem('nithya_student_session');
-        localStorage.removeItem('nithya_trainer_id');
-        localStorage.removeItem('nithya_trainer_profile');
-        localStorage.removeItem('nithya_live_participants');
-        localStorage.setItem('nithya_active_role', 'student');
-        localStorage.setItem('nithya_active_tab', 'home');
-      } catch (_) {}
+      const targetEmail = currentAccount?.email || formData.email || user?.email || '';
+      await deleteUserAccount({
+        identifier: targetEmail,
+        email: targetEmail,
+        password: deletePassword.trim()
+      });
 
       if (onUpdateUser) {
         onUpdateUser({
@@ -367,9 +337,6 @@ export default function ProfileSection({
           isInstructor: false
         });
       }
-      try {
-        window.dispatchEvent(new Event('nithya-auth-changed'));
-      } catch (_) {}
 
       setShowDeleteModal(false);
       setCountdownActive(false);
@@ -378,19 +345,10 @@ export default function ProfileSection({
       if (showToast) {
         showToast(
           lang === 'ta' ? 'கணக்கு நிரந்தரமாக நீக்கப்பட்டது ✓' : 'Account Permanently Deleted ✓',
-          lang === 'ta' ? 'உங்கள் கணக்கு விவரங்கள் அனைத்தும் அழிக்கப்பட்டன.' : 'All user data and records have been purged.',
+          lang === 'ta' ? 'மீண்டும் புதிய கணக்கை உருவாக்கலாம் அல்லது உள்நுழையலாம்.' : 'Returned to Sign In / Create Account screen.',
           'success'
         );
       }
-
-      setTimeout(() => {
-        if (onNavigateHome) {
-          onNavigateHome();
-        } else if (typeof window !== 'undefined') {
-          window.location.hash = '';
-          window.location.reload();
-        }
-      }, 400);
     } catch (err) {
       setDeleteError(err.message || (lang === 'ta' ? 'கணக்கை நீக்குவதில் பிழை ஏற்பட்டது.' : 'Failed to delete account.'));
       setCountdownActive(false);
@@ -543,7 +501,18 @@ export default function ProfileSection({
           <User size={18} className="text-violet" />
           <span>{lang === 'ta' ? 'சுயவிவரம்' : 'Profile'}</span>
         </h3>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          {onNavigateHistory && (
+            <button
+              type="button"
+              className="btn-edit-profile-pill"
+              onClick={onNavigateHistory}
+              title={lang === 'ta' ? 'வகுப்பு & நேரலை வரலாறு' : 'Class & Live History'}
+            >
+              <Clock size={13} />
+              <span>{lang === 'ta' ? 'வரலாறு' : 'History'}</span>
+            </button>
+          )}
           <button 
             type="button" 
             className="btn-edit-profile-pill"
@@ -668,6 +637,68 @@ export default function ProfileSection({
         /* Tab Content Switching */
         activeTab === 'Settings' ? (
           <div className="profile-settings-view">
+            {/* Appearance & Wellness Theme Selector inside Settings */}
+            <div className="profile-settings-box is-portal" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '10px' }}>
+              <div style={{ minWidth: 0 }}>
+                <strong className="profile-settings-heading" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <Palette size={16} style={{ color: '#C084FC' }} />
+                  <span>{lang === 'ta' ? 'ஆப் தோற்றம் & வண்ண தீம்' : 'App Appearance & Color Theme'}</span>
+                </strong>
+                <span className="profile-settings-sub">
+                  {lang === 'ta' ? 'உங்களுக்குப் பிடித்த யோகா வண்ண அமைப்பைத் தேர்ந்தெடுக்கவும்' : 'Choose your visual theme (Lavender, Emerald, Sunset, Astral, Obsidian)'}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: 'light', label: '🌸 Lavender' },
+                  { id: 'emerald', label: '🌿 Emerald' },
+                  { id: 'sunset', label: '🌅 Sunset' },
+                  { id: 'midnight', label: '🌌 Astral' },
+                  { id: 'dark', label: '🌑 Obsidian' }
+                ].map((opt) => {
+                  const currentTheme = theme || (typeof document !== 'undefined' ? document.documentElement.getAttribute('data-theme') : 'light') || 'light';
+                  const active = currentTheme === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`ya-btn text-xs ${active ? 'ya-btn--primary' : 'ya-btn--soft'}`}
+                      onClick={() => {
+                        if (setTheme) setTheme(opt.id);
+                        try {
+                          localStorage.setItem('nithya_theme', JSON.stringify(opt.id));
+                          document.documentElement.setAttribute('data-theme', opt.id);
+                        } catch (_) {}
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {onNavigateHistory && (
+              <div className="profile-settings-box is-portal">
+                <div style={{ minWidth: 0 }}>
+                  <strong className="profile-settings-heading" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Clock size={16} style={{ color: '#38BDF8' }} />
+                    <span>{lang === 'ta' ? 'வகுப்பு & நேரலை கால் வரலாறு' : 'Class & Live Call History'}</span>
+                  </strong>
+                  <span className="profile-settings-sub">
+                    {lang === 'ta' ? 'கலந்து கொண்ட வகுப்புகள், நேரம் மற்றும் கால அளவைப் பார்க்கவும்' : 'Review attended classes, start/end timestamps & duration'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="ya-btn ya-btn--soft"
+                  onClick={onNavigateHistory}
+                >
+                  {lang === 'ta' ? 'வரலாறு காண்க →' : 'View History →'}
+                </button>
+              </div>
+            )}
+
             {/* App Version & In-App Updater Box */}
             <div className="profile-settings-box is-updater">
               <div className="profile-settings-row-top">
@@ -1185,25 +1216,23 @@ export default function ProfileSection({
                     : 'Warning: This action will permanently wipe all your hosted classes, attendance logs, and profile records from the database. This cannot be undone.'}
                 </p>
 
-                {(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token') || user?.role === 'trainer') && (
-                  <div>
-                    <label className="auth-gate-label" style={{ marginBottom: '6px', display: 'block' }}>
-                      {lang === 'ta' ? 'கடவுச்சொல்லை உள்ளிடவும் (Verify Password):' : 'Enter Password to Confirm:'}
-                    </label>
-                    <FloatingInput
-                      type="password"
-                      label={lang === 'ta' ? 'கடவுச்சொல் (Password)' : 'Account Password'}
-                      value={deletePassword}
-                      onChange={(e) => {
-                        setDeletePassword(e.target.value);
-                        if (deleteError) setDeleteError('');
-                      }}
-                      icon={<Lock size={15} />}
-                      required
-                      placeholder="••••••••"
-                    />
-                  </div>
-                )}
+                <div>
+                  <label className="auth-gate-label" style={{ marginBottom: '6px', display: 'block' }}>
+                    {lang === 'ta' ? 'கடவுச்சொல்லை உள்ளிடவும் (Verify Password):' : 'Enter Password to Confirm:'}
+                  </label>
+                  <FloatingInput
+                    type="password"
+                    label={lang === 'ta' ? 'கடவுச்சொல் (Password)' : 'Account Password'}
+                    value={deletePassword}
+                    onChange={(e) => {
+                      setDeletePassword(e.target.value);
+                      if (deleteError) setDeleteError('');
+                    }}
+                    icon={<Lock size={15} />}
+                    required
+                    placeholder="••••••••"
+                  />
+                </div>
 
                 <div className="profile-confirm-actions">
                   <button
@@ -1231,13 +1260,12 @@ export default function ProfileSection({
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '16px 0', textAlign: 'center', gap: '12px' }}>
                 <div style={{ width: '100%' }}>
                   <TimedUndoAction
-                    duration={10}
-                    initialText={lang === 'ta' ? 'கணக்கு 10 விநாடிகளில் அழிக்கப்படும்...' : 'Account will be permanently deleted in 10s...'}
-                    actionText={lang === 'ta' ? 'அழிக்கப்படுகிறது...' : 'Purging Account Records...'}
-                    accentColor="#EF4444"
-                    buttonWidth="w-full"
-                    onComplete={handleExecuteAccountDeletion}
-                    onUndo={() => {
+                    initialSeconds={10}
+                    autoStart={true}
+                    deleteLabel={lang === 'ta' ? 'கணக்கை நீக்கு (Delete)' : 'Delete Account'}
+                    undoLabel={lang === 'ta' ? 'நீக்குதலை ரத்து செய்' : 'Cancel Delete'}
+                    onDelete={handleExecuteAccountDeletion}
+                    onCancel={() => {
                       setCountdownActive(false);
                       setDeleteError(lang === 'ta' ? 'நீக்குதல் ரத்து செய்யப்பட்டது.' : 'Deletion cancelled.');
                     }}
@@ -1245,8 +1273,8 @@ export default function ProfileSection({
                 </div>
                 <p className="profile-confirm-sub">
                   {lang === 'ta'
-                    ? '10 விநாடிகளுக்குள் நீங்கள் "Undo" அழுத்தினால் கணக்கு நீக்கப்படாது.'
-                    : 'Tap Undo within 10 seconds to stop account deletion.'}
+                    ? '10 விநாடிகளுக்குள் "Cancel Delete" அழுத்தினால் கணக்கு நீக்கப்படாது; நேரம் முடிந்ததும் தானாகவே கணக்கு நீங்கி முதல் பக்கத்திற்குச் செல்லும்.'
+                    : 'Tap Cancel Delete within 10s to stop deletion, or wait for automatic permanent deletion & return to Sign In.'}
                 </p>
               </div>
             )}

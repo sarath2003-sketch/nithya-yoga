@@ -1,12 +1,12 @@
 {
-  "version": "5.5.0",
-  "versionCode": 15,
-  "releaseDate": "2026-12-17",
+  "version": "5.5.1",
+  "versionCode": 16,
+  "releaseDate": "2026-12-20",
   "size": "24 MB",
-  "title": "NITHYA Yoga v5.5.0 OTP Security, Notification Audio & Live Call Upgrade",
-  "titleTa": "நித்யா யோகா v5.5.0 OTP பாதுகாப்பு, அலாரம் ஒலி & நேரலை வீடியோ கால் மேம்பாடு",
-  "notes": "Added unique-mobile 6-digit OTP verification, new-device login OTP challenge, Forgot Password recovery, per-account private Call/Chat/Notes/Reminder history, silent/sound reminder modes with Android hardware sound fix, single-use invite link expiry, locked verified student mobile numbers, working Raise Hand alerts, and polished 3D indigo glass responsive UI.",
-  "notesTa": "ஒற்றை மொபைல் OTP சரிபார்ப்பு, புதிய சாதன OTP பாதுகாப்பு, கடவுச்சொல் மீட்பு, தனிப்பட்ட கால்/சாட்/குறிப்பு வரலாறு, ஒலி & அமைதி நினைவூட்டல்கள், இணைப்பு காலாவதி, கை உயர்த்தல் அறிவிப்பு மற்றும் மேம்படுத்தப்பட்ட வடிவமைப்பு.",
+  "title": "NITHYA Yoga v5.5.1 Account Deletion, Auth Redirect & OTP Re-Registration Fix",
+  "titleTa": "நித்யா யோகா v5.5.1 நிரந்தர கணக்கு நீக்கம் & OTP மறு-பதிவு சரிசெய்தல்",
+  "notes": "Fixed Profile & Admin 10-second Delete Account countdown completion, full local & SQLite cleanup (freeing email/mobile for fresh OTP re-registration tests), and immediate redirect back to the Auth Gate first screen.",
+  "notesTa": "10 வினாடி கவுண்ட்டவுன் முடிந்ததும் கணக்கு முழுமையாக நீங்கி, தானாகவே முதல் உள்நுழைவு/OTP பக்கத்திற்குத் திரும்பும் படி சரிசெய்யப்பட்டது.",
   "updateType": "ota_sync",
   "apkUrl": "https://sarath2003-sketch.github.io/nithya-yoga/NITHYA-Yoga-v1.0.apk"
 }

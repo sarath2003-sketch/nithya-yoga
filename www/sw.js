@@ -11,7 +11,7 @@
  * - Client messaging for smooth update notification
  */
 
-const CACHE_VERSION = 'v5.5.1';
+const CACHE_VERSION = 'v5.5.2';
 const PRECACHE_NAME = `nithya-yoga-precache-${CACHE_VERSION}`;
 const RUNTIME_CACHE_NAME = `nithya-yoga-runtime-${CACHE_VERSION}`;
 

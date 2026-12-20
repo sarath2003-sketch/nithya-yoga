@@ -27,6 +27,7 @@ import {
   verifyAccountOtp,
   resetAccountPassword
 } from '../utils/accounts';
+import { deliverOtpNotification } from '../utils/notificationScheduler';
 
 function compressAvatarFile(file) {
   return new Promise((resolve) => {
@@ -149,6 +150,15 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
     setOtpCodeInput('');
     setOtpExpirySeconds(res.expiresInSeconds || 120);
     setResendCooldownSeconds(res.resendCooldownSeconds || 30);
+    if (res?.deliveredVia === 'preview' && res?.previewCode) {
+      await deliverOtpNotification({
+        code: res.previewCode,
+        channel: ch,
+        target: res.maskedTarget || targetVal,
+        purpose,
+        lang
+      });
+    }
     return res;
   };
 
@@ -401,36 +411,18 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
         </div>
       </div>
 
-      {/* Honest Preview Banner when external SMS/SMTP provider is not configured on this server/static site */}
-      {otpMeta?.deliveredVia === 'preview' && otpMeta?.previewCode && (
-        <div className="auth-otp-preview-box">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: '#FDE68A' }}>
-              {lang === 'ta'
-                ? '⚠️ SMS/Gmail கேட்வே இணைக்கப்படாததால் நேரடி சோதனை OTP:'
-                : '⚠️ Local/Static Preview Code (No SMS/Email Gateway configured):'}
-            </span>
-            <button
-              type="button"
-              className="auth-otp-fill-btn"
-              onClick={() => setOtpCodeInput(otpMeta.previewCode)}
-            >
-              {lang === 'ta' ? 'குறியீட்டை நிரப்பு' : 'Auto-Fill Code'}
-            </button>
-          </div>
-          <div className="auth-otp-preview-code" data-testid="otp-preview-code">
-            {otpMeta.previewCode}
-          </div>
-        </div>
-      )}
-
-      {otpMeta?.deliveredVia && otpMeta.deliveredVia !== 'preview' && (
+      {/* OTP Sent via Phone / Browser System Notification Status (Never printed inside form card) */}
+      {otpMeta && (
         <div className="auth-otp-sent-confirmed">
-          <CheckCircle2 size={14} />
+          <CheckCircle2 size={14} style={{ flexShrink: 0 }} />
           <span>
-            {lang === 'ta'
-              ? 'உங்கள் பதிவு செய்யப்பட்ட முகவரிக்கு OTP அனுப்பப்பட்டது!'
-              : `OTP dispatched securely via ${otpMeta.deliveredVia.toUpperCase()}`}
+            {otpMeta.deliveredVia && otpMeta.deliveredVia !== 'preview'
+              ? (lang === 'ta'
+                  ? `உங்கள் பதிவு செய்யப்பட்ட முகவரிக்கு OTP அனுப்பப்பட்டது!`
+                  : `OTP dispatched securely via ${otpMeta.deliveredVia.toUpperCase()}`)
+              : (lang === 'ta'
+                  ? `🔔 6-இலக்க OTP உங்கள் Notification / Messages-க்கு அனுப்பப்பட்டுள்ளது — மேலே சரிபார்க்கவும்!`
+                  : `🔔 6-digit OTP sent to your Notification / Messages — check your notification tray!`)}
           </span>
         </div>
       )}

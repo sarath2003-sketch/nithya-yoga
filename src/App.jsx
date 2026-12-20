@@ -32,7 +32,7 @@ import TeacherLiveStudioRoute from './components/TeacherLiveStudioRoute';
 import StudentLiveStudioRoute from './components/StudentLiveStudioRoute';
 import AuthGateScreen from './components/AuthGateScreen';
 import WellnessStudioCard from './components/WellnessStudioCard';
-import { ArrowLeft, Play, Video, ShieldCheck, Share2, UserCheck, Sparkles } from 'lucide-react';
+import { Play, Video, ShieldCheck, Share2, UserCheck, Sparkles, Clock, CheckCircle2, Activity, Bell, X, Copy } from 'lucide-react';
 
 import { 
   loadStorage, 
@@ -53,6 +53,7 @@ import {
   isReminderCompletedForDate
 } from './utils/notificationScheduler';
 import { getCurrentAccount, clearActiveSession } from './utils/accounts';
+import { getUserCallHistory } from './utils/userHistory';
 import { 
   APP_VERSION, 
   APP_BUILD_NUMBER, 
@@ -159,6 +160,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [updateAvailable, setUpdateAvailable] = useState(false);
+  const [isInActiveLiveCall, setIsInActiveLiveCall] = useState(false);
 
   // Active in-app alarm trigger state
   const [activeAlarm, setActiveAlarm] = useState(null);
@@ -806,6 +808,9 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
 
   const handleTabChange = (tabId) => {
     saveStorage('nithya_active_tab', tabId);
+    if (tabId !== 'live' && tabId !== 'live-classes') {
+      setIsInActiveLiveCall(false);
+    }
 
     // Live Class / Video Call routing:
     // Any signed-in user (Gmail account OR guest student with valid session) can enter Live Video Studio directly!
@@ -1131,7 +1136,16 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
       {/* Real-time In-App Remote Update Notification */}
       <InAppUpdateBanner lang={lang} />
 
-      <div className="app-main-layout">
+      {/* Gentle Winter Frost & Snowflakes across Home / Alarms */}
+      {(currentTab === 'home' || currentTab === 'reminders') && (
+        <div className="xmas-global-snow-overlay" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
+            <span key={i} className={`xmas-global-flake xmas-gf-${i}`}>❄</span>
+          ))}
+        </div>
+      )}
+
+      <div className={`app-main-layout ${(currentTab === 'home' || currentTab === 'reminders') ? 'xmas-frosted-app' : ''}`}>
         {/* Left Pastel Sidebar */}
         <Sidebar 
           currentTab={currentTab} 
@@ -1161,15 +1175,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           {currentTab === 'student' ? (
             <main className="dedicated-page-viewport dedicated-student-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button 
-                  type="button" 
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  <ArrowLeft size={14} className="back-arrow-icon" />
-                  <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
-                </button>
-                <div className="h-4 w-px bg-subtle hidden sm:block"></div>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   🎓 {lang === 'ta' ? 'மாணவர் போர்ட்டல்' : 'Student Learning Portal'}
                 </span>
@@ -1197,15 +1202,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : currentTab === 'admin' ? (
             <main className="dedicated-page-viewport dedicated-admin-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button 
-                  type="button" 
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  <ArrowLeft size={14} className="back-arrow-icon" />
-                  <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
-                </button>
-                <div className="h-4 w-px bg-subtle hidden sm:block"></div>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   🛡️ {lang === 'ta' ? 'பயிற்றுநர் & நிர்வாகி பகுதி' : 'Instructor & Admin Portal'}
                 </span>
@@ -1241,20 +1237,10 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
               {/* Clean Studio Top Bar */}
               <div className="live-studio-premium-frame live-studio-topbar-clean mb-3">
                 <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    className="btn-back-dashboard-modern"
-                    onClick={() => handleTabChange('home')}
-                  >
-                    <ArrowLeft size={14} className="back-arrow-icon" />
-                    <span>{lang === 'ta' ? 'முகப்பு' : 'Home'}</span>
-                  </button>
-                  <div className="flex items-center gap-2">
-                    <span className="live-indicator-dot animate-pulse"></span>
-                    <span className="live-studio-heading-title font-bold text-sm text-white">
-                      {lang === 'ta' ? 'நேரலை வீடியோ' : 'Live Video Call'}
-                    </span>
-                  </div>
+                  <span className="live-indicator-dot animate-pulse"></span>
+                  <span className="live-studio-heading-title font-bold text-sm text-white">
+                    {lang === 'ta' ? 'நேரலை வீடியோ' : 'Live Video Call'}
+                  </span>
                 </div>
                 <span className="badge-private-hd">HD WebRTC</span>
               </div>
@@ -1264,6 +1250,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                 activeClass={activeClass}
                 user={user}
                 onLeaveClass={() => {
+                  setIsInActiveLiveCall(false);
                   showToast(
                     lang === 'ta' ? 'அமர்வு முடிந்தது' : 'Session Ended',
                     lang === 'ta' ? 'நீங்கள் அமர்விலிருந்து வெளியேறினீர்கள்' : 'You left the live session',
@@ -1273,21 +1260,13 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                 }}
                 onRecordAttendance={handleRecordAttendance}
                 onNavigateAdmin={() => handleTabChange('admin')}
+                onLiveStageChange={(inCall) => setIsInActiveLiveCall(Boolean(inCall))}
                 lang={lang}
               />
             </main>
           ) : (currentTab === 'yoga' || currentTab === 'classes' || currentTab === 'yoga-classes') ? (
             <main className="dedicated-page-viewport dedicated-yoga-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button 
-                  type="button" 
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  <ArrowLeft size={14} className="back-arrow-icon" />
-                  <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
-                </button>
-                <div className="h-4 w-px bg-subtle hidden sm:block"></div>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   🧘‍♀️ {lang === 'ta' ? 'யோகா வகுப்புகள் & ஆசனங்கள்' : 'Yoga Classes & Asanas Library'}
                 </span>
@@ -1304,20 +1283,9 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'reminders') ? (
             <main className="dedicated-page-viewport dedicated-reminders-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-                <div className="flex items-center gap-3">
-                  <button 
-                    type="button" 
-                    className="btn-back-dashboard-modern"
-                    onClick={() => handleTabChange('home')}
-                  >
-                    <ArrowLeft size={14} className="back-arrow-icon" />
-                    <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
-                  </button>
-                  <div className="h-4 w-px bg-subtle hidden sm:block"></div>
-                  <span className="font-bold text-sm text-heading flex items-center gap-1.5">
-                    🔔 {lang === 'ta' ? 'யோகா நினைவூட்டல்கள் & அலாரங்கள்' : 'Mindful Reminders & Daily Alarms'}
-                  </span>
-                </div>
+                <span className="font-bold text-sm text-heading flex items-center gap-1.5">
+                  🔔 {lang === 'ta' ? 'யோகா நினைவூட்டல்கள் & அலாரங்கள்' : 'Mindful Reminders & Daily Alarms'}
+                </span>
 
                 <button
                   type="button"
@@ -1360,15 +1328,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'profile') ? (
             <main className="dedicated-page-viewport dedicated-profile-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button 
-                  type="button" 
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  <ArrowLeft size={14} className="back-arrow-icon" />
-                  <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
-                </button>
-                <div className="h-4 w-px bg-subtle hidden sm:block"></div>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   👤 {lang === 'ta' ? 'உறுப்பினர் சுயவிவரம் & அமைப்புகள்' : 'Member Profile & App Settings'}
                 </span>
@@ -1389,15 +1348,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'notes') ? (
             <main className="dedicated-page-viewport dedicated-notes-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button 
-                  type="button" 
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  <ArrowLeft size={14} className="back-arrow-icon" />
-                  <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
-                </button>
-                <div className="h-4 w-px bg-subtle hidden sm:block"></div>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   📝 {lang === 'ta' ? 'யோகா குறிப்புகள்' : 'Yoga Practice Notes'}
                 </span>
@@ -1407,15 +1357,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'attendance' || currentTab === 'history') ? (
             <main className="dedicated-page-viewport dedicated-attendance-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button 
-                  type="button" 
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  <ArrowLeft size={14} className="back-arrow-icon" />
-                  <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
-                </button>
-                <div className="h-4 w-px bg-subtle hidden sm:block"></div>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   📊 {lang === 'ta' ? 'வகுப்பு & நேரலை கால் வரலாறு' : 'Class & Live Call History'}
                 </span>
@@ -1426,20 +1367,20 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                 lang={lang}
               />
             </main>
+          ) : (currentTab === 'features') ? (
+            <main className="dedicated-page-viewport dedicated-yoga-viewport p-4 max-w-7xl mx-auto ya-reveal">
+              <div className="flex items-center gap-3 mb-4 flex-wrap">
+                <span className="font-bold text-sm text-heading flex items-center gap-1.5">
+                  ✨ {lang === 'ta' ? 'புதிய யோகா & பொழுதுபோக்கு அம்சங்கள்' : 'New Wellness, Quests, Mood & Meditation Features'}
+                </span>
+              </div>
+              <WellnessStudioCard user={user} lang={lang} />
+            </main>
           ) : (currentTab === 'relaxation') ? (
             <main className="dedicated-page-viewport dedicated-relaxation-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button 
-                  type="button" 
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  <ArrowLeft size={14} className="back-arrow-icon" />
-                  <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
-                </button>
-                <div className="h-4 w-px bg-subtle hidden sm:block"></div>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
-                  🎵 {lang === 'ta' ? 'ரிலாக்சேஷன் & பிராணாயாமம்' : 'Relaxation & Pranayama'}
+                  🎵 {lang === 'ta' ? 'வழிகாட்டப்பட்ட தியானம் & அமைதி இசை' : 'Guided Meditation, Breathing & Calm Music'}
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1449,223 +1390,87 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
             </main>
           ) : (
             <main className="dashboard-content-grid-wrapper ya-reveal">
-              {/* Row 1: Panoramic 3D Hero Banner + 4 Pastel Stat Cards (Master Reference Design) */}
+              {/* Row 1: Greeting Hero + 8 Flipkart/MyJio-style Category Folder Cards */}
               <HeroSection
                 user={user}
-                onJoinLive={() => handleJoinLive(activeClass)}
+                remindersCount={reminders.length}
+                onJoinLive={() => handleTabChange('live')}
                 onViewSchedule={handleViewSchedule}
                 onTabChange={handleTabChange}
                 lang={lang}
               />
 
-              {/* Row 2: Practice Overview & Focus Areas Charts (Master Reference Design) */}
-              <AttendanceProgressSection
-                user={user}
-                attendanceLogs={attendanceLogs}
-                lang={lang}
-              />
-
-              {/* Row 3: Recently Played & Daily Mix (Master Reference Design) */}
-              <RecentlyPlayedDailyMix
-                onSelectClass={(cls) => {
-                  if (cls?.id === 'all-classes') {
-                    handleTabChange('yoga');
-                  } else {
-                    handleJoinLive(activeClass);
-                  }
-                }}
-                showToast={showToast}
-                lang={lang}
-              />
-
-              {/* Row 4: Today's Reminders (5 Pastel Cards) */}
-              <SmartCareTimeline
-                reminders={reminders}
-                onToggleComplete={handleToggleComplete}
-                onToggleEnable={handleToggleEnable}
-                onSnoozeReminder={handleSnoozeReminder}
-                onDeleteReminder={handleDeleteReminder}
-                onEditReminder={handleEditReminder}
-                onTestSystemNotification={handleTestSystemNotification}
-                onShowAll={() => handleTabChange('reminders')}
-                lang={lang}
-              />
-
-              {/* Row 3: 3 Columns Grid (Yoga Classes | Live Class Studio | Quick Add + Relaxation) */}
-              <div className="dashboard-row-3-grid">
-                {/* Col 1: Yoga Classes */}
-                <div className="grid-col col-classes">
-                  <YogaClassesSection
-                    onSelectClass={(cls) => {
-                      handleJoinLive(cls);
-                    }}
-                    onShowAll={() => handleTabChange('yoga')}
-                    lang={lang}
-                  />
-                </div>
-
-                {/* Col 2: Student-facing Live Class & Mindful Habits Showcase with 7-Chakra Visual Asset */}
-                <div className="grid-col col-live">
-                  <div className="home-live-card-shell">
-                    <div>
-                      <div className="home-live-header-row">
-                        <span className="home-live-type-pill">
-                          🧘‍♀️ {activeClass?.status === 'live' ? (lang === 'ta' ? 'நேரலை யோகா வகுப்பு' : 'Live Yoga Stream') : (lang === 'ta' ? 'அடுத்த யோகா வகுப்பு' : 'Upcoming Yoga Class')}
-                        </span>
-                        <span className="home-live-status-pill" style={activeClass?.status === 'live' ? undefined : { background: 'rgba(245, 158, 11, 0.16)', color: '#FCD34D', borderColor: 'rgba(251, 191, 36, 0.36)' }}>
-                          <span style={{ width: '7px', height: '7px', borderRadius: '999px', background: activeClass?.status === 'live' ? '#34D399' : '#FBBF24' }}></span>
-                          <span>
-                            {activeClass?.status === 'live'
-                              ? (lang === 'ta' ? 'இப்போது நேரலை' : 'Live Now')
-                              : (lang === 'ta' ? 'திட்டமிடப்பட்டது' : 'Scheduled')}
-                          </span>
-                        </span>
+              {/* Row 2: Clean Activity & Attendance Summary Strip ONLY (Active Time, Classes, Days) */}
+              {(() => {
+                const activeAcc = authAccount || getCurrentAccount();
+                const callHist = getUserCallHistory(activeAcc);
+                const callSeconds = callHist.reduce((sum, r) => sum + Number(r.durationSeconds || 0), 0);
+                const logMins = (attendanceLogs || []).reduce((sum, l) => sum + Number(l.durationMinutes || Math.round((l.durationSeconds || 0) / 60) || 0), 0);
+                const totalMins = Math.max(0, Math.round(callSeconds / 60) + logMins);
+                const hoursPart = Math.floor(totalMins / 60);
+                const minsPart = totalMins % 60;
+                const timeLabel = hoursPart > 0 ? `${hoursPart}h ${minsPart}m` : `${minsPart}m`;
+                const totalSessions = callHist.length + (attendanceLogs || []).length;
+                const uniqueDays = new Set([
+                  ...callHist.map(c => c.startedAt ? String(c.startedAt).slice(0, 10) : '').filter(Boolean),
+                  ...(attendanceLogs || []).map(l => l.date || (l.joinedAt ? String(l.joinedAt).slice(0, 10) : '')).filter(Boolean)
+                ]).size;
+                return (
+                  <section className="dashboard-card home-activity-strip">
+                    <div className="home-activity-head">
+                      <div>
+                        <h3 className="card-title-main" style={{ margin: 0 }}>
+                          <Activity size={17} style={{ color: '#A78BFA' }} />
+                          <span>{lang === 'ta' ? 'உங்கள் யோகா செயல்பாட்டு சுருக்கம்' : 'Your Yoga Activity Snapshot'}</span>
+                        </h3>
+                        <p className="card-sub-motto" style={{ marginTop: '3px' }}>
+                          {lang === 'ta'
+                            ? 'நீங்கள் செலவிட்ட மொத்த நேரம் & கலந்து கொண்ட வகுப்புகள்.'
+                            : 'Total active practice time, attended classes, and active days.'}
+                        </p>
                       </div>
-
-                      <div className="home-live-visual-frame">
-                        <img
-                          src="assets/images/nithya-7-chakras-meditation.jpg"
-                          alt="Nithya Yoga 7 Chakras Lotus Meditation"
-                        />
-                        <div className="home-live-visual-overlay">
-                          <span style={{ padding: '4px 10px', borderRadius: '8px', fontSize: '10.5px', fontWeight: 700, background: 'rgba(8, 12, 26, 0.72)', color: '#FCD34D', border: '1px solid rgba(251, 191, 36, 0.35)' }}>
-                            ✨ 7 Chakras Alignment
-                          </span>
-                          <span style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: 700, background: 'rgba(124, 58, 237, 0.78)', color: '#FFFFFF', border: '1px solid rgba(196, 181, 253, 0.4)' }}>
-                            1080p HD
-                          </span>
-                        </div>
-                      </div>
-
-                      <div style={{ marginBottom: '10px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                          <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: '#FFFFFF', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                            {activeClass?.title || activeClass?.name || 'Hatha Yoga & Prana Flow'}
-                          </h4>
-                          <span style={{ fontSize: '11.5px', color: '#CBD5E1', fontWeight: 600, flexShrink: 0 }}>
-                            ⏱️ {activeClass?.duration_minutes || activeClass?.duration || 60} {lang === 'ta' ? 'நிமி' : 'Mins'}
-                          </span>
-                        </div>
-                        <span style={{ fontSize: '12px', color: '#C4B5FD', fontWeight: 600, display: 'block', marginTop: '3px' }}>
-                          👤 {activeClass?.instructor || 'NITHYA Master'}
-                        </span>
-                      </div>
-
-                      <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#CBD5E1', lineHeight: 1.5 }}>
-                        {lang === 'ta'
-                          ? 'ஆசனங்கள், பிராணாயாம மூச்சுப் பயிற்சி மற்றும் சக்ரா தியானம் ஆகியவற்றில் இணையுங்கள்.'
-                          : 'Experience balanced asanas, guided pranayama breathing, and peaceful chakra meditation.'}
-                      </p>
-                    </div>
-
-                    <div>
-                      {getCurrentAccount() && (
-                        <div className="home-live-proof-pill">
-                          <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            <ShieldCheck size={14} style={{ flexShrink: 0 }} />
-                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                              {getCurrentAccount().name} · {getCurrentAccount().email}
-                            </span>
-                          </span>
-                          <span className="home-live-proof-id">
-                            {getCurrentAccount().proofId}
-                          </span>
-                        </div>
-                      )}
-
                       <button
                         type="button"
-                        className="home-live-cta-primary"
-                        onClick={() => handleJoinLive(activeClass)}
+                        className="yoga-view-all-btn"
+                        onClick={() => handleTabChange('attendance')}
                       >
-                        <Video size={15} />
-                        <span>
-                          {lang === 'ta'
-                            ? 'நேரலை வீடியோ கால் தொடங்கு / இணைக'
-                            : 'Start or Join Group Video Call'}
-                        </span>
+                        {lang === 'ta' ? 'முழு வரலாறு காண்க →' : 'Full History →'}
                       </button>
+                    </div>
 
-                      <div className="home-live-actions-split">
-                        <button
-                          type="button"
-                          className="home-live-cta-secondary"
-                          onClick={() => handleTabChange('live')}
-                        >
-                          <Share2 size={13} />
-                          <span>{lang === 'ta' ? 'கால் லிங்க் உருவாக்கு' : 'Create Call Link'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="home-live-cta-secondary"
-                          onClick={() => handleTabChange('admin')}
-                        >
-                          <UserCheck size={13} />
-                          <span>{getCurrentAccount() ? (lang === 'ta' ? 'என் கணக்கு' : 'My Account') : (lang === 'ta' ? 'உள்நுழை / பதிவு' : 'Account / Sign In')}</span>
-                        </button>
+                    <div className="home-activity-kpi-row">
+                      <div className="home-activity-kpi-box">
+                        <Clock size={18} style={{ color: '#8B5CF6' }} />
+                        <div>
+                          <span className="home-kpi-lbl">{lang === 'ta' ? 'ஆக்டிவ் நேரம்' : 'Active Time'}</span>
+                          <strong className="home-kpi-val">{timeLabel}</strong>
+                        </div>
+                      </div>
+                      <div className="home-activity-kpi-box">
+                        <CheckCircle2 size={18} style={{ color: '#10B981' }} />
+                        <div>
+                          <span className="home-kpi-lbl">{lang === 'ta' ? 'கலந்து கொண்ட வகுப்புகள்' : 'Classes Attended'}</span>
+                          <strong className="home-kpi-val">{totalSessions}</strong>
+                        </div>
+                      </div>
+                      <div className="home-activity-kpi-box">
+                        <Sparkles size={18} style={{ color: '#F59E0B' }} />
+                        <div>
+                          <span className="home-kpi-lbl">{lang === 'ta' ? 'பயிற்சி நாட்கள்' : 'Active Days'}</span>
+                          <strong className="home-kpi-val">{uniqueDays}</strong>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-
-              {/* Col 3: Quick Add Reminder (Top) + Breathing Orb (Middle) + Relaxation Zone (Bottom) */}
-              <div className="grid-col col-quick-relax">
-                <QuickAddReminderCard
-                  onAddReminder={handleAddReminder}
-                  lang={lang}
-                />
-
-                <PranayamaBreathingOrb
-                  lang={lang}
-                />
-
-                <RelaxationZone
-                  lang={lang}
-                />
-              </div>
-            </div>
-
-            {/* Wellness Challenges, Guided Meditation & Calm Audio Studio */}
-            <WellnessStudioCard user={user} lang={lang} />
-
-            {/* Row 6: 2 Columns Grid (Yoga Notes | Profile) */}
-            <div className="dashboard-row-4-grid">
-              {/* Col 1: Yoga Notes */}
-              <div className="grid-col col-notes">
-                <YogaNotesSection
-                  user={user}
-                  lang={lang}
-                />
-              </div>
-
-              {/* Col 2: Member Profile */}
-              <div className="grid-col col-profile">
-                <ProfileSection
-                  user={user}
-                  onUpdateUser={handleUpdateUser}
-                  onNavigateAdmin={() => handleTabChange('admin')}
-                  onNavigateHome={() => handleTabChange('home')}
-                  onNavigateHistory={() => handleTabChange('attendance')}
-                  theme={theme}
-                  setTheme={setTheme}
-                  showToast={showToast}
-                  lang={lang}
-                />
-              </div>
-            </div>
-
-            {/* Row 7: Full-Width Pastel Bottom Banner */}
-            <BottomBanner
-              onExplore={() => handleTabChange('yoga')}
-              lang={lang}
-            />
-          </main>
-        )}
+                  </section>
+                );
+              })()}
+            </main>
+          )}
         </div>
       </div>
 
-      {/* Floating Safe-Area Bottom Nav on Mobile (hidden during Live Studio / Class to avoid covering WebRTC call controls) */}
-      {currentTab !== 'live' && currentTab !== 'live-classes' && (
+      {/* Floating Safe-Area Bottom Nav on Mobile (stays visible in Live Lobby; hides only during active open call controls) */}
+      {!((currentTab === 'live' || currentTab === 'live-classes') && isInActiveLiveCall) && (
         <MobileBottomNav 
           currentTab={currentTab} 
           setCurrentTab={handleTabChange} 
@@ -1762,6 +1567,70 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
   );
 }
 
+function OtpPushBannerHost({ lang = 'en' }) {
+  const [pushBanner, setPushBanner] = useState(null);
+
+  useEffect(() => {
+    let hideTimer = null;
+    const onOtpEvent = (ev) => {
+      const detail = ev?.detail;
+      if (!detail || !detail.code) return;
+      // Show top-of-screen Messages banner ONLY when native/browser OS Notification was not displayed by the OS
+      if (detail.osNotified) return;
+      setPushBanner(detail);
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => setPushBanner(null), 15000);
+    };
+    const onAuthClear = () => setPushBanner(null);
+    window.addEventListener('nithya-otp-notification', onOtpEvent);
+    window.addEventListener('nithya-auth-changed', onAuthClear);
+    return () => {
+      window.removeEventListener('nithya-otp-notification', onOtpEvent);
+      window.removeEventListener('nithya-auth-changed', onAuthClear);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
+  }, []);
+
+  if (!pushBanner) return null;
+
+  return (
+    <div className="otp-push-tray" role="status" aria-live="polite">
+      <div className="otp-push-tray-icon">
+        <Bell size={16} />
+      </div>
+      <div className="otp-push-tray-body">
+        <div className="otp-push-tray-title">
+          <span>{pushBanner.title || (lang === 'ta' ? '📩 மெசேஜஸ் • NITHYA OTP' : '📩 Messages • NITHYA OTP')}</span>
+          <span className="otp-push-tray-now">{lang === 'ta' ? 'இப்போது' : 'now'}</span>
+        </div>
+        <div className="otp-push-tray-text">
+          {pushBanner.body}
+        </div>
+      </div>
+      <button
+        type="button"
+        className="otp-push-copy-btn"
+        onClick={() => {
+          try { navigator.clipboard?.writeText(pushBanner.code); } catch (_) {}
+          setPushBanner(null);
+        }}
+        title="Copy OTP"
+      >
+        <Copy size={13} />
+        <span>{lang === 'ta' ? 'நகலெடு' : 'Copy'}</span>
+      </button>
+      <button
+        type="button"
+        className="otp-push-close-btn"
+        onClick={() => setPushBanner(null)}
+        aria-label="Close notification"
+      >
+        <X size={14} />
+      </button>
+    </div>
+  );
+}
+
 export default function App() {
   const [theme, setTheme] = useState(() => loadStorage('nithya_theme', 'light'));
   const [lang, setLang] = useState(() => loadStorage('nithya_lang', 'en'));
@@ -1778,6 +1647,7 @@ export default function App() {
 
   return (
     <HashRouter>
+      <OtpPushBannerHost lang={lang} />
       <Routes>
         <Route path="/teacher/register" element={<TeacherRegisterRoute lang={lang} />} />
         <Route path="/teacher/login" element={<TeacherLoginRoute lang={lang} />} />

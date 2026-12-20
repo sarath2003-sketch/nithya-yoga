@@ -52,6 +52,9 @@ export default function WellnessStudioCard({ user, lang = 'en' }) {
   const [ambientTrack, setAmbientTrack] = useState('om');
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [spunPose, setSpunPose] = useState(QUICK_POSES[0]);
+  const [dailyMood, setDailyMood] = useState(() =>
+    loadUserScopedData('nithya_daily_mood', 'calm', activeAccount)
+  );
 
   useEffect(() => {
     const saved = loadUserScopedData('nithya_wellness_progress', { date: todayStr, completed: [], xp: 40, streak: 3 }, activeAccount);
@@ -144,13 +147,27 @@ export default function WellnessStudioCard({ user, lang = 'en' }) {
   const completedCount = (progress.completed || []).length;
   const userScore = progress.xp || 0;
 
+  const moodOptions = [
+    { id: 'calm', icon: '😊', en: 'Calm', ta: 'அமைதி', tipEn: 'Try Padmasana + 432Hz Om resonance for 5 mins.', tipTa: 'பத்மாசனம் + 432Hz தியான இசை 5 நிமிடம்.' },
+    { id: 'tired', icon: '🌙', en: 'Tired', ta: 'சோர்வு', tipEn: 'Try Bhujangasana gently + Deep 4-7-8 Breathing.', tipTa: 'மென்மையான புஜங்காசனம் + 4-7-8 மூச்சுப் பயிற்சி.' },
+    { id: 'energized', icon: '⚡', en: 'Energized', ta: 'ஆற்றல்', tipEn: 'Try Warrior II or 5 Surya Namaskar rounds!', tipTa: 'வீரபத்ராசனம் II அல்லது 5 சூரிய நமஸ்காரம்!' },
+    { id: 'stressed', icon: '💜', en: 'Stressed', ta: 'மன அழுத்தம்', tipEn: 'Try Child Rest Pose (Balasana) + Rain audio.', tipTa: 'பாலாசனம் + மழை ஓசை தியானம்.' }
+  ];
+  const activeMoodObj = moodOptions.find(m => m.id === dailyMood) || moodOptions[0];
+
+  const handleSelectMood = (mId) => {
+    setDailyMood(mId);
+    saveUserScopedData('nithya_daily_mood', mId, activeAccount);
+    audioEngine.playSoftBell();
+  };
+
   return (
     <section className="dashboard-card wellness-studio-card">
       <div className="wellness-studio-header">
         <div>
-          <h3 className="card-title-main" style={{ margin: 0 }}>
+          <h3 className="card-title-main" style={{ margin: 0, flexWrap: 'wrap' }}>
             <Sparkles size={18} style={{ color: '#A78BFA' }} />
-            <span>{lang === 'ta' ? 'ஆனந்த யோகா & தியான ஸ்டுடியோ' : 'Mindful Wellness & Relaxation Studio'}</span>
+            <span>{lang === 'ta' ? '✨ புதிய யோகா & பொழுதுபோக்கு அம்சங்கள்' : '✨ New Wellness & Entertainment Features'}</span>
             <span className="notes-private-badge">
               <Lock size={11} />
               <span>{activeAccount?.username ? `@${activeAccount.username}` : 'Private'}</span>
@@ -294,6 +311,28 @@ export default function WellnessStudioCard({ user, lang = 'en' }) {
               <span>@{activeAccount?.username || 'you'}</span>
               <strong>{userScore} XP · {progress.streak || 3}🔥</strong>
             </div>
+          </div>
+
+          <div className="wellness-mood-box">
+            <span className="wellness-mood-label">
+              {lang === 'ta' ? '🌸 இன்றைய மனநிலை (Mood Check-In):' : '🌸 Today Mood & Recommendation:'}
+            </span>
+            <div className="wellness-mood-pills">
+              {moodOptions.map(m => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => handleSelectMood(m.id)}
+                  className={`wellness-mood-pill ${dailyMood === m.id ? 'active' : ''}`}
+                >
+                  <span>{m.icon}</span>
+                  <span>{lang === 'ta' ? m.ta : m.en}</span>
+                </button>
+              ))}
+            </div>
+            <p className="wellness-mood-tip">
+              {lang === 'ta' ? activeMoodObj.tipTa : activeMoodObj.tipEn}
+            </p>
           </div>
         </div>
       </div>

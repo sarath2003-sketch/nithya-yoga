@@ -27,6 +27,7 @@ import {
 import { audioEngine } from '../utils/audioEngine';
 import { CURRENT_APP_VERSION, CURRENT_BUILD_NUMBER, triggerApkDownload } from './InAppUpdateBanner';
 import { TimedUndoAction } from './TimedUndoAction';
+import { deliverOtpNotification } from '../utils/notificationScheduler';
 import { FloatingInput } from './FloatingInput';
 import { apiFetch } from '../utils/api';
 import { DEFAULT_USER } from '../utils/storage';
@@ -430,12 +431,21 @@ export default function ProfileSection({
         phone: formData.phone,
         purpose: 'reset'
       });
-      setResetPreviewOtp(res.previewCode || '');
+      setResetPreviewOtp('');
       setResetOtpStep(2);
+      if (res?.deliveredVia === 'preview' && res?.previewCode) {
+        await deliverOtpNotification({
+          code: res.previewCode,
+          channel: resetChannel,
+          target: res.maskedTarget || targetId,
+          purpose: 'reset',
+          lang
+        });
+      }
       setResetMsg(
         lang === 'ta'
-          ? `OTP அனுப்பப்பட்டது: ${res.maskedTarget || targetId}`
-          : `OTP generated for ${res.maskedTarget || targetId}`
+          ? `🔔 OTP அறிவிப்பு / மெசேஜ்-க்கு அனுப்பப்பட்டது: ${res.maskedTarget || targetId}`
+          : `🔔 OTP sent via notification for ${res.maskedTarget || targetId}`
       );
     } catch (err) {
       setResetErr(err.message || 'Could not send reset OTP.');

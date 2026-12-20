@@ -15655,3 +15655,592 @@ button.btn-live-flow-primary:active {
 [data-theme="midnight"] .dark\:text-emerald-300 {
   color: #6EE7B7;
 }
+
+/* ============================================================================
+   v5.5.2 CHRISTMAS FESTIVE EDITION, FLIPKART/MYJIO CATEGORY TILES,
+   OTP HEADS-UP MESSAGES TRAY, REAL POSE PHOTOS & DYNAMIC UTILITIES
+   ============================================================================ */
+
+/* Missing dynamic template utility classes across JSX components */
+.inline { display: inline; }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.col-span-2 { grid-column: span 2 / span 2; }
+.col-span-3 { grid-column: span 3 / span 3; }
+.flex-row { flex-direction: row; }
+.justify-start { justify-content: flex-start; }
+.p-0 { padding: 0; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3\.5 { padding: 0.875rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.mr-2 { margin-right: 0.5rem; }
+.ml-0\.5 { margin-left: 0.125rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.w-5 { width: 1.25rem; }
+.h-5 { height: 1.25rem; }
+.h-6 { height: 1.5rem; }
+.h-1\.5 { height: 0.375rem; }
+.size-3 { width: 0.75rem; height: 0.75rem; }
+.size-4 { width: 1rem; height: 1rem; }
+.max-w-lg { max-width: 32rem; }
+.max-h-\[60vh\] { max-height: 60vh; }
+.max-h-\[90vh\] { max-height: 90vh; }
+.max-w-\[110px\] { max-width: 110px; }
+.min-w-\[90px\] { min-width: 90px; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-sky-400 { color: #38BDF8; }
+.text-amber-400 { color: #FBBF24; }
+.border-purple-300 { border-color: #D8B4FE; }
+.border-transparent { border-color: transparent; }
+.bg-emerald-700 { background-color: #047857; }
+.bg-red-700 { background-color: #B91C1C; }
+.bg-purple-900 { background-color: #581C87; }
+.bg-rose-900 { background-color: #881337; }
+.bg-red-500\/15 { background-color: rgba(239, 68, 68, 0.16); }
+.bg-subtle\/70 { background-color: rgba(139, 92, 246, 0.16); }
+.ring-0 { box-shadow: none; }
+.opacity-60 { opacity: 0.6; }
+.opacity-95 { opacity: 0.95; }
+.underline { text-decoration: underline; }
+.transform { transform: translateZ(0); }
+.transition { transition: all 0.2s ease; }
+.duration-200 { transition-duration: 200ms; }
+.duration-500 { transition-duration: 500ms; }
+.ease-in-out { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+.scale-95 { transform: scale(0.95); }
+.scale-105 { transform: scale(1.05); }
+.scale-110 { transform: scale(1.1); }
+.from-purple-400 { --tw-gradient-from: #C084FC; }
+.from-violet-500 { --tw-gradient-from: #8B5CF6; }
+.to-fuchsia-500 { --tw-gradient-to: #D946EF; }
+.to-indigo-500 { --tw-gradient-to: #6366F1; }
+
+.dedicated-page-viewport,
+.dedicated-live-class-viewport {
+  padding-bottom: 96px !important;
+}
+
+/* Flipkart / MyJio Style Category Tiles on Clean Home Page */
+.flipkart-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (min-width: 768px) {
+  .flipkart-cat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.flipkart-cat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.flipkart-cat-thumb-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.22);
+  flex-shrink: 0;
+  background: #EDE9FE;
+}
+
+.flipkart-cat-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Home Activity Snapshot Strip (Active Time, Classes, Days) */
+.home-activity-strip {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 22px;
+}
+
+.home-activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.home-activity-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .home-activity-kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-activity-kpi-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.home-kpi-lbl {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.home-kpi-val {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+/* Real Yoga Pose Photo Badges & Modals */
+.yoga-header-emblem-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(91, 33, 182, 0.25));
+}
+
+.yoga-modal-photo-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(139, 92, 246, 0.35);
+  flex-shrink: 0;
+}
+
+.yoga-modal-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.asana-modal-photo-banner {
+  width: 100%;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  background: #F5F3FF;
+}
+
+.asana-modal-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Top-of-Screen Android/iOS Style OTP Messages Heads-Up Tray */
+.otp-push-tray {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 440px;
+  z-index: 100001;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(30, 27, 75, 0.96));
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  color: #F8FAFC;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: slideDownTray 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideDownTray {
+  from { opacity: 0; transform: translate(-50%, -18px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.otp-push-tray-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.otp-push-tray-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.otp-push-tray-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #C4B5FD;
+}
+
+.otp-push-tray-now {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94A3B8;
+}
+
+.otp-push-tray-text {
+  font-size: 12px;
+  color: #F1F5F9;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.otp-push-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: rgba(16, 185, 129, 0.2);
+  color: #A7F3D0;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.otp-push-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #CBD5E1;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Live Session Energy Poll Strip */
+.live-poll-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.live-poll-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #E9D5FF;
+}
+
+.live-poll-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: rgba(124, 58, 237, 0.16);
+  color: #EDE9FE;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.live-poll-chip.active {
+  background: linear-gradient(135deg, #8B5CF6, #4F46E5);
+  border-color: #C4B5FD;
+  color: #FFFFFF;
+}
+
+/* Daily Mood Check-In inside WellnessStudioCard */
+.wellness-mood-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+}
+
+.wellness-mood-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+}
+
+.wellness-mood-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wellness-mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-heading);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wellness-mood-pill.active {
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+.wellness-mood-tip {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Brightened Category Grid inside QuickAddReminderCard & ReminderModal */
+.reminder-category-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.reminder-cat-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(139, 92, 246, 0.18);
+  background: var(--bg-card);
+  color: var(--text-heading);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.reminder-cat-chip.active {
+  border-color: #7C3AED;
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(99, 102, 241, 0.12));
+  box-shadow: 0 6px 14px -4px rgba(124, 58, 237, 0.3);
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   CHRISTMAS FESTIVE THEME: 3D FLYING SANTA + REINDEER SLEIGH, TREE,
+   TWINKLING STARS, FALLING SNOWFLAKES & FROSTED SNOW RIMS
+   ============================================================================ */
+.xmas-hero-banner {
+  position: relative;
+  overflow: hidden !important;
+  border-top: 2.5px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 6px 16px rgba(255, 255, 255, 0.65),
+    0 18px 42px -12px rgba(79, 70, 229, 0.28) !important;
+}
+
+.xmas-hero-backdrop-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* Twinkling Falling Golden Stars */
+.xmas-star {
+  position: absolute;
+  top: -12px;
+  color: #FDE047;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
+  animation: xmasStarFall linear infinite;
+  opacity: 0.72;
+}
+.xmas-star-0 { left: 8%; font-size: 11px; animation-duration: 7s; animation-delay: 0s; }
+.xmas-star-1 { left: 19%; font-size: 9px; animation-duration: 9s; animation-delay: 1.5s; }
+.xmas-star-2 { left: 31%; font-size: 13px; animation-duration: 8s; animation-delay: 0.7s; }
+.xmas-star-3 { left: 44%; font-size: 10px; animation-duration: 6.5s; animation-delay: 2.1s; }
+.xmas-star-4 { left: 56%; font-size: 12px; animation-duration: 8.5s; animation-delay: 0.3s; }
+.xmas-star-5 { left: 68%; font-size: 9px; animation-duration: 7.5s; animation-delay: 3s; }
+.xmas-star-6 { left: 79%; font-size: 13px; animation-duration: 9.5s; animation-delay: 1.1s; }
+.xmas-star-7 { left: 90%; font-size: 10px; animation-duration: 6.8s; animation-delay: 2.6s; }
+.xmas-star-8 { left: 25%; font-size: 8px; animation-duration: 10s; animation-delay: 4s; }
+.xmas-star-9 { left: 73%; font-size: 11px; animation-duration: 8.2s; animation-delay: 3.4s; }
+
+@keyframes xmasStarFall {
+  0% { transform: translateY(-10px) scale(0.75) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.65; }
+  100% { transform: translateY(260px) scale(1.1) rotate(160deg); opacity: 0; }
+}
+
+/* Snowflakes inside Hero */
+.xmas-flake {
+  position: absolute;
+  top: -16px;
+  color: #FFFFFF;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  animation: xmasSnowFall linear infinite;
+}
+.xmas-flake-0 { left: 6%; font-size: 13px; animation-duration: 8s; animation-delay: 0.4s; }
+.xmas-flake-1 { left: 17%; font-size: 10px; animation-duration: 10s; animation-delay: 2.1s; }
+.xmas-flake-2 { left: 37%; font-size: 14px; animation-duration: 7.5s; animation-delay: 0.9s; }
+.xmas-flake-3 { left: 52%; font-size: 11px; animation-duration: 9.2s; animation-delay: 1.7s; }
+.xmas-flake-4 { left: 64%; font-size: 13px; animation-duration: 8.6s; animation-delay: 3.2s; }
+.xmas-flake-5 { left: 81%; font-size: 10px; animation-duration: 11s; animation-delay: 0.2s; }
+.xmas-flake-6 { left: 93%; font-size: 12px; animation-duration: 7.8s; animation-delay: 2.4s; }
+.xmas-flake-7 { left: 46%; font-size: 9px; animation-duration: 10.5s; animation-delay: 4.1s; }
+
+@keyframes xmasSnowFall {
+  0% { transform: translate(0, -10px) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.85; }
+  50% { transform: translate(12px, 120px) rotate(120deg); }
+  100% { transform: translate(-8px, 260px) rotate(240deg); opacity: 0; }
+}
+
+/* Christmas Tree Corner Decoration (subtle backdrop) */
+.xmas-tree-corner {
+  position: absolute;
+  left: 6px;
+  bottom: -6px;
+  width: 96px;
+  height: 120px;
+  opacity: 0.34;
+  filter: drop-shadow(0 6px 14px rgba(16, 185, 129, 0.35));
+}
+
+/* 3D Flying Santa & Reindeer Gliding Up/Down Back-and-Forth in Background Sky */
+.xmas-santa-flight-wrap {
+  position: absolute;
+  top: 6px;
+  left: 36%;
+  width: 245px;
+  opacity: 0.68;
+  animation: xmasSantaFlightAcross 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.xmas-santa-bob-inner {
+  animation: xmasSantaBobShake 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(124, 58, 237, 0.35));
+}
+
+.xmas-santa-sleigh-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes xmasSantaFlightAcross {
+  0% { transform: translateX(-18%) translateY(6px) scaleX(1); }
+  48% { transform: translateX(48%) translateY(-8px) scaleX(1); }
+  50% { transform: translateX(48%) translateY(-8px) scaleX(-1); }
+  98% { transform: translateX(-18%) translateY(6px) scaleX(-1); }
+  100% { transform: translateX(-18%) translateY(6px) scaleX(1); }
+}
+
+@keyframes xmasSantaBobShake {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+/* Ambient Global Falling Snow across Home & Alarms */
+.xmas-global-snow-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-global-flake {
+  position: absolute;
+  top: -24px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 8px rgba(196, 181, 253, 0.7);
+  animation: xmasGlobalSnowfall linear infinite;
+}
+.xmas-gf-0 { left: 4%; font-size: 12px; animation-duration: 11s; animation-delay: 0s; }
+.xmas-gf-1 { left: 12%; font-size: 15px; animation-duration: 14s; animation-delay: 2s; }
+.xmas-gf-2 { left: 22%; font-size: 10px; animation-duration: 10s; animation-delay: 4s; }
+.xmas-gf-3 { left: 33%; font-size: 14px; animation-duration: 13s; animation-delay: 1s; }
+.xmas-gf-4 { left: 44%; font-size: 11px; animation-duration: 12s; animation-delay: 5s; }
+.xmas-gf-5 { left: 55%; font-size: 16px; animation-duration: 15s; animation-delay: 0.5s; }
+.xmas-gf-6 { left: 66%; font-size: 12px; animation-duration: 11s; animation-delay: 3s; }
+.xmas-gf-7 { left: 76%; font-size: 13px; animation-duration: 14s; animation-delay: 1.5s; }
+.xmas-gf-8 { left: 84%; font-size: 11px; animation-duration: 12.5s; animation-delay: 4.5s; }
+.xmas-gf-9 { left: 93%; font-size: 14px; animation-duration: 10.5s; animation-delay: 2.5s; }
+.xmas-gf-10 { left: 48%; font-size: 9px; animation-duration: 13.5s; animation-delay: 6s; }
+.xmas-gf-11 { left: 28%; font-size: 12px; animation-duration: 12s; animation-delay: 3.5s; }
+
+@keyframes xmasGlobalSnowfall {
+  0% { transform: translateY(-20px) translateX(0px) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.78; }
+  50% { transform: translateY(50vh) translateX(18px) rotate(180deg); opacity: 0.65; }
+  100% { transform: translateY(105vh) translateX(-12px) rotate(360deg); opacity: 0; }
+}
+
+/* Subtle Frosted Ice Rim on Home Tiles & Alarm Cards */
+.xmas-frosted-app .flipkart-cat-card,
+.xmas-frosted-app .home-activity-strip,
+.xmas-frosted-app .reminder-pastel-card,
+.xmas-frosted-app .quick-add-card {
+  border-top: 2.5px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    inset 0 6px 14px rgba(255, 255, 255, 0.45),
+    0 12px 28px -8px rgba(79, 70, 229, 0.16) !important;
+}

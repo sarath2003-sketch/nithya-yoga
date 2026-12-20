@@ -434,6 +434,7 @@ export default function LiveYogaClassRoom({
   onLeaveClass,
   onRecordAttendance,
   onNavigateAdmin,
+  onLiveStageChange,
   lang = 'en'
 }) {
   const [room, setRoom] = useState(null);
@@ -729,6 +730,18 @@ export default function LiveYogaClassRoom({
   const [livePoseCue, setLivePoseCue] = useState('Seated Breath');
   const callStartIsoRef = useRef('');
   const containerRef = useRef(null);
+  const [livePollVotes, setLivePollVotes] = useState({ perfect: 1, slower: 0, deeper: 0 });
+  const [myPollVote, setMyPollVote] = useState('');
+
+  // Notify parent viewport whether active live call dock is open (keeps bottom nav visible in Lobby!)
+  useEffect(() => {
+    if (onLiveStageChange) {
+      onLiveStageChange(connectionState === 'connected');
+    }
+    return () => {
+      if (onLiveStageChange) onLiveStageChange(false);
+    };
+  }, [connectionState]);
 
   // Timer
   useEffect(() => {
@@ -3994,6 +4007,36 @@ export default function LiveYogaClassRoom({
                     </button>
                   ))}
                 </div>
+              </div>
+
+              {/* Live Session Interactive Pace Poll */}
+              <div className="live-poll-strip">
+                <span className="live-poll-label">
+                  📊 {lang === 'ta' ? 'வகுப்பு வேகம்:' : 'Live Poll:'}
+                </span>
+                {[
+                  { id: 'perfect', label: lang === 'ta' ? 'சரியான வேகம்' : 'Great Pace' },
+                  { id: 'slower', label: lang === 'ta' ? 'மெதுவாக' : 'Slower' },
+                  { id: 'deeper', label: lang === 'ta' ? 'ஆழமான பயிற்சி' : 'Deeper Flow' }
+                ].map(opt => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`live-poll-chip ${myPollVote === opt.id ? 'active' : ''}`}
+                    onClick={() => {
+                      if (myPollVote === opt.id) return;
+                      setLivePollVotes(prev => ({
+                        ...prev,
+                        ...(myPollVote ? { [myPollVote]: Math.max(0, (prev[myPollVote] || 1) - 1) } : {}),
+                        [opt.id]: (prev[opt.id] || 0) + 1
+                      }));
+                      setMyPollVote(opt.id);
+                    }}
+                  >
+                    <span>{opt.label}</span>
+                    <strong>{livePollVotes[opt.id] || 0}</strong>
+                  </button>
+                ))}
               </div>
 
               {/* Control Actions Toolbar Bar */}

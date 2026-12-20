@@ -557,3 +557,117 @@ export async function triggerImmediateSystemNotification(reminder, lang = 'en') 
     }
   }
 }
+
+/**
+ * Deliver 6-digit OTP via Android System Notification / Browser Web Notification / Top-Bar Messages Alert
+ * Never displays raw OTP inline inside the login/signup card.
+ */
+export async function deliverOtpNotification({ code, channel = 'sms', target = '', purpose = 'register', lang = 'en' }) {
+  const cleanCode = String(code || '').trim();
+  if (!cleanCode) return { osNotified: false };
+
+  const notifId = (Date.now() + Math.floor(Math.random() * 1000)) % 2147483640 + 1;
+  const title = lang === 'ta'
+    ? '📩 மெசேஜஸ் • NITHYA யோகா OTP'
+    : '📩 Messages • NITHYA Yoga OTP';
+  const body = lang === 'ta'
+    ? `உங்கள் 6-இலக்க OTP குறியீடு: ${cleanCode} (2 நிமிடங்கள் செல்லுபடியாகும்). யாருடனும் பகிர வேண்டாம்.`
+    : `Your NITHYA Yoga verification OTP is ${cleanCode} (valid 2 mins). Do not share this code.`;
+
+  let osNotified = false;
+  let permissionState = typeof window !== 'undefined' && 'Notification' in window
+    ? Notification.permission
+    : 'unsupported';
+
+  try { audioEngine.playSoftBell(); } catch (_) {}
+
+  // 1. Direct Android WebView JavascriptInterface heads-up notification (if present)
+  if (typeof window !== 'undefined' && window.AndroidNativeUpdater && typeof window.AndroidNativeUpdater.showNativePopupNotification === 'function') {
+    try {
+      window.AndroidNativeUpdater.showNativePopupNotification(title, body);
+      osNotified = true;
+    } catch (_) {}
+  }
+
+  // 2. Capacitor Native LocalNotifications (real Android status bar & heads-up message shade)
+  if (Capacitor.isNativePlatform()) {
+    try {
+      const perm = await LocalNotifications.checkPermissions();
+      if (perm.display !== 'granted') {
+        await LocalNotifications.requestPermissions();
+      }
+      await LocalNotifications.createChannel({
+        id: 'nithya_yoga_otp_sms',
+        name: 'OTP Security Messages',
+        description: 'Immediate heads-up delivery for verification codes',
+        importance: 5,
+        visibility: 1,
+        sound: 'beep.wav',
+        vibration: true
+      }).catch(() => {});
+      await LocalNotifications.schedule({
+        notifications: [{
+          id: notifId,
+          title,
+          body,
+          channelId: 'nithya_yoga_otp_sms',
+          smallIcon: 'ic_launcher',
+          iconColor: '#7c3aed',
+          schedule: { at: new Date(Date.now() + 150), allowWhileIdle: true },
+          extra: { type: 'otp', purpose }
+        }]
+      });
+      osNotified = true;
+    } catch (e) {
+      console.warn('[OTP Notification] Native schedule error:', e);
+    }
+  }
+
+  // 3. Web Browser System Notification (Desktop & Mobile Chrome / PWA)
+  if (!osNotified && typeof window !== 'undefined' && 'Notification' in window) {
+    try {
+      if (Notification.permission === 'default') {
+        permissionState = await Notification.requestPermission();
+      } else {
+        permissionState = Notification.permission;
+      }
+      if (permissionState === 'granted') {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
+          try {
+            const reg = await Promise.race([
+              navigator.serviceWorker.ready,
+              new Promise((_, rej) => setTimeout(() => rej(new Error('sw-timeout')), 800))
+            ]);
+            await reg.showNotification(title, {
+              body,
+              icon: 'assets/images/logo.png',
+              badge: 'assets/images/logo.png',
+              vibrate: [250, 120, 250],
+              tag: `nithya-otp-${purpose}`,
+              renotify: true,
+              requireInteraction: true
+            });
+            osNotified = true;
+          } catch (_) {
+            new Notification(title, { body, icon: 'assets/images/logo.png', tag: `nithya-otp-${purpose}` });
+            osNotified = true;
+          }
+        } else {
+          new Notification(title, { body, icon: 'assets/images/logo.png', tag: `nithya-otp-${purpose}` });
+          osNotified = true;
+        }
+      }
+    } catch (_) {}
+  }
+
+  // 4. Emit window notification event for transient top-of-screen Messages Banner when OS notification permission isn't granted
+  if (typeof window !== 'undefined') {
+    try {
+      window.dispatchEvent(new CustomEvent('nithya-otp-notification', {
+        detail: { code: cleanCode, channel, target, purpose, lang, osNotified, permission: permissionState, title, body }
+      }));
+    } catch (_) {}
+  }
+
+  return { osNotified, permission: permissionState };
+}

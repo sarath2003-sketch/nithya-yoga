@@ -1,11 +1,11 @@
 {
-  "version": "5.5.1",
-  "versionCode": 16,
+  "version": "5.5.2",
+  "versionCode": 17,
   "releaseDate": "2026-12-20",
-  "size": "24 MB",
-  "title": "NITHYA Yoga v5.5.1 Account Deletion, Auth Redirect & OTP Re-Registration Fix",
-  "titleTa": "நித்யா யோகா v5.5.1 நிரந்தர கணக்கு நீக்கம் & OTP மறு-பதிவு சரிசெய்தல்",
-  "notes": "Fixed Profile & Admin 10-second Delete Account countdown completion, full local & SQLite cleanup (freeing email/mobile for fresh OTP re-registration tests), and immediate redirect back to the Auth Gate first screen.",
+  "size": "25 MB",
+  "title": "NITHYA Yoga v5.5.2 Christmas Edition, Category Home & OTP Push Delivery",
+  "titleTa": "நித்யா யோகா v5.5.2 கிறிஸ்துமஸ் சிறப்புப் பதிப்பு, தனித்தனி பிரிவுகள் & OTP அறிவிப்பு",
+  "notes": "Streamlined MyJio/Flipkart-style Home category folders with activity summary, removed redundant Back to Home buttons while keeping bottom navigation visible on Video Call lobby, moved OTP delivery to phone/browser Notifications, added real Wikimedia yoga pose photos, live pace polls, daily mood check-in, and animated Christmas Santa sleigh & frosted winter snow effects.",
   "notesTa": "10 வினாடி கவுண்ட்டவுன் முடிந்ததும் கணக்கு முழுமையாக நீங்கி, தானாகவே முதல் உள்நுழைவு/OTP பக்கத்திற்குத் திரும்பும் படி சரிசெய்யப்பட்டது.",
   "updateType": "ota_sync",
   "apkUrl": "https://sarath2003-sketch.github.io/nithya-yoga/NITHYA-Yoga-v1.0.apk"

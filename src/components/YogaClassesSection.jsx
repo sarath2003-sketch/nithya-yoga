@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Clock, User, ChevronRight, Sparkles, Compass, Play, Pause, RotateCcw, X, Video, Heart } from 'lucide-react';
-import { ThreeDLotus } from './ThreeDIcons';
 import { audioEngine } from '../utils/audioEngine';
 import CardSplitAccordion from './CardSplitAccordion';
 import { getCurrentAccount } from '../utils/accounts';
@@ -22,7 +21,7 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       instructorTa: 'நித்யா மாஸ்டர்',
       desc: 'Build flexibility, alignment and deep breathing balance.',
       descTa: 'நெகிழ்வுத்தன்மையையும் சமநிலையையும் உருவாக்குங்கள்.',
-      img: 'assets/images/class-hatha.svg'
+      img: 'assets/images/class-thumb.jpg'
     },
     {
       id: 'cls-2',
@@ -35,7 +34,7 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       instructorTa: 'நித்யா மாஸ்டர்',
       desc: 'Dynamic breath-to-movement sequences for stamina.',
       descTa: 'வலிமையையும் சகிப்புத்தன்மையையும் மேம்படுத்துங்கள்.',
-      img: 'assets/images/class-vinyasa.svg'
+      img: 'assets/yoga-poses/vinyasa-flow.jpg'
     },
     {
       id: 'cls-3',
@@ -48,7 +47,7 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       instructorTa: 'நித்யா மாஸ்டர்',
       desc: 'High energy core activation and cardiovascular heat.',
       descTa: 'ஆற்றலையும் கவனத்தையும் அதிகரியுங்கள்.',
-      img: 'assets/images/class-power.svg'
+      img: 'assets/yoga-poses/power-yoga.jpg'
     },
     {
       id: 'cls-4',
@@ -61,24 +60,24 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       instructorTa: 'நித்யா மாஸ்டர்',
       desc: 'Deep restorative fascia relaxation and meditative stillness.',
       descTa: 'ஆழ்ந்த ஓய்வும் நெகிழ்வுத்தன்மையும்.',
-      img: 'assets/images/class-yin.svg'
+      img: 'assets/yoga-poses/yin-yoga.jpg'
     }
   ];
 
-  // Essential Daily Asanas with Visual Illustration Artwork & Chakra targeting (Reference Image 2)
+  // Essential Daily Asanas with Authentic Real-World Yoga Pose Photography & Chakra Focus
   const dailyAsanas = [
     {
       id: 'as-mermaid',
-      name: 'Mermaid Pose',
-      nameTa: 'மத்ஸ்யாசனம் (மெர்மெய்ட் நிலை)',
-      sanskrit: 'Eka Pada Rajakapotasana',
+      name: 'Kapotasana (Backbend)',
+      nameTa: 'கபோதாசனம் (முதுகு வளைவு)',
+      sanskrit: 'कपोतासन • Heart & Sacral Flow',
       chakra: 'Anahata • Heart & Sacral 💚',
       chakraTa: 'அனாகத இதய சக்கரம் 💚',
       duration: '8 min',
-      img: 'assets/images/class-vinyasa.svg',
+      img: 'assets/yoga-poses/mermaid-pose.jpg',
       benefit: 'Graceful hip flexor release, spinal backbend & heart opening',
       benefitTa: 'ஆழ்ந்த இடுப்பு நெகிழ்வு மற்றும் நெஞ்சு விரிவு',
-      bgGrad: 'linear-gradient(135deg, rgba(236,72,153,0.1), rgba(168,85,247,0.1))'
+      bgGrad: 'linear-gradient(135deg, rgba(236,72,153,0.12), rgba(168,85,247,0.12))'
     },
     {
       id: 'as-1',
@@ -88,10 +87,10 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       chakra: 'Muladhara • Root Chakra 🔴',
       chakraTa: 'மூலாதார சக்கரம் 🔴',
       duration: '5 min',
-      img: 'assets/images/class-hatha.svg',
+      img: 'assets/yoga-poses/tree-pose.jpg',
       benefit: 'Rooted earth stability, balance & nervous system focus',
       benefitTa: 'நிலைத்தன்மை மற்றும் நரம்பு மண்டல அமைதி',
-      bgGrad: 'linear-gradient(135deg, rgba(239,68,68,0.1), rgba(249,115,22,0.1))'
+      bgGrad: 'linear-gradient(135deg, rgba(239,68,68,0.12), rgba(249,115,22,0.12))'
     },
     {
       id: 'as-2',
@@ -101,10 +100,10 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       chakra: 'Anahata • Heart Chakra 💚',
       chakraTa: 'அனாகத சக்கரம் (இதயம்) 💚',
       duration: '7 min',
-      img: 'assets/images/class-power.svg',
+      img: 'assets/yoga-poses/cobra-pose.jpg',
       benefit: 'Spinal mobility, chest expansion & heart opening',
       benefitTa: 'முதுகெலும்பு வளைவு மற்றும் நெஞ்சு விரிவு',
-      bgGrad: 'linear-gradient(135deg, rgba(34,197,94,0.1), rgba(16,185,129,0.1))'
+      bgGrad: 'linear-gradient(135deg, rgba(34,197,94,0.12), rgba(16,185,129,0.12))'
     },
     {
       id: 'as-3',
@@ -114,10 +113,10 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       chakra: 'Manipura • Solar Plexus 🟡',
       chakraTa: 'மணிபூரக சக்கரம் (வயிறு) 🟡',
       duration: '6 min',
-      img: 'assets/images/class-yin.svg',
+      img: 'assets/yoga-poses/downward-dog.jpg',
       benefit: 'Total hamstring lengthen, circulation & mental clarity',
       benefitTa: 'இரத்த ஓட்டம் மற்றும் மனத் தெளிவு',
-      bgGrad: 'linear-gradient(135deg, rgba(234,179,8,0.1), rgba(245,158,11,0.1))'
+      bgGrad: 'linear-gradient(135deg, rgba(234,179,8,0.12), rgba(245,158,11,0.12))'
     },
     {
       id: 'as-4',
@@ -127,10 +126,10 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       chakra: 'Svadhisthana • Sacral Chakra 🟠',
       chakraTa: 'சுவாதிஷ்டான சக்கரம் 🟠',
       duration: '8 min',
-      img: 'assets/images/class-hatha.svg',
+      img: 'assets/yoga-poses/warrior-2.jpg',
       benefit: 'Hip opening, courage, inner warrior endurance',
       benefitTa: 'உடல் வலிமை மற்றும் தன்னம்பிக்கை',
-      bgGrad: 'linear-gradient(135deg, rgba(249,115,22,0.1), rgba(239,68,68,0.1))'
+      bgGrad: 'linear-gradient(135deg, rgba(249,115,22,0.12), rgba(239,68,68,0.12))'
     },
     {
       id: 'as-5',
@@ -140,10 +139,10 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
       chakra: 'Sahasrara • Crown Chakra 🟣',
       chakraTa: 'சஹஸ்ரார சக்கரம் (ஆன்மீகம்) 🟣',
       duration: '10 min',
-      img: 'assets/images/class-vinyasa.svg',
+      img: 'assets/yoga-poses/lotus-pose.jpg',
       benefit: 'Deep meditative Dhyana, kundalini breath alignment',
       benefitTa: 'ஆழ்ந்த தியானம் மற்றும் பிராணாயாம ஒருமைப்பாடு',
-      bgGrad: 'linear-gradient(135deg, rgba(168,85,247,0.1), rgba(139,92,246,0.1))'
+      bgGrad: 'linear-gradient(135deg, rgba(168,85,247,0.12), rgba(139,92,246,0.12))'
     }
   ];
 
@@ -202,7 +201,9 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
     <div className="dashboard-card yoga-classes-card">
       <div className="yoga-card-header-row">
         <h3 className="yoga-card-title-main">
-          <span className="yoga-header-lotus-wrap"><ThreeDLotus size={24} /></span>
+          <span className="yoga-header-lotus-wrap">
+            <img src="assets/images/yoga-lotus-emblem.png" alt="Yoga Padmasana" className="yoga-header-emblem-img" />
+          </span>
           <span>{lang === 'ta' ? 'யோகா & ஆசன வழிகாட்டி' : 'Yoga Classes & Asanas'}</span>
         </h3>
         <button
@@ -228,7 +229,7 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
           className={`yoga-tab-pill ${activeTab === 'asanas' ? 'active' : ''}`}
           onClick={() => setActiveTab('asanas')}
         >
-          {lang === 'ta' ? '🪷 சக்கர ஆசனங்கள்' : '🪷 Daily Asanas (5)'}
+          {lang === 'ta' ? '🪷 சக்கர ஆசனங்கள் (6)' : '🪷 Daily Asanas (6)'}
         </button>
         <button
           type="button"
@@ -323,7 +324,7 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
                 {/* 1. Left: Fixed Square Thumbnail Container (fixes stretched/skewed SVGs) */}
                 <div className="asana-thumb-wrap">
                   <img
-                    src={as.img || 'assets/images/class-hatha.svg'}
+                    src={as.img || 'assets/images/class-thumb.jpg'}
                     alt={as.name}
                     className="asana-thumb-img"
                   />
@@ -403,7 +404,13 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
             </button>
 
             <div className="yoga-modal-head">
-              <div className="yoga-modal-icon-box">🧘</div>
+              <div className="yoga-modal-photo-badge">
+                <img
+                  src={activeClassModal.img || 'assets/images/class-thumb.jpg'}
+                  alt={activeClassModal.title}
+                  className="yoga-modal-photo-img"
+                />
+              </div>
               <div style={{ minWidth: 0, flex: 1 }}>
                 <h3 className="yoga-modal-title">
                   {lang === 'ta' && activeClassModal.titleTa ? activeClassModal.titleTa : activeClassModal.title}
@@ -513,6 +520,16 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
               </p>
             </div>
 
+            {activeAsanaModal.img && (
+              <div className="asana-modal-photo-banner">
+                <img
+                  src={activeAsanaModal.img}
+                  alt={activeAsanaModal.name}
+                  className="asana-modal-photo-img"
+                />
+              </div>
+            )}
+
             <div className="yoga-modal-outline-box">
               <p style={{ margin: 0, fontSize: '12.5px', lineHeight: 1.5 }}>
                 ✨ <strong>{lang === 'ta' ? 'நன்மைகள்:' : 'Benefits:'}</strong>{' '}
@@ -591,7 +608,9 @@ export default function YogaClassesSection({ onSelectClass, onShowAll, lang = 'e
             </button>
 
             <div className="yoga-modal-head">
-              <div className="yoga-header-lotus-wrap"><ThreeDLotus size={24} /></div>
+              <div className="yoga-header-lotus-wrap">
+                <img src="assets/images/yoga-lotus-emblem.png" alt="Yoga Padmasana" className="yoga-header-emblem-img" />
+              </div>
               <div>
                 <h3 className="yoga-modal-title">
                   {lang === 'ta' ? 'அனைத்து யோகா பாடங்கள் & வழிகாட்டி' : 'All Yoga Lessons & Full Curriculum'}

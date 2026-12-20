@@ -27118,36 +27118,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
   });
 
-  // node_modules/lucide-react/dist/esm/icons/compass.mjs
-  var __iconData19, Compass;
-  var init_compass = __esm({
-    "node_modules/lucide-react/dist/esm/icons/compass.mjs"() {
-      init_createLucideIcon();
-      __iconData19 = {
-        name: "compass",
-        size: 24,
-        node: [
-          ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-          [
-            "path",
-            {
-              d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",
-              key: "9ktpf1"
-            }
-          ]
-        ]
-      };
-      __iconData19.node;
-      Compass = createLucideIcon(__iconData19);
-    }
-  });
-
   // node_modules/lucide-react/dist/esm/icons/copy.mjs
-  var __iconData20, Copy;
+  var __iconData19, Copy;
   var init_copy = __esm({
     "node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
       init_createLucideIcon();
-      __iconData20 = {
+      __iconData19 = {
         name: "copy",
         size: 24,
         node: [
@@ -27155,17 +27131,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
         ]
       };
-      __iconData20.node;
-      Copy = createLucideIcon(__iconData20);
+      __iconData19.node;
+      Copy = createLucideIcon(__iconData19);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/crown.mjs
-  var __iconData21, Crown;
+  var __iconData20, Crown;
   var init_crown = __esm({
     "node_modules/lucide-react/dist/esm/icons/crown.mjs"() {
       init_createLucideIcon();
-      __iconData21 = {
+      __iconData20 = {
         name: "crown",
         size: 24,
         node: [
@@ -27179,17 +27155,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M5 21h14", key: "11awu3" }]
         ]
       };
-      __iconData21.node;
-      Crown = createLucideIcon(__iconData21);
+      __iconData20.node;
+      Crown = createLucideIcon(__iconData20);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/database.mjs
-  var __iconData22, Database;
+  var __iconData21, Database;
   var init_database = __esm({
     "node_modules/lucide-react/dist/esm/icons/database.mjs"() {
       init_createLucideIcon();
-      __iconData22 = {
+      __iconData21 = {
         name: "database",
         size: 24,
         node: [
@@ -27198,17 +27174,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
         ]
       };
-      __iconData22.node;
-      Database = createLucideIcon(__iconData22);
+      __iconData21.node;
+      Database = createLucideIcon(__iconData21);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/download.mjs
-  var __iconData23, Download;
+  var __iconData22, Download;
   var init_download = __esm({
     "node_modules/lucide-react/dist/esm/icons/download.mjs"() {
       init_createLucideIcon();
-      __iconData23 = {
+      __iconData22 = {
         name: "download",
         size: 24,
         node: [
@@ -27217,17 +27193,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
         ]
       };
-      __iconData23.node;
-      Download = createLucideIcon(__iconData23);
+      __iconData22.node;
+      Download = createLucideIcon(__iconData22);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/external-link.mjs
-  var __iconData24, ExternalLink;
+  var __iconData23, ExternalLink;
   var init_external_link = __esm({
     "node_modules/lucide-react/dist/esm/icons/external-link.mjs"() {
       init_createLucideIcon();
-      __iconData24 = {
+      __iconData23 = {
         name: "external-link",
         size: 24,
         node: [
@@ -27236,17 +27212,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
         ]
       };
-      __iconData24.node;
-      ExternalLink = createLucideIcon(__iconData24);
+      __iconData23.node;
+      ExternalLink = createLucideIcon(__iconData23);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/eye-off.mjs
-  var __iconData25, EyeOff;
+  var __iconData24, EyeOff;
   var init_eye_off = __esm({
     "node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
       init_createLucideIcon();
-      __iconData25 = {
+      __iconData24 = {
         name: "eye-off",
         size: 24,
         node: [
@@ -27268,17 +27244,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m2 2 20 20", key: "1ooewy" }]
         ]
       };
-      __iconData25.node;
-      EyeOff = createLucideIcon(__iconData25);
+      __iconData24.node;
+      EyeOff = createLucideIcon(__iconData24);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/eye.mjs
-  var __iconData26, Eye;
+  var __iconData25, Eye;
   var init_eye = __esm({
     "node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
       init_createLucideIcon();
-      __iconData26 = {
+      __iconData25 = {
         name: "eye",
         size: 24,
         node: [
@@ -27292,17 +27268,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
         ]
       };
-      __iconData26.node;
-      Eye = createLucideIcon(__iconData26);
+      __iconData25.node;
+      Eye = createLucideIcon(__iconData25);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/file-text.mjs
-  var __iconData27, FileText;
+  var __iconData26, FileText;
   var init_file_text = __esm({
     "node_modules/lucide-react/dist/esm/icons/file-text.mjs"() {
       init_createLucideIcon();
-      __iconData27 = {
+      __iconData26 = {
         name: "file-text",
         size: 24,
         node: [
@@ -27319,17 +27295,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M16 17H8", key: "z1uh3a" }]
         ]
       };
-      __iconData27.node;
-      FileText = createLucideIcon(__iconData27);
+      __iconData26.node;
+      FileText = createLucideIcon(__iconData26);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/fingerprint-pattern.mjs
-  var __iconData28, FingerprintPattern;
+  var __iconData27, FingerprintPattern;
   var init_fingerprint_pattern = __esm({
     "node_modules/lucide-react/dist/esm/icons/fingerprint-pattern.mjs"() {
       init_createLucideIcon();
-      __iconData28 = {
+      __iconData27 = {
         name: "fingerprint-pattern",
         size: 24,
         node: [
@@ -27345,17 +27321,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["fingerprint"]
       };
-      __iconData28.node;
-      FingerprintPattern = createLucideIcon(__iconData28);
+      __iconData27.node;
+      FingerprintPattern = createLucideIcon(__iconData27);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/flame.mjs
-  var __iconData29, Flame;
+  var __iconData28, Flame;
   var init_flame = __esm({
     "node_modules/lucide-react/dist/esm/icons/flame.mjs"() {
       init_createLucideIcon();
-      __iconData29 = {
+      __iconData28 = {
         name: "flame",
         size: 24,
         node: [
@@ -27368,17 +27344,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData29.node;
-      Flame = createLucideIcon(__iconData29);
+      __iconData28.node;
+      Flame = createLucideIcon(__iconData28);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/flower-2.mjs
-  var __iconData30, Flower2;
+  var __iconData29, Flower2;
   var init_flower_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/flower-2.mjs"() {
       init_createLucideIcon();
-      __iconData30 = {
+      __iconData29 = {
         name: "flower-2",
         size: 24,
         node: [
@@ -27395,17 +27371,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z", key: "ufn41s" }]
         ]
       };
-      __iconData30.node;
-      Flower2 = createLucideIcon(__iconData30);
+      __iconData29.node;
+      Flower2 = createLucideIcon(__iconData29);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/globe.mjs
-  var __iconData31, Globe;
+  var __iconData30, Globe;
   var init_globe = __esm({
     "node_modules/lucide-react/dist/esm/icons/globe.mjs"() {
       init_createLucideIcon();
-      __iconData31 = {
+      __iconData30 = {
         name: "globe",
         size: 24,
         node: [
@@ -27414,17 +27390,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M2 12h20", key: "9i4pu4" }]
         ]
       };
-      __iconData31.node;
-      Globe = createLucideIcon(__iconData31);
+      __iconData30.node;
+      Globe = createLucideIcon(__iconData30);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/hand.mjs
-  var __iconData32, Hand;
+  var __iconData31, Hand;
   var init_hand = __esm({
     "node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
       init_createLucideIcon();
-      __iconData32 = {
+      __iconData31 = {
         name: "hand",
         size: 24,
         node: [
@@ -27440,17 +27416,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData32.node;
-      Hand = createLucideIcon(__iconData32);
+      __iconData31.node;
+      Hand = createLucideIcon(__iconData31);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/headphones.mjs
-  var __iconData33, Headphones;
+  var __iconData32, Headphones;
   var init_headphones = __esm({
     "node_modules/lucide-react/dist/esm/icons/headphones.mjs"() {
       init_createLucideIcon();
-      __iconData33 = {
+      __iconData32 = {
         name: "headphones",
         size: 24,
         node: [
@@ -27463,17 +27439,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData33.node;
-      Headphones = createLucideIcon(__iconData33);
+      __iconData32.node;
+      Headphones = createLucideIcon(__iconData32);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/heart.mjs
-  var __iconData34, Heart;
+  var __iconData33, Heart;
   var init_heart = __esm({
     "node_modules/lucide-react/dist/esm/icons/heart.mjs"() {
       init_createLucideIcon();
-      __iconData34 = {
+      __iconData33 = {
         name: "heart",
         size: 24,
         node: [
@@ -27486,17 +27462,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData34.node;
-      Heart = createLucideIcon(__iconData34);
+      __iconData33.node;
+      Heart = createLucideIcon(__iconData33);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/house.mjs
-  var __iconData35, House;
+  var __iconData34, House;
   var init_house = __esm({
     "node_modules/lucide-react/dist/esm/icons/house.mjs"() {
       init_createLucideIcon();
-      __iconData35 = {
+      __iconData34 = {
         name: "house",
         size: 24,
         node: [
@@ -27511,17 +27487,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["home"]
       };
-      __iconData35.node;
-      House = createLucideIcon(__iconData35);
+      __iconData34.node;
+      House = createLucideIcon(__iconData34);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/key-round.mjs
-  var __iconData36, KeyRound;
+  var __iconData35, KeyRound;
   var init_key_round = __esm({
     "node_modules/lucide-react/dist/esm/icons/key-round.mjs"() {
       init_createLucideIcon();
-      __iconData36 = {
+      __iconData35 = {
         name: "key-round",
         size: 24,
         node: [
@@ -27535,17 +27511,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor", key: "w0ekpg" }]
         ]
       };
-      __iconData36.node;
-      KeyRound = createLucideIcon(__iconData36);
+      __iconData35.node;
+      KeyRound = createLucideIcon(__iconData35);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/key.mjs
-  var __iconData37, Key;
+  var __iconData36, Key;
   var init_key = __esm({
     "node_modules/lucide-react/dist/esm/icons/key.mjs"() {
       init_createLucideIcon();
-      __iconData37 = {
+      __iconData36 = {
         name: "key",
         size: 24,
         node: [
@@ -27557,17 +27533,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "15.5", cy: "7.5", r: "5.5", key: "4wxmhb" }]
         ]
       };
-      __iconData37.node;
-      Key = createLucideIcon(__iconData37);
+      __iconData36.node;
+      Key = createLucideIcon(__iconData36);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/layers.mjs
-  var __iconData38, Layers;
+  var __iconData37, Layers;
   var init_layers = __esm({
     "node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
       init_createLucideIcon();
-      __iconData38 = {
+      __iconData37 = {
         name: "layers",
         size: 24,
         node: [
@@ -27595,17 +27571,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["layers-3"]
       };
-      __iconData38.node;
-      Layers = createLucideIcon(__iconData38);
+      __iconData37.node;
+      Layers = createLucideIcon(__iconData37);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
-  var __iconData39, LayoutGrid;
+  var __iconData38, LayoutGrid;
   var init_layout_grid = __esm({
     "node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
       init_createLucideIcon();
-      __iconData39 = {
+      __iconData38 = {
         name: "layout-grid",
         size: 24,
         node: [
@@ -27615,17 +27591,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
         ]
       };
-      __iconData39.node;
-      LayoutGrid = createLucideIcon(__iconData39);
+      __iconData38.node;
+      LayoutGrid = createLucideIcon(__iconData38);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/link.mjs
-  var __iconData40, Link2;
+  var __iconData39, Link2;
   var init_link = __esm({
     "node_modules/lucide-react/dist/esm/icons/link.mjs"() {
       init_createLucideIcon();
-      __iconData40 = {
+      __iconData39 = {
         name: "link",
         size: 24,
         node: [
@@ -27633,17 +27609,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71", key: "19qd67" }]
         ]
       };
-      __iconData40.node;
-      Link2 = createLucideIcon(__iconData40);
+      __iconData39.node;
+      Link2 = createLucideIcon(__iconData39);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/list-checks.mjs
-  var __iconData41, ListChecks;
+  var __iconData40, ListChecks;
   var init_list_checks = __esm({
     "node_modules/lucide-react/dist/esm/icons/list-checks.mjs"() {
       init_createLucideIcon();
-      __iconData41 = {
+      __iconData40 = {
         name: "list-checks",
         size: 24,
         node: [
@@ -27654,17 +27630,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
         ]
       };
-      __iconData41.node;
-      ListChecks = createLucideIcon(__iconData41);
+      __iconData40.node;
+      ListChecks = createLucideIcon(__iconData40);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/list-filter.mjs
-  var __iconData42, ListFilter;
+  var __iconData41, ListFilter;
   var init_list_filter = __esm({
     "node_modules/lucide-react/dist/esm/icons/list-filter.mjs"() {
       init_createLucideIcon();
-      __iconData42 = {
+      __iconData41 = {
         name: "list-filter",
         size: 24,
         node: [
@@ -27673,17 +27649,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M9 19h6", key: "456am0" }]
         ]
       };
-      __iconData42.node;
-      ListFilter = createLucideIcon(__iconData42);
+      __iconData41.node;
+      ListFilter = createLucideIcon(__iconData41);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/lock.mjs
-  var __iconData43, Lock;
+  var __iconData42, Lock;
   var init_lock = __esm({
     "node_modules/lucide-react/dist/esm/icons/lock.mjs"() {
       init_createLucideIcon();
-      __iconData43 = {
+      __iconData42 = {
         name: "lock",
         size: 24,
         node: [
@@ -27691,17 +27667,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
         ]
       };
-      __iconData43.node;
-      Lock = createLucideIcon(__iconData43);
+      __iconData42.node;
+      Lock = createLucideIcon(__iconData42);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/log-in.mjs
-  var __iconData44, LogIn;
+  var __iconData43, LogIn;
   var init_log_in = __esm({
     "node_modules/lucide-react/dist/esm/icons/log-in.mjs"() {
       init_createLucideIcon();
-      __iconData44 = {
+      __iconData43 = {
         name: "log-in",
         size: 24,
         node: [
@@ -27710,17 +27686,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4", key: "u53s6r" }]
         ]
       };
-      __iconData44.node;
-      LogIn = createLucideIcon(__iconData44);
+      __iconData43.node;
+      LogIn = createLucideIcon(__iconData43);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/log-out.mjs
-  var __iconData45, LogOut;
+  var __iconData44, LogOut;
   var init_log_out = __esm({
     "node_modules/lucide-react/dist/esm/icons/log-out.mjs"() {
       init_createLucideIcon();
-      __iconData45 = {
+      __iconData44 = {
         name: "log-out",
         size: 24,
         node: [
@@ -27729,17 +27705,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
         ]
       };
-      __iconData45.node;
-      LogOut = createLucideIcon(__iconData45);
+      __iconData44.node;
+      LogOut = createLucideIcon(__iconData44);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/mail.mjs
-  var __iconData46, Mail;
+  var __iconData45, Mail;
   var init_mail = __esm({
     "node_modules/lucide-react/dist/esm/icons/mail.mjs"() {
       init_createLucideIcon();
-      __iconData46 = {
+      __iconData45 = {
         name: "mail",
         size: 24,
         node: [
@@ -27747,17 +27723,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
         ]
       };
-      __iconData46.node;
-      Mail = createLucideIcon(__iconData46);
+      __iconData45.node;
+      Mail = createLucideIcon(__iconData45);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/maximize-2.mjs
-  var __iconData47, Maximize2;
+  var __iconData46, Maximize2;
   var init_maximize_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/maximize-2.mjs"() {
       init_createLucideIcon();
-      __iconData47 = {
+      __iconData46 = {
         name: "maximize-2",
         size: 24,
         node: [
@@ -27767,17 +27743,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M9 21H3v-6", key: "wtvkvv" }]
         ]
       };
-      __iconData47.node;
-      Maximize2 = createLucideIcon(__iconData47);
+      __iconData46.node;
+      Maximize2 = createLucideIcon(__iconData46);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/message-square.mjs
-  var __iconData48, MessageSquare;
+  var __iconData47, MessageSquare;
   var init_message_square = __esm({
     "node_modules/lucide-react/dist/esm/icons/message-square.mjs"() {
       init_createLucideIcon();
-      __iconData48 = {
+      __iconData47 = {
         name: "message-square",
         size: 24,
         node: [
@@ -27790,17 +27766,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData48.node;
-      MessageSquare = createLucideIcon(__iconData48);
+      __iconData47.node;
+      MessageSquare = createLucideIcon(__iconData47);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/mic-off.mjs
-  var __iconData49, MicOff;
+  var __iconData48, MicOff;
   var init_mic_off = __esm({
     "node_modules/lucide-react/dist/esm/icons/mic-off.mjs"() {
       init_createLucideIcon();
-      __iconData49 = {
+      __iconData48 = {
         name: "mic-off",
         size: 24,
         node: [
@@ -27812,17 +27788,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M9 9v3a3 3 0 0 0 5.12 2.12", key: "r2i35w" }]
         ]
       };
-      __iconData49.node;
-      MicOff = createLucideIcon(__iconData49);
+      __iconData48.node;
+      MicOff = createLucideIcon(__iconData48);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/mic.mjs
-  var __iconData50, Mic;
+  var __iconData49, Mic;
   var init_mic = __esm({
     "node_modules/lucide-react/dist/esm/icons/mic.mjs"() {
       init_createLucideIcon();
-      __iconData50 = {
+      __iconData49 = {
         name: "mic",
         size: 24,
         node: [
@@ -27831,17 +27807,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["rect", { x: "9", y: "2", width: "6", height: "13", rx: "3", key: "s6n7sd" }]
         ]
       };
-      __iconData50.node;
-      Mic = createLucideIcon(__iconData50);
+      __iconData49.node;
+      Mic = createLucideIcon(__iconData49);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/minimize-2.mjs
-  var __iconData51, Minimize2;
+  var __iconData50, Minimize2;
   var init_minimize_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/minimize-2.mjs"() {
       init_createLucideIcon();
-      __iconData51 = {
+      __iconData50 = {
         name: "minimize-2",
         size: 24,
         node: [
@@ -27851,17 +27827,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M4 14h6v6", key: "rmj7iw" }]
         ]
       };
-      __iconData51.node;
-      Minimize2 = createLucideIcon(__iconData51);
+      __iconData50.node;
+      Minimize2 = createLucideIcon(__iconData50);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/palette.mjs
-  var __iconData52, Palette;
+  var __iconData51, Palette;
   var init_palette = __esm({
     "node_modules/lucide-react/dist/esm/icons/palette.mjs"() {
       init_createLucideIcon();
-      __iconData52 = {
+      __iconData51 = {
         name: "palette",
         size: 24,
         node: [
@@ -27878,17 +27854,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
         ]
       };
-      __iconData52.node;
-      Palette = createLucideIcon(__iconData52);
+      __iconData51.node;
+      Palette = createLucideIcon(__iconData51);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/pause.mjs
-  var __iconData53, Pause;
+  var __iconData52, Pause;
   var init_pause = __esm({
     "node_modules/lucide-react/dist/esm/icons/pause.mjs"() {
       init_createLucideIcon();
-      __iconData53 = {
+      __iconData52 = {
         name: "pause",
         size: 24,
         node: [
@@ -27896,17 +27872,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["rect", { x: "5", y: "3", width: "5", height: "18", rx: "1", key: "1wsw3u" }]
         ]
       };
-      __iconData53.node;
-      Pause = createLucideIcon(__iconData53);
+      __iconData52.node;
+      Pause = createLucideIcon(__iconData52);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/pen-line.mjs
-  var __iconData54, PenLine;
+  var __iconData53, PenLine;
   var init_pen_line = __esm({
     "node_modules/lucide-react/dist/esm/icons/pen-line.mjs"() {
       init_createLucideIcon();
-      __iconData54 = {
+      __iconData53 = {
         name: "pen-line",
         size: 24,
         node: [
@@ -27921,17 +27897,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["edit-3"]
       };
-      __iconData54.node;
-      PenLine = createLucideIcon(__iconData54);
+      __iconData53.node;
+      PenLine = createLucideIcon(__iconData53);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/phone-call.mjs
-  var __iconData55, PhoneCall;
+  var __iconData54, PhoneCall;
   var init_phone_call = __esm({
     "node_modules/lucide-react/dist/esm/icons/phone-call.mjs"() {
       init_createLucideIcon();
-      __iconData55 = {
+      __iconData54 = {
         name: "phone-call",
         size: 24,
         node: [
@@ -27946,17 +27922,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData55.node;
-      PhoneCall = createLucideIcon(__iconData55);
+      __iconData54.node;
+      PhoneCall = createLucideIcon(__iconData54);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/phone-off.mjs
-  var __iconData56, PhoneOff;
+  var __iconData55, PhoneOff;
   var init_phone_off = __esm({
     "node_modules/lucide-react/dist/esm/icons/phone-off.mjs"() {
       init_createLucideIcon();
-      __iconData56 = {
+      __iconData55 = {
         name: "phone-off",
         size: 24,
         node: [
@@ -27977,17 +27953,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData56.node;
-      PhoneOff = createLucideIcon(__iconData56);
+      __iconData55.node;
+      PhoneOff = createLucideIcon(__iconData55);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/phone.mjs
-  var __iconData57, Phone;
+  var __iconData56, Phone;
   var init_phone = __esm({
     "node_modules/lucide-react/dist/esm/icons/phone.mjs"() {
       init_createLucideIcon();
-      __iconData57 = {
+      __iconData56 = {
         name: "phone",
         size: 24,
         node: [
@@ -28000,17 +27976,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData57.node;
-      Phone = createLucideIcon(__iconData57);
+      __iconData56.node;
+      Phone = createLucideIcon(__iconData56);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/play.mjs
-  var __iconData58, Play;
+  var __iconData57, Play;
   var init_play = __esm({
     "node_modules/lucide-react/dist/esm/icons/play.mjs"() {
       init_createLucideIcon();
-      __iconData58 = {
+      __iconData57 = {
         name: "play",
         size: 24,
         node: [
@@ -28023,17 +27999,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData58.node;
-      Play = createLucideIcon(__iconData58);
+      __iconData57.node;
+      Play = createLucideIcon(__iconData57);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/plus.mjs
-  var __iconData59, Plus;
+  var __iconData58, Plus;
   var init_plus = __esm({
     "node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
       init_createLucideIcon();
-      __iconData59 = {
+      __iconData58 = {
         name: "plus",
         size: 24,
         node: [
@@ -28041,17 +28017,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M12 5v14", key: "s699le" }]
         ]
       };
-      __iconData59.node;
-      Plus = createLucideIcon(__iconData59);
+      __iconData58.node;
+      Plus = createLucideIcon(__iconData58);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/radio.mjs
-  var __iconData60, Radio;
+  var __iconData59, Radio;
   var init_radio = __esm({
     "node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
       init_createLucideIcon();
-      __iconData60 = {
+      __iconData59 = {
         name: "radio",
         size: 24,
         node: [
@@ -28062,17 +28038,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
         ]
       };
-      __iconData60.node;
-      Radio = createLucideIcon(__iconData60);
+      __iconData59.node;
+      Radio = createLucideIcon(__iconData59);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
-  var __iconData61, RefreshCw;
+  var __iconData60, RefreshCw;
   var init_refresh_cw = __esm({
     "node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
       init_createLucideIcon();
-      __iconData61 = {
+      __iconData60 = {
         name: "refresh-cw",
         size: 24,
         node: [
@@ -28082,17 +28058,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M8 16H3v5", key: "1cv678" }]
         ]
       };
-      __iconData61.node;
-      RefreshCw = createLucideIcon(__iconData61);
+      __iconData60.node;
+      RefreshCw = createLucideIcon(__iconData60);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/repeat.mjs
-  var __iconData62, Repeat;
+  var __iconData61, Repeat;
   var init_repeat = __esm({
     "node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
       init_createLucideIcon();
-      __iconData62 = {
+      __iconData61 = {
         name: "repeat",
         size: 24,
         node: [
@@ -28102,17 +28078,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
         ]
       };
-      __iconData62.node;
-      Repeat = createLucideIcon(__iconData62);
+      __iconData61.node;
+      Repeat = createLucideIcon(__iconData61);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
-  var __iconData63, RotateCcw;
+  var __iconData62, RotateCcw;
   var init_rotate_ccw = __esm({
     "node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs"() {
       init_createLucideIcon();
-      __iconData63 = {
+      __iconData62 = {
         name: "rotate-ccw",
         size: 24,
         node: [
@@ -28120,17 +28096,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
         ]
       };
-      __iconData63.node;
-      RotateCcw = createLucideIcon(__iconData63);
+      __iconData62.node;
+      RotateCcw = createLucideIcon(__iconData62);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/save.mjs
-  var __iconData64, Save;
+  var __iconData63, Save;
   var init_save = __esm({
     "node_modules/lucide-react/dist/esm/icons/save.mjs"() {
       init_createLucideIcon();
-      __iconData64 = {
+      __iconData63 = {
         name: "save",
         size: 24,
         node: [
@@ -28145,17 +28121,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
         ]
       };
-      __iconData64.node;
-      Save = createLucideIcon(__iconData64);
+      __iconData63.node;
+      Save = createLucideIcon(__iconData63);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconData65, Search;
+  var __iconData64, Search;
   var init_search = __esm({
     "node_modules/lucide-react/dist/esm/icons/search.mjs"() {
       init_createLucideIcon();
-      __iconData65 = {
+      __iconData64 = {
         name: "search",
         size: 24,
         node: [
@@ -28163,17 +28139,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
         ]
       };
-      __iconData65.node;
-      Search = createLucideIcon(__iconData65);
+      __iconData64.node;
+      Search = createLucideIcon(__iconData64);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/send.mjs
-  var __iconData66, Send;
+  var __iconData65, Send;
   var init_send = __esm({
     "node_modules/lucide-react/dist/esm/icons/send.mjs"() {
       init_createLucideIcon();
-      __iconData66 = {
+      __iconData65 = {
         name: "send",
         size: 24,
         node: [
@@ -28187,17 +28163,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
         ]
       };
-      __iconData66.node;
-      Send = createLucideIcon(__iconData66);
+      __iconData65.node;
+      Send = createLucideIcon(__iconData65);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/settings.mjs
-  var __iconData67, Settings;
+  var __iconData66, Settings;
   var init_settings = __esm({
     "node_modules/lucide-react/dist/esm/icons/settings.mjs"() {
       init_createLucideIcon();
-      __iconData67 = {
+      __iconData66 = {
         name: "settings",
         size: 24,
         node: [
@@ -28211,17 +28187,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
         ]
       };
-      __iconData67.node;
-      Settings = createLucideIcon(__iconData67);
+      __iconData66.node;
+      Settings = createLucideIcon(__iconData66);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/share-2.mjs
-  var __iconData68, Share2;
+  var __iconData67, Share2;
   var init_share_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/share-2.mjs"() {
       init_createLucideIcon();
-      __iconData68 = {
+      __iconData67 = {
         name: "share-2",
         size: 24,
         node: [
@@ -28232,17 +28208,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["line", { x1: "15.41", x2: "8.59", y1: "6.51", y2: "10.49", key: "1n3mei" }]
         ]
       };
-      __iconData68.node;
-      Share2 = createLucideIcon(__iconData68);
+      __iconData67.node;
+      Share2 = createLucideIcon(__iconData67);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/shield-alert.mjs
-  var __iconData69, ShieldAlert;
+  var __iconData68, ShieldAlert;
   var init_shield_alert = __esm({
     "node_modules/lucide-react/dist/esm/icons/shield-alert.mjs"() {
       init_createLucideIcon();
-      __iconData69 = {
+      __iconData68 = {
         name: "shield-alert",
         size: 24,
         node: [
@@ -28257,17 +28233,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M12 16h.01", key: "1drbdi" }]
         ]
       };
-      __iconData69.node;
-      ShieldAlert = createLucideIcon(__iconData69);
+      __iconData68.node;
+      ShieldAlert = createLucideIcon(__iconData68);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/shield-check.mjs
-  var __iconData70, ShieldCheck;
+  var __iconData69, ShieldCheck;
   var init_shield_check = __esm({
     "node_modules/lucide-react/dist/esm/icons/shield-check.mjs"() {
       init_createLucideIcon();
-      __iconData70 = {
+      __iconData69 = {
         name: "shield-check",
         size: 24,
         node: [
@@ -28281,17 +28257,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
         ]
       };
-      __iconData70.node;
-      ShieldCheck = createLucideIcon(__iconData70);
+      __iconData69.node;
+      ShieldCheck = createLucideIcon(__iconData69);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/shuffle.mjs
-  var __iconData71, Shuffle;
+  var __iconData70, Shuffle;
   var init_shuffle = __esm({
     "node_modules/lucide-react/dist/esm/icons/shuffle.mjs"() {
       init_createLucideIcon();
-      __iconData71 = {
+      __iconData70 = {
         name: "shuffle",
         size: 24,
         node: [
@@ -28302,17 +28278,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45", key: "os18l9" }]
         ]
       };
-      __iconData71.node;
-      Shuffle = createLucideIcon(__iconData71);
+      __iconData70.node;
+      Shuffle = createLucideIcon(__iconData70);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/skip-back.mjs
-  var __iconData72, SkipBack;
+  var __iconData71, SkipBack;
   var init_skip_back = __esm({
     "node_modules/lucide-react/dist/esm/icons/skip-back.mjs"() {
       init_createLucideIcon();
-      __iconData72 = {
+      __iconData71 = {
         name: "skip-back",
         size: 24,
         node: [
@@ -28326,17 +28302,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M3 20V4", key: "1ptbpl" }]
         ]
       };
-      __iconData72.node;
-      SkipBack = createLucideIcon(__iconData72);
+      __iconData71.node;
+      SkipBack = createLucideIcon(__iconData71);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
-  var __iconData73, SkipForward;
+  var __iconData72, SkipForward;
   var init_skip_forward = __esm({
     "node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
       init_createLucideIcon();
-      __iconData73 = {
+      __iconData72 = {
         name: "skip-forward",
         size: 24,
         node: [
@@ -28350,17 +28326,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         ]
       };
-      __iconData73.node;
-      SkipForward = createLucideIcon(__iconData73);
+      __iconData72.node;
+      SkipForward = createLucideIcon(__iconData72);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
-  var __iconData74, SlidersHorizontal;
+  var __iconData73, SlidersHorizontal;
   var init_sliders_horizontal = __esm({
     "node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
       init_createLucideIcon();
-      __iconData74 = {
+      __iconData73 = {
         name: "sliders-horizontal",
         size: 24,
         node: [
@@ -28375,17 +28351,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M8 12H3", key: "a7s4jb" }]
         ]
       };
-      __iconData74.node;
-      SlidersHorizontal = createLucideIcon(__iconData74);
+      __iconData73.node;
+      SlidersHorizontal = createLucideIcon(__iconData73);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/smartphone.mjs
-  var __iconData75, Smartphone;
+  var __iconData74, Smartphone;
   var init_smartphone = __esm({
     "node_modules/lucide-react/dist/esm/icons/smartphone.mjs"() {
       init_createLucideIcon();
-      __iconData75 = {
+      __iconData74 = {
         name: "smartphone",
         size: 24,
         node: [
@@ -28393,17 +28369,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M12 18h.01", key: "mhygvu" }]
         ]
       };
-      __iconData75.node;
-      Smartphone = createLucideIcon(__iconData75);
+      __iconData74.node;
+      Smartphone = createLucideIcon(__iconData74);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/sparkles.mjs
-  var __iconData76, Sparkles;
+  var __iconData75, Sparkles;
   var init_sparkles = __esm({
     "node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
       init_createLucideIcon();
-      __iconData76 = {
+      __iconData75 = {
         name: "sparkles",
         size: 24,
         node: [
@@ -28420,17 +28396,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["stars"]
       };
-      __iconData76.node;
-      Sparkles = createLucideIcon(__iconData76);
+      __iconData75.node;
+      Sparkles = createLucideIcon(__iconData75);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/square-centerline-dashed-horizontal.mjs
-  var __iconData77, SquareCenterlineDashedHorizontal;
+  var __iconData76, SquareCenterlineDashedHorizontal;
   var init_square_centerline_dashed_horizontal = __esm({
     "node_modules/lucide-react/dist/esm/icons/square-centerline-dashed-horizontal.mjs"() {
       init_createLucideIcon();
-      __iconData77 = {
+      __iconData76 = {
         name: "square-centerline-dashed-horizontal",
         size: 24,
         node: [
@@ -28443,32 +28419,32 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["flip-horizontal"]
       };
-      __iconData77.node;
-      SquareCenterlineDashedHorizontal = createLucideIcon(__iconData77);
+      __iconData76.node;
+      SquareCenterlineDashedHorizontal = createLucideIcon(__iconData76);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/square.mjs
-  var __iconData78, Square;
+  var __iconData77, Square;
   var init_square = __esm({
     "node_modules/lucide-react/dist/esm/icons/square.mjs"() {
       init_createLucideIcon();
-      __iconData78 = {
+      __iconData77 = {
         name: "square",
         size: 24,
         node: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }]]
       };
-      __iconData78.node;
-      Square = createLucideIcon(__iconData78);
+      __iconData77.node;
+      Square = createLucideIcon(__iconData77);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/sun.mjs
-  var __iconData79, Sun;
+  var __iconData78, Sun;
   var init_sun = __esm({
     "node_modules/lucide-react/dist/esm/icons/sun.mjs"() {
       init_createLucideIcon();
-      __iconData79 = {
+      __iconData78 = {
         name: "sun",
         size: 24,
         node: [
@@ -28483,17 +28459,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m19.07 4.93-1.41 1.41", key: "1shlcs" }]
         ]
       };
-      __iconData79.node;
-      Sun = createLucideIcon(__iconData79);
+      __iconData78.node;
+      Sun = createLucideIcon(__iconData78);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/switch-camera.mjs
-  var __iconData80, SwitchCamera;
+  var __iconData79, SwitchCamera;
   var init_switch_camera = __esm({
     "node_modules/lucide-react/dist/esm/icons/switch-camera.mjs"() {
       init_createLucideIcon();
-      __iconData80 = {
+      __iconData79 = {
         name: "switch-camera",
         size: 24,
         node: [
@@ -28504,17 +28480,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m6 2 3 3-3 3", key: "1fnbkv" }]
         ]
       };
-      __iconData80.node;
-      SwitchCamera = createLucideIcon(__iconData80);
+      __iconData79.node;
+      SwitchCamera = createLucideIcon(__iconData79);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/tag.mjs
-  var __iconData81, Tag;
+  var __iconData80, Tag;
   var init_tag = __esm({
     "node_modules/lucide-react/dist/esm/icons/tag.mjs"() {
       init_createLucideIcon();
-      __iconData81 = {
+      __iconData80 = {
         name: "tag",
         size: 24,
         node: [
@@ -28528,17 +28504,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "7.5", cy: "7.5", r: ".5", fill: "currentColor", key: "kqv944" }]
         ]
       };
-      __iconData81.node;
-      Tag = createLucideIcon(__iconData81);
+      __iconData80.node;
+      Tag = createLucideIcon(__iconData80);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/target.mjs
-  var __iconData82, Target;
+  var __iconData81, Target;
   var init_target = __esm({
     "node_modules/lucide-react/dist/esm/icons/target.mjs"() {
       init_createLucideIcon();
-      __iconData82 = {
+      __iconData81 = {
         name: "target",
         size: 24,
         node: [
@@ -28547,17 +28523,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
         ]
       };
-      __iconData82.node;
-      Target = createLucideIcon(__iconData82);
+      __iconData81.node;
+      Target = createLucideIcon(__iconData81);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/timer.mjs
-  var __iconData83, Timer;
+  var __iconData82, Timer;
   var init_timer = __esm({
     "node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
       init_createLucideIcon();
-      __iconData83 = {
+      __iconData82 = {
         name: "timer",
         size: 24,
         node: [
@@ -28566,17 +28542,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
         ]
       };
-      __iconData83.node;
-      Timer = createLucideIcon(__iconData83);
+      __iconData82.node;
+      Timer = createLucideIcon(__iconData82);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/trash.mjs
-  var __iconData84, Trash;
+  var __iconData83, Trash;
   var init_trash = __esm({
     "node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
       init_createLucideIcon();
-      __iconData84 = {
+      __iconData83 = {
         name: "trash",
         size: 24,
         node: [
@@ -28588,17 +28564,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["trash-2"]
       };
-      __iconData84.node;
-      Trash = createLucideIcon(__iconData84);
+      __iconData83.node;
+      Trash = createLucideIcon(__iconData83);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
-  var __iconData85, TriangleAlert;
+  var __iconData84, TriangleAlert;
   var init_triangle_alert = __esm({
     "node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs"() {
       init_createLucideIcon();
-      __iconData85 = {
+      __iconData84 = {
         name: "triangle-alert",
         size: 24,
         node: [
@@ -28614,17 +28590,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ],
         aliases: ["alert-triangle"]
       };
-      __iconData85.node;
-      TriangleAlert = createLucideIcon(__iconData85);
+      __iconData84.node;
+      TriangleAlert = createLucideIcon(__iconData84);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/trending-up.mjs
-  var __iconData86, TrendingUp;
+  var __iconData85, TrendingUp;
   var init_trending_up = __esm({
     "node_modules/lucide-react/dist/esm/icons/trending-up.mjs"() {
       init_createLucideIcon();
-      __iconData86 = {
+      __iconData85 = {
         name: "trending-up",
         size: 24,
         node: [
@@ -28632,17 +28608,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m22 7-8.5 8.5-5-5L2 17", key: "1t1m79" }]
         ]
       };
-      __iconData86.node;
-      TrendingUp = createLucideIcon(__iconData86);
+      __iconData85.node;
+      TrendingUp = createLucideIcon(__iconData85);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/trophy.mjs
-  var __iconData87, Trophy;
+  var __iconData86, Trophy;
   var init_trophy = __esm({
     "node_modules/lucide-react/dist/esm/icons/trophy.mjs"() {
       init_createLucideIcon();
-      __iconData87 = {
+      __iconData86 = {
         name: "trophy",
         size: 24,
         node: [
@@ -28654,17 +28630,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3", key: "i0yafy" }]
         ]
       };
-      __iconData87.node;
-      Trophy = createLucideIcon(__iconData87);
+      __iconData86.node;
+      Trophy = createLucideIcon(__iconData86);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/undo-2.mjs
-  var __iconData88, Undo2;
+  var __iconData87, Undo2;
   var init_undo_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/undo-2.mjs"() {
       init_createLucideIcon();
-      __iconData88 = {
+      __iconData87 = {
         name: "undo-2",
         size: 24,
         node: [
@@ -28672,17 +28648,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11", key: "f3b9sd" }]
         ]
       };
-      __iconData88.node;
-      Undo2 = createLucideIcon(__iconData88);
+      __iconData87.node;
+      Undo2 = createLucideIcon(__iconData87);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/upload.mjs
-  var __iconData89, Upload;
+  var __iconData88, Upload;
   var init_upload = __esm({
     "node_modules/lucide-react/dist/esm/icons/upload.mjs"() {
       init_createLucideIcon();
-      __iconData89 = {
+      __iconData88 = {
         name: "upload",
         size: 24,
         node: [
@@ -28691,17 +28667,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
         ]
       };
-      __iconData89.node;
-      Upload = createLucideIcon(__iconData89);
+      __iconData88.node;
+      Upload = createLucideIcon(__iconData88);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/user-check.mjs
-  var __iconData90, UserCheck;
+  var __iconData89, UserCheck;
   var init_user_check = __esm({
     "node_modules/lucide-react/dist/esm/icons/user-check.mjs"() {
       init_createLucideIcon();
-      __iconData90 = {
+      __iconData89 = {
         name: "user-check",
         size: 24,
         node: [
@@ -28710,17 +28686,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
         ]
       };
-      __iconData90.node;
-      UserCheck = createLucideIcon(__iconData90);
+      __iconData89.node;
+      UserCheck = createLucideIcon(__iconData89);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/user-plus.mjs
-  var __iconData91, UserPlus;
+  var __iconData90, UserPlus;
   var init_user_plus = __esm({
     "node_modules/lucide-react/dist/esm/icons/user-plus.mjs"() {
       init_createLucideIcon();
-      __iconData91 = {
+      __iconData90 = {
         name: "user-plus",
         size: 24,
         node: [
@@ -28730,17 +28706,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
         ]
       };
-      __iconData91.node;
-      UserPlus = createLucideIcon(__iconData91);
+      __iconData90.node;
+      UserPlus = createLucideIcon(__iconData90);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/user.mjs
-  var __iconData92, User;
+  var __iconData91, User;
   var init_user = __esm({
     "node_modules/lucide-react/dist/esm/icons/user.mjs"() {
       init_createLucideIcon();
-      __iconData92 = {
+      __iconData91 = {
         name: "user",
         size: 24,
         node: [
@@ -28748,17 +28724,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
         ]
       };
-      __iconData92.node;
-      User = createLucideIcon(__iconData92);
+      __iconData91.node;
+      User = createLucideIcon(__iconData91);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/users.mjs
-  var __iconData93, Users;
+  var __iconData92, Users;
   var init_users = __esm({
     "node_modules/lucide-react/dist/esm/icons/users.mjs"() {
       init_createLucideIcon();
-      __iconData93 = {
+      __iconData92 = {
         name: "users",
         size: 24,
         node: [
@@ -28768,17 +28744,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
         ]
       };
-      __iconData93.node;
-      Users = createLucideIcon(__iconData93);
+      __iconData92.node;
+      Users = createLucideIcon(__iconData92);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/video-off.mjs
-  var __iconData94, VideoOff;
+  var __iconData93, VideoOff;
   var init_video_off = __esm({
     "node_modules/lucide-react/dist/esm/icons/video-off.mjs"() {
       init_createLucideIcon();
-      __iconData94 = {
+      __iconData93 = {
         name: "video-off",
         size: 24,
         node: [
@@ -28790,17 +28766,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m2 2 20 20", key: "1ooewy" }]
         ]
       };
-      __iconData94.node;
-      VideoOff = createLucideIcon(__iconData94);
+      __iconData93.node;
+      VideoOff = createLucideIcon(__iconData93);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/video.mjs
-  var __iconData95, Video;
+  var __iconData94, Video;
   var init_video = __esm({
     "node_modules/lucide-react/dist/esm/icons/video.mjs"() {
       init_createLucideIcon();
-      __iconData95 = {
+      __iconData94 = {
         name: "video",
         size: 24,
         node: [
@@ -28814,17 +28790,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["rect", { x: "2", y: "6", width: "14", height: "12", rx: "2", key: "158x01" }]
         ]
       };
-      __iconData95.node;
-      Video = createLucideIcon(__iconData95);
+      __iconData94.node;
+      Video = createLucideIcon(__iconData94);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/volume-2.mjs
-  var __iconData96, Volume2;
+  var __iconData95, Volume2;
   var init_volume_2 = __esm({
     "node_modules/lucide-react/dist/esm/icons/volume-2.mjs"() {
       init_createLucideIcon();
-      __iconData96 = {
+      __iconData95 = {
         name: "volume-2",
         size: 24,
         node: [
@@ -28839,17 +28815,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M19.364 18.364a9 9 0 0 0 0-12.728", key: "ijwkga" }]
         ]
       };
-      __iconData96.node;
-      Volume2 = createLucideIcon(__iconData96);
+      __iconData95.node;
+      Volume2 = createLucideIcon(__iconData95);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/volume-x.mjs
-  var __iconData97, VolumeX;
+  var __iconData96, VolumeX;
   var init_volume_x = __esm({
     "node_modules/lucide-react/dist/esm/icons/volume-x.mjs"() {
       init_createLucideIcon();
-      __iconData97 = {
+      __iconData96 = {
         name: "volume-x",
         size: 24,
         node: [
@@ -28864,17 +28840,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m16.5 9.5 5 5", key: "1akey5" }]
         ]
       };
-      __iconData97.node;
-      VolumeX = createLucideIcon(__iconData97);
+      __iconData96.node;
+      VolumeX = createLucideIcon(__iconData96);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/wifi.mjs
-  var __iconData98, Wifi;
+  var __iconData97, Wifi;
   var init_wifi = __esm({
     "node_modules/lucide-react/dist/esm/icons/wifi.mjs"() {
       init_createLucideIcon();
-      __iconData98 = {
+      __iconData97 = {
         name: "wifi",
         size: 24,
         node: [
@@ -28884,17 +28860,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M8.5 16.429a5 5 0 0 1 7 0", key: "1bycff" }]
         ]
       };
-      __iconData98.node;
-      Wifi = createLucideIcon(__iconData98);
+      __iconData97.node;
+      Wifi = createLucideIcon(__iconData97);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/wind.mjs
-  var __iconData99, Wind;
+  var __iconData98, Wind;
   var init_wind = __esm({
     "node_modules/lucide-react/dist/esm/icons/wind.mjs"() {
       init_createLucideIcon();
-      __iconData99 = {
+      __iconData98 = {
         name: "wind",
         size: 24,
         node: [
@@ -28903,17 +28879,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "M9.8 4.4A2 2 0 1 1 11 8H2", key: "75valh" }]
         ]
       };
-      __iconData99.node;
-      Wind = createLucideIcon(__iconData99);
+      __iconData98.node;
+      Wind = createLucideIcon(__iconData98);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconData100, X;
+  var __iconData99, X;
   var init_x = __esm({
     "node_modules/lucide-react/dist/esm/icons/x.mjs"() {
       init_createLucideIcon();
-      __iconData100 = {
+      __iconData99 = {
         name: "x",
         size: 24,
         node: [
@@ -28921,8 +28897,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
         ]
       };
-      __iconData100.node;
-      X = createLucideIcon(__iconData100);
+      __iconData99.node;
+      X = createLucideIcon(__iconData99);
     }
   });
 
@@ -28956,7 +28932,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_chevron_down();
       init_chevron_right();
       init_clock();
-      init_compass();
       init_copy();
       init_crown();
       init_database();
@@ -29036,12 +29011,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/components/Sidebar.jsx
   function Sidebar({ currentTab, setCurrentTab, lang = "en", user: user2 = { name: "Nithya" } }) {
     const navItems = [
-      { id: "home", label: "Public Portal", labelTa: "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BC1", icon: House },
+      { id: "home", label: "Home", labelTa: "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BC1", icon: House },
       { id: "live", label: "Live Video Call", labelTa: "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD", icon: Video },
       { id: "reminders", label: "Smart Alarms", labelTa: "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD & \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD", icon: BellRing },
-      { id: "classes", label: "Yoga & Audio", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE & \u0B87\u0B9A\u0BC8", icon: Headphones },
+      { id: "yoga", label: "Yoga Classes & Poses", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE & \u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD", icon: Flower2 },
+      { id: "relaxation", label: "Music & Meditation", labelTa: "\u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD & \u0B87\u0B9A\u0BC8", icon: Headphones },
+      { id: "features", label: "New Features", labelTa: "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0B85\u0BAE\u0BCD\u0B9A\u0B99\u0BCD\u0B95\u0BB3\u0BCD", icon: Sparkles },
       { id: "notes", label: "Practice Notes", labelTa: "\u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD", icon: Heart },
-      { id: "student", label: "Student Portal", labelTa: "\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAA\u0B95\u0BC1\u0BA4\u0BBF", icon: Flower2 },
       { id: "attendance", label: "Class & Live History", labelTa: "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 & \u0B95\u0BBE\u0BB2\u0BCD \u0BB5\u0BB0\u0BB2\u0BBE\u0BB1\u0BC1", icon: Activity },
       { id: "profile", label: "Account & Settings", labelTa: "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 & \u0B85\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD", icon: SlidersHorizontal },
       { id: "admin", label: "Teacher Live Studio", labelTa: "\u0B86\u0B9A\u0BBF\u0BB0\u0BBF\u0BAF\u0BB0\u0BCD \u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB", icon: UserCheck }
@@ -29211,8 +29187,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var APP_VERSION, APP_BUILD_NUMBER;
   var init_versionManager = __esm({
     "src/utils/versionManager.js"() {
-      APP_VERSION = "5.5.1";
-      APP_BUILD_NUMBER = 16;
+      APP_VERSION = "5.5.2";
+      APP_BUILD_NUMBER = 17;
     }
   });
 
@@ -29416,28 +29392,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function Stat3DMusicNote({ size = 32, className = "" }) {
     return /* @__PURE__ */ import_react6.default.createElement("svg", { viewBox: "0 0 36 36", width: size, height: size, className, fill: "none" }, /* @__PURE__ */ import_react6.default.createElement("defs", null, /* @__PURE__ */ import_react6.default.createElement("radialGradient", { id: "musicBallGrad", cx: "35%", cy: "30%", r: "65%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#C4B5FD" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "50%", stopColor: "#8B5CF6" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#5B21B6" })), /* @__PURE__ */ import_react6.default.createElement("linearGradient", { id: "musicStemGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#A78BFA" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#6D28D9" })), /* @__PURE__ */ import_react6.default.createElement("filter", { id: "music3dDrop", x: "-20%", y: "-20%", width: "150%", height: "150%" }, /* @__PURE__ */ import_react6.default.createElement("feDropShadow", { dx: "0", dy: "2.5", stdDeviation: "2", floodColor: "#6D28D9", floodOpacity: "0.3" }))), /* @__PURE__ */ import_react6.default.createElement("g", { filter: "url(#music3dDrop)" }, /* @__PURE__ */ import_react6.default.createElement("path", { d: "M12 7 L28 4 V9 L12 12 Z", fill: "url(#musicStemGrad)" }), /* @__PURE__ */ import_react6.default.createElement("rect", { x: "12", y: "7", width: "3.5", height: "17", rx: "1.75", fill: "url(#musicStemGrad)" }), /* @__PURE__ */ import_react6.default.createElement("rect", { x: "24.5", y: "4", width: "3.5", height: "17", rx: "1.75", fill: "url(#musicStemGrad)" }), /* @__PURE__ */ import_react6.default.createElement("ellipse", { cx: "10", cy: "24", rx: "5.5", ry: "4.2", transform: "rotate(-20 10 24)", fill: "url(#musicBallGrad)" }), /* @__PURE__ */ import_react6.default.createElement("ellipse", { cx: "9", cy: "22.5", rx: "2.5", ry: "1.4", transform: "rotate(-20 9 22.5)", fill: "#FFFFFF", opacity: "0.75" }), /* @__PURE__ */ import_react6.default.createElement("ellipse", { cx: "22.5", cy: "21", rx: "5.5", ry: "4.2", transform: "rotate(-20 22.5 21)", fill: "url(#musicBallGrad)" }), /* @__PURE__ */ import_react6.default.createElement("ellipse", { cx: "21.5", cy: "19.5", rx: "2.5", ry: "1.4", transform: "rotate(-20 21.5 19.5)", fill: "#FFFFFF", opacity: "0.75" })));
   }
-  function Stat3DHeart({ size = 32, className = "" }) {
-    return /* @__PURE__ */ import_react6.default.createElement("svg", { viewBox: "0 0 36 36", width: size, height: size, className, fill: "none" }, /* @__PURE__ */ import_react6.default.createElement("defs", null, /* @__PURE__ */ import_react6.default.createElement("radialGradient", { id: "heartSphereGrad", cx: "30%", cy: "25%", r: "75%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FDA4AF" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "40%", stopColor: "#F43F5E" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "85%", stopColor: "#BE123C" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#881337" })), /* @__PURE__ */ import_react6.default.createElement("linearGradient", { id: "heartSheen", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FFFFFF", stopOpacity: "0.85" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#FFFFFF", stopOpacity: "0" })), /* @__PURE__ */ import_react6.default.createElement("filter", { id: "heart3dDrop", x: "-20%", y: "-20%", width: "150%", height: "150%" }, /* @__PURE__ */ import_react6.default.createElement("feDropShadow", { dx: "0", dy: "2.5", stdDeviation: "2.5", floodColor: "#BE123C", floodOpacity: "0.35" }))), /* @__PURE__ */ import_react6.default.createElement("g", { filter: "url(#heart3dDrop)" }, /* @__PURE__ */ import_react6.default.createElement(
-      "path",
-      {
-        d: "M18 31 C18 31 4 21.5 4 11.5 C4 6.5 8 2.5 13 2.5 C15.8 2.5 17.5 4 18 5 C18.5 4 20.2 2.5 23 2.5 C28 2.5 32 6.5 32 11.5 C32 21.5 18 31 18 31 Z",
-        fill: "url(#heartSphereGrad)"
-      }
-    ), /* @__PURE__ */ import_react6.default.createElement(
-      "path",
-      {
-        d: "M7 11 C7 7.5 10 4.5 13.5 4.5 C14.8 4.5 16 5.2 17 6.2 C15 7.5 13.5 10.5 13 14 C9.5 13.8 7 12.8 7 11 Z",
-        fill: "url(#heartSheen)",
-        opacity: "0.65"
-      }
-    ), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "11", cy: "7.5", r: "1.8", fill: "#FFFFFF", opacity: "0.9" })));
-  }
-  function Stat3DClock({ size = 32, className = "" }) {
-    return /* @__PURE__ */ import_react6.default.createElement("svg", { viewBox: "0 0 36 36", width: size, height: size, className, fill: "none" }, /* @__PURE__ */ import_react6.default.createElement("defs", null, /* @__PURE__ */ import_react6.default.createElement("radialGradient", { id: "clockDialGrad", cx: "35%", cy: "30%", r: "70%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FEF08A" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "45%", stopColor: "#EAB308" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "85%", stopColor: "#CA8A04" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#854D0E" })), /* @__PURE__ */ import_react6.default.createElement("radialGradient", { id: "clockFaceGrad", cx: "40%", cy: "35%", r: "65%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FFFFFF" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#FEF9C3" })), /* @__PURE__ */ import_react6.default.createElement("filter", { id: "clock3dDrop", x: "-20%", y: "-20%", width: "150%", height: "150%" }, /* @__PURE__ */ import_react6.default.createElement("feDropShadow", { dx: "0", dy: "2.5", stdDeviation: "2.5", floodColor: "#CA8A04", floodOpacity: "0.35" }))), /* @__PURE__ */ import_react6.default.createElement("g", { filter: "url(#clock3dDrop)" }, /* @__PURE__ */ import_react6.default.createElement("rect", { x: "16", y: "2", width: "4", height: "3", rx: "1.5", fill: "#CA8A04" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "18", cy: "19", r: "14.5", fill: "url(#clockDialGrad)" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "18", cy: "19", r: "11", fill: "url(#clockFaceGrad)" }), /* @__PURE__ */ import_react6.default.createElement("ellipse", { cx: "18", cy: "11", rx: "7.5", ry: "3", fill: "#FFFFFF", opacity: "0.5" }), /* @__PURE__ */ import_react6.default.createElement("line", { x1: "18", y1: "19", x2: "18", y2: "12", stroke: "#854D0E", strokeWidth: "2.4", strokeLinecap: "round" }), /* @__PURE__ */ import_react6.default.createElement("line", { x1: "18", y1: "19", x2: "23", y2: "19", stroke: "#854D0E", strokeWidth: "2", strokeLinecap: "round" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "18", cy: "19", r: "1.8", fill: "#CA8A04" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "18", cy: "19", r: "0.7", fill: "#FFFFFF" })));
-  }
-  function ThreeDVideoCall({ size = 34, className = "" }) {
-    return /* @__PURE__ */ import_react6.default.createElement("div", { className: `three-d-badge video-3d ya-icon-badge ${className}`, style: { width: size, height: size } }, /* @__PURE__ */ import_react6.default.createElement("svg", { viewBox: "0 0 32 32", className: "three-d-svg" }, /* @__PURE__ */ import_react6.default.createElement("defs", null, /* @__PURE__ */ import_react6.default.createElement("linearGradient", { id: "vidKitGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#A78BFA" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "50%", stopColor: "#7C3AED" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#4338CA" })), /* @__PURE__ */ import_react6.default.createElement("linearGradient", { id: "vidGloss", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "0%", stopColor: "#FFFFFF", stopOpacity: "0.8" }), /* @__PURE__ */ import_react6.default.createElement("stop", { offset: "100%", stopColor: "#FFFFFF", stopOpacity: "0" })), /* @__PURE__ */ import_react6.default.createElement("filter", { id: "vidGlow", x: "-20%", y: "-20%", width: "140%", height: "140%" }, /* @__PURE__ */ import_react6.default.createElement("feDropShadow", { dx: "0", dy: "4", stdDeviation: "3.5", floodColor: "#7C3AED", floodOpacity: "0.45" }))), /* @__PURE__ */ import_react6.default.createElement("rect", { x: "2", y: "2", width: "28", height: "28", rx: "9", fill: "url(#vidKitGrad)", filter: "url(#vidGlow)" }), /* @__PURE__ */ import_react6.default.createElement("path", { d: "M4 4 H28 V13 Q16 16 4 13 Z", fill: "url(#vidGloss)", rx: "9", opacity: "0.32" }), /* @__PURE__ */ import_react6.default.createElement("rect", { x: "6.5", y: "10.5", width: "13", height: "11", rx: "3", fill: "#FFFFFF", fillOpacity: "0.95" }), /* @__PURE__ */ import_react6.default.createElement("path", { d: "M20.5 13.5 L25.5 10.8 V21.2 L20.5 18.5 Z", fill: "#FFFFFF", fillOpacity: "0.92" }), /* @__PURE__ */ import_react6.default.createElement("circle", { cx: "10.5", cy: "14", r: "1.5", fill: "#7C3AED" })));
-  }
   var import_react6, KIT_PATHS;
   var init_ThreeDIcons = __esm({
     "src/components/ThreeDIcons.jsx"() {
@@ -29458,36 +29412,120 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/components/HeroSection.jsx
   function HeroSection({
     user: user2,
+    remindersCount = 0,
     onJoinLive,
     onViewSchedule,
     onTabChange,
     lang = "en"
   }) {
     const displayName = user2?.name ? user2.name.split(" ")[0] : "Nithya";
-    return /* @__PURE__ */ import_react7.default.createElement("div", { className: "pastel-hero-container" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "pastel-welcome-banner hero-banner-3d-layout" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-decor-blob1" }), /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-decor-blob2" }), /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-content" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "floating-music-notes", "aria-hidden": "true" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "note-pink note-1" }, "\u{1F3B5}"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "note-purple note-2" }, "\u{1F3B6}")), /* @__PURE__ */ import_react7.default.createElement("h2", { className: "welcome-banner-title" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "greeting-main-line" }, lang === "ta" ? `\u0B95\u0BBE\u0BB2\u0BC8 \u0BB5\u0BA3\u0B95\u0BCD\u0B95\u0BAE\u0BCD, ${displayName}! \u2600\uFE0F` : `Good Morning, ${displayName}! \u2600\uFE0F`), /* @__PURE__ */ import_react7.default.createElement("span", { className: "welcome-banner-subtitle-line" }, lang === "ta" ? "\u0B87\u0BA9\u0BCD\u0BB1\u0BC1 \u0B9A\u0BBF\u0BB1\u0BBF\u0BA4\u0BC1 \u0BAF\u0BCB\u0B95\u0BBE\u0BB5\u0BC1\u0BAE\u0BCD \u0B87\u0B9A\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0BB0\u0B9A\u0BBF\u0BAA\u0BCD\u0BAA\u0BCB\u0BAE\u0BCD!" : "Let's enjoy some music & mindful practice today!")), /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-actions" }, /* @__PURE__ */ import_react7.default.createElement(
+    const categoryFolders = [
+      {
+        id: "reminders",
+        tone: "card-tone-lavender",
+        tagClass: "tag-lavender",
+        tagText: lang === "ta" ? `${remindersCount} \u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD` : `${remindersCount} Set`,
+        title: lang === "ta" ? "\u0BB8\u0BCD\u0BAE\u0BBE\u0BB0\u0BCD\u0B9F\u0BCD \u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD & \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD" : "Mindful Alarms",
+        sub: lang === "ta" ? "\u0B85\u0BB2\u0BBE\u0BB0\u0BAE\u0BCD \u0BAA\u0B9F\u0BCD\u0B9F\u0BBF\u0BAF\u0BB2\u0BCD & \u0BAA\u0BC1\u0BA4\u0BBF\u0BAF\u0BA4\u0BC1 \u0B9A\u0BC7\u0BB0\u0BCD\u0B95\u0BCD\u0B95" : "View set alarms & add new",
+        ctaColor: "text-primary",
+        cta: lang === "ta" ? "\u0B85\u0BB2\u0BBE\u0BB0\u0B99\u0BCD\u0B95\u0BB3\u0BC8\u0BA4\u0BCD \u0BA4\u0BBF\u0BB1 \u2794" : "Open Alarms \u2794",
+        img: null,
+        IconComp: Stat3DMusicNote
+      },
+      {
+        id: "relaxation",
+        tone: "card-tone-pink",
+        tagClass: "tag-pink",
+        tagText: lang === "ta" ? "\u0B87\u0B9A\u0BC8 & \u0BAE\u0BC2\u0B9A\u0BCD\u0B9A\u0BC1" : "Audio & Calm",
+        title: lang === "ta" ? "\u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD & \u0B87\u0B9A\u0BC8" : "Meditation Audio",
+        sub: lang === "ta" ? "5 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B87\u0B9A\u0BC8\u0B95\u0BB3\u0BCD + \u0BAE\u0BC2\u0B9A\u0BCD\u0B9A\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF" : "5 Tracks & Breathing Orb",
+        ctaColor: "text-pink-500",
+        cta: lang === "ta" ? "\u0B87\u0B9A\u0BC8\u0BAF\u0BC8\u0B95\u0BCD \u0B95\u0BC7\u0BB3\u0BCD \u2794" : "Open Music \u2794",
+        img: "assets/images/pastel/daily_mix_room_hd.jpg"
+      },
+      {
+        id: "live",
+        tone: "card-tone-blue",
+        tagClass: "tag-blue",
+        tagText: lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8" : "Live Video",
+        title: lang === "ta" ? "\u0B95\u0BC1\u0BB4\u0BC1 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD" : "Group Video Call",
+        sub: lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95 \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0B87\u0BA3\u0BC8\u0BAF" : "Host or join live room",
+        ctaColor: "text-blue-500",
+        cta: lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD \u0BA4\u0BBF\u0BB1 \u2794" : "Open Video Call \u2794",
+        img: "assets/images/nithya-7-chakras-meditation.jpg"
+      },
+      {
+        id: "yoga",
+        tone: "card-tone-lavender",
+        tagClass: "tag-lavender",
+        tagText: lang === "ta" ? "\u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Yoga Poses",
+        title: lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD & \u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Yoga Classes & Asanas",
+        sub: lang === "ta" ? "\u0BA8\u0BBF\u0B9C \u0B86\u0B9A\u0BA9\u0BAA\u0BCD \u0BAA\u0B9F\u0B99\u0BCD\u0B95\u0BB3\u0BCD & \u0B9F\u0BC8\u0BAE\u0BB0\u0BCD" : "Real pose photos & syllabus",
+        ctaColor: "text-primary",
+        cta: lang === "ta" ? "\u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BC8\u0BAA\u0BCD \u0BAA\u0BBE\u0BB0\u0BCD \u2794" : "Open Classes \u2794",
+        img: "assets/yoga-poses/tree-pose.jpg"
+      },
+      {
+        id: "notes",
+        tone: "card-tone-yellow",
+        tagClass: "tag-yellow",
+        tagText: lang === "ta" ? "\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Journal",
+        title: lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BA8\u0BBE\u0B9F\u0BCD\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1" : "Yoga Notes & Diary",
+        sub: lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BA4\u0BA9\u0BBF\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF\u0B95\u0BCD \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Personal private journal",
+        ctaColor: "text-amber-600",
+        cta: lang === "ta" ? "\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BC8\u0BA4\u0BCD \u0BA4\u0BBF\u0BB1 \u2794" : "Open Notes \u2794",
+        img: "assets/images/class-thumb.jpg"
+      },
+      {
+        id: "attendance",
+        tone: "card-tone-blue",
+        tagClass: "tag-blue",
+        tagText: lang === "ta" ? "\u0BB5\u0BB0\u0BB2\u0BBE\u0BB1\u0BC1" : "History",
+        title: lang === "ta" ? "\u0B95\u0BBE\u0BB2\u0BCD & \u0B9A\u0BBE\u0B9F\u0BCD \u0BB5\u0BB0\u0BB2\u0BBE\u0BB1\u0BC1" : "Live Call & Chat History",
+        sub: lang === "ta" ? "\u0B95\u0BB2\u0BA8\u0BCD\u0BA4\u0BC1 \u0B95\u0BCA\u0BA3\u0BCD\u0B9F \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD & \u0B89\u0BB0\u0BC8\u0BAF\u0BBE\u0B9F\u0BB2\u0BCD" : "Private call, chat & attendance",
+        ctaColor: "text-blue-500",
+        cta: lang === "ta" ? "\u0BB5\u0BB0\u0BB2\u0BBE\u0BB1\u0BC8\u0BA4\u0BCD \u0BA4\u0BBF\u0BB1 \u2794" : "Open History \u2794",
+        img: "assets/yoga-poses/lotus-pose.jpg"
+      },
+      {
+        id: "features",
+        tone: "card-tone-pink",
+        tagClass: "tag-pink",
+        tagText: lang === "ta" ? "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF\u0BB5\u0BC8" : "New Features",
+        title: lang === "ta" ? "\u0B9A\u0BB5\u0BBE\u0BB2\u0BCD\u0B95\u0BB3\u0BCD, \u0BAE\u0BA9\u0BA8\u0BBF\u0BB2\u0BC8 & \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD" : "Wellness Quests & Mood",
+        sub: lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF \u0B9A\u0BB5\u0BBE\u0BB2\u0BCD\u0B95\u0BB3\u0BCD, XP & \u0BB8\u0BCD\u0BAA\u0BBF\u0BA9\u0BCD" : "Streaks, Mood Check & Timer",
+        ctaColor: "text-pink-500",
+        cta: lang === "ta" ? "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF\u0BB5\u0BB1\u0BCD\u0BB1\u0BC8\u0BA4\u0BCD \u0BA4\u0BBF\u0BB1 \u2794" : "Open New Features \u2794",
+        img: "assets/images/hero-yoga.jpg"
+      },
+      {
+        id: "profile",
+        tone: "card-tone-yellow",
+        tagClass: "tag-yellow",
+        tagText: lang === "ta" ? "\u0B9A\u0BC1\u0BAF\u0BB5\u0BBF\u0BB5\u0BB0\u0BAE\u0BCD" : "Account",
+        title: lang === "ta" ? "\u0B9A\u0BC1\u0BAF\u0BB5\u0BBF\u0BB5\u0BB0\u0BAE\u0BCD & \u0B85\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Profile & Settings",
+        sub: lang === "ta" ? "\u0BAA\u0BC6\u0BAF\u0BB0\u0BCD, Proof ID, \u0BA4\u0BC0\u0BAE\u0BCD & \u0BAA\u0BBE\u0BA4\u0BC1\u0B95\u0BBE\u0BAA\u0BCD\u0BAA\u0BC1" : "Profile proof, theme & logout",
+        ctaColor: "text-amber-600",
+        cta: lang === "ta" ? "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC8\u0BA4\u0BCD \u0BA4\u0BBF\u0BB1 \u2794" : "Open Account \u2794",
+        img: "assets/images/pastel/nithya_3d_avatar.png"
+      }
+    ];
+    return /* @__PURE__ */ import_react7.default.createElement("div", { className: "pastel-hero-container" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "pastel-welcome-banner hero-banner-3d-layout xmas-hero-banner" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-decor-blob1" }), /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-decor-blob2" }), /* @__PURE__ */ import_react7.default.createElement("div", { className: "xmas-hero-backdrop-scene", "aria-hidden": "true" }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => /* @__PURE__ */ import_react7.default.createElement("span", { key: `star-${i}`, className: `xmas-star xmas-star-${i}` }, "\u2726")), [0, 1, 2, 3, 4, 5, 6, 7].map((i) => /* @__PURE__ */ import_react7.default.createElement("span", { key: `flake-${i}`, className: `xmas-flake xmas-flake-${i}` }, "\u2744")), /* @__PURE__ */ import_react7.default.createElement("svg", { className: "xmas-tree-corner", viewBox: "0 0 120 150", fill: "none" }, /* @__PURE__ */ import_react7.default.createElement("defs", null, /* @__PURE__ */ import_react7.default.createElement("linearGradient", { id: "xmasTreeGrad", x1: "60", y1: "12", x2: "60", y2: "132", gradientUnits: "userSpaceOnUse" }, /* @__PURE__ */ import_react7.default.createElement("stop", { offset: "0%", stopColor: "#34D399", stopOpacity: "0.85" }), /* @__PURE__ */ import_react7.default.createElement("stop", { offset: "60%", stopColor: "#059669", stopOpacity: "0.72" }), /* @__PURE__ */ import_react7.default.createElement("stop", { offset: "100%", stopColor: "#064E3B", stopOpacity: "0.78" }))), /* @__PURE__ */ import_react7.default.createElement("rect", { x: "52", y: "126", width: "16", height: "18", rx: "3", fill: "#78350F", opacity: "0.85" }), /* @__PURE__ */ import_react7.default.createElement("polygon", { points: "60,14 26,64 94,64", fill: "url(#xmasTreeGrad)" }), /* @__PURE__ */ import_react7.default.createElement("polygon", { points: "60,38 18,96 102,96", fill: "url(#xmasTreeGrad)" }), /* @__PURE__ */ import_react7.default.createElement("polygon", { points: "60,64 10,128 110,128", fill: "url(#xmasTreeGrad)" }), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M44 38 Q60 44 76 38 M32 64 Q60 72 88 64 M20 96 Q60 106 100 96", stroke: "#FFFFFF", strokeWidth: "3.5", strokeLinecap: "round", opacity: "0.75" }), /* @__PURE__ */ import_react7.default.createElement("polygon", { points: "60,2 63,9 71,9 65,14 67,22 60,17 53,22 55,14 49,9 57,9", fill: "#FBBF24" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "48", cy: "54", r: "3", fill: "#F43F5E" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "72", cy: "58", r: "3", fill: "#FBBF24" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "40", cy: "86", r: "3.5", fill: "#38BDF8" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "62", cy: "80", r: "3", fill: "#FDE047" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "80", cy: "90", r: "3.5", fill: "#F43F5E" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "34", cy: "116", r: "3.5", fill: "#FBBF24" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "60", cy: "114", r: "4", fill: "#A78BFA" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "86", cy: "118", r: "3.5", fill: "#34D399" })), /* @__PURE__ */ import_react7.default.createElement("div", { className: "xmas-santa-flight-wrap" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "xmas-santa-bob-inner" }, /* @__PURE__ */ import_react7.default.createElement("svg", { className: "xmas-santa-sleigh-svg", viewBox: "0 0 360 96", fill: "none" }, /* @__PURE__ */ import_react7.default.createElement("defs", null, /* @__PURE__ */ import_react7.default.createElement("linearGradient", { id: "sleighRed", x1: "0", y1: "30", x2: "95", y2: "85", gradientUnits: "userSpaceOnUse" }, /* @__PURE__ */ import_react7.default.createElement("stop", { offset: "0%", stopColor: "#FB7185" }), /* @__PURE__ */ import_react7.default.createElement("stop", { offset: "55%", stopColor: "#E11D48" }), /* @__PURE__ */ import_react7.default.createElement("stop", { offset: "100%", stopColor: "#881337" })), /* @__PURE__ */ import_react7.default.createElement("linearGradient", { id: "goldRunner", x1: "0", y1: "70", x2: "100", y2: "86", gradientUnits: "userSpaceOnUse" }, /* @__PURE__ */ import_react7.default.createElement("stop", { offset: "0%", stopColor: "#FEF08A" }), /* @__PURE__ */ import_react7.default.createElement("stop", { offset: "100%", stopColor: "#D97706" }))), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M6 68 Q28 52 54 66", stroke: "#FDE68A", strokeWidth: "2.5", strokeDasharray: "4 4", strokeLinecap: "round", opacity: "0.7" }), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M26 76 Q65 86 104 72 C108 70 112 64 106 62", stroke: "url(#goldRunner)", strokeWidth: "4", strokeLinecap: "round", fill: "none" }), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M36 44 C36 66 50 74 88 70 C98 69 102 52 94 46 L72 52 L54 38 C45 34 36 38 36 44 Z", fill: "url(#sleighRed)", stroke: "#FDE68A", strokeWidth: "1.5" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "48", cy: "42", r: "10", fill: "#A855F7" }), /* @__PURE__ */ import_react7.default.createElement("rect", { x: "44", y: "34", width: "8", height: "6", rx: "2", fill: "#FBBF24" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "72", cy: "37", r: "9.5", fill: "#DC2626" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "74", cy: "24", r: "6.5", fill: "#FDE68A" }), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M68 26 Q74 33 80 26 Z", fill: "#FFFFFF" }), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M67 21 L74 11 L82 20 Z", fill: "#EF4444" }), /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "66", cy: "21", r: "2.5", fill: "#FFFFFF" }), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M92 48 C135 54 195 50 326 42", stroke: "#FDE68A", strokeWidth: "1.4", opacity: "0.85" }), [
+      { x: 145, y: 40, s: 0.78, o: 0.72 },
+      { x: 176, y: 34, s: 0.84, o: 0.8 },
+      { x: 208, y: 42, s: 0.86, o: 0.84 },
+      { x: 242, y: 34, s: 0.9, o: 0.88 },
+      { x: 278, y: 41, s: 0.94, o: 0.92 },
+      { x: 314, y: 33, s: 1, o: 0.98, lead: true }
+    ].map((d, idx) => /* @__PURE__ */ import_react7.default.createElement("g", { key: idx, transform: `translate(${d.x}, ${d.y}) scale(${d.s})`, opacity: d.o }, /* @__PURE__ */ import_react7.default.createElement("ellipse", { cx: "14", cy: "18", rx: "12", ry: "6", fill: "#92400E" }), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M22 15 L29 7 L34 9 L27 18 Z", fill: "#B45309" }), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M29 7 L26 0 M29 7 L33 1 M31 4 L35 3", stroke: "#FDE68A", strokeWidth: "1.6", strokeLinecap: "round" }), /* @__PURE__ */ import_react7.default.createElement("path", { d: "M6 21 L1 29 M10 22 L8 30 M20 21 L26 28 M23 20 L31 24", stroke: "#78350F", strokeWidth: "2.4", strokeLinecap: "round" }), d.lead && /* @__PURE__ */ import_react7.default.createElement("circle", { cx: "35", cy: "9", r: "2.6", fill: "#EF4444" }))))))), /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-content", style: { position: "relative", zIndex: 3 } }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "floating-music-notes", "aria-hidden": "true" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "note-pink note-1" }, "\u2744\uFE0F"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "note-purple note-2" }, "\u{1F384}")), /* @__PURE__ */ import_react7.default.createElement("h2", { className: "welcome-banner-title" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "greeting-main-line" }, lang === "ta" ? `\u0BB5\u0BA3\u0B95\u0BCD\u0B95\u0BAE\u0BCD, ${displayName}! \u2600\uFE0F` : `Good Morning, ${displayName}! \u2600\uFE0F`), /* @__PURE__ */ import_react7.default.createElement("span", { className: "welcome-banner-subtitle-line" }, lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF\u0BAA\u0BCD \u0BAA\u0BBF\u0BB0\u0BBF\u0BB5\u0BC1\u0B95\u0BB3\u0BCD \u0B95\u0BC0\u0BB4\u0BC7 \u0BA4\u0BA9\u0BBF\u0BA4\u0BCD\u0BA4\u0BA9\u0BBF\u0BAF\u0BBE\u0B95 \u0BB5\u0BB0\u0BBF\u0B9A\u0BC8\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BC1\u0BB3\u0BCD\u0BB3\u0BA9." : "Choose an activity folder below to open Alarms, Music, Yoga, History, or Live Video.")), /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-actions" }, /* @__PURE__ */ import_react7.default.createElement(
       "button",
       {
         type: "button",
         className: "btn-pastel-cta-primary ya-ripple",
-        onClick: () => {
-          if (onTabChange) {
-            onTabChange("classes");
-          } else {
-            onViewSchedule();
-          }
-        }
+        onClick: () => onTabChange ? onTabChange("yoga") : onViewSchedule()
       },
       /* @__PURE__ */ import_react7.default.createElement("span", { className: "cta-icon-circle" }, /* @__PURE__ */ import_react7.default.createElement(Play, { size: 12, fill: "currentColor" })),
-      /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1 \u25B6" : "Start Yoga Practice \u25B6")
-    ), /* @__PURE__ */ import_react7.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-pastel-cta-secondary ya-ripple",
-        onClick: () => onJoinLive ? onJoinLive() : onTabChange ? onTabChange("live") : onViewSchedule()
-      },
-      /* @__PURE__ */ import_react7.default.createElement(Video, { size: 15 }),
-      /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD" : "Video Call")
+      /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0B87\u0BA9\u0BCD\u0BB1\u0BC8\u0BAF \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD \u25B6" : "Start Yoga Practice \u25B6")
     ))), /* @__PURE__ */ import_react7.default.createElement("div", { className: "welcome-banner-art-wrap hero-right-visual-wrapper" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "chakra-moon-hero-frame" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "chakra-hero-halo-ring", "aria-hidden": "true" }), /* @__PURE__ */ import_react7.default.createElement(
       "img",
       {
@@ -29509,43 +29547,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         className: "hero-chakra-visual-img",
         style: { display: "none" }
       }
-    ))), /* @__PURE__ */ import_react7.default.createElement("div", { className: "pastel-stat-card-row" }, /* @__PURE__ */ import_react7.default.createElement(
+    ))), /* @__PURE__ */ import_react7.default.createElement("div", { className: "flipkart-cat-grid" }, categoryFolders.map((item) => /* @__PURE__ */ import_react7.default.createElement(
       "div",
       {
-        className: "pastel-stat-card card-tone-lavender ya-ripple cursor-pointer transition-all hover:scale-[1.02] active:scale-95",
-        onClick: () => onTabChange ? onTabChange("reminders") : onViewSchedule(),
-        title: lang === "ta" ? "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0BAA\u0B95\u0BC1\u0BA4\u0BBF\u0B95\u0BCD\u0B95\u0BC1\u0B9A\u0BCD \u0B9A\u0BC6\u0BB2\u0BCD\u0BB2\u0BB5\u0BC1\u0BAE\u0BCD" : "Open Mindful Reminders"
+        key: item.id,
+        className: `pastel-stat-card flipkart-cat-card ${item.tone} ya-ripple cursor-pointer transition-all hover:scale-[1.02] active:scale-95`,
+        onClick: () => {
+          if (item.id === "live" && onJoinLive) {
+            onJoinLive();
+          } else if (onTabChange) {
+            onTabChange(item.id);
+          }
+        }
       },
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-lavender icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DMusicNote, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-lavender font-bold inline-flex items-center gap-1" }, /* @__PURE__ */ import_react7.default.createElement(BellRing, { size: 11 }), /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD" : "Reminders"))),
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD" : "Mindful Alarms"), /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD" : "Daily Schedule"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-subtext font-semibold text-primary flex items-center gap-1 mt-1" }, lang === "ta" ? "\u0B85\u0BAE\u0BC8\u0B95\u0BCD\u0B95 \u0BA4\u0B9F\u0BCD\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD \u2794" : "Manage Reminders \u2794"))
-    ), /* @__PURE__ */ import_react7.default.createElement(
-      "div",
-      {
-        className: "pastel-stat-card card-tone-pink ya-ripple cursor-pointer transition-all hover:scale-[1.02] active:scale-95",
-        onClick: () => onTabChange ? onTabChange("classes") : null,
-        title: lang === "ta" ? "\u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B87\u0B9A\u0BC8\u0BAF\u0BC8\u0B95\u0BCD \u0B95\u0BC7\u0B9F\u0BCD\u0B95" : "Listen to Meditation Sounds"
-      },
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-pink icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DHeart, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-pink font-bold inline-flex items-center gap-1" }, /* @__PURE__ */ import_react7.default.createElement(Headphones, { size: 11 }), /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0B87\u0B9A\u0BC8" : "Audio"))),
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, lang === "ta" ? "\u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B87\u0B9A\u0BC8" : "Meditation Audio"), /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, lang === "ta" ? "5 \u0B87\u0B9A\u0BC8\u0BA4\u0BCD\u0BA4\u0B9F\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "5 Audio Tracks"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-subtext font-semibold text-pink-500 flex items-center gap-1 mt-1" }, lang === "ta" ? "\u0B87\u0B9A\u0BC8\u0BAF\u0BC8\u0B95\u0BCD \u0B95\u0BC7\u0BB3\u0BCD \u2794" : "Tap to listen \u2794"))
-    ), /* @__PURE__ */ import_react7.default.createElement(
-      "div",
-      {
-        className: "pastel-stat-card card-tone-yellow ya-ripple cursor-pointer transition-all hover:scale-[1.02] active:scale-95",
-        onClick: () => onTabChange ? onTabChange("notes") : null,
-        title: lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BC8\u0B95\u0BCD \u0B95\u0BBE\u0BA3" : "View Yoga Diary & Notes"
-      },
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-yellow icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(Stat3DClock, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-yellow font-bold inline-flex items-center gap-1" }, /* @__PURE__ */ import_react7.default.createElement(BookOpen, { size: 11 }), /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Journal"))),
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BA8\u0BBE\u0B9F\u0BCD\u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1" : "Yoga Notes & Diary"), /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, lang === "ta" ? "\u0BA4\u0BA9\u0BBF\u0BAA\u0BCD\u0BAA\u0BAF\u0BA9\u0BCD \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Personal Notes"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-subtext font-semibold text-amber-600 flex items-center gap-1 mt-1" }, lang === "ta" ? "\u0BA4\u0BBF\u0BB1\u0B95\u0BCD\u0B95 \u0BA4\u0B9F\u0BCD\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD \u2794" : "Tap to view \u2794"))
-    ), /* @__PURE__ */ import_react7.default.createElement(
-      "div",
-      {
-        className: "pastel-stat-card card-tone-blue ya-ripple cursor-pointer transition-all hover:scale-[1.02] active:scale-95",
-        onClick: () => onJoinLive ? onJoinLive() : onTabChange ? onTabChange("live") : null,
-        title: lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0BB2\u0BBF\u0B99\u0BCD\u0B95\u0BCD \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95" : "Start or join group live video call"
-      },
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-blue icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(ThreeDVideoCall, { size: 30 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-trend-tag tag-blue font-bold inline-flex items-center gap-1" }, /* @__PURE__ */ import_react7.default.createElement(Video, { size: 11 }), /* @__PURE__ */ import_react7.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD" : "Live Call"))),
-      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, lang === "ta" ? "\u0B95\u0BC1\u0BB4\u0BC1 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD" : "Group Video Call"), /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, lang === "ta" ? "\u0BB2\u0BBF\u0B99\u0BCD\u0B95\u0BCD & \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8" : "Join or Host"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-subtext font-semibold text-blue-500 flex items-center gap-1 mt-1" }, lang === "ta" ? "\u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95 \u0BA4\u0B9F\u0BCD\u0B9F\u0BB5\u0BC1\u0BAE\u0BCD \u2794" : "Start / Join Call \u2794"))
-    )));
+      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-top-row" }, item.img ? /* @__PURE__ */ import_react7.default.createElement("div", { className: "flipkart-cat-thumb-wrap" }, /* @__PURE__ */ import_react7.default.createElement("img", { src: item.img, alt: item.title, className: "flipkart-cat-thumb-img" })) : /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-icon-pill icon-lavender icon-3d-wrap" }, /* @__PURE__ */ import_react7.default.createElement(item.IconComp, { size: 28 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: `stat-trend-tag ${item.tagClass} font-bold inline-flex items-center gap-1` }, /* @__PURE__ */ import_react7.default.createElement("span", null, item.tagText))),
+      /* @__PURE__ */ import_react7.default.createElement("div", { className: "stat-card-meta" }, /* @__PURE__ */ import_react7.default.createElement("strong", { className: "stat-card-value text-base" }, item.title), /* @__PURE__ */ import_react7.default.createElement("span", { className: "stat-card-title" }, item.sub), /* @__PURE__ */ import_react7.default.createElement("span", { className: `stat-card-subtext font-semibold ${item.ctaColor} flex items-center gap-1 mt-1` }, item.cta))
+    ))));
   }
   var import_react7;
   var init_HeroSection = __esm({
@@ -31175,6 +31192,104 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       }
     }
+  }
+  async function deliverOtpNotification({ code, channel = "sms", target = "", purpose = "register", lang = "en" }) {
+    const cleanCode = String(code || "").trim();
+    if (!cleanCode) return { osNotified: false };
+    const notifId = (Date.now() + Math.floor(Math.random() * 1e3)) % 2147483640 + 1;
+    const title = lang === "ta" ? "\u{1F4E9} \u0BAE\u0BC6\u0B9A\u0BC7\u0B9C\u0BB8\u0BCD \u2022 NITHYA \u0BAF\u0BCB\u0B95\u0BBE OTP" : "\u{1F4E9} Messages \u2022 NITHYA Yoga OTP";
+    const body = lang === "ta" ? `\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD 6-\u0B87\u0BB2\u0B95\u0BCD\u0B95 OTP \u0B95\u0BC1\u0BB1\u0BBF\u0BAF\u0BC0\u0B9F\u0BC1: ${cleanCode} (2 \u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B9A\u0BC6\u0BB2\u0BCD\u0BB2\u0BC1\u0BAA\u0B9F\u0BBF\u0BAF\u0BBE\u0B95\u0BC1\u0BAE\u0BCD). \u0BAF\u0BBE\u0BB0\u0BC1\u0B9F\u0BA9\u0BC1\u0BAE\u0BCD \u0BAA\u0B95\u0BBF\u0BB0 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BBE\u0BAE\u0BCD.` : `Your NITHYA Yoga verification OTP is ${cleanCode} (valid 2 mins). Do not share this code.`;
+    let osNotified = false;
+    let permissionState = typeof window !== "undefined" && "Notification" in window ? Notification.permission : "unsupported";
+    try {
+      audioEngine.playSoftBell();
+    } catch (_2) {
+    }
+    if (typeof window !== "undefined" && window.AndroidNativeUpdater && typeof window.AndroidNativeUpdater.showNativePopupNotification === "function") {
+      try {
+        window.AndroidNativeUpdater.showNativePopupNotification(title, body);
+        osNotified = true;
+      } catch (_2) {
+      }
+    }
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const perm = await LocalNotifications.checkPermissions();
+        if (perm.display !== "granted") {
+          await LocalNotifications.requestPermissions();
+        }
+        await LocalNotifications.createChannel({
+          id: "nithya_yoga_otp_sms",
+          name: "OTP Security Messages",
+          description: "Immediate heads-up delivery for verification codes",
+          importance: 5,
+          visibility: 1,
+          sound: "beep.wav",
+          vibration: true
+        }).catch(() => {
+        });
+        await LocalNotifications.schedule({
+          notifications: [{
+            id: notifId,
+            title,
+            body,
+            channelId: "nithya_yoga_otp_sms",
+            smallIcon: "ic_launcher",
+            iconColor: "#7c3aed",
+            schedule: { at: new Date(Date.now() + 150), allowWhileIdle: true },
+            extra: { type: "otp", purpose }
+          }]
+        });
+        osNotified = true;
+      } catch (e2) {
+        console.warn("[OTP Notification] Native schedule error:", e2);
+      }
+    }
+    if (!osNotified && typeof window !== "undefined" && "Notification" in window) {
+      try {
+        if (Notification.permission === "default") {
+          permissionState = await Notification.requestPermission();
+        } else {
+          permissionState = Notification.permission;
+        }
+        if (permissionState === "granted") {
+          if ("serviceWorker" in navigator && navigator.serviceWorker.ready) {
+            try {
+              const reg = await Promise.race([
+                navigator.serviceWorker.ready,
+                new Promise((_2, rej) => setTimeout(() => rej(new Error("sw-timeout")), 800))
+              ]);
+              await reg.showNotification(title, {
+                body,
+                icon: "assets/images/logo.png",
+                badge: "assets/images/logo.png",
+                vibrate: [250, 120, 250],
+                tag: `nithya-otp-${purpose}`,
+                renotify: true,
+                requireInteraction: true
+              });
+              osNotified = true;
+            } catch (_2) {
+              new Notification(title, { body, icon: "assets/images/logo.png", tag: `nithya-otp-${purpose}` });
+              osNotified = true;
+            }
+          } else {
+            new Notification(title, { body, icon: "assets/images/logo.png", tag: `nithya-otp-${purpose}` });
+            osNotified = true;
+          }
+        }
+      } catch (_2) {
+      }
+    }
+    if (typeof window !== "undefined") {
+      try {
+        window.dispatchEvent(new CustomEvent("nithya-otp-notification", {
+          detail: { code: cleanCode, channel, target, purpose, lang, osNotified, permission: permissionState, title, body }
+        }));
+      } catch (_2) {
+      }
+    }
+    return { osNotified, permission: permissionState };
   }
   var CHANNEL_ID, CHANNEL_NAME, CHANNEL_ID_SOUND, CHANNEL_ID_SILENT;
   var init_notificationScheduler = __esm({
@@ -45640,7 +45755,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         instructorTa: "\u0BA8\u0BBF\u0BA4\u0BCD\u0BAF\u0BBE \u0BAE\u0BBE\u0BB8\u0BCD\u0B9F\u0BB0\u0BCD",
         desc: "Build flexibility, alignment and deep breathing balance.",
         descTa: "\u0BA8\u0BC6\u0B95\u0BBF\u0BB4\u0BCD\u0BB5\u0BC1\u0BA4\u0BCD\u0BA4\u0BA9\u0BCD\u0BAE\u0BC8\u0BAF\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B9A\u0BAE\u0BA8\u0BBF\u0BB2\u0BC8\u0BAF\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD.",
-        img: "assets/images/class-hatha.svg"
+        img: "assets/images/class-thumb.jpg"
       },
       {
         id: "cls-2",
@@ -45653,7 +45768,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         instructorTa: "\u0BA8\u0BBF\u0BA4\u0BCD\u0BAF\u0BBE \u0BAE\u0BBE\u0BB8\u0BCD\u0B9F\u0BB0\u0BCD",
         desc: "Dynamic breath-to-movement sequences for stamina.",
         descTa: "\u0BB5\u0BB2\u0BBF\u0BAE\u0BC8\u0BAF\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B9A\u0B95\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0BA4\u0BCD\u0BA4\u0BA9\u0BCD\u0BAE\u0BC8\u0BAF\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0BAE\u0BC7\u0BAE\u0BCD\u0BAA\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD.",
-        img: "assets/images/class-vinyasa.svg"
+        img: "assets/yoga-poses/vinyasa-flow.jpg"
       },
       {
         id: "cls-3",
@@ -45666,7 +45781,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         instructorTa: "\u0BA8\u0BBF\u0BA4\u0BCD\u0BAF\u0BBE \u0BAE\u0BBE\u0BB8\u0BCD\u0B9F\u0BB0\u0BCD",
         desc: "High energy core activation and cardiovascular heat.",
         descTa: "\u0B86\u0BB1\u0BCD\u0BB1\u0BB2\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B95\u0BB5\u0BA9\u0BA4\u0BCD\u0BA4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B85\u0BA4\u0BBF\u0B95\u0BB0\u0BBF\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD.",
-        img: "assets/images/class-power.svg"
+        img: "assets/yoga-poses/power-yoga.jpg"
       },
       {
         id: "cls-4",
@@ -45679,22 +45794,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         instructorTa: "\u0BA8\u0BBF\u0BA4\u0BCD\u0BAF\u0BBE \u0BAE\u0BBE\u0BB8\u0BCD\u0B9F\u0BB0\u0BCD",
         desc: "Deep restorative fascia relaxation and meditative stillness.",
         descTa: "\u0B86\u0BB4\u0BCD\u0BA8\u0BCD\u0BA4 \u0B93\u0BAF\u0BCD\u0BB5\u0BC1\u0BAE\u0BCD \u0BA8\u0BC6\u0B95\u0BBF\u0BB4\u0BCD\u0BB5\u0BC1\u0BA4\u0BCD\u0BA4\u0BA9\u0BCD\u0BAE\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD.",
-        img: "assets/images/class-yin.svg"
+        img: "assets/yoga-poses/yin-yoga.jpg"
       }
     ];
     const dailyAsanas = [
       {
         id: "as-mermaid",
-        name: "Mermaid Pose",
-        nameTa: "\u0BAE\u0BA4\u0BCD\u0BB8\u0BCD\u0BAF\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD (\u0BAE\u0BC6\u0BB0\u0BCD\u0BAE\u0BC6\u0BAF\u0BCD\u0B9F\u0BCD \u0BA8\u0BBF\u0BB2\u0BC8)",
-        sanskrit: "Eka Pada Rajakapotasana",
+        name: "Kapotasana (Backbend)",
+        nameTa: "\u0B95\u0BAA\u0BCB\u0BA4\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD (\u0BAE\u0BC1\u0BA4\u0BC1\u0B95\u0BC1 \u0BB5\u0BB3\u0BC8\u0BB5\u0BC1)",
+        sanskrit: "\u0915\u092A\u094B\u0924\u093E\u0938\u0928 \u2022 Heart & Sacral Flow",
         chakra: "Anahata \u2022 Heart & Sacral \u{1F49A}",
         chakraTa: "\u0B85\u0BA9\u0BBE\u0B95\u0BA4 \u0B87\u0BA4\u0BAF \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD \u{1F49A}",
         duration: "8 min",
-        img: "assets/images/class-vinyasa.svg",
+        img: "assets/yoga-poses/mermaid-pose.jpg",
         benefit: "Graceful hip flexor release, spinal backbend & heart opening",
         benefitTa: "\u0B86\u0BB4\u0BCD\u0BA8\u0BCD\u0BA4 \u0B87\u0B9F\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BA8\u0BC6\u0B95\u0BBF\u0BB4\u0BCD\u0BB5\u0BC1 \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BA8\u0BC6\u0B9E\u0BCD\u0B9A\u0BC1 \u0BB5\u0BBF\u0BB0\u0BBF\u0BB5\u0BC1",
-        bgGrad: "linear-gradient(135deg, rgba(236,72,153,0.1), rgba(168,85,247,0.1))"
+        bgGrad: "linear-gradient(135deg, rgba(236,72,153,0.12), rgba(168,85,247,0.12))"
       },
       {
         id: "as-1",
@@ -45704,10 +45819,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         chakra: "Muladhara \u2022 Root Chakra \u{1F534}",
         chakraTa: "\u0BAE\u0BC2\u0BB2\u0BBE\u0BA4\u0BBE\u0BB0 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD \u{1F534}",
         duration: "5 min",
-        img: "assets/images/class-hatha.svg",
+        img: "assets/yoga-poses/tree-pose.jpg",
         benefit: "Rooted earth stability, balance & nervous system focus",
         benefitTa: "\u0BA8\u0BBF\u0BB2\u0BC8\u0BA4\u0BCD\u0BA4\u0BA9\u0BCD\u0BAE\u0BC8 \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BA8\u0BB0\u0BAE\u0BCD\u0BAA\u0BC1 \u0BAE\u0BA3\u0BCD\u0B9F\u0BB2 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF",
-        bgGrad: "linear-gradient(135deg, rgba(239,68,68,0.1), rgba(249,115,22,0.1))"
+        bgGrad: "linear-gradient(135deg, rgba(239,68,68,0.12), rgba(249,115,22,0.12))"
       },
       {
         id: "as-2",
@@ -45717,10 +45832,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         chakra: "Anahata \u2022 Heart Chakra \u{1F49A}",
         chakraTa: "\u0B85\u0BA9\u0BBE\u0B95\u0BA4 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD (\u0B87\u0BA4\u0BAF\u0BAE\u0BCD) \u{1F49A}",
         duration: "7 min",
-        img: "assets/images/class-power.svg",
+        img: "assets/yoga-poses/cobra-pose.jpg",
         benefit: "Spinal mobility, chest expansion & heart opening",
         benefitTa: "\u0BAE\u0BC1\u0BA4\u0BC1\u0B95\u0BC6\u0BB2\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1 \u0BB5\u0BB3\u0BC8\u0BB5\u0BC1 \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BA8\u0BC6\u0B9E\u0BCD\u0B9A\u0BC1 \u0BB5\u0BBF\u0BB0\u0BBF\u0BB5\u0BC1",
-        bgGrad: "linear-gradient(135deg, rgba(34,197,94,0.1), rgba(16,185,129,0.1))"
+        bgGrad: "linear-gradient(135deg, rgba(34,197,94,0.12), rgba(16,185,129,0.12))"
       },
       {
         id: "as-3",
@@ -45730,10 +45845,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         chakra: "Manipura \u2022 Solar Plexus \u{1F7E1}",
         chakraTa: "\u0BAE\u0BA3\u0BBF\u0BAA\u0BC2\u0BB0\u0B95 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD (\u0BB5\u0BAF\u0BBF\u0BB1\u0BC1) \u{1F7E1}",
         duration: "6 min",
-        img: "assets/images/class-yin.svg",
+        img: "assets/yoga-poses/downward-dog.jpg",
         benefit: "Total hamstring lengthen, circulation & mental clarity",
         benefitTa: "\u0B87\u0BB0\u0BA4\u0BCD\u0BA4 \u0B93\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BAE\u0BA9\u0BA4\u0BCD \u0BA4\u0BC6\u0BB3\u0BBF\u0BB5\u0BC1",
-        bgGrad: "linear-gradient(135deg, rgba(234,179,8,0.1), rgba(245,158,11,0.1))"
+        bgGrad: "linear-gradient(135deg, rgba(234,179,8,0.12), rgba(245,158,11,0.12))"
       },
       {
         id: "as-4",
@@ -45743,10 +45858,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         chakra: "Svadhisthana \u2022 Sacral Chakra \u{1F7E0}",
         chakraTa: "\u0B9A\u0BC1\u0BB5\u0BBE\u0BA4\u0BBF\u0BB7\u0BCD\u0B9F\u0BBE\u0BA9 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD \u{1F7E0}",
         duration: "8 min",
-        img: "assets/images/class-hatha.svg",
+        img: "assets/yoga-poses/warrior-2.jpg",
         benefit: "Hip opening, courage, inner warrior endurance",
         benefitTa: "\u0B89\u0B9F\u0BB2\u0BCD \u0BB5\u0BB2\u0BBF\u0BAE\u0BC8 \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BA4\u0BA9\u0BCD\u0BA9\u0BAE\u0BCD\u0BAA\u0BBF\u0B95\u0BCD\u0B95\u0BC8",
-        bgGrad: "linear-gradient(135deg, rgba(249,115,22,0.1), rgba(239,68,68,0.1))"
+        bgGrad: "linear-gradient(135deg, rgba(249,115,22,0.12), rgba(239,68,68,0.12))"
       },
       {
         id: "as-5",
@@ -45756,10 +45871,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         chakra: "Sahasrara \u2022 Crown Chakra \u{1F7E3}",
         chakraTa: "\u0B9A\u0BB9\u0BB8\u0BCD\u0BB0\u0BBE\u0BB0 \u0B9A\u0B95\u0BCD\u0B95\u0BB0\u0BAE\u0BCD (\u0B86\u0BA9\u0BCD\u0BAE\u0BC0\u0B95\u0BAE\u0BCD) \u{1F7E3}",
         duration: "10 min",
-        img: "assets/images/class-vinyasa.svg",
+        img: "assets/yoga-poses/lotus-pose.jpg",
         benefit: "Deep meditative Dhyana, kundalini breath alignment",
         benefitTa: "\u0B86\u0BB4\u0BCD\u0BA8\u0BCD\u0BA4 \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BAA\u0BBF\u0BB0\u0BBE\u0BA3\u0BBE\u0BAF\u0BBE\u0BAE \u0B92\u0BB0\u0BC1\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BBE\u0B9F\u0BC1",
-        bgGrad: "linear-gradient(135deg, rgba(168,85,247,0.1), rgba(139,92,246,0.1))"
+        bgGrad: "linear-gradient(135deg, rgba(168,85,247,0.12), rgba(139,92,246,0.12))"
       }
     ];
     const filterTabs = ["All", "Beginner", "Intermediate", "Advanced"];
@@ -45804,7 +45919,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const handleViewAllClick = () => {
       setShowAllModal(true);
     };
-    return /* @__PURE__ */ import_react42.default.createElement("div", { className: "dashboard-card yoga-classes-card" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-card-header-row" }, /* @__PURE__ */ import_react42.default.createElement("h3", { className: "yoga-card-title-main" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-header-lotus-wrap" }, /* @__PURE__ */ import_react42.default.createElement(ThreeDLotus, { size: 24 })), /* @__PURE__ */ import_react42.default.createElement("span", null, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE & \u0B86\u0B9A\u0BA9 \u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF" : "Yoga Classes & Asanas")), /* @__PURE__ */ import_react42.default.createElement(
+    return /* @__PURE__ */ import_react42.default.createElement("div", { className: "dashboard-card yoga-classes-card" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-card-header-row" }, /* @__PURE__ */ import_react42.default.createElement("h3", { className: "yoga-card-title-main" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-header-lotus-wrap" }, /* @__PURE__ */ import_react42.default.createElement("img", { src: "assets/images/yoga-lotus-emblem.png", alt: "Yoga Padmasana", className: "yoga-header-emblem-img" })), /* @__PURE__ */ import_react42.default.createElement("span", null, lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE & \u0B86\u0B9A\u0BA9 \u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF" : "Yoga Classes & Asanas")), /* @__PURE__ */ import_react42.default.createElement(
       "button",
       {
         type: "button",
@@ -45827,7 +45942,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         className: `yoga-tab-pill ${activeTab === "asanas" ? "active" : ""}`,
         onClick: () => setActiveTab("asanas")
       },
-      lang === "ta" ? "\u{1FAB7} \u0B9A\u0B95\u0BCD\u0B95\u0BB0 \u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "\u{1FAB7} Daily Asanas (5)"
+      lang === "ta" ? "\u{1FAB7} \u0B9A\u0B95\u0BCD\u0B95\u0BB0 \u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD (6)" : "\u{1FAB7} Daily Asanas (6)"
     ), /* @__PURE__ */ import_react42.default.createElement(
       "button",
       {
@@ -45881,7 +45996,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ import_react42.default.createElement("div", { className: "asana-thumb-wrap" }, /* @__PURE__ */ import_react42.default.createElement(
           "img",
           {
-            src: as.img || "assets/images/class-hatha.svg",
+            src: as.img || "assets/images/class-thumb.jpg",
             alt: as.name,
             className: "asana-thumb-img"
           }
@@ -45916,7 +46031,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "aria-label": "Close"
       },
       /* @__PURE__ */ import_react42.default.createElement(X, { size: 18 })
-    ), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-head" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-icon-box" }, "\u{1F9D8}"), /* @__PURE__ */ import_react42.default.createElement("div", { style: { minWidth: 0, flex: 1 } }, /* @__PURE__ */ import_react42.default.createElement("h3", { className: "yoga-modal-title" }, lang === "ta" && activeClassModal.titleTa ? activeClassModal.titleTa : activeClassModal.title), /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-modal-subtitle" }, activeClassModal.duration, " \u2022 ", lang === "ta" && activeClassModal.levelTa ? activeClassModal.levelTa : activeClassModal.level, " \u2022 ", lang === "ta" && activeClassModal.instructorTa ? activeClassModal.instructorTa : activeClassModal.instructor))), /* @__PURE__ */ import_react42.default.createElement("p", { className: "yoga-modal-desc" }, lang === "ta" && activeClassModal.descTa ? activeClassModal.descTa : activeClassModal.desc), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-outline-box" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-modal-outline-title" }, /* @__PURE__ */ import_react42.default.createElement(Sparkles, { size: 13 }), /* @__PURE__ */ import_react42.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD (Curriculum Outline):" : "Class Curriculum Outline:")), /* @__PURE__ */ import_react42.default.createElement("ul", { className: "yoga-modal-outline-list" }, /* @__PURE__ */ import_react42.default.createElement("li", null, /* @__PURE__ */ import_react42.default.createElement("strong", null, "1."), " ", lang === "ta" ? "\u0B9A\u0BC2\u0BB0\u0BBF\u0BAF \u0BA8\u0BAE\u0BB8\u0BCD\u0B95\u0BBE\u0BB0\u0BAE\u0BCD & \u0BAE\u0BC2\u0B9F\u0BCD\u0B9F\u0BC1 \u0BA4\u0BB3\u0BB0\u0BCD\u0BB5\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF\u0B95\u0BB3\u0BCD" : "Surya Namaskar & Gentle Joint Mobility Warmup"), /* @__PURE__ */ import_react42.default.createElement("li", null, /* @__PURE__ */ import_react42.default.createElement("strong", null, "2."), " ", lang === "ta" ? "\u0B86\u0B9A\u0BA9 \u0BA8\u0BBF\u0BB2\u0BC8\u0B95\u0BB3\u0BCD & \u0B89\u0B9F\u0BB2\u0BCD \u0B9A\u0BAE\u0BA8\u0BBF\u0BB2\u0BC8 \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF\u0B95\u0BB3\u0BCD" : "Core Asana Series & Balance Alignment"), /* @__PURE__ */ import_react42.default.createElement("li", null, /* @__PURE__ */ import_react42.default.createElement("strong", null, "3."), " ", lang === "ta" ? "\u0BAA\u0BBF\u0BB0\u0BBE\u0BA3\u0BBE\u0BAF\u0BBE\u0BAE\u0BAE\u0BCD & \u0BA8\u0BBE\u0B9F\u0BBF \u0B9A\u0BC1\u0BA4\u0BCD\u0BA4\u0BBF \u0BAE\u0BC2\u0B9A\u0BCD\u0B9A\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF" : "Pranayama & Nadi Shodhana Breathing Flow"), /* @__PURE__ */ import_react42.default.createElement("li", null, /* @__PURE__ */ import_react42.default.createElement("strong", null, "4."), " ", lang === "ta" ? "\u0B9A\u0BBE\u0BA8\u0BCD\u0BA4\u0BBF \u0B86\u0B9A\u0BA9\u0BAE\u0BCD & \u0B86\u0BB4\u0BCD\u0BA8\u0BCD\u0BA4 \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF" : "Savasana Restorative Meditation & Stillness"))), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-actions" }, Boolean(typeof localStorage !== "undefined" && localStorage.getItem("nithya_admin_token")) ? /* @__PURE__ */ import_react42.default.createElement(
+    ), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-head" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-photo-badge" }, /* @__PURE__ */ import_react42.default.createElement(
+      "img",
+      {
+        src: activeClassModal.img || "assets/images/class-thumb.jpg",
+        alt: activeClassModal.title,
+        className: "yoga-modal-photo-img"
+      }
+    )), /* @__PURE__ */ import_react42.default.createElement("div", { style: { minWidth: 0, flex: 1 } }, /* @__PURE__ */ import_react42.default.createElement("h3", { className: "yoga-modal-title" }, lang === "ta" && activeClassModal.titleTa ? activeClassModal.titleTa : activeClassModal.title), /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-modal-subtitle" }, activeClassModal.duration, " \u2022 ", lang === "ta" && activeClassModal.levelTa ? activeClassModal.levelTa : activeClassModal.level, " \u2022 ", lang === "ta" && activeClassModal.instructorTa ? activeClassModal.instructorTa : activeClassModal.instructor))), /* @__PURE__ */ import_react42.default.createElement("p", { className: "yoga-modal-desc" }, lang === "ta" && activeClassModal.descTa ? activeClassModal.descTa : activeClassModal.desc), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-outline-box" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-modal-outline-title" }, /* @__PURE__ */ import_react42.default.createElement(Sparkles, { size: 13 }), /* @__PURE__ */ import_react42.default.createElement("span", null, lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BAA\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD (Curriculum Outline):" : "Class Curriculum Outline:")), /* @__PURE__ */ import_react42.default.createElement("ul", { className: "yoga-modal-outline-list" }, /* @__PURE__ */ import_react42.default.createElement("li", null, /* @__PURE__ */ import_react42.default.createElement("strong", null, "1."), " ", lang === "ta" ? "\u0B9A\u0BC2\u0BB0\u0BBF\u0BAF \u0BA8\u0BAE\u0BB8\u0BCD\u0B95\u0BBE\u0BB0\u0BAE\u0BCD & \u0BAE\u0BC2\u0B9F\u0BCD\u0B9F\u0BC1 \u0BA4\u0BB3\u0BB0\u0BCD\u0BB5\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF\u0B95\u0BB3\u0BCD" : "Surya Namaskar & Gentle Joint Mobility Warmup"), /* @__PURE__ */ import_react42.default.createElement("li", null, /* @__PURE__ */ import_react42.default.createElement("strong", null, "2."), " ", lang === "ta" ? "\u0B86\u0B9A\u0BA9 \u0BA8\u0BBF\u0BB2\u0BC8\u0B95\u0BB3\u0BCD & \u0B89\u0B9F\u0BB2\u0BCD \u0B9A\u0BAE\u0BA8\u0BBF\u0BB2\u0BC8 \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF\u0B95\u0BB3\u0BCD" : "Core Asana Series & Balance Alignment"), /* @__PURE__ */ import_react42.default.createElement("li", null, /* @__PURE__ */ import_react42.default.createElement("strong", null, "3."), " ", lang === "ta" ? "\u0BAA\u0BBF\u0BB0\u0BBE\u0BA3\u0BBE\u0BAF\u0BBE\u0BAE\u0BAE\u0BCD & \u0BA8\u0BBE\u0B9F\u0BBF \u0B9A\u0BC1\u0BA4\u0BCD\u0BA4\u0BBF \u0BAE\u0BC2\u0B9A\u0BCD\u0B9A\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF" : "Pranayama & Nadi Shodhana Breathing Flow"), /* @__PURE__ */ import_react42.default.createElement("li", null, /* @__PURE__ */ import_react42.default.createElement("strong", null, "4."), " ", lang === "ta" ? "\u0B9A\u0BBE\u0BA8\u0BCD\u0BA4\u0BBF \u0B86\u0B9A\u0BA9\u0BAE\u0BCD & \u0B86\u0BB4\u0BCD\u0BA8\u0BCD\u0BA4 \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF" : "Savasana Restorative Meditation & Stillness"))), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-actions" }, Boolean(typeof localStorage !== "undefined" && localStorage.getItem("nithya_admin_token")) ? /* @__PURE__ */ import_react42.default.createElement(
       "button",
       {
         type: "button",
@@ -45978,7 +46100,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "aria-label": "Close"
       },
       /* @__PURE__ */ import_react42.default.createElement(X, { size: 18 })
-    ), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-asana-modal-head" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-chakra-pill" }, lang === "ta" ? activeAsanaModal.chakraTa : activeAsanaModal.chakra), /* @__PURE__ */ import_react42.default.createElement("h3", { className: "yoga-modal-title" }, lang === "ta" ? activeAsanaModal.nameTa : activeAsanaModal.name), /* @__PURE__ */ import_react42.default.createElement("p", { className: "yoga-modal-subtitle" }, activeAsanaModal.sanskrit, " \u2022 ", activeAsanaModal.duration)), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-outline-box" }, /* @__PURE__ */ import_react42.default.createElement("p", { style: { margin: 0, fontSize: "12.5px", lineHeight: 1.5 } }, "\u2728 ", /* @__PURE__ */ import_react42.default.createElement("strong", null, lang === "ta" ? "\u0BA8\u0BA9\u0BCD\u0BAE\u0BC8\u0B95\u0BB3\u0BCD:" : "Benefits:"), " ", lang === "ta" ? activeAsanaModal.benefitTa : activeAsanaModal.benefit), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-breath-cue-row" }, /* @__PURE__ */ import_react42.default.createElement("span", null, "\u{1F32C}\uFE0F ", lang === "ta" ? "\u0B9A\u0BC1\u0BB5\u0BBE\u0B9A \u0BAE\u0BC1\u0BB1\u0BC8:" : "Breath Alignment:"), /* @__PURE__ */ import_react42.default.createElement("strong", null, lang === "ta" ? "4s \u0B89\u0BB3\u0BCD\u0BB3\u0BBF\u0BB4\u0BC1 \u2022 4s \u0BA8\u0BBF\u0BB2\u0BC8 \u2022 4s \u0BB5\u0BC6\u0BB3\u0BBF\u0BB5\u0BBF\u0B9F\u0BC1" : "4s Inhale \u2022 4s Hold \u2022 4s Exhale"))), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-asana-timer-box" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-asana-timer-label" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0B9F\u0BC8\u0BAE\u0BB0\u0BCD" : "Posture Hold Timer"), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-asana-timer-value" }, String(Math.floor(asanaTimer / 60)).padStart(2, "0"), ":", String(asanaTimer % 60).padStart(2, "0")), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-actions", style: { justifyContent: "center" } }, /* @__PURE__ */ import_react42.default.createElement(
+    ), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-asana-modal-head" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-chakra-pill" }, lang === "ta" ? activeAsanaModal.chakraTa : activeAsanaModal.chakra), /* @__PURE__ */ import_react42.default.createElement("h3", { className: "yoga-modal-title" }, lang === "ta" ? activeAsanaModal.nameTa : activeAsanaModal.name), /* @__PURE__ */ import_react42.default.createElement("p", { className: "yoga-modal-subtitle" }, activeAsanaModal.sanskrit, " \u2022 ", activeAsanaModal.duration)), activeAsanaModal.img && /* @__PURE__ */ import_react42.default.createElement("div", { className: "asana-modal-photo-banner" }, /* @__PURE__ */ import_react42.default.createElement(
+      "img",
+      {
+        src: activeAsanaModal.img,
+        alt: activeAsanaModal.name,
+        className: "asana-modal-photo-img"
+      }
+    )), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-outline-box" }, /* @__PURE__ */ import_react42.default.createElement("p", { style: { margin: 0, fontSize: "12.5px", lineHeight: 1.5 } }, "\u2728 ", /* @__PURE__ */ import_react42.default.createElement("strong", null, lang === "ta" ? "\u0BA8\u0BA9\u0BCD\u0BAE\u0BC8\u0B95\u0BB3\u0BCD:" : "Benefits:"), " ", lang === "ta" ? activeAsanaModal.benefitTa : activeAsanaModal.benefit), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-breath-cue-row" }, /* @__PURE__ */ import_react42.default.createElement("span", null, "\u{1F32C}\uFE0F ", lang === "ta" ? "\u0B9A\u0BC1\u0BB5\u0BBE\u0B9A \u0BAE\u0BC1\u0BB1\u0BC8:" : "Breath Alignment:"), /* @__PURE__ */ import_react42.default.createElement("strong", null, lang === "ta" ? "4s \u0B89\u0BB3\u0BCD\u0BB3\u0BBF\u0BB4\u0BC1 \u2022 4s \u0BA8\u0BBF\u0BB2\u0BC8 \u2022 4s \u0BB5\u0BC6\u0BB3\u0BBF\u0BB5\u0BBF\u0B9F\u0BC1" : "4s Inhale \u2022 4s Hold \u2022 4s Exhale"))), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-asana-timer-box" }, /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-asana-timer-label" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0B9F\u0BC8\u0BAE\u0BB0\u0BCD" : "Posture Hold Timer"), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-asana-timer-value" }, String(Math.floor(asanaTimer / 60)).padStart(2, "0"), ":", String(asanaTimer % 60).padStart(2, "0")), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-actions", style: { justifyContent: "center" } }, /* @__PURE__ */ import_react42.default.createElement(
       "button",
       {
         type: "button",
@@ -46024,7 +46153,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "aria-label": "Close"
       },
       /* @__PURE__ */ import_react42.default.createElement(X, { size: 18 })
-    ), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-head" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-header-lotus-wrap" }, /* @__PURE__ */ import_react42.default.createElement(ThreeDLotus, { size: 24 })), /* @__PURE__ */ import_react42.default.createElement("div", null, /* @__PURE__ */ import_react42.default.createElement("h3", { className: "yoga-modal-title" }, lang === "ta" ? "\u0B85\u0BA9\u0BC8\u0BA4\u0BCD\u0BA4\u0BC1 \u0BAF\u0BCB\u0B95\u0BBE \u0BAA\u0BBE\u0B9F\u0B99\u0BCD\u0B95\u0BB3\u0BCD & \u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF" : "All Yoga Lessons & Full Curriculum"), /* @__PURE__ */ import_react42.default.createElement("p", { className: "yoga-modal-subtitle", style: { margin: 0 } }, lang === "ta" ? "\u0BA4\u0BCA\u0B9F\u0B95\u0BCD\u0B95 \u0BA8\u0BBF\u0BB2\u0BC8 \u0BAE\u0BC1\u0BA4\u0BB2\u0BCD \u0BAE\u0BC1\u0BA4\u0BBF\u0BB0\u0BCD\u0BA8\u0BCD\u0BA4 \u0BA8\u0BBF\u0BB2\u0BC8 \u0BB5\u0BB0\u0BC8\u0BAF\u0BBF\u0BB2\u0BBE\u0BA9 \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF\u0B95\u0BB3\u0BCD" : "Explore beginner to advanced sessions with certified yoga instructors."))), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-all-grid" }, classesList.map((c) => /* @__PURE__ */ import_react42.default.createElement("div", { key: c.id, className: "yoga-all-grid-card" }, /* @__PURE__ */ import_react42.default.createElement("div", null, /* @__PURE__ */ import_react42.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } }, /* @__PURE__ */ import_react42.default.createElement("h4", { style: { margin: 0, fontSize: "13.5px", fontWeight: 700 } }, lang === "ta" && c.titleTa ? c.titleTa : c.title), /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-chakra-pill" }, c.duration)), /* @__PURE__ */ import_react42.default.createElement("p", { style: { margin: "6px 0", fontSize: "12px", color: "var(--text-muted)" } }, lang === "ta" && c.descTa ? c.descTa : c.desc), /* @__PURE__ */ import_react42.default.createElement("div", { style: { fontSize: "11px", color: "var(--text-muted)", marginBottom: "10px" } }, /* @__PURE__ */ import_react42.default.createElement("strong", null, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD:" : "Instructor:"), " ", lang === "ta" && c.instructorTa ? c.instructorTa : c.instructor, " \u2022 ", lang === "ta" && c.levelTa ? c.levelTa : c.level)), Boolean(typeof localStorage !== "undefined" && localStorage.getItem("nithya_admin_token")) ? /* @__PURE__ */ import_react42.default.createElement(
+    ), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-modal-head" }, /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-header-lotus-wrap" }, /* @__PURE__ */ import_react42.default.createElement("img", { src: "assets/images/yoga-lotus-emblem.png", alt: "Yoga Padmasana", className: "yoga-header-emblem-img" })), /* @__PURE__ */ import_react42.default.createElement("div", null, /* @__PURE__ */ import_react42.default.createElement("h3", { className: "yoga-modal-title" }, lang === "ta" ? "\u0B85\u0BA9\u0BC8\u0BA4\u0BCD\u0BA4\u0BC1 \u0BAF\u0BCB\u0B95\u0BBE \u0BAA\u0BBE\u0B9F\u0B99\u0BCD\u0B95\u0BB3\u0BCD & \u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF" : "All Yoga Lessons & Full Curriculum"), /* @__PURE__ */ import_react42.default.createElement("p", { className: "yoga-modal-subtitle", style: { margin: 0 } }, lang === "ta" ? "\u0BA4\u0BCA\u0B9F\u0B95\u0BCD\u0B95 \u0BA8\u0BBF\u0BB2\u0BC8 \u0BAE\u0BC1\u0BA4\u0BB2\u0BCD \u0BAE\u0BC1\u0BA4\u0BBF\u0BB0\u0BCD\u0BA8\u0BCD\u0BA4 \u0BA8\u0BBF\u0BB2\u0BC8 \u0BB5\u0BB0\u0BC8\u0BAF\u0BBF\u0BB2\u0BBE\u0BA9 \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF\u0B95\u0BB3\u0BCD" : "Explore beginner to advanced sessions with certified yoga instructors."))), /* @__PURE__ */ import_react42.default.createElement("div", { className: "yoga-all-grid" }, classesList.map((c) => /* @__PURE__ */ import_react42.default.createElement("div", { key: c.id, className: "yoga-all-grid-card" }, /* @__PURE__ */ import_react42.default.createElement("div", null, /* @__PURE__ */ import_react42.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } }, /* @__PURE__ */ import_react42.default.createElement("h4", { style: { margin: 0, fontSize: "13.5px", fontWeight: 700 } }, lang === "ta" && c.titleTa ? c.titleTa : c.title), /* @__PURE__ */ import_react42.default.createElement("span", { className: "yoga-chakra-pill" }, c.duration)), /* @__PURE__ */ import_react42.default.createElement("p", { style: { margin: "6px 0", fontSize: "12px", color: "var(--text-muted)" } }, lang === "ta" && c.descTa ? c.descTa : c.desc), /* @__PURE__ */ import_react42.default.createElement("div", { style: { fontSize: "11px", color: "var(--text-muted)", marginBottom: "10px" } }, /* @__PURE__ */ import_react42.default.createElement("strong", null, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD:" : "Instructor:"), " ", lang === "ta" && c.instructorTa ? c.instructorTa : c.instructor, " \u2022 ", lang === "ta" && c.levelTa ? c.levelTa : c.level)), Boolean(typeof localStorage !== "undefined" && localStorage.getItem("nithya_admin_token")) ? /* @__PURE__ */ import_react42.default.createElement(
       "button",
       {
         type: "button",
@@ -46065,7 +46194,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "src/components/YogaClassesSection.jsx"() {
       import_react42 = __toESM(require_react());
       init_lucide_react();
-      init_ThreeDIcons();
       init_audioEngine();
       init_CardSplitAccordion();
       init_accounts();
@@ -48593,10 +48721,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           phone: formData.phone,
           purpose: "reset"
         });
-        setResetPreviewOtp(res.previewCode || "");
+        setResetPreviewOtp("");
         setResetOtpStep(2);
+        if (res?.deliveredVia === "preview" && res?.previewCode) {
+          await deliverOtpNotification({
+            code: res.previewCode,
+            channel: resetChannel,
+            target: res.maskedTarget || targetId,
+            purpose: "reset",
+            lang
+          });
+        }
         setResetMsg(
-          lang === "ta" ? `OTP \u0B85\u0BA9\u0BC1\u0BAA\u0BCD\u0BAA\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1: ${res.maskedTarget || targetId}` : `OTP generated for ${res.maskedTarget || targetId}`
+          lang === "ta" ? `\u{1F514} OTP \u0B85\u0BB1\u0BBF\u0BB5\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1 / \u0BAE\u0BC6\u0B9A\u0BC7\u0B9C\u0BCD-\u0B95\u0BCD\u0B95\u0BC1 \u0B85\u0BA9\u0BC1\u0BAA\u0BCD\u0BAA\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1: ${res.maskedTarget || targetId}` : `\u{1F514} OTP sent via notification for ${res.maskedTarget || targetId}`
         );
       } catch (err) {
         setResetErr(err.message || "Could not send reset OTP.");
@@ -49143,6 +49280,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       init_audioEngine();
       init_InAppUpdateBanner();
       init_TimedUndoAction();
+      init_notificationScheduler();
       init_FloatingInput();
       init_api();
       init_storage();
@@ -86270,6 +86408,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onLeaveClass,
     onRecordAttendance,
     onNavigateAdmin,
+    onLiveStageChange,
     lang = "en"
   }) {
     const [room, setRoom] = (0, import_react58.useState)(null);
@@ -86526,6 +86665,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [livePoseCue, setLivePoseCue] = (0, import_react58.useState)("Seated Breath");
     const callStartIsoRef = (0, import_react58.useRef)("");
     const containerRef = (0, import_react58.useRef)(null);
+    const [livePollVotes, setLivePollVotes] = (0, import_react58.useState)({ perfect: 1, slower: 0, deeper: 0 });
+    const [myPollVote, setMyPollVote] = (0, import_react58.useState)("");
+    (0, import_react58.useEffect)(() => {
+      if (onLiveStageChange) {
+        onLiveStageChange(connectionState === "connected");
+      }
+      return () => {
+        if (onLiveStageChange) onLiveStageChange(false);
+      };
+    }, [connectionState]);
     (0, import_react58.useEffect)(() => {
       let interval = null;
       if (connectionState === "connected") {
@@ -89168,7 +89317,29 @@ ${appLaunchScheme}`;
         title: `Send ${emoji}`
       },
       emoji
-    )))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-actions-toolbar" }, /* @__PURE__ */ import_react58.default.createElement(
+    )))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "live-poll-strip" }, /* @__PURE__ */ import_react58.default.createElement("span", { className: "live-poll-label" }, "\u{1F4CA} ", lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 \u0BB5\u0BC7\u0B95\u0BAE\u0BCD:" : "Live Poll:"), [
+      { id: "perfect", label: lang === "ta" ? "\u0B9A\u0BB0\u0BBF\u0BAF\u0BBE\u0BA9 \u0BB5\u0BC7\u0B95\u0BAE\u0BCD" : "Great Pace" },
+      { id: "slower", label: lang === "ta" ? "\u0BAE\u0BC6\u0BA4\u0BC1\u0BB5\u0BBE\u0B95" : "Slower" },
+      { id: "deeper", label: lang === "ta" ? "\u0B86\u0BB4\u0BAE\u0BBE\u0BA9 \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF" : "Deeper Flow" }
+    ].map((opt) => /* @__PURE__ */ import_react58.default.createElement(
+      "button",
+      {
+        key: opt.id,
+        type: "button",
+        className: `live-poll-chip ${myPollVote === opt.id ? "active" : ""}`,
+        onClick: () => {
+          if (myPollVote === opt.id) return;
+          setLivePollVotes((prev) => ({
+            ...prev,
+            ...myPollVote ? { [myPollVote]: Math.max(0, (prev[myPollVote] || 1) - 1) } : {},
+            [opt.id]: (prev[opt.id] || 0) + 1
+          }));
+          setMyPollVote(opt.id);
+        }
+      },
+      /* @__PURE__ */ import_react58.default.createElement("span", null, opt.label),
+      /* @__PURE__ */ import_react58.default.createElement("strong", null, livePollVotes[opt.id] || 0)
+    ))), /* @__PURE__ */ import_react58.default.createElement("div", { className: "figma-actions-toolbar" }, /* @__PURE__ */ import_react58.default.createElement(
       "button",
       {
         type: "button",
@@ -92455,170 +92626,18 @@ ${liveUrl}`;
   });
 
   // src/components/BottomBanner.jsx
-  function BottomBanner({ onExplore, lang = "en" }) {
-    return /* @__PURE__ */ import_react66.default.createElement("div", { className: "pastel-bottom-banner" }, /* @__PURE__ */ import_react66.default.createElement("div", { className: "bottom-banner-blob" }), /* @__PURE__ */ import_react66.default.createElement("div", { className: "bottom-banner-left" }, /* @__PURE__ */ import_react66.default.createElement("div", { className: "bottom-banner-star-badge-3d" }, /* @__PURE__ */ import_react66.default.createElement(
-      "img",
-      {
-        src: "assets/images/pastel/star_3d.png",
-        alt: "3D Star",
-        className: "bottom-banner-star-img-3d"
-      }
-    )), /* @__PURE__ */ import_react66.default.createElement("div", { className: "bottom-banner-text" }, /* @__PURE__ */ import_react66.default.createElement("h3", { className: "bottom-banner-title" }, lang === "ta" ? "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0BAF\u0BCB\u0B95\u0BBE & \u0B87\u0B9A\u0BC8 \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BC8\u0B95\u0BCD \u0B95\u0BA3\u0BCD\u0B9F\u0BB1\u0BBF\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Discover New Music & Yoga Classes"), /* @__PURE__ */ import_react66.default.createElement("p", { className: "bottom-banner-sub" }, lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BC1\u0B95\u0BCD\u0B95\u0BC1\u0BAA\u0BCD \u0BAA\u0BBF\u0B9F\u0BBF\u0BA4\u0BCD\u0BA4 \u0BAF\u0BCB\u0B95\u0BBE \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0BAA\u0BBF\u0BB0\u0BBE\u0BA3\u0BBE\u0BAF\u0BBE\u0BAE \u0B85\u0BAE\u0BB0\u0BCD\u0BB5\u0BC1\u0B95\u0BB3\u0BC8 \u0B87\u0BAA\u0BCD\u0BAA\u0BCB\u0BA4\u0BC7 \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD." : "Play sessions we think you'll love \u2022 Explore curated practices"))), /* @__PURE__ */ import_react66.default.createElement("div", { className: "bottom-banner-right" }, /* @__PURE__ */ import_react66.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-bottom-banner-cta ya-ripple",
-        onClick: onExplore
-      },
-      /* @__PURE__ */ import_react66.default.createElement(Compass, { size: 16 }),
-      /* @__PURE__ */ import_react66.default.createElement("span", null, lang === "ta" ? "\u0B87\u0BAA\u0BCD\u0BAA\u0BCB\u0BA4\u0BC7 \u0B86\u0BB0\u0BBE\u0BAF\u0BCD\u0B95" : "Explore Now"),
-      /* @__PURE__ */ import_react66.default.createElement(ArrowRight, { size: 15 })
-    )));
-  }
   var import_react66;
   var init_BottomBanner = __esm({
     "src/components/BottomBanner.jsx"() {
       import_react66 = __toESM(require_react());
-      init_lucide_react();
     }
   });
 
   // src/components/RecentlyPlayedDailyMix.jsx
-  function RecentlyPlayedDailyMix({ onSelectClass, showToast, lang = "en" }) {
-    const [playingId, setPlayingId] = (0, import_react67.useState)(null);
-    const recentItems = [
-      {
-        id: "recent-1",
-        title: "Sunset Drive",
-        titleTa: "\u0B9A\u0BC2\u0BB0\u0BBF\u0BAF \u0B85\u0BB8\u0BCD\u0BA4\u0BAE\u0BA9\u0BAA\u0BCD \u0BAA\u0BBE\u0BA4\u0BC8",
-        subtitle: "Chill & Focus Flow \u2022 45m",
-        subtitleTa: "\u0B85\u0BAE\u0BC8\u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B86\u0B9A\u0BA9\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u2022 45 \u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0BAE\u0BCD",
-        thumbnail: "assets/images/pastel/thumb_sunset_hd.jpg",
-        tag: "Yoga"
-      },
-      {
-        id: "recent-2",
-        title: "Golden Hour",
-        titleTa: "\u0BA4\u0B99\u0BCD\u0B95 \u0BAE\u0BBE\u0BB2\u0BC8 \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD",
-        subtitle: "Deep Breath & Calm \u2022 30m",
-        subtitleTa: "\u0B86\u0BB4\u0BCD\u0BA8\u0BCD\u0BA4 \u0B9A\u0BC1\u0BB5\u0BBE\u0B9A\u0BAE\u0BCD & \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u2022 30 \u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0BAE\u0BCD",
-        thumbnail: "assets/images/pastel/thumb_golden_hd.jpg",
-        tag: "Breathe"
-      },
-      {
-        id: "recent-3",
-        title: "Coffee Shop Vibes",
-        titleTa: "\u0BB2\u0BCB-\u0B83\u0BAA\u0BC8 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B87\u0B9A\u0BC8",
-        subtitle: "Lofi Ambient Chimes \u2022 20m",
-        subtitleTa: "\u0B85\u0BAE\u0BC8\u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B92\u0BB2\u0BBF \u2022 20 \u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0BAE\u0BCD",
-        thumbnail: "assets/images/pastel/thumb_coffee_hd.jpg",
-        tag: "Music"
-      }
-    ];
-    const handlePlayToggle = (item) => {
-      if (playingId === item.id) {
-        setPlayingId(null);
-        if (showToast) {
-          showToast(
-            lang === "ta" ? "\u0B87\u0B9F\u0BC8\u0BA8\u0BBF\u0BB1\u0BC1\u0BA4\u0BCD\u0BA4\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Paused",
-            item.title,
-            "info"
-          );
-        }
-      } else {
-        setPlayingId(item.id);
-        audioEngine.playSoftBell();
-        if (showToast) {
-          showToast(
-            lang === "ta" ? "\u0B87\u0B9A\u0BC8 \u0B92\u0BB2\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BA4\u0BC1 \u{1F3B5}" : "Playing Track \u{1F3B5}",
-            `${item.title} (${item.subtitle})`,
-            "success"
-          );
-        }
-      }
-    };
-    const handlePlayDailyMix = () => {
-      if (playingId === "daily-mix") {
-        setPlayingId(null);
-      } else {
-        setPlayingId("daily-mix");
-        audioEngine.playGentleChime();
-        if (showToast) {
-          showToast(
-            lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF \u0B95\u0BB2\u0BB5\u0BC8 \u0B92\u0BB2\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BA4\u0BC1 \u{1F3B6}" : "Daily Mix Started \u{1F3B6}",
-            lang === "ta" ? "Chill Vibes & Mindful Flow" : "Chill Vibes & Mindful Flow \u2022 80 tracks",
-            "success"
-          );
-        }
-      }
-    };
-    return /* @__PURE__ */ import_react67.default.createElement("div", { className: "recently-daily-mix-wrapper" }, /* @__PURE__ */ import_react67.default.createElement("div", { className: "recently-daily-grid" }, /* @__PURE__ */ import_react67.default.createElement("div", { className: "dashboard-card recent-played-card" }, /* @__PURE__ */ import_react67.default.createElement("div", { className: "recent-card-header" }, /* @__PURE__ */ import_react67.default.createElement("div", null, /* @__PURE__ */ import_react67.default.createElement("h4", { className: "recent-card-title" }, lang === "ta" ? "\u0B9A\u0BAE\u0BC0\u0BAA\u0BA4\u0BCD\u0BA4\u0BBF\u0BB2\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BB5\u0BC8" : "Recently Played"), /* @__PURE__ */ import_react67.default.createElement("span", { className: "recent-card-sub" }, lang === "ta" ? "\u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0BA4\u0BCA\u0B9F\u0BB0\u0BB5\u0BC1\u0BAE\u0BCD \u2022 \u0BB5\u0BBF\u0BB0\u0BC8\u0BB5\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF" : "Pick up where you left off")), /* @__PURE__ */ import_react67.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-recent-see-all ya-ripple",
-        onClick: () => onSelectClass && onSelectClass({ id: "all-classes" })
-      },
-      /* @__PURE__ */ import_react67.default.createElement("span", null, lang === "ta" ? "\u0B85\u0BA9\u0BC8\u0BA4\u0BCD\u0BA4\u0BC1\u0BAE\u0BCD" : "See all"),
-      /* @__PURE__ */ import_react67.default.createElement(ArrowRight, { size: 13 })
-    )), /* @__PURE__ */ import_react67.default.createElement("div", { className: "recent-played-items-list" }, recentItems.map((item) => {
-      const isPlaying = playingId === item.id;
-      return /* @__PURE__ */ import_react67.default.createElement(
-        "div",
-        {
-          key: item.id,
-          className: `recent-item-row ${isPlaying ? "recent-item-playing" : ""}`,
-          onClick: () => handlePlayToggle(item)
-        },
-        /* @__PURE__ */ import_react67.default.createElement("div", { className: "recent-item-thumb-wrap" }, /* @__PURE__ */ import_react67.default.createElement(
-          "img",
-          {
-            src: item.thumbnail,
-            alt: item.title,
-            className: "recent-item-thumb-img"
-          }
-        ), isPlaying && /* @__PURE__ */ import_react67.default.createElement("span", { className: "recent-thumb-eq-indicator" }, /* @__PURE__ */ import_react67.default.createElement("span", { className: "eq-bar eq-bar-1" }), /* @__PURE__ */ import_react67.default.createElement("span", { className: "eq-bar eq-bar-2" }), /* @__PURE__ */ import_react67.default.createElement("span", { className: "eq-bar eq-bar-3" }))),
-        /* @__PURE__ */ import_react67.default.createElement("div", { className: "recent-item-info" }, /* @__PURE__ */ import_react67.default.createElement("h5", { className: "recent-item-name" }, lang === "ta" ? item.titleTa : item.title), /* @__PURE__ */ import_react67.default.createElement("p", { className: "recent-item-desc" }, lang === "ta" ? item.subtitleTa : item.subtitle)),
-        /* @__PURE__ */ import_react67.default.createElement(
-          "button",
-          {
-            type: "button",
-            className: `btn-recent-play-circle ${isPlaying ? "playing" : ""}`,
-            "aria-label": `Play ${item.title}`,
-            onClick: (e2) => {
-              e2.stopPropagation();
-              handlePlayToggle(item);
-            }
-          },
-          isPlaying ? /* @__PURE__ */ import_react67.default.createElement(Pause, { size: 14 }) : /* @__PURE__ */ import_react67.default.createElement(Play, { size: 14, className: "ml-0.5" })
-        )
-      );
-    }))), /* @__PURE__ */ import_react67.default.createElement("div", { className: "dashboard-card daily-mix-card" }, /* @__PURE__ */ import_react67.default.createElement("div", { className: "daily-mix-header" }, /* @__PURE__ */ import_react67.default.createElement("div", null, /* @__PURE__ */ import_react67.default.createElement("h4", { className: "daily-mix-title" }, lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF \u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BB2\u0BB5\u0BC8" : "Daily Mix"), /* @__PURE__ */ import_react67.default.createElement("span", { className: "daily-mix-badge" }, /* @__PURE__ */ import_react67.default.createElement(Sparkles, { size: 12, className: "sparkle-gold" }), /* @__PURE__ */ import_react67.default.createElement("span", null, lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BC1\u0B95\u0BCD\u0B95\u0BBE\u0B95 \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0BA9\u0BA4\u0BC1" : "Made for you")))), /* @__PURE__ */ import_react67.default.createElement("div", { className: "daily-mix-artwork-container", onClick: handlePlayDailyMix }, /* @__PURE__ */ import_react67.default.createElement(
-      "img",
-      {
-        src: "assets/images/pastel/daily_mix_room_hd.jpg",
-        alt: "Daily Mix Cozy Meditation Room",
-        className: "daily-mix-cover-img"
-      }
-    ), /* @__PURE__ */ import_react67.default.createElement("div", { className: "daily-mix-overlay-gradient" }), /* @__PURE__ */ import_react67.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: `btn-daily-mix-play-float ${playingId === "daily-mix" ? "playing" : ""}`,
-        "aria-label": "Play Daily Mix",
-        onClick: (e2) => {
-          e2.stopPropagation();
-          handlePlayDailyMix();
-        }
-      },
-      playingId === "daily-mix" ? /* @__PURE__ */ import_react67.default.createElement(Pause, { size: 20 }) : /* @__PURE__ */ import_react67.default.createElement(Play, { size: 20, className: "ml-0.5" })
-    ), /* @__PURE__ */ import_react67.default.createElement("div", { className: "daily-mix-bottom-meta" }, /* @__PURE__ */ import_react67.default.createElement("span", { className: "daily-mix-pill-tag" }, /* @__PURE__ */ import_react67.default.createElement(Volume2, { size: 12 }), /* @__PURE__ */ import_react67.default.createElement("span", null, lang === "ta" ? "80 \u0BAA\u0BBE\u0B9F\u0BB2\u0BCD\u0B95\u0BB3\u0BCD & \u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Chill Vibes \u2022 80 tracks")), /* @__PURE__ */ import_react67.default.createElement("h4", { className: "daily-mix-track-title" }, lang === "ta" ? "\u0B85\u0BAE\u0BC8\u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B9A\u0BC1\u0BB5\u0BBE\u0B9A\u0BAE\u0BCD & \u0BAA\u0BBE\u0BAF\u0BCD\u0BB5\u0BC1" : "Chill Vibes & Mindful Flow"), /* @__PURE__ */ import_react67.default.createElement("p", { className: "daily-mix-track-desc" }, lang === "ta" ? "\u0BB2\u0BCB-\u0B83\u0BAA\u0BC8 \u0B87\u0B9A\u0BC8 \u2022 \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B85\u0BB2\u0BC8\u0B95\u0BB3\u0BCD \u2022 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0BBF\u0BB4\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0BA3\u0BB0\u0BCD\u0BB5\u0BC1" : "Lo-Fi Beats \u2022 Ambient Waves \u2022 Yoga Mind"))))));
-  }
   var import_react67;
   var init_RecentlyPlayedDailyMix = __esm({
     "src/components/RecentlyPlayedDailyMix.jsx"() {
       import_react67 = __toESM(require_react());
-      init_lucide_react();
       init_audioEngine();
     }
   });
@@ -94175,6 +94194,15 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       setOtpCodeInput("");
       setOtpExpirySeconds(res.expiresInSeconds || 120);
       setResendCooldownSeconds(res.resendCooldownSeconds || 30);
+      if (res?.deliveredVia === "preview" && res?.previewCode) {
+        await deliverOtpNotification({
+          code: res.previewCode,
+          channel: ch,
+          target: res.maskedTarget || targetVal,
+          purpose,
+          lang
+        });
+      }
       return res;
     };
     const handleResendOtp = async () => {
@@ -94373,15 +94401,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       },
       /* @__PURE__ */ import_react74.default.createElement(ArrowLeft, { size: 14 }),
       /* @__PURE__ */ import_react74.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BBF\u0BA9\u0BCD\u0B9A\u0BC6\u0BB2\u0BCD" : "Back")
-    ), /* @__PURE__ */ import_react74.default.createElement("span", { className: `auth-otp-timer-badge ${otpExpirySeconds <= 15 ? "is-urgent" : ""}` }, /* @__PURE__ */ import_react74.default.createElement(Clock, { size: 13 }), /* @__PURE__ */ import_react74.default.createElement("span", null, formatTimerMMSS(otpExpirySeconds)))), /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-otp-target-info" }, /* @__PURE__ */ import_react74.default.createElement(ShieldCheck, { size: 16, style: { color: "#34D399", flexShrink: 0 } }), /* @__PURE__ */ import_react74.default.createElement("div", null, /* @__PURE__ */ import_react74.default.createElement("strong", { style: { display: "block", fontSize: "12.5px", color: "#F8FAFC" } }, purposeLabel), /* @__PURE__ */ import_react74.default.createElement("span", { style: { fontSize: "11.5px", color: "#CBD5E1" } }, lang === "ta" ? `\u0B85\u0BA9\u0BC1\u0BAA\u0BCD\u0BAA\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BAE\u0BC1\u0B95\u0BB5\u0BB0\u0BBF: ${otpMeta?.maskedTarget || ""}` : `Verification target: ${otpMeta?.maskedTarget || ""}`))), otpMeta?.deliveredVia === "preview" && otpMeta?.previewCode && /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-otp-preview-box" }, /* @__PURE__ */ import_react74.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" } }, /* @__PURE__ */ import_react74.default.createElement("span", { style: { fontSize: "11px", fontWeight: 700, color: "#FDE68A" } }, lang === "ta" ? "\u26A0\uFE0F SMS/Gmail \u0B95\u0BC7\u0B9F\u0BCD\u0BB5\u0BC7 \u0B87\u0BA3\u0BC8\u0B95\u0BCD\u0B95\u0BAA\u0BCD\u0BAA\u0B9F\u0BBE\u0BA4\u0BA4\u0BBE\u0BB2\u0BCD \u0BA8\u0BC7\u0BB0\u0B9F\u0BBF \u0B9A\u0BCB\u0BA4\u0BA9\u0BC8 OTP:" : "\u26A0\uFE0F Local/Static Preview Code (No SMS/Email Gateway configured):"), /* @__PURE__ */ import_react74.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "auth-otp-fill-btn",
-        onClick: () => setOtpCodeInput(otpMeta.previewCode)
-      },
-      lang === "ta" ? "\u0B95\u0BC1\u0BB1\u0BBF\u0BAF\u0BC0\u0B9F\u0BCD\u0B9F\u0BC8 \u0BA8\u0BBF\u0BB0\u0BAA\u0BCD\u0BAA\u0BC1" : "Auto-Fill Code"
-    )), /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-otp-preview-code", "data-testid": "otp-preview-code" }, otpMeta.previewCode)), otpMeta?.deliveredVia && otpMeta.deliveredVia !== "preview" && /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-otp-sent-confirmed" }, /* @__PURE__ */ import_react74.default.createElement(CircleCheck, { size: 14 }), /* @__PURE__ */ import_react74.default.createElement("span", null, lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BC1 \u0B9A\u0BC6\u0BAF\u0BCD\u0BAF\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BAE\u0BC1\u0B95\u0BB5\u0BB0\u0BBF\u0B95\u0BCD\u0B95\u0BC1 OTP \u0B85\u0BA9\u0BC1\u0BAA\u0BCD\u0BAA\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1!" : `OTP dispatched securely via ${otpMeta.deliveredVia.toUpperCase()}`)), /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-gate-field" }, /* @__PURE__ */ import_react74.default.createElement("label", { className: "auth-gate-label" }, lang === "ta" ? "6-\u0B87\u0BB2\u0B95\u0BCD\u0B95 OTP \u0B95\u0BC1\u0BB1\u0BBF\u0BAF\u0BC0\u0B9F\u0BC1 *" : "Enter 6-Digit OTP Code *"), /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-gate-input-wrap" }, /* @__PURE__ */ import_react74.default.createElement(KeyRound, { size: 16, className: "auth-gate-input-icon" }), /* @__PURE__ */ import_react74.default.createElement(
+    ), /* @__PURE__ */ import_react74.default.createElement("span", { className: `auth-otp-timer-badge ${otpExpirySeconds <= 15 ? "is-urgent" : ""}` }, /* @__PURE__ */ import_react74.default.createElement(Clock, { size: 13 }), /* @__PURE__ */ import_react74.default.createElement("span", null, formatTimerMMSS(otpExpirySeconds)))), /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-otp-target-info" }, /* @__PURE__ */ import_react74.default.createElement(ShieldCheck, { size: 16, style: { color: "#34D399", flexShrink: 0 } }), /* @__PURE__ */ import_react74.default.createElement("div", null, /* @__PURE__ */ import_react74.default.createElement("strong", { style: { display: "block", fontSize: "12.5px", color: "#F8FAFC" } }, purposeLabel), /* @__PURE__ */ import_react74.default.createElement("span", { style: { fontSize: "11.5px", color: "#CBD5E1" } }, lang === "ta" ? `\u0B85\u0BA9\u0BC1\u0BAA\u0BCD\u0BAA\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BAE\u0BC1\u0B95\u0BB5\u0BB0\u0BBF: ${otpMeta?.maskedTarget || ""}` : `Verification target: ${otpMeta?.maskedTarget || ""}`))), otpMeta && /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-otp-sent-confirmed" }, /* @__PURE__ */ import_react74.default.createElement(CircleCheck, { size: 14, style: { flexShrink: 0 } }), /* @__PURE__ */ import_react74.default.createElement("span", null, otpMeta.deliveredVia && otpMeta.deliveredVia !== "preview" ? lang === "ta" ? `\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BAA\u0BA4\u0BBF\u0BB5\u0BC1 \u0B9A\u0BC6\u0BAF\u0BCD\u0BAF\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BAE\u0BC1\u0B95\u0BB5\u0BB0\u0BBF\u0B95\u0BCD\u0B95\u0BC1 OTP \u0B85\u0BA9\u0BC1\u0BAA\u0BCD\u0BAA\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1!` : `OTP dispatched securely via ${otpMeta.deliveredVia.toUpperCase()}` : lang === "ta" ? `\u{1F514} 6-\u0B87\u0BB2\u0B95\u0BCD\u0B95 OTP \u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD Notification / Messages-\u0B95\u0BCD\u0B95\u0BC1 \u0B85\u0BA9\u0BC1\u0BAA\u0BCD\u0BAA\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BC1\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1 \u2014 \u0BAE\u0BC7\u0BB2\u0BC7 \u0B9A\u0BB0\u0BBF\u0BAA\u0BBE\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BB5\u0BC1\u0BAE\u0BCD!` : `\u{1F514} 6-digit OTP sent to your Notification / Messages \u2014 check your notification tray!`)), /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-gate-field" }, /* @__PURE__ */ import_react74.default.createElement("label", { className: "auth-gate-label" }, lang === "ta" ? "6-\u0B87\u0BB2\u0B95\u0BCD\u0B95 OTP \u0B95\u0BC1\u0BB1\u0BBF\u0BAF\u0BC0\u0B9F\u0BC1 *" : "Enter 6-Digit OTP Code *"), /* @__PURE__ */ import_react74.default.createElement("div", { className: "auth-gate-input-wrap" }, /* @__PURE__ */ import_react74.default.createElement(KeyRound, { size: 16, className: "auth-gate-input-icon" }), /* @__PURE__ */ import_react74.default.createElement(
       "input",
       {
         type: "text",
@@ -94638,6 +94658,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       import_react74 = __toESM(require_react());
       init_lucide_react();
       init_accounts();
+      init_notificationScheduler();
     }
   });
 
@@ -94655,6 +94676,9 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     const [ambientTrack, setAmbientTrack] = (0, import_react75.useState)("om");
     const [isMusicPlaying, setIsMusicPlaying] = (0, import_react75.useState)(false);
     const [spunPose, setSpunPose] = (0, import_react75.useState)(QUICK_POSES[0]);
+    const [dailyMood, setDailyMood] = (0, import_react75.useState)(
+      () => loadUserScopedData("nithya_daily_mood", "calm", activeAccount)
+    );
     (0, import_react75.useEffect)(() => {
       const saved = loadUserScopedData("nithya_wellness_progress", { date: todayStr, completed: [], xp: 40, streak: 3 }, activeAccount);
       if (saved.date !== todayStr) {
@@ -94735,7 +94759,19 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     const ss = String(medSecondsLeft % 60).padStart(2, "0");
     const completedCount = (progress2.completed || []).length;
     const userScore = progress2.xp || 0;
-    return /* @__PURE__ */ import_react75.default.createElement("section", { className: "dashboard-card wellness-studio-card" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-studio-header" }, /* @__PURE__ */ import_react75.default.createElement("div", null, /* @__PURE__ */ import_react75.default.createElement("h3", { className: "card-title-main", style: { margin: 0 } }, /* @__PURE__ */ import_react75.default.createElement(Sparkles, { size: 18, style: { color: "#A78BFA" } }), /* @__PURE__ */ import_react75.default.createElement("span", null, lang === "ta" ? "\u0B86\u0BA9\u0BA8\u0BCD\u0BA4 \u0BAF\u0BCB\u0B95\u0BBE & \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0BB8\u0BCD\u0B9F\u0BC1\u0B9F\u0BBF\u0BAF\u0BCB" : "Mindful Wellness & Relaxation Studio"), /* @__PURE__ */ import_react75.default.createElement("span", { className: "notes-private-badge" }, /* @__PURE__ */ import_react75.default.createElement(Lock, { size: 11 }), /* @__PURE__ */ import_react75.default.createElement("span", null, activeAccount?.username ? `@${activeAccount.username}` : "Private"))), /* @__PURE__ */ import_react75.default.createElement("p", { className: "card-sub-motto", style: { marginTop: "4px" } }, lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF \u0B9A\u0BB5\u0BBE\u0BB2\u0BCD\u0B95\u0BB3\u0BCD, \u0BAA\u0BA4\u0B95\u0BCD\u0B95\u0B99\u0BCD\u0B95\u0BB3\u0BCD, \u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD & \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B87\u0B9A\u0BC8." : "Daily yoga challenges, achievement badges, guided meditation timer & ambient soundscapes.")), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-stats-badges" }, /* @__PURE__ */ import_react75.default.createElement("span", { className: "wellness-stat-pill is-streak" }, /* @__PURE__ */ import_react75.default.createElement(Flame, { size: 14 }), /* @__PURE__ */ import_react75.default.createElement("span", null, progress2.streak || 3, " ", lang === "ta" ? "\u0BA8\u0BBE\u0BB3\u0BCD \u0BA4\u0BCA\u0B9F\u0BB0\u0BCD" : "Day Streak")), /* @__PURE__ */ import_react75.default.createElement("span", { className: "wellness-stat-pill is-xp" }, /* @__PURE__ */ import_react75.default.createElement(Trophy, { size: 14 }), /* @__PURE__ */ import_react75.default.createElement("span", null, userScore, " XP")))), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-studio-grid" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-panel-box" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-panel-head" }, /* @__PURE__ */ import_react75.default.createElement("h4", null, lang === "ta" ? "\u{1F3AF} \u0B87\u0BA9\u0BCD\u0BB1\u0BC8\u0BAF \u0BAF\u0BCB\u0B95\u0BBE \u0B9A\u0BB5\u0BBE\u0BB2\u0BCD\u0B95\u0BB3\u0BCD" : "\u{1F3AF} Daily Yoga Challenges"), /* @__PURE__ */ import_react75.default.createElement("span", { className: "wellness-progress-chip" }, completedCount, "/", DAILY_QUESTS.length)), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-quests-list" }, DAILY_QUESTS.map((q) => {
+    const moodOptions = [
+      { id: "calm", icon: "\u{1F60A}", en: "Calm", ta: "\u0B85\u0BAE\u0BC8\u0BA4\u0BBF", tipEn: "Try Padmasana + 432Hz Om resonance for 5 mins.", tipTa: "\u0BAA\u0BA4\u0BCD\u0BAE\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD + 432Hz \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9 \u0B87\u0B9A\u0BC8 5 \u0BA8\u0BBF\u0BAE\u0BBF\u0B9F\u0BAE\u0BCD." },
+      { id: "tired", icon: "\u{1F319}", en: "Tired", ta: "\u0B9A\u0BCB\u0BB0\u0BCD\u0BB5\u0BC1", tipEn: "Try Bhujangasana gently + Deep 4-7-8 Breathing.", tipTa: "\u0BAE\u0BC6\u0BA9\u0BCD\u0BAE\u0BC8\u0BAF\u0BBE\u0BA9 \u0BAA\u0BC1\u0B9C\u0B99\u0BCD\u0B95\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD + 4-7-8 \u0BAE\u0BC2\u0B9A\u0BCD\u0B9A\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF." },
+      { id: "energized", icon: "\u26A1", en: "Energized", ta: "\u0B86\u0BB1\u0BCD\u0BB1\u0BB2\u0BCD", tipEn: "Try Warrior II or 5 Surya Namaskar rounds!", tipTa: "\u0BB5\u0BC0\u0BB0\u0BAA\u0BA4\u0BCD\u0BB0\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD II \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 5 \u0B9A\u0BC2\u0BB0\u0BBF\u0BAF \u0BA8\u0BAE\u0BB8\u0BCD\u0B95\u0BBE\u0BB0\u0BAE\u0BCD!" },
+      { id: "stressed", icon: "\u{1F49C}", en: "Stressed", ta: "\u0BAE\u0BA9 \u0B85\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BAE\u0BCD", tipEn: "Try Child Rest Pose (Balasana) + Rain audio.", tipTa: "\u0BAA\u0BBE\u0BB2\u0BBE\u0B9A\u0BA9\u0BAE\u0BCD + \u0BAE\u0BB4\u0BC8 \u0B93\u0B9A\u0BC8 \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD." }
+    ];
+    const activeMoodObj = moodOptions.find((m2) => m2.id === dailyMood) || moodOptions[0];
+    const handleSelectMood = (mId) => {
+      setDailyMood(mId);
+      saveUserScopedData("nithya_daily_mood", mId, activeAccount);
+      audioEngine.playSoftBell();
+    };
+    return /* @__PURE__ */ import_react75.default.createElement("section", { className: "dashboard-card wellness-studio-card" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-studio-header" }, /* @__PURE__ */ import_react75.default.createElement("div", null, /* @__PURE__ */ import_react75.default.createElement("h3", { className: "card-title-main", style: { margin: 0, flexWrap: "wrap" } }, /* @__PURE__ */ import_react75.default.createElement(Sparkles, { size: 18, style: { color: "#A78BFA" } }), /* @__PURE__ */ import_react75.default.createElement("span", null, lang === "ta" ? "\u2728 \u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0BAF\u0BCB\u0B95\u0BBE & \u0BAA\u0BCA\u0BB4\u0BC1\u0BA4\u0BC1\u0BAA\u0BCB\u0B95\u0BCD\u0B95\u0BC1 \u0B85\u0BAE\u0BCD\u0B9A\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "\u2728 New Wellness & Entertainment Features"), /* @__PURE__ */ import_react75.default.createElement("span", { className: "notes-private-badge" }, /* @__PURE__ */ import_react75.default.createElement(Lock, { size: 11 }), /* @__PURE__ */ import_react75.default.createElement("span", null, activeAccount?.username ? `@${activeAccount.username}` : "Private"))), /* @__PURE__ */ import_react75.default.createElement("p", { className: "card-sub-motto", style: { marginTop: "4px" } }, lang === "ta" ? "\u0BA4\u0BBF\u0BA9\u0B9A\u0BB0\u0BBF \u0B9A\u0BB5\u0BBE\u0BB2\u0BCD\u0B95\u0BB3\u0BCD, \u0BAA\u0BA4\u0B95\u0BCD\u0B95\u0B99\u0BCD\u0B95\u0BB3\u0BCD, \u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD & \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B87\u0B9A\u0BC8." : "Daily yoga challenges, achievement badges, guided meditation timer & ambient soundscapes.")), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-stats-badges" }, /* @__PURE__ */ import_react75.default.createElement("span", { className: "wellness-stat-pill is-streak" }, /* @__PURE__ */ import_react75.default.createElement(Flame, { size: 14 }), /* @__PURE__ */ import_react75.default.createElement("span", null, progress2.streak || 3, " ", lang === "ta" ? "\u0BA8\u0BBE\u0BB3\u0BCD \u0BA4\u0BCA\u0B9F\u0BB0\u0BCD" : "Day Streak")), /* @__PURE__ */ import_react75.default.createElement("span", { className: "wellness-stat-pill is-xp" }, /* @__PURE__ */ import_react75.default.createElement(Trophy, { size: 14 }), /* @__PURE__ */ import_react75.default.createElement("span", null, userScore, " XP")))), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-studio-grid" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-panel-box" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-panel-head" }, /* @__PURE__ */ import_react75.default.createElement("h4", null, lang === "ta" ? "\u{1F3AF} \u0B87\u0BA9\u0BCD\u0BB1\u0BC8\u0BAF \u0BAF\u0BCB\u0B95\u0BBE \u0B9A\u0BB5\u0BBE\u0BB2\u0BCD\u0B95\u0BB3\u0BCD" : "\u{1F3AF} Daily Yoga Challenges"), /* @__PURE__ */ import_react75.default.createElement("span", { className: "wellness-progress-chip" }, completedCount, "/", DAILY_QUESTS.length)), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-quests-list" }, DAILY_QUESTS.map((q) => {
       const isDone = (progress2.completed || []).includes(q.id);
       return /* @__PURE__ */ import_react75.default.createElement(
         "button",
@@ -94784,7 +94820,17 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         "aria-label": "Reset meditation timer"
       },
       /* @__PURE__ */ import_react75.default.createElement(RotateCcw, { size: 14 })
-    ))), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-panel-box" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-panel-head" }, /* @__PURE__ */ import_react75.default.createElement("h4", null, lang === "ta" ? "\u{1F3A1} \u0B89\u0B9F\u0BA9\u0B9F\u0BBF \u0BAF\u0BCB\u0B95\u0BBE \u0B86\u0B9A\u0BA9\u0BA4\u0BCD \u0BA4\u0BC7\u0BB0\u0BCD\u0BB5\u0BC1" : "\u{1F3A1} Quick Pose & Focus Spinner")), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-pose-display" }, /* @__PURE__ */ import_react75.default.createElement("span", null, lang === "ta" ? spunPose.ta : spunPose.en)), /* @__PURE__ */ import_react75.default.createElement("button", { type: "button", className: "ya-btn ya-btn--soft", style: { width: "100%" }, onClick: handleSpinPose }, /* @__PURE__ */ import_react75.default.createElement(Shuffle, { size: 14 }), /* @__PURE__ */ import_react75.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0B86\u0B9A\u0BA9\u0BAE\u0BCD \u0B9A\u0BC1\u0BB4\u0BB1\u0BCD\u0BB1\u0BC1" : "Spin Next Pose")), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-leaderboard-mini" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-lb-title" }, "\u{1F3C6} ", lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BA4\u0BA9\u0BBF\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BAE\u0BC1\u0BA9\u0BCD\u0BA9\u0BC7\u0BB1\u0BCD\u0BB1\u0BAE\u0BCD" : "Your Personal Mindfulness Score"), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-lb-row" }, /* @__PURE__ */ import_react75.default.createElement("span", null, "@", activeAccount?.username || "you"), /* @__PURE__ */ import_react75.default.createElement("strong", null, userScore, " XP \xB7 ", progress2.streak || 3, "\u{1F525}"))))));
+    ))), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-panel-box" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-panel-head" }, /* @__PURE__ */ import_react75.default.createElement("h4", null, lang === "ta" ? "\u{1F3A1} \u0B89\u0B9F\u0BA9\u0B9F\u0BBF \u0BAF\u0BCB\u0B95\u0BBE \u0B86\u0B9A\u0BA9\u0BA4\u0BCD \u0BA4\u0BC7\u0BB0\u0BCD\u0BB5\u0BC1" : "\u{1F3A1} Quick Pose & Focus Spinner")), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-pose-display" }, /* @__PURE__ */ import_react75.default.createElement("span", null, lang === "ta" ? spunPose.ta : spunPose.en)), /* @__PURE__ */ import_react75.default.createElement("button", { type: "button", className: "ya-btn ya-btn--soft", style: { width: "100%" }, onClick: handleSpinPose }, /* @__PURE__ */ import_react75.default.createElement(Shuffle, { size: 14 }), /* @__PURE__ */ import_react75.default.createElement("span", null, lang === "ta" ? "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0B86\u0B9A\u0BA9\u0BAE\u0BCD \u0B9A\u0BC1\u0BB4\u0BB1\u0BCD\u0BB1\u0BC1" : "Spin Next Pose")), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-leaderboard-mini" }, /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-lb-title" }, "\u{1F3C6} ", lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BA4\u0BA9\u0BBF\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BAE\u0BC1\u0BA9\u0BCD\u0BA9\u0BC7\u0BB1\u0BCD\u0BB1\u0BAE\u0BCD" : "Your Personal Mindfulness Score"), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-lb-row" }, /* @__PURE__ */ import_react75.default.createElement("span", null, "@", activeAccount?.username || "you"), /* @__PURE__ */ import_react75.default.createElement("strong", null, userScore, " XP \xB7 ", progress2.streak || 3, "\u{1F525}"))), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-mood-box" }, /* @__PURE__ */ import_react75.default.createElement("span", { className: "wellness-mood-label" }, lang === "ta" ? "\u{1F338} \u0B87\u0BA9\u0BCD\u0BB1\u0BC8\u0BAF \u0BAE\u0BA9\u0BA8\u0BBF\u0BB2\u0BC8 (Mood Check-In):" : "\u{1F338} Today Mood & Recommendation:"), /* @__PURE__ */ import_react75.default.createElement("div", { className: "wellness-mood-pills" }, moodOptions.map((m2) => /* @__PURE__ */ import_react75.default.createElement(
+      "button",
+      {
+        key: m2.id,
+        type: "button",
+        onClick: () => handleSelectMood(m2.id),
+        className: `wellness-mood-pill ${dailyMood === m2.id ? "active" : ""}`
+      },
+      /* @__PURE__ */ import_react75.default.createElement("span", null, m2.icon),
+      /* @__PURE__ */ import_react75.default.createElement("span", null, lang === "ta" ? m2.ta : m2.en)
+    ))), /* @__PURE__ */ import_react75.default.createElement("p", { className: "wellness-mood-tip" }, lang === "ta" ? activeMoodObj.tipTa : activeMoodObj.tipEn)))));
   }
   var import_react75, DAILY_QUESTS, QUICK_POSES, SOUND_TRACKS;
   var init_WellnessStudioCard = __esm({
@@ -94913,6 +94959,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     });
     const [searchQuery, setSearchQuery] = (0, import_react76.useState)("");
     const [updateAvailable, setUpdateAvailable] = (0, import_react76.useState)(false);
+    const [isInActiveLiveCall, setIsInActiveLiveCall] = (0, import_react76.useState)(false);
     const [activeAlarm, setActiveAlarm] = (0, import_react76.useState)(null);
     const [inviteToken, setInviteToken] = (0, import_react76.useState)(() => {
       try {
@@ -95453,6 +95500,9 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
     };
     const handleTabChange = (tabId) => {
       saveStorage("nithya_active_tab", tabId);
+      if (tabId !== "live" && tabId !== "live-classes") {
+        setIsInActiveLiveCall(false);
+      }
       if (tabId === "live" || tabId === "live-classes") {
         const savedAccount = getCurrentAccount();
         const hasTeacherToken = typeof localStorage !== "undefined" && Boolean(
@@ -95729,7 +95779,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       },
       /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0B86\u0BAA\u0BCD\u0BAA\u0BBF\u0BB2\u0BCD \u0BA4\u0BBF\u0BB1" : "Open App"),
       /* @__PURE__ */ import_react76.default.createElement("span", null, "\u2794")
-    )), /* @__PURE__ */ import_react76.default.createElement(InAppUpdateBanner, { lang }), /* @__PURE__ */ import_react76.default.createElement("div", { className: "app-main-layout" }, /* @__PURE__ */ import_react76.default.createElement(
+    )), /* @__PURE__ */ import_react76.default.createElement(InAppUpdateBanner, { lang }), (currentTab === "home" || currentTab === "reminders") && /* @__PURE__ */ import_react76.default.createElement("div", { className: "xmas-global-snow-overlay", "aria-hidden": "true" }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => /* @__PURE__ */ import_react76.default.createElement("span", { key: i, className: `xmas-global-flake xmas-gf-${i}` }, "\u2744"))), /* @__PURE__ */ import_react76.default.createElement("div", { className: `app-main-layout ${currentTab === "home" || currentTab === "reminders" ? "xmas-frosted-app" : ""}` }, /* @__PURE__ */ import_react76.default.createElement(
       Sidebar,
       {
         currentTab,
@@ -95753,16 +95803,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         onQuickUpdate: handleTriggerAppUpdate,
         updateAvailable
       }
-    ), currentTab === "student" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-student-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-back-dashboard-modern",
-        onClick: () => handleTabChange("home")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(ArrowLeft, { size: 14, className: "back-arrow-icon" }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "h-4 w-px bg-subtle hidden sm:block" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F393} ", lang === "ta" ? "\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAA\u0BCB\u0BB0\u0BCD\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD" : "Student Learning Portal")), /* @__PURE__ */ import_react76.default.createElement(
+    ), currentTab === "student" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-student-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F393} ", lang === "ta" ? "\u0BAE\u0BBE\u0BA3\u0BB5\u0BB0\u0BCD \u0BAA\u0BCB\u0BB0\u0BCD\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD" : "Student Learning Portal")), /* @__PURE__ */ import_react76.default.createElement(
       StudentDashboard,
       {
         user: user2,
@@ -95783,16 +95824,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         },
         lang
       }
-    )) : currentTab === "admin" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-admin-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-back-dashboard-modern",
-        onClick: () => handleTabChange("home")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(ArrowLeft, { size: 14, className: "back-arrow-icon" }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "h-4 w-px bg-subtle hidden sm:block" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F6E1}\uFE0F ", lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD & \u0BA8\u0BBF\u0BB0\u0BCD\u0BB5\u0BBE\u0B95\u0BBF \u0BAA\u0B95\u0BC1\u0BA4\u0BBF" : "Instructor & Admin Portal")), /* @__PURE__ */ import_react76.default.createElement(
+    )) : currentTab === "admin" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-admin-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F6E1}\uFE0F ", lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0BB1\u0BC1\u0BA8\u0BB0\u0BCD & \u0BA8\u0BBF\u0BB0\u0BCD\u0BB5\u0BBE\u0B95\u0BBF \u0BAA\u0B95\u0BC1\u0BA4\u0BBF" : "Instructor & Admin Portal")), /* @__PURE__ */ import_react76.default.createElement(
       AdminPortalSection,
       {
         theme,
@@ -95819,21 +95851,13 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         showToast,
         lang
       }
-    )) : currentTab === "live" || currentTab === "live-classes" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-live-class-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "live-studio-premium-frame live-studio-topbar-clean mb-3" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-back-dashboard-modern",
-        onClick: () => handleTabChange("home")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(ArrowLeft, { size: 14, className: "back-arrow-icon" }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BC1" : "Home")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "live-indicator-dot animate-pulse" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "live-studio-heading-title font-bold text-sm text-white" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB" : "Live Video Call"))), /* @__PURE__ */ import_react76.default.createElement("span", { className: "badge-private-hd" }, "HD WebRTC")), /* @__PURE__ */ import_react76.default.createElement(
+    )) : currentTab === "live" || currentTab === "live-classes" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-live-class-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "live-studio-premium-frame live-studio-topbar-clean mb-3" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "live-indicator-dot animate-pulse" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "live-studio-heading-title font-bold text-sm text-white" }, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB" : "Live Video Call")), /* @__PURE__ */ import_react76.default.createElement("span", { className: "badge-private-hd" }, "HD WebRTC")), /* @__PURE__ */ import_react76.default.createElement(
       LiveYogaClassRoom,
       {
         activeClass,
         user: user2,
         onLeaveClass: () => {
+          setIsInActiveLiveCall(false);
           showToast(
             lang === "ta" ? "\u0B85\u0BAE\u0BB0\u0BCD\u0BB5\u0BC1 \u0BAE\u0BC1\u0B9F\u0BBF\u0BA8\u0BCD\u0BA4\u0BA4\u0BC1" : "Session Ended",
             lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B85\u0BAE\u0BB0\u0BCD\u0BB5\u0BBF\u0BB2\u0BBF\u0BB0\u0BC1\u0BA8\u0BCD\u0BA4\u0BC1 \u0BB5\u0BC6\u0BB3\u0BBF\u0BAF\u0BC7\u0BB1\u0BBF\u0BA9\u0BC0\u0BB0\u0BCD\u0B95\u0BB3\u0BCD" : "You left the live session",
@@ -95843,18 +95867,10 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         },
         onRecordAttendance: handleRecordAttendance,
         onNavigateAdmin: () => handleTabChange("admin"),
+        onLiveStageChange: (inCall) => setIsInActiveLiveCall(Boolean(inCall)),
         lang
       }
-    )) : currentTab === "yoga" || currentTab === "classes" || currentTab === "yoga-classes" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-yoga-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-back-dashboard-modern",
-        onClick: () => handleTabChange("home")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(ArrowLeft, { size: 14, className: "back-arrow-icon" }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "h-4 w-px bg-subtle hidden sm:block" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F9D8}\u200D\u2640\uFE0F ", lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD & \u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Yoga Classes & Asanas Library")), /* @__PURE__ */ import_react76.default.createElement(
+    )) : currentTab === "yoga" || currentTab === "classes" || currentTab === "yoga-classes" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-yoga-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F9D8}\u200D\u2640\uFE0F ", lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD & \u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Yoga Classes & Asanas Library")), /* @__PURE__ */ import_react76.default.createElement(
       YogaClassesSection,
       {
         onSelectClass: (cls) => {
@@ -95864,16 +95880,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         },
         lang
       }
-    )) : currentTab === "reminders" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-reminders-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center justify-between mb-4 flex-wrap gap-2" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-back-dashboard-modern",
-        onClick: () => handleTabChange("home")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(ArrowLeft, { size: 14, className: "back-arrow-icon" }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "h-4 w-px bg-subtle hidden sm:block" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F514} ", lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD\u0B95\u0BB3\u0BCD & \u0B85\u0BB2\u0BBE\u0BB0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Mindful Reminders & Daily Alarms")), /* @__PURE__ */ import_react76.default.createElement(
+    )) : currentTab === "reminders" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-reminders-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center justify-between mb-4 flex-wrap gap-2" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F514} ", lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0BA8\u0BBF\u0BA9\u0BC8\u0BB5\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD\u0B95\u0BB3\u0BCD & \u0B85\u0BB2\u0BBE\u0BB0\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "Mindful Reminders & Daily Alarms"), /* @__PURE__ */ import_react76.default.createElement(
       "button",
       {
         type: "button",
@@ -95907,16 +95914,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         onAddReminder: handleAddReminder,
         lang
       }
-    ))) : currentTab === "profile" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-profile-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-back-dashboard-modern",
-        onClick: () => handleTabChange("home")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(ArrowLeft, { size: 14, className: "back-arrow-icon" }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "h-4 w-px bg-subtle hidden sm:block" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F464} ", lang === "ta" ? "\u0B89\u0BB1\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BA9\u0BB0\u0BCD \u0B9A\u0BC1\u0BAF\u0BB5\u0BBF\u0BB5\u0BB0\u0BAE\u0BCD & \u0B85\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Member Profile & App Settings")), /* @__PURE__ */ import_react76.default.createElement(
+    ))) : currentTab === "profile" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-profile-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F464} ", lang === "ta" ? "\u0B89\u0BB1\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BA9\u0BB0\u0BCD \u0B9A\u0BC1\u0BAF\u0BB5\u0BBF\u0BB5\u0BB0\u0BAE\u0BCD & \u0B85\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Member Profile & App Settings")), /* @__PURE__ */ import_react76.default.createElement(
       ProfileSection,
       {
         user: user2,
@@ -95929,166 +95927,47 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
         showToast,
         lang
       }
-    )) : currentTab === "notes" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-notes-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-back-dashboard-modern",
-        onClick: () => handleTabChange("home")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(ArrowLeft, { size: 14, className: "back-arrow-icon" }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "h-4 w-px bg-subtle hidden sm:block" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F4DD} ", lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Yoga Practice Notes")), /* @__PURE__ */ import_react76.default.createElement(YogaNotesSection, { user: user2, lang })) : currentTab === "attendance" || currentTab === "history" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-attendance-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-back-dashboard-modern",
-        onClick: () => handleTabChange("home")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(ArrowLeft, { size: 14, className: "back-arrow-icon" }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "h-4 w-px bg-subtle hidden sm:block" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F4CA} ", lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 & \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0B95\u0BBE\u0BB2\u0BCD \u0BB5\u0BB0\u0BB2\u0BBE\u0BB1\u0BC1" : "Class & Live Call History")), /* @__PURE__ */ import_react76.default.createElement(
+    )) : currentTab === "notes" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-notes-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F4DD} ", lang === "ta" ? "\u0BAF\u0BCB\u0B95\u0BBE \u0B95\u0BC1\u0BB1\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Yoga Practice Notes")), /* @__PURE__ */ import_react76.default.createElement(YogaNotesSection, { user: user2, lang })) : currentTab === "attendance" || currentTab === "history" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-attendance-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F4CA} ", lang === "ta" ? "\u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1 & \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0B95\u0BBE\u0BB2\u0BCD \u0BB5\u0BB0\u0BB2\u0BBE\u0BB1\u0BC1" : "Class & Live Call History")), /* @__PURE__ */ import_react76.default.createElement(
       AttendanceProgressSection,
       {
         user: user2,
         attendanceLogs,
         lang
       }
-    )) : currentTab === "relaxation" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-relaxation-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "btn-back-dashboard-modern",
-        onClick: () => handleTabChange("home")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(ArrowLeft, { size: 14, className: "back-arrow-icon" }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BAE\u0BC1\u0B95\u0BAA\u0BCD\u0BAA\u0BBF\u0BB1\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BBF\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BC1" : "Back to Home")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "h-4 w-px bg-subtle hidden sm:block" }), /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F3B5} ", lang === "ta" ? "\u0BB0\u0BBF\u0BB2\u0BBE\u0B95\u0BCD\u0B9A\u0BC7\u0BB7\u0BA9\u0BCD & \u0BAA\u0BBF\u0BB0\u0BBE\u0BA3\u0BBE\u0BAF\u0BBE\u0BAE\u0BAE\u0BCD" : "Relaxation & Pranayama")), /* @__PURE__ */ import_react76.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react76.default.createElement(PranayamaBreathingOrb, { lang }), /* @__PURE__ */ import_react76.default.createElement(RelaxationZone, { lang }))) : /* @__PURE__ */ import_react76.default.createElement("main", { className: "dashboard-content-grid-wrapper ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement(
+    )) : currentTab === "features" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-yoga-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u2728 ", lang === "ta" ? "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0BAF\u0BCB\u0B95\u0BBE & \u0BAA\u0BCA\u0BB4\u0BC1\u0BA4\u0BC1\u0BAA\u0BCB\u0B95\u0BCD\u0B95\u0BC1 \u0B85\u0BAE\u0BCD\u0B9A\u0B99\u0BCD\u0B95\u0BB3\u0BCD" : "New Wellness, Quests, Mood & Meditation Features")), /* @__PURE__ */ import_react76.default.createElement(WellnessStudioCard, { user: user2, lang })) : currentTab === "relaxation" ? /* @__PURE__ */ import_react76.default.createElement("main", { className: "dedicated-page-viewport dedicated-relaxation-viewport p-4 max-w-7xl mx-auto ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "flex items-center gap-3 mb-4 flex-wrap" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "font-bold text-sm text-heading flex items-center gap-1.5" }, "\u{1F3B5} ", lang === "ta" ? "\u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD & \u0B85\u0BAE\u0BC8\u0BA4\u0BBF \u0B87\u0B9A\u0BC8" : "Guided Meditation, Breathing & Calm Music")), /* @__PURE__ */ import_react76.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react76.default.createElement(PranayamaBreathingOrb, { lang }), /* @__PURE__ */ import_react76.default.createElement(RelaxationZone, { lang }))) : /* @__PURE__ */ import_react76.default.createElement("main", { className: "dashboard-content-grid-wrapper ya-reveal" }, /* @__PURE__ */ import_react76.default.createElement(
       HeroSection,
       {
         user: user2,
-        onJoinLive: () => handleJoinLive(activeClass),
+        remindersCount: reminders.length,
+        onJoinLive: () => handleTabChange("live"),
         onViewSchedule: handleViewSchedule,
         onTabChange: handleTabChange,
         lang
       }
-    ), /* @__PURE__ */ import_react76.default.createElement(
-      AttendanceProgressSection,
-      {
-        user: user2,
-        attendanceLogs,
-        lang
-      }
-    ), /* @__PURE__ */ import_react76.default.createElement(
-      RecentlyPlayedDailyMix,
-      {
-        onSelectClass: (cls) => {
-          if (cls?.id === "all-classes") {
-            handleTabChange("yoga");
-          } else {
-            handleJoinLive(activeClass);
-          }
+    ), (() => {
+      const activeAcc = authAccount || getCurrentAccount();
+      const callHist = getUserCallHistory(activeAcc);
+      const callSeconds = callHist.reduce((sum, r) => sum + Number(r.durationSeconds || 0), 0);
+      const logMins = (attendanceLogs || []).reduce((sum, l) => sum + Number(l.durationMinutes || Math.round((l.durationSeconds || 0) / 60) || 0), 0);
+      const totalMins = Math.max(0, Math.round(callSeconds / 60) + logMins);
+      const hoursPart = Math.floor(totalMins / 60);
+      const minsPart = totalMins % 60;
+      const timeLabel = hoursPart > 0 ? `${hoursPart}h ${minsPart}m` : `${minsPart}m`;
+      const totalSessions = callHist.length + (attendanceLogs || []).length;
+      const uniqueDays = (/* @__PURE__ */ new Set([
+        ...callHist.map((c) => c.startedAt ? String(c.startedAt).slice(0, 10) : "").filter(Boolean),
+        ...(attendanceLogs || []).map((l) => l.date || (l.joinedAt ? String(l.joinedAt).slice(0, 10) : "")).filter(Boolean)
+      ])).size;
+      return /* @__PURE__ */ import_react76.default.createElement("section", { className: "dashboard-card home-activity-strip" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-activity-head" }, /* @__PURE__ */ import_react76.default.createElement("div", null, /* @__PURE__ */ import_react76.default.createElement("h3", { className: "card-title-main", style: { margin: 0 } }, /* @__PURE__ */ import_react76.default.createElement(Activity, { size: 17, style: { color: "#A78BFA" } }), /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0B89\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0BAF\u0BCB\u0B95\u0BBE \u0B9A\u0BC6\u0BAF\u0BB2\u0BCD\u0BAA\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1 \u0B9A\u0BC1\u0BB0\u0BC1\u0B95\u0BCD\u0B95\u0BAE\u0BCD" : "Your Yoga Activity Snapshot")), /* @__PURE__ */ import_react76.default.createElement("p", { className: "card-sub-motto", style: { marginTop: "3px" } }, lang === "ta" ? "\u0BA8\u0BC0\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B9A\u0BC6\u0BB2\u0BB5\u0BBF\u0B9F\u0BCD\u0B9F \u0BAE\u0BCA\u0BA4\u0BCD\u0BA4 \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD & \u0B95\u0BB2\u0BA8\u0BCD\u0BA4\u0BC1 \u0B95\u0BCA\u0BA3\u0BCD\u0B9F \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD." : "Total active practice time, attended classes, and active days.")), /* @__PURE__ */ import_react76.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "yoga-view-all-btn",
+          onClick: () => handleTabChange("attendance")
         },
-        showToast,
-        lang
-      }
-    ), /* @__PURE__ */ import_react76.default.createElement(
-      SmartCareTimeline,
-      {
-        reminders,
-        onToggleComplete: handleToggleComplete,
-        onToggleEnable: handleToggleEnable,
-        onSnoozeReminder: handleSnoozeReminder,
-        onDeleteReminder: handleDeleteReminder,
-        onEditReminder: handleEditReminder,
-        onTestSystemNotification: handleTestSystemNotification,
-        onShowAll: () => handleTabChange("reminders"),
-        lang
-      }
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "dashboard-row-3-grid" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "grid-col col-classes" }, /* @__PURE__ */ import_react76.default.createElement(
-      YogaClassesSection,
-      {
-        onSelectClass: (cls) => {
-          handleJoinLive(cls);
-        },
-        onShowAll: () => handleTabChange("yoga"),
-        lang
-      }
-    )), /* @__PURE__ */ import_react76.default.createElement("div", { className: "grid-col col-live" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-live-card-shell" }, /* @__PURE__ */ import_react76.default.createElement("div", null, /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-live-header-row" }, /* @__PURE__ */ import_react76.default.createElement("span", { className: "home-live-type-pill" }, "\u{1F9D8}\u200D\u2640\uFE0F ", activeClass?.status === "live" ? lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1" : "Live Yoga Stream" : lang === "ta" ? "\u0B85\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4 \u0BAF\u0BCB\u0B95\u0BBE \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1" : "Upcoming Yoga Class"), /* @__PURE__ */ import_react76.default.createElement("span", { className: "home-live-status-pill", style: activeClass?.status === "live" ? void 0 : { background: "rgba(245, 158, 11, 0.16)", color: "#FCD34D", borderColor: "rgba(251, 191, 36, 0.36)" } }, /* @__PURE__ */ import_react76.default.createElement("span", { style: { width: "7px", height: "7px", borderRadius: "999px", background: activeClass?.status === "live" ? "#34D399" : "#FBBF24" } }), /* @__PURE__ */ import_react76.default.createElement("span", null, activeClass?.status === "live" ? lang === "ta" ? "\u0B87\u0BAA\u0BCD\u0BAA\u0BCB\u0BA4\u0BC1 \u0BA8\u0BC7\u0BB0\u0BB2\u0BC8" : "Live Now" : lang === "ta" ? "\u0BA4\u0BBF\u0B9F\u0BCD\u0B9F\u0BAE\u0BBF\u0B9F\u0BAA\u0BCD\u0BAA\u0B9F\u0BCD\u0B9F\u0BA4\u0BC1" : "Scheduled"))), /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-live-visual-frame" }, /* @__PURE__ */ import_react76.default.createElement(
-      "img",
-      {
-        src: "assets/images/nithya-7-chakras-meditation.jpg",
-        alt: "Nithya Yoga 7 Chakras Lotus Meditation"
-      }
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-live-visual-overlay" }, /* @__PURE__ */ import_react76.default.createElement("span", { style: { padding: "4px 10px", borderRadius: "8px", fontSize: "10.5px", fontWeight: 700, background: "rgba(8, 12, 26, 0.72)", color: "#FCD34D", border: "1px solid rgba(251, 191, 36, 0.35)" } }, "\u2728 7 Chakras Alignment"), /* @__PURE__ */ import_react76.default.createElement("span", { style: { padding: "3px 8px", borderRadius: "6px", fontSize: "10px", fontWeight: 700, background: "rgba(124, 58, 237, 0.78)", color: "#FFFFFF", border: "1px solid rgba(196, 181, 253, 0.4)" } }, "1080p HD"))), /* @__PURE__ */ import_react76.default.createElement("div", { style: { marginBottom: "10px" } }, /* @__PURE__ */ import_react76.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } }, /* @__PURE__ */ import_react76.default.createElement("h4", { style: { margin: 0, fontSize: "15px", fontWeight: 700, color: "#FFFFFF", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, activeClass?.title || activeClass?.name || "Hatha Yoga & Prana Flow"), /* @__PURE__ */ import_react76.default.createElement("span", { style: { fontSize: "11.5px", color: "#CBD5E1", fontWeight: 600, flexShrink: 0 } }, "\u23F1\uFE0F ", activeClass?.duration_minutes || activeClass?.duration || 60, " ", lang === "ta" ? "\u0BA8\u0BBF\u0BAE\u0BBF" : "Mins")), /* @__PURE__ */ import_react76.default.createElement("span", { style: { fontSize: "12px", color: "#C4B5FD", fontWeight: 600, display: "block", marginTop: "3px" } }, "\u{1F464} ", activeClass?.instructor || "NITHYA Master")), /* @__PURE__ */ import_react76.default.createElement("p", { style: { margin: "0 0 12px", fontSize: "12px", color: "#CBD5E1", lineHeight: 1.5 } }, lang === "ta" ? "\u0B86\u0B9A\u0BA9\u0B99\u0BCD\u0B95\u0BB3\u0BCD, \u0BAA\u0BBF\u0BB0\u0BBE\u0BA3\u0BBE\u0BAF\u0BBE\u0BAE \u0BAE\u0BC2\u0B9A\u0BCD\u0B9A\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0BAE\u0BB1\u0BCD\u0BB1\u0BC1\u0BAE\u0BCD \u0B9A\u0B95\u0BCD\u0BB0\u0BBE \u0BA4\u0BBF\u0BAF\u0BBE\u0BA9\u0BAE\u0BCD \u0B86\u0B95\u0BBF\u0BAF\u0BB5\u0BB1\u0BCD\u0BB1\u0BBF\u0BB2\u0BCD \u0B87\u0BA3\u0BC8\u0BAF\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD." : "Experience balanced asanas, guided pranayama breathing, and peaceful chakra meditation.")), /* @__PURE__ */ import_react76.default.createElement("div", null, getCurrentAccount() && /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-live-proof-pill" }, /* @__PURE__ */ import_react76.default.createElement("span", { style: { display: "flex", alignItems: "center", gap: "6px", fontWeight: 600, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, /* @__PURE__ */ import_react76.default.createElement(ShieldCheck, { size: 14, style: { flexShrink: 0 } }), /* @__PURE__ */ import_react76.default.createElement("span", { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, getCurrentAccount().name, " \xB7 ", getCurrentAccount().email)), /* @__PURE__ */ import_react76.default.createElement("span", { className: "home-live-proof-id" }, getCurrentAccount().proofId)), /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "home-live-cta-primary",
-        onClick: () => handleJoinLive(activeClass)
-      },
-      /* @__PURE__ */ import_react76.default.createElement(Video, { size: 15 }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0BC7\u0BB0\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9F\u0BBF\u0BAF\u0BCB \u0B95\u0BBE\u0BB2\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1 / \u0B87\u0BA3\u0BC8\u0B95" : "Start or Join Group Video Call")
-    ), /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-live-actions-split" }, /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "home-live-cta-secondary",
-        onClick: () => handleTabChange("live")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(Share2, { size: 13 }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0B95\u0BBE\u0BB2\u0BCD \u0BB2\u0BBF\u0B99\u0BCD\u0B95\u0BCD \u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BC1" : "Create Call Link")
-    ), /* @__PURE__ */ import_react76.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "home-live-cta-secondary",
-        onClick: () => handleTabChange("admin")
-      },
-      /* @__PURE__ */ import_react76.default.createElement(UserCheck, { size: 13 }),
-      /* @__PURE__ */ import_react76.default.createElement("span", null, getCurrentAccount() ? lang === "ta" ? "\u0B8E\u0BA9\u0BCD \u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1" : "My Account" : lang === "ta" ? "\u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8 / \u0BAA\u0BA4\u0BBF\u0BB5\u0BC1" : "Account / Sign In")
-    ))))), /* @__PURE__ */ import_react76.default.createElement("div", { className: "grid-col col-quick-relax" }, /* @__PURE__ */ import_react76.default.createElement(
-      QuickAddReminderCard,
-      {
-        onAddReminder: handleAddReminder,
-        lang
-      }
-    ), /* @__PURE__ */ import_react76.default.createElement(
-      PranayamaBreathingOrb,
-      {
-        lang
-      }
-    ), /* @__PURE__ */ import_react76.default.createElement(
-      RelaxationZone,
-      {
-        lang
-      }
-    ))), /* @__PURE__ */ import_react76.default.createElement(WellnessStudioCard, { user: user2, lang }), /* @__PURE__ */ import_react76.default.createElement("div", { className: "dashboard-row-4-grid" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "grid-col col-notes" }, /* @__PURE__ */ import_react76.default.createElement(
-      YogaNotesSection,
-      {
-        user: user2,
-        lang
-      }
-    )), /* @__PURE__ */ import_react76.default.createElement("div", { className: "grid-col col-profile" }, /* @__PURE__ */ import_react76.default.createElement(
-      ProfileSection,
-      {
-        user: user2,
-        onUpdateUser: handleUpdateUser,
-        onNavigateAdmin: () => handleTabChange("admin"),
-        onNavigateHome: () => handleTabChange("home"),
-        onNavigateHistory: () => handleTabChange("attendance"),
-        theme,
-        setTheme,
-        showToast,
-        lang
-      }
-    ))), /* @__PURE__ */ import_react76.default.createElement(
-      BottomBanner,
-      {
-        onExplore: () => handleTabChange("yoga"),
-        lang
-      }
-    )))), currentTab !== "live" && currentTab !== "live-classes" && /* @__PURE__ */ import_react76.default.createElement(
+        lang === "ta" ? "\u0BAE\u0BC1\u0BB4\u0BC1 \u0BB5\u0BB0\u0BB2\u0BBE\u0BB1\u0BC1 \u0B95\u0BBE\u0BA3\u0BCD\u0B95 \u2192" : "Full History \u2192"
+      )), /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-activity-kpi-row" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-activity-kpi-box" }, /* @__PURE__ */ import_react76.default.createElement(Clock, { size: 18, style: { color: "#8B5CF6" } }), /* @__PURE__ */ import_react76.default.createElement("div", null, /* @__PURE__ */ import_react76.default.createElement("span", { className: "home-kpi-lbl" }, lang === "ta" ? "\u0B86\u0B95\u0BCD\u0B9F\u0BBF\u0BB5\u0BCD \u0BA8\u0BC7\u0BB0\u0BAE\u0BCD" : "Active Time"), /* @__PURE__ */ import_react76.default.createElement("strong", { className: "home-kpi-val" }, timeLabel))), /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-activity-kpi-box" }, /* @__PURE__ */ import_react76.default.createElement(CircleCheck, { size: 18, style: { color: "#10B981" } }), /* @__PURE__ */ import_react76.default.createElement("div", null, /* @__PURE__ */ import_react76.default.createElement("span", { className: "home-kpi-lbl" }, lang === "ta" ? "\u0B95\u0BB2\u0BA8\u0BCD\u0BA4\u0BC1 \u0B95\u0BCA\u0BA3\u0BCD\u0B9F \u0BB5\u0B95\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD" : "Classes Attended"), /* @__PURE__ */ import_react76.default.createElement("strong", { className: "home-kpi-val" }, totalSessions))), /* @__PURE__ */ import_react76.default.createElement("div", { className: "home-activity-kpi-box" }, /* @__PURE__ */ import_react76.default.createElement(Sparkles, { size: 18, style: { color: "#F59E0B" } }), /* @__PURE__ */ import_react76.default.createElement("div", null, /* @__PURE__ */ import_react76.default.createElement("span", { className: "home-kpi-lbl" }, lang === "ta" ? "\u0BAA\u0BAF\u0BBF\u0BB1\u0BCD\u0B9A\u0BBF \u0BA8\u0BBE\u0B9F\u0BCD\u0B95\u0BB3\u0BCD" : "Active Days"), /* @__PURE__ */ import_react76.default.createElement("strong", { className: "home-kpi-val" }, uniqueDays)))));
+    })()))), !((currentTab === "live" || currentTab === "live-classes") && isInActiveLiveCall) && /* @__PURE__ */ import_react76.default.createElement(
       MobileBottomNav,
       {
         currentTab,
@@ -96182,6 +96061,55 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       }
     ));
   }
+  function OtpPushBannerHost({ lang = "en" }) {
+    const [pushBanner, setPushBanner] = (0, import_react76.useState)(null);
+    (0, import_react76.useEffect)(() => {
+      let hideTimer = null;
+      const onOtpEvent = (ev) => {
+        const detail = ev?.detail;
+        if (!detail || !detail.code) return;
+        if (detail.osNotified) return;
+        setPushBanner(detail);
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => setPushBanner(null), 15e3);
+      };
+      const onAuthClear = () => setPushBanner(null);
+      window.addEventListener("nithya-otp-notification", onOtpEvent);
+      window.addEventListener("nithya-auth-changed", onAuthClear);
+      return () => {
+        window.removeEventListener("nithya-otp-notification", onOtpEvent);
+        window.removeEventListener("nithya-auth-changed", onAuthClear);
+        if (hideTimer) clearTimeout(hideTimer);
+      };
+    }, []);
+    if (!pushBanner) return null;
+    return /* @__PURE__ */ import_react76.default.createElement("div", { className: "otp-push-tray", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "otp-push-tray-icon" }, /* @__PURE__ */ import_react76.default.createElement(Bell, { size: 16 })), /* @__PURE__ */ import_react76.default.createElement("div", { className: "otp-push-tray-body" }, /* @__PURE__ */ import_react76.default.createElement("div", { className: "otp-push-tray-title" }, /* @__PURE__ */ import_react76.default.createElement("span", null, pushBanner.title || (lang === "ta" ? "\u{1F4E9} \u0BAE\u0BC6\u0B9A\u0BC7\u0B9C\u0BB8\u0BCD \u2022 NITHYA OTP" : "\u{1F4E9} Messages \u2022 NITHYA OTP")), /* @__PURE__ */ import_react76.default.createElement("span", { className: "otp-push-tray-now" }, lang === "ta" ? "\u0B87\u0BAA\u0BCD\u0BAA\u0BCB\u0BA4\u0BC1" : "now")), /* @__PURE__ */ import_react76.default.createElement("div", { className: "otp-push-tray-text" }, pushBanner.body)), /* @__PURE__ */ import_react76.default.createElement(
+      "button",
+      {
+        type: "button",
+        className: "otp-push-copy-btn",
+        onClick: () => {
+          try {
+            navigator.clipboard?.writeText(pushBanner.code);
+          } catch (_2) {
+          }
+          setPushBanner(null);
+        },
+        title: "Copy OTP"
+      },
+      /* @__PURE__ */ import_react76.default.createElement(Copy, { size: 13 }),
+      /* @__PURE__ */ import_react76.default.createElement("span", null, lang === "ta" ? "\u0BA8\u0B95\u0BB2\u0BC6\u0B9F\u0BC1" : "Copy")
+    ), /* @__PURE__ */ import_react76.default.createElement(
+      "button",
+      {
+        type: "button",
+        className: "otp-push-close-btn",
+        onClick: () => setPushBanner(null),
+        "aria-label": "Close notification"
+      },
+      /* @__PURE__ */ import_react76.default.createElement(X, { size: 14 })
+    ));
+  }
   function App() {
     const [theme, setTheme] = (0, import_react76.useState)(() => loadStorage("nithya_theme", "light"));
     const [lang, setLang] = (0, import_react76.useState)(() => loadStorage("nithya_lang", "en"));
@@ -96193,7 +96121,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       saveStorage("nithya_lang", lang);
       document.documentElement.setAttribute("data-lang", lang);
     }, [lang]);
-    return /* @__PURE__ */ import_react76.default.createElement(HashRouter, null, /* @__PURE__ */ import_react76.default.createElement(Routes, null, /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/register", element: /* @__PURE__ */ import_react76.default.createElement(TeacherRegisterRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/login", element: /* @__PURE__ */ import_react76.default.createElement(TeacherLoginRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/dashboard", element: /* @__PURE__ */ import_react76.default.createElement(TeacherDashboardRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/live/:sessionId", element: /* @__PURE__ */ import_react76.default.createElement(TeacherLiveStudioRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/live", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/teacher/dashboard", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/teacher/dashboard", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student/join/:sessionId", element: /* @__PURE__ */ import_react76.default.createElement(StudentJoinRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student/join", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student/live/:sessionId", element: /* @__PURE__ */ import_react76.default.createElement(StudentLiveStudioRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student/live", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(
+    return /* @__PURE__ */ import_react76.default.createElement(HashRouter, null, /* @__PURE__ */ import_react76.default.createElement(OtpPushBannerHost, { lang }), /* @__PURE__ */ import_react76.default.createElement(Routes, null, /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/register", element: /* @__PURE__ */ import_react76.default.createElement(TeacherRegisterRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/login", element: /* @__PURE__ */ import_react76.default.createElement(TeacherLoginRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/dashboard", element: /* @__PURE__ */ import_react76.default.createElement(TeacherDashboardRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/live/:sessionId", element: /* @__PURE__ */ import_react76.default.createElement(TeacherLiveStudioRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher/live", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/teacher/dashboard", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/teacher", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/teacher/dashboard", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student/join/:sessionId", element: /* @__PURE__ */ import_react76.default.createElement(StudentJoinRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student/join", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student/live/:sessionId", element: /* @__PURE__ */ import_react76.default.createElement(StudentLiveStudioRoute, { lang }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student/live", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(Route, { path: "/student", element: /* @__PURE__ */ import_react76.default.createElement(Navigate, { to: "/", replace: true }) }), /* @__PURE__ */ import_react76.default.createElement(
       Route,
       {
         path: "*",
@@ -96251,6 +96179,7 @@ Please have your water bottle and yoga mat ready! Namaste \u{1F64F}`
       init_audioEngine();
       init_notificationScheduler();
       init_accounts();
+      init_userHistory();
       init_versionManager();
     }
   });
@@ -96431,7 +96360,6 @@ lucide-react/dist/esm/icons/circle-alert.mjs:
 lucide-react/dist/esm/icons/circle-check.mjs:
 lucide-react/dist/esm/icons/circle-user-round.mjs:
 lucide-react/dist/esm/icons/clock.mjs:
-lucide-react/dist/esm/icons/compass.mjs:
 lucide-react/dist/esm/icons/copy.mjs:
 lucide-react/dist/esm/icons/crown.mjs:
 lucide-react/dist/esm/icons/database.mjs:

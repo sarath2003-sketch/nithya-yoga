@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Calendar, 
   Check, 
@@ -7,7 +7,9 @@ import {
   Edit3,
   Volume2,
   Sparkles,
-  Bell
+  Bell,
+  ShieldAlert,
+  CheckCircle2
 } from 'lucide-react';
 import { 
   ThreeDWater, 
@@ -19,6 +21,7 @@ import {
   KitBell
 } from './ThreeDIcons';
 import { audioEngine } from '../utils/audioEngine';
+import { getNotificationStatus, openExactAlarmOrNotificationSettings } from '../utils/notificationScheduler';
 
 export default function SmartCareTimeline({
   reminders,
@@ -30,65 +33,23 @@ export default function SmartCareTimeline({
   onShowAll,
   lang = 'en'
 }) {
-  const defaultCareCards = [
-    {
-      id: 'rem-yoga-1',
-      title: 'Next Yoga Class',
-      titleTa: 'அடுத்த யோகா வகுப்பு',
-      time: '06:00 PM',
-      category: 'Yoga',
-      message: "Keep going! You're doing great! 💜",
-      messageTa: "தொடர்ந்து செய்யுங்கள்! நீங்கள் சிறப்பாக செய்கிறீர்கள்! 💜",
-      themeClass: 'care-card-purple',
-      sound: 'Soft Bell'
-    },
-    {
-      id: 'rem-water-1',
-      title: 'Water Reminder',
-      titleTa: 'தண்ணீர் நினைவூட்டல்',
-      time: '05:30 PM',
-      category: 'Water',
-      message: "Drink water... Stay fresh! 💧",
-      messageTa: "தண்ணீர் குடியுங்கள்... புத்துணர்ச்சியுடன் இருங்கள்! 💧",
-      themeClass: 'care-card-cyan',
-      sound: 'Gentle Chime'
-    },
-    {
-      id: 'rem-meal-1',
-      title: 'Meal Reminder',
-      titleTa: 'உணவு நினைவூட்டல்',
-      time: '01:00 PM',
-      category: 'Meal',
-      message: "Healthy food = Happy you! 🥗",
-      messageTa: "ஆரோக்கிய உணவு = மகிழ்ச்சியான நீங்கள்! 🥗",
-      themeClass: 'care-card-yellow',
-      sound: 'Peaceful Nature'
-    },
-    {
-      id: 'rem-call-1',
-      title: 'Call Reminder',
-      titleTa: 'அழைப்பு நினைவூட்டல்',
-      time: '07:00 PM',
-      category: 'Call',
-      message: "Don't forget to call your loved ones. 📞",
-      messageTa: "உங்கள் அன்புக்குரியவர்களை அழைக்க மறக்காதீர்கள். 📞",
-      themeClass: 'care-card-green',
-      sound: 'Soft Bell'
-    },
-    {
-      id: 'rem-care-1',
-      title: 'Personal Care',
-      titleTa: 'சுய பராமரிப்பு',
-      time: '09:00 PM',
-      category: 'Personal Care',
-      message: "Take care of yourself. You matter! 💕",
-      messageTa: "உங்களை கவனித்துக் கொள்ளுங்கள். நீங்களும் முக்கியம்! 💕",
-      themeClass: 'care-card-pink',
-      sound: 'Meditation Tone'
-    }
-  ];
+  const [notifStatus, setNotifStatus] = useState({ platform: 'web', permissionGranted: false, exactAlarmGranted: false });
 
-  const allCards = reminders && reminders.length > 0 
+  const refreshNotifStatus = async () => {
+    try {
+      const s = await getNotificationStatus();
+      setNotifStatus(s);
+    } catch (_) {}
+  };
+
+  useEffect(() => {
+    refreshNotifStatus();
+    const onFocus = () => refreshNotifStatus();
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, []);
+
+  const allCards = Array.isArray(reminders) && reminders.length > 0
     ? reminders.slice(0, 5).map((r, idx) => ({
         ...r,
         themeClass: idx === 0 ? 'care-card-purple'
@@ -96,7 +57,7 @@ export default function SmartCareTimeline({
                   : idx === 2 ? 'care-card-yellow'
                   : idx === 3 ? 'care-card-green' : 'care-card-pink'
       }))
-    : defaultCareCards;
+    : [];
 
   const get3DBadge = (category) => {
     switch (category) {
@@ -156,9 +117,33 @@ export default function SmartCareTimeline({
         </div>
       </div>
 
-      {/* 5 Cards Row with 3D Badges */}
-      <div className="reminders-carousel-row">
-        {allCards.map((card) => (
+      {/* Cards Row with 3D Badges OR Clean Slate Empty State */}
+      {allCards.length === 0 ? (
+        <div className="dashboard-card p-6 rounded-2xl border border-dashed border-subtle bg-card text-center flex flex-col items-center justify-center gap-2.5 my-1">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+            <Bell size={22} />
+          </div>
+          <h4 className="text-sm font-bold text-heading m-0">
+            {lang === 'ta' ? 'இன்னும் நினைவூட்டல்கள் எதுவும் இல்லை' : 'No reminders scheduled yet'}
+          </h4>
+          <p className="text-xs text-muted m-0 max-w-md leading-relaxed">
+            {lang === 'ta'
+              ? 'உங்கள் யோகா, தண்ணீர் அல்லது தியான நினைவூட்டல்களை உருவாக்கும்போது இங்கே தோன்றும்.'
+              : 'Your reminder schedule starts clean. Add your first yoga, hydration, or meditation reminder whenever you are ready.'}
+          </p>
+          {onShowAll && (
+            <button
+              type="button"
+              className="ya-btn ya-btn--primary text-xs px-4 py-2 rounded-full font-bold cursor-pointer mt-1"
+              onClick={onShowAll}
+            >
+              + {lang === 'ta' ? 'நினைவூட்டல் சேர்க்க' : 'Add Your First Reminder'}
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="reminders-carousel-row">
+          {allCards.map((card) => (
           <div 
             key={card.id} 
             className={`reminder-pastel-card modern-3d-card ${card.themeClass} ${card.completed ? 'is-completed' : ''} ${card.enabled === false ? 'opacity-60 grayscale-[0.2]' : ''}`}
@@ -249,15 +234,54 @@ export default function SmartCareTimeline({
             )}
           </div>
         ))}
-      </div>
+        </div>
+      )}
 
-      {/* Browser Timers vs Background Notifications Explanation Hint */}
-      <div className="reminder-info-hint-banner p-2.5 rounded-xl bg-subtle text-[11px] text-muted flex items-center justify-between mt-2 border border-subtle">
-        <span>
-          💡 {lang === 'ta' 
-            ? 'உலவி நினைவூட்டல்கள் பக்கம் இயங்கும்போது துல்லியமாக ஒலிக்கும். உலவி மூடப்பட்டிருக்கும் போதும் அறிவிப்புகள் வர இந்த தளத்தை PWA அல்லது APK ஆக நிறுவிக்கொள்ளலாம்.'
-            : 'Browser timers chime accurately while the app is open. For alerts when browser is closed, install NITHYA as a PWA / Android APK.'}
-        </span>
+      {/* Honest Platform Background Notification Status & 1-Tap Permission Action */}
+      <div className="reminder-info-hint-banner p-3 rounded-xl bg-subtle text-[11px] text-muted flex flex-wrap items-center justify-between gap-2 mt-2 border border-subtle">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
+          {notifStatus.platform === 'android' && notifStatus.permissionGranted && notifStatus.exactAlarmGranted ? (
+            <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
+          ) : (
+            <ShieldAlert size={15} className="text-amber-500 shrink-0" />
+          )}
+          <span className="leading-snug">
+            {notifStatus.platform === 'android' ? (
+              notifStatus.permissionGranted && notifStatus.exactAlarmGranted
+                ? (lang === 'ta'
+                    ? 'பின்னணி & லாக்-ஸ்கிரீன் அலாரம் தயார் நிலையில் உள்ளது ✓'
+                    : 'Android background & lock-screen exact alarms active ✓')
+                : (lang === 'ta'
+                    ? 'ஆப்பிற்கு வெளியே அறிவிப்புகள் வர Notification & Exact Alarm அனுமதியை இயக்கவும்.'
+                    : 'Enable Android Notification & Exact Alarm permission so alerts ring outside the app.')
+            ) : (
+              notifStatus.permissionGranted
+                ? (lang === 'ta'
+                    ? 'உலவி அறிவிப்புகள் அனுமதிக்கப்பட்டுள்ளன. திரை பூட்டிய பின்னணியிலும் வர Android APK பயன்படுத்தவும்.'
+                    : 'Browser alerts allowed while open. Note: mobile browsers pause timers when closed — use Android APK for lock-screen alarms.')
+                : (lang === 'ta'
+                    ? 'நினைவூட்டல் அறிவிப்புகளைப் பெற Browser Notification அனுமதியை இயக்கவும்.'
+                    : 'Allow browser notifications for reminders while open (use Android APK for locked-screen background alarms).')
+            )}
+          </span>
+        </div>
+
+        {(notifStatus.platform === 'android'
+          ? (!notifStatus.permissionGranted || !notifStatus.exactAlarmGranted)
+          : !notifStatus.permissionGranted) && (
+          <button
+            type="button"
+            className="ya-btn ya-btn--primary text-[11px] px-3 py-1.5 rounded-full font-bold cursor-pointer shrink-0"
+            onClick={async () => {
+              await openExactAlarmOrNotificationSettings();
+              setTimeout(refreshNotifStatus, 600);
+            }}
+          >
+            {notifStatus.platform === 'android'
+              ? (lang === 'ta' ? 'அனுமதி இயக்கு' : 'Allow Background Alarms')
+              : (lang === 'ta' ? 'அறிவிப்பை இயக்கு' : 'Enable Alerts')}
+          </button>
+        )}
       </div>
     </section>
   );

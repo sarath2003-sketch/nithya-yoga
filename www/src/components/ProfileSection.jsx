@@ -20,7 +20,12 @@ import {
   Key,
   Lock,
   AlertTriangle,
-  ArrowRight
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Briefcase,
+  Award,
+  Phone
 } from 'lucide-react';
 import { audioEngine } from '../utils/audioEngine';
 import { CURRENT_APP_VERSION, CURRENT_BUILD_NUMBER, triggerApkDownload } from './InAppUpdateBanner';
@@ -39,6 +44,7 @@ export default function ProfileSection({
 }) {
   const [activeTab, setActiveTab] = useState('Personal Info');
   const [isEditing, setIsEditing] = useState(false);
+  const [showReleaseMenu, setShowReleaseMenu] = useState(false);
   const [remoteUpdate, setRemoteUpdate] = useState(null);
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
   const [isUpdatingApp, setIsUpdatingApp] = useState(false);
@@ -52,10 +58,15 @@ export default function ProfileSection({
   const [countdownActive, setCountdownActive] = useState(false);
   const [formData, setFormData] = useState({
     name: user?.name || (user?.role === 'trainer' ? 'NITHYA Master' : 'Yoga Student'),
-    email: user?.email || 'student@nithyayoga.com',
+    email: user?.email || '',
+    phone: user?.phone || '',
     age: user?.age || 28,
+    profession: user?.profession || '',
+    experienceLevel: user?.experienceLevel || user?.level || 'Beginner',
+    specialization: user?.specialization || 'Hatha & Pranayama',
+    bio: user?.bio || '',
     goal: user?.goal || 'Better Health & Peace',
-    joined: user?.joined || 'Oct 1, 2026',
+    joined: user?.joined || new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
     avatar: user?.avatar || ''
   });
 
@@ -346,8 +357,13 @@ export default function ProfileSection({
       setFormData(prev => ({
         ...prev,
         name: user.name || prev.name,
-        email: user.email || prev.email,
+        email: user.email !== undefined ? user.email : prev.email,
+        phone: user.phone !== undefined ? user.phone : prev.phone,
         age: user.age || prev.age,
+        profession: user.profession !== undefined ? user.profession : prev.profession,
+        experienceLevel: user.experienceLevel || user.level || prev.experienceLevel,
+        specialization: user.specialization !== undefined ? user.specialization : prev.specialization,
+        bio: user.bio !== undefined ? user.bio : prev.bio,
         goal: user.goal || prev.goal,
         joined: user.joined || prev.joined,
         avatar: user.avatar !== undefined ? user.avatar : prev.avatar
@@ -357,21 +373,46 @@ export default function ProfileSection({
 
   const handleImageUpload = (e) => {
     const file = e.target.files && e.target.files[0];
-    if (file) {
-      if (file.size > 2 * 1024 * 1024) {
-        alert(lang === 'ta' ? 'படத்தின் அளவு 2MB-க்கு குறைவாக இருக்க வேண்டும்' : 'Image size must be less than 2MB');
-        return;
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      if (showToast) {
+        showToast(
+          lang === 'ta' ? 'படம் மிகப் பெரியது' : 'Image too large',
+          lang === 'ta' ? '10MB-க்கு குறைவான படத்தைத் தேர்ந்தெடுக்கவும்.' : 'Please choose an image under 10MB.',
+          'warning'
+        );
       }
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const base64Img = event.target.result;
-        setFormData(prev => ({ ...prev, avatar: base64Img }));
-        if (onUpdateUser) {
-          onUpdateUser({ avatar: base64Img });
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const rawUrl = event.target.result;
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxDim = 320;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.85);
+          setFormData(prev => ({ ...prev, avatar: compressed }));
+          if (onUpdateUser) onUpdateUser({ avatar: compressed });
+        } catch (_) {
+          setFormData(prev => ({ ...prev, avatar: rawUrl }));
+          if (onUpdateUser) onUpdateUser({ avatar: rawUrl });
         }
       };
-      reader.readAsDataURL(file);
-    }
+      img.onerror = () => {
+        setFormData(prev => ({ ...prev, avatar: rawUrl }));
+        if (onUpdateUser) onUpdateUser({ avatar: rawUrl });
+      };
+      img.src = rawUrl;
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleRemovePhoto = () => {
@@ -411,31 +452,47 @@ export default function ProfileSection({
         </div>
       </div>
 
-      {/* User Header Strip */}
+      {/* User Header Strip — Click entire avatar to upload/change profile photo */}
       <div className="profile-user-strip">
-        <div className="profile-round-avatar relative-avatar-wrap">
+        <label
+          className="profile-round-avatar relative-avatar-wrap cursor-pointer"
+          title={lang === 'ta' ? 'சுயவிவரப் படத்தை மாற்ற கிளிக் செய்யவும்' : 'Click to change profile photo'}
+        >
           {formData.avatar ? (
             <img src={formData.avatar} alt={formData.name} className="profile-img-fit" />
           ) : (
             <img src="assets/images/pastel/nithya_3d_avatar.png" alt={formData.name} className="profile-img-fit" />
           )}
 
-          {/* Quick Upload Button on Avatar */}
-          <label className="avatar-camera-overlay-badge" title="Upload Profile Picture">
+          {/* Quick Upload Badge on Avatar */}
+          <span className="avatar-camera-overlay-badge" aria-hidden="true">
             <Camera size={13} />
-            <input 
-              type="file" 
-              accept="image/*" 
-              className="hidden-file-input" 
-              onChange={handleImageUpload} 
-            />
-          </label>
-        </div>
+          </span>
+          <input 
+            type="file" 
+            accept="image/*" 
+            className="hidden-file-input" 
+            onChange={handleImageUpload} 
+          />
+        </label>
 
-        <div className="profile-user-names">
-          <h4 className="profile-name-bold">{formData.name}</h4>
-          <span className="profile-role-sub">
-            {lang === 'ta' ? 'யோகா ஆர்வலர்' : 'Yoga Enthusiast'}
+        <div className="profile-user-names flex-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h4 className="profile-name-bold m-0 truncate">{formData.name}</h4>
+            <button
+              type="button"
+              onClick={() => setIsEditing(true)}
+              className="p-1 rounded-lg text-primary hover:bg-subtle cursor-pointer"
+              title={lang === 'ta' ? 'பெயர் & விவரம் திருத்து' : 'Edit Name & Info'}
+              aria-label="Edit Name"
+            >
+              <Edit3 size={13} />
+            </button>
+          </div>
+          <span className="profile-role-sub block">
+            {formData.profession
+              ? `${formData.profession} • ${formData.experienceLevel}`
+              : (lang === 'ta' ? 'யோகா ஆர்வலர் • படம் மாற்ற தட்டவும்' : 'Yoga Enthusiast • Tap photo to change')}
           </span>
           {formData.avatar && (
             <button 
@@ -468,29 +525,69 @@ export default function ProfileSection({
       {/* Inline Edit Form when isEditing is True */}
       {isEditing ? (
         <form onSubmit={handleSave} className="profile-edit-form-block">
-          <div className="edit-field-group">
-            <label className="field-key-label">{lang === 'ta' ? 'பெயர்:' : 'Name:'}</label>
-            <input 
-              type="text" 
-              className="input-field-custom"
-              value={formData.name} 
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })} 
-              required 
-            />
-          </div>
+          <div className="form-grid-2col">
+            <div className="edit-field-group">
+              <label className="field-key-label">{lang === 'ta' ? 'பெயர்:' : 'Full Name:'}</label>
+              <input 
+                type="text" 
+                className="input-field-custom"
+                value={formData.name} 
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })} 
+                required 
+              />
+            </div>
 
-          <div className="edit-field-group">
-            <label className="field-key-label">{lang === 'ta' ? 'மின்னஞ்சல்:' : 'Email:'}</label>
-            <input 
-              type="email" 
-              className="input-field-custom"
-              value={formData.email} 
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })} 
-              required 
-            />
+            <div className="edit-field-group">
+              <label className="field-key-label">{lang === 'ta' ? 'தொழில் / பணி:' : 'Profession / Role:'}</label>
+              <input 
+                type="text" 
+                className="input-field-custom"
+                placeholder={lang === 'ta' ? 'எ.கா. ஆசிரியர், மென்பொறியாளர்...' : 'e.g. Instructor, Designer, Student'}
+                value={formData.profession} 
+                onChange={(e) => setFormData({ ...formData, profession: e.target.value })} 
+              />
+            </div>
           </div>
 
           <div className="form-grid-2col">
+            <div className="edit-field-group">
+              <label className="field-key-label">{lang === 'ta' ? 'மின்னஞ்சல்:' : 'Email:'}</label>
+              <input 
+                type="email" 
+                className="input-field-custom"
+                placeholder="you@example.com"
+                value={formData.email} 
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })} 
+              />
+            </div>
+
+            <div className="edit-field-group">
+              <label className="field-key-label">{lang === 'ta' ? 'மொபைல் எண்:' : 'Phone:'}</label>
+              <input 
+                type="tel" 
+                className="input-field-custom"
+                placeholder="+91 ..."
+                value={formData.phone} 
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })} 
+              />
+            </div>
+          </div>
+
+          <div className="form-grid-2col">
+            <div className="edit-field-group">
+              <label className="field-key-label">{lang === 'ta' ? 'யோகா அனுபவம்:' : 'Experience Level:'}</label>
+              <select
+                className="input-field-custom"
+                value={formData.experienceLevel}
+                onChange={(e) => setFormData({ ...formData, experienceLevel: e.target.value })}
+              >
+                <option value="Beginner">{lang === 'ta' ? 'தொடக்கநிலை (Beginner)' : 'Beginner'}</option>
+                <option value="Intermediate">{lang === 'ta' ? 'இடைநிலை (Intermediate)' : 'Intermediate'}</option>
+                <option value="Advanced">{lang === 'ta' ? 'முதிர்ந்த நிலை (Advanced)' : 'Advanced'}</option>
+                <option value="Certified Trainer">{lang === 'ta' ? 'பயிற்றுநர் (Trainer)' : 'Certified Trainer'}</option>
+              </select>
+            </div>
+
             <div className="edit-field-group">
               <label className="field-key-label">{lang === 'ta' ? 'வயது:' : 'Age:'}</label>
               <input 
@@ -500,9 +597,22 @@ export default function ProfileSection({
                 onChange={(e) => setFormData({ ...formData, age: Number(e.target.value) })} 
               />
             </div>
+          </div>
+
+          <div className="form-grid-2col">
+            <div className="edit-field-group">
+              <label className="field-key-label">{lang === 'ta' ? 'சிறப்புப் பயிற்சி:' : 'Specialization:'}</label>
+              <input 
+                type="text" 
+                className="input-field-custom"
+                placeholder={lang === 'ta' ? 'ஹத யோகா, பிராணாயாமம்...' : 'Hatha, Pranayama, Meditation...'}
+                value={formData.specialization} 
+                onChange={(e) => setFormData({ ...formData, specialization: e.target.value })} 
+              />
+            </div>
 
             <div className="edit-field-group">
-              <label className="field-key-label">{lang === 'ta' ? 'இலக்கு:' : 'Goal:'}</label>
+              <label className="field-key-label">{lang === 'ta' ? 'இலக்கு:' : 'Wellness Goal:'}</label>
               <input 
                 type="text" 
                 className="input-field-custom"
@@ -512,30 +622,41 @@ export default function ProfileSection({
             </div>
           </div>
 
+          <div className="edit-field-group">
+            <label className="field-key-label">{lang === 'ta' ? 'சுய குறிப்பு (Bio):' : 'Professional Bio / Notes:'}</label>
+            <textarea
+              rows={2}
+              className="input-field-custom"
+              placeholder={lang === 'ta' ? 'உங்கள் யோகா பயணம் அல்லது தொழில் விவரம்...' : 'Share your wellness focus or professional background...'}
+              value={formData.bio}
+              onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+            />
+          </div>
+
           <div className="profile-edit-actions-row">
             <button type="button" className="btn-modal-cancel" onClick={() => setIsEditing(false)}>
               {lang === 'ta' ? 'ரத்து' : 'Cancel'}
             </button>
             <button type="submit" className="btn-modal-save">
               <Check size={14} />
-              <span>{lang === 'ta' ? 'சேமிக்கவும் (Submit)' : 'Save / Submit'}</span>
+              <span>{lang === 'ta' ? 'சேமிக்கவும் (Save)' : 'Save Profile'}</span>
             </button>
           </div>
         </form>
       ) : (
         /* Tab Content Switching */
         activeTab === 'Settings' ? (
-          <div className="profile-settings-view flex flex-col gap-4 p-2 w-full max-w-full overflow-hidden">
-            {/* App Version & In-App Updater Box */}
-            <div className="p-4 rounded-xl border border-primary/20 bg-primary/5 flex flex-col gap-3 w-full max-w-full box-border">
+          <div className="profile-settings-view flex flex-col gap-4 p-2 w-full max-w-full">
+            {/* App Version & Interactive Release Popover Card (Click "Latest Release" badge to open options) */}
+            <div className="relative p-4 rounded-xl border border-primary/20 bg-primary/5 flex flex-col gap-3 w-full max-w-full box-border">
               <div className="flex items-center justify-between flex-wrap gap-2 w-full">
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-bold shrink-0">
                     🚀
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-xs font-black text-heading uppercase tracking-wide truncate">
-                      {lang === 'ta' ? 'ஆப் பதிப்பு & நேரடி அப்டேட்' : 'App Version & In-App Updates'}
+                    <h4 className="text-xs font-black text-heading uppercase tracking-wide truncate m-0">
+                      {lang === 'ta' ? 'ஆப் பதிப்பு & புதுப்பிப்புகள்' : 'App Version & Releases'}
                     </h4>
                     <span className="text-[11px] text-muted font-medium block truncate">
                       {lang === 'ta' ? 'தற்போதைய பதிப்பு:' : 'Installed Version:'} <strong className="text-heading">v{CURRENT_APP_VERSION}</strong>
@@ -543,118 +664,112 @@ export default function ProfileSection({
                   </div>
                 </div>
 
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 shrink-0">
-                  {remoteUpdate?.version && (remoteUpdate.versionCode > CURRENT_BUILD_NUMBER || remoteUpdate.version !== CURRENT_APP_VERSION)
-                    ? (lang === 'ta' ? `புதிய பதிப்பு v${remoteUpdate.version} தயார்!` : `New v${remoteUpdate.version} Ready!`)
-                    : (lang === 'ta' ? 'லேட்டஸ்ட் பதிப்பு ✓' : 'Latest Release ✓')}
-                </span>
+                {/* Clickable Latest Release Badge with Chevron Arrow -> Toggles Popover Menu */}
+                <button
+                  type="button"
+                  onClick={() => setShowReleaseMenu(prev => !prev)}
+                  aria-expanded={showReleaseMenu}
+                  className="release-badge-toggle-btn"
+                  title={lang === 'ta' ? 'அப்டேட் விருப்பங்களைத் திறக்க கிளிக் செய்யவும்' : 'Click to open release & update options'}
+                >
+                  <span>
+                    {remoteUpdate?.version && (remoteUpdate.versionCode > CURRENT_BUILD_NUMBER || remoteUpdate.version !== CURRENT_APP_VERSION)
+                      ? (lang === 'ta' ? `புதிய பதிப்பு v${remoteUpdate.version}` : `New v${remoteUpdate.version} Ready`)
+                      : (lang === 'ta' ? 'லேட்டஸ்ட் பதிப்பு ✓' : 'Latest Release ✓')}
+                  </span>
+                  {showReleaseMenu ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                </button>
               </div>
 
-              {remoteUpdate?.notesTa && (
-                <div className="p-2.5 rounded-lg bg-card border border-subtle text-xs text-sub leading-relaxed break-words">
-                  <span className="font-bold text-heading block mb-1">
-                    {lang === 'ta' ? 'அப்டேட் குறிப்புகள்:' : 'Update Notes:'}
-                  </span>
-                  {lang === 'ta' ? remoteUpdate.notesTa : remoteUpdate.notes}
+              {/* Collapsible Release Options Popover (Shown ONLY when user clicks Latest Release arrow) */}
+              {showReleaseMenu && (
+                <div className="release-popover-panel ya-reveal">
+                  {remoteUpdate?.notesTa && (
+                    <div className="release-notes-box">
+                      <span className="release-notes-title">
+                        {lang === 'ta' ? 'அப்டேட் குறிப்புகள்:' : 'Release Notes:'}
+                      </span>
+                      <span>{lang === 'ta' ? remoteUpdate.notesTa : remoteUpdate.notes}</span>
+                    </div>
+                  )}
+
+                  <div className="release-popover-actions-grid">
+                    <button
+                      type="button"
+                      className="release-action-btn"
+                      onClick={handleCheckUpdates}
+                      disabled={isCheckingUpdate}
+                    >
+                      <RefreshCw size={13} className={isCheckingUpdate ? 'animate-spin' : ''} />
+                      <span>
+                        {isCheckingUpdate 
+                          ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...') 
+                          : (lang === 'ta' ? 'அப்டேட்களைச் சரிபார்' : 'Check for Updates')}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="release-action-btn is-primary"
+                      onClick={handleTriggerUpdate}
+                      disabled={isUpdatingApp}
+                    >
+                      <RefreshCw size={13} className={isUpdatingApp ? 'animate-spin' : ''} />
+                      <span>
+                        {isUpdatingApp 
+                          ? (lang === 'ta' ? 'அப்டேட் ஆகிறது...' : 'Updating...') 
+                          : (lang === 'ta' ? 'அப்டேட் நவ் (Update Now)' : 'Update Now')}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="release-action-btn"
+                      onClick={() => {
+                        triggerApkDownload(remoteUpdate?.apkUrl);
+                        if (showToast) {
+                          showToast(
+                            lang === 'ta' ? 'குரோமில் APK பதிவிறக்கம் தொடங்கியது ✓' : 'APK Download Started in Chrome ✓',
+                            lang === 'ta' ? 'பதிவிறக்கம் முடிந்ததும் Notification-ஐ திறந்து Install செய்யவும்.' : 'Open Downloads notification once complete to Install.',
+                            'success'
+                          );
+                        }
+                      }}
+                    >
+                      <Download size={13} />
+                      <span>{lang === 'ta' ? 'APK டவுன்லோட்' : 'Download APK'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleClearCache}
+                      className="release-action-btn"
+                    >
+                      <RefreshCw size={13} />
+                      <span>{lang === 'ta' ? 'கேச் ரீசெட் & சிங்க்' : 'Reset Cache & Sync'}</span>
+                    </button>
+                  </div>
                 </div>
               )}
-
-              <div className="flex items-center gap-2 flex-wrap pt-1 w-full">
-                <button
-                  type="button"
-                  className="ya-btn ya-btn--soft text-xs px-3 py-2 flex items-center gap-1.5 cursor-pointer font-bold shrink-0"
-                  onClick={handleCheckUpdates}
-                  disabled={isCheckingUpdate}
-                >
-                  <RefreshCw size={13} className={isCheckingUpdate ? 'animate-spin' : ''} />
-                  <span>
-                    {isCheckingUpdate 
-                      ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...') 
-                      : (lang === 'ta' ? 'அப்டேட்களைச் சரிபார்' : 'Check for Updates')}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  className="ya-btn ya-btn--primary text-xs px-4 py-2 flex items-center gap-1.5 cursor-pointer font-black shadow-md shadow-primary/20 shrink-0"
-                  onClick={handleTriggerUpdate}
-                  disabled={isUpdatingApp}
-                >
-                  <RefreshCw size={13} className={isUpdatingApp ? 'animate-spin' : ''} />
-                  <span>
-                    {isUpdatingApp 
-                      ? (lang === 'ta' ? 'அப்டேட் ஆகிறது...' : 'Updating...') 
-                      : (lang === 'ta' ? 'அப்டேட் நவ் (Update Now)' : 'Update Now')}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  className="ya-btn ya-btn--soft text-xs px-3 py-2 flex items-center gap-1.5 cursor-pointer font-bold text-violet hover:bg-subtle/70 shrink-0"
-                  onClick={() => {
-                    triggerApkDownload(remoteUpdate?.apkUrl);
-                    if (showToast) {
-                      showToast(
-                        lang === 'ta' ? 'குரோமில் APK பதிவிறக்கம் தொடங்கியது ✓' : 'APK Download Started in Chrome ✓',
-                        lang === 'ta' ? 'பதிவிறக்கம் முடிந்ததும் Notification-ஐ திறந்து Install செய்யவும்.' : 'Open Downloads notification once complete to Install.',
-                        'success'
-                      );
-                    }
-                  }}
-                  title={lang === 'ta' ? 'நேரடியாக APK டவுன்லோட் செய்க' : 'Download Full APK'}
-                >
-                  <Download size={13} />
-                  <span>{lang === 'ta' ? 'APK டவுன்லோட்' : 'Download APK'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleClearCache}
-                  className="ya-btn text-xs px-3 py-2 flex items-center gap-1.5 cursor-pointer font-bold border border-subtle bg-card text-heading hover:bg-subtle/50 shrink-0"
-                >
-                  <RefreshCw size={13} />
-                  <span>{lang === 'ta' ? 'நேரலை புதுப்பித்தல்' : 'Live Sync'}</span>
-                </button>
-              </div>
             </div>
 
-            {/* Quick Actions & Cache Clear */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between">
-                <div>
-                  <strong className="text-xs text-heading block">
-                    {lang === 'ta' ? 'ஆப் கேச் (Cache) ரீசெட்' : 'Reset Web Cache'}
-                  </strong>
-                  <span className="text-[11px] text-muted">
-                    {lang === 'ta' ? 'சமீபத்திய மாற்றங்களை உடனடியாகப் பெற' : 'Fetch freshest assets immediately'}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="ya-btn ya-btn--soft text-xs px-2.5 py-1.5 cursor-pointer"
-                  onClick={handleClearCache}
-                >
-                  {lang === 'ta' ? 'ரீசெட்' : 'Clear'}
-                </button>
+            {/* Test Reminder Sound */}
+            <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between gap-2">
+              <div>
+                <strong className="text-xs text-heading block">
+                  {lang === 'ta' ? 'அலாரம் ஒலி சோதனை' : 'Test Reminder Sound'}
+                </strong>
+                <span className="text-[11px] text-muted">
+                  {lang === 'ta' ? 'அலாரம் சரியாக வேலை செய்கிறதா என சோதிக்க' : 'Check if bell chime rings clearly'}
+                </span>
               </div>
-
-              <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between">
-                <div>
-                  <strong className="text-xs text-heading block">
-                    {lang === 'ta' ? 'அலாரம் ஒலி சோதனை' : 'Test Reminder Sound'}
-                  </strong>
-                  <span className="text-[11px] text-muted">
-                    {lang === 'ta' ? 'அலாரம் சரியாக வேலை செய்கிறதா என சோதிக்க' : 'Check if bell chime rings clearly'}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="ya-btn ya-btn--soft text-xs px-2.5 py-1.5 cursor-pointer text-primary"
-                  onClick={() => audioEngine.playAlarmChime()}
-                >
-                  🔔 {lang === 'ta' ? 'ஒலி எழுப்பு' : 'Play Bell'}
-                </button>
-              </div>
+              <button
+                type="button"
+                className="ya-btn ya-btn--soft text-xs px-3 py-1.5 cursor-pointer text-primary shrink-0"
+                onClick={() => audioEngine.playAlarmChime()}
+              >
+                🔔 {lang === 'ta' ? 'ஒலி எழுப்பு' : 'Play Bell'}
+              </button>
             </div>
 
             {/* Instructor & Admin Portal Card */}
@@ -745,9 +860,9 @@ export default function ProfileSection({
             </div>
           </div>
         ) : (
-          /* Profile Details & Quote Box Flex Row (Personal Info) */
+          /* Profile Details & Quote Box Flex Row (Personal & Professional Info) */
           <div className="profile-content-split">
-            {/* Left: Info Key-Values */}
+            {/* Left: Personal + Professional Info Key-Values */}
             <div className="profile-details-list">
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'பெயர்:' : 'Name:'}</span>
@@ -755,9 +870,31 @@ export default function ProfileSection({
               </div>
 
               <div className="detail-field-row">
-                <span className="field-key-label">{lang === 'ta' ? 'மின்னஞ்சல்:' : 'Email:'}</span>
-                <span className="field-val-text email-val">{formData.email}</span>
+                <span className="field-key-label">{lang === 'ta' ? 'தொழில்:' : 'Profession:'}</span>
+                <span className="field-val-text">{formData.profession || (lang === 'ta' ? 'சேர்க்கப்படவில்லை' : 'Not set — tap Edit')}</span>
               </div>
+
+              <div className="detail-field-row">
+                <span className="field-key-label">{lang === 'ta' ? 'அனுபவம்:' : 'Level:'}</span>
+                <span className="field-val-text text-primary">{formData.experienceLevel}</span>
+              </div>
+
+              <div className="detail-field-row">
+                <span className="field-key-label">{lang === 'ta' ? 'சிறப்பு:' : 'Focus:'}</span>
+                <span className="field-val-text">{formData.specialization || 'Hatha & Pranayama'}</span>
+              </div>
+
+              <div className="detail-field-row">
+                <span className="field-key-label">{lang === 'ta' ? 'மின்னஞ்சல்:' : 'Email:'}</span>
+                <span className="field-val-text email-val">{formData.email || (lang === 'ta' ? 'சேர்க்கப்படவில்லை' : 'Not set')}</span>
+              </div>
+
+              {formData.phone && (
+                <div className="detail-field-row">
+                  <span className="field-key-label">{lang === 'ta' ? 'மொபைல்:' : 'Phone:'}</span>
+                  <span className="field-val-text">{formData.phone}</span>
+                </div>
+              )}
 
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'வயது:' : 'Age:'}</span>
@@ -768,6 +905,13 @@ export default function ProfileSection({
                 <span className="field-key-label">{lang === 'ta' ? 'இலக்கு:' : 'Goal:'}</span>
                 <span className="field-val-text">{formData.goal}</span>
               </div>
+
+              {formData.bio && (
+                <div className="detail-field-row">
+                  <span className="field-key-label">{lang === 'ta' ? 'குறிப்பு:' : 'Bio:'}</span>
+                  <span className="field-val-text">{formData.bio}</span>
+                </div>
+              )}
 
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'இணைந்தது:' : 'Joined:'}</span>

@@ -95,6 +95,23 @@ export default function RelaxationZone({ lang = 'en' }) {
     const track = playlist[index];
     if (!track) return;
 
+    try {
+      const prev = loadStorage('nithya_recently_played', []);
+      const filtered = Array.isArray(prev) ? prev.filter(x => x.id !== track.id) : [];
+      const item = {
+        id: track.id,
+        title: track.title,
+        titleTa: track.titleTa,
+        subtitle: track.category,
+        subtitleTa: track.categoryTa,
+        thumbnail: 'assets/images/pastel/daily_mix_room_hd.jpg',
+        tag: 'Audio',
+        playedAt: new Date().toISOString()
+      };
+      saveStorage('nithya_recently_played', [item, ...filtered].slice(0, 5));
+      window.dispatchEvent(new Event('nithya:recent-updated'));
+    } catch (_) {}
+
     if (audioRef.current) {
       if (track.audioUrl) {
         audioRef.current.src = track.audioUrl;
@@ -157,6 +174,7 @@ export default function RelaxationZone({ lang = 'en' }) {
     }
     audioEngine.stopAllAmbient();
     setIsPlaying(false);
+    window.dispatchEvent(new CustomEvent('nithya:audio-state', { detail: { playing: false } }));
   };
 
   const resumeAudio = () => {
@@ -167,17 +185,20 @@ export default function RelaxationZone({ lang = 'en' }) {
         setIsPlaying(true);
         setIsAudioLoading(false);
         setAudioError(null);
+        window.dispatchEvent(new CustomEvent('nithya:audio-state', { detail: { playing: true } }));
       }).catch(err => {
         console.warn('Playback error on resume:', err);
         setIsAudioLoading(false);
         if (track?.ambientType) {
           audioEngine.startAmbient(track.ambientType);
           setIsPlaying(true);
+          window.dispatchEvent(new CustomEvent('nithya:audio-state', { detail: { playing: true } }));
         }
       });
     } else if (track?.ambientType) {
       audioEngine.startAmbient(track.ambientType);
       setIsPlaying(true);
+      window.dispatchEvent(new CustomEvent('nithya:audio-state', { detail: { playing: true } }));
     }
   };
 
@@ -190,6 +211,7 @@ export default function RelaxationZone({ lang = 'en' }) {
     setIsPlaying(false);
     setPlaybackSeconds(0);
     setAudioError(null);
+    window.dispatchEvent(new CustomEvent('nithya:audio-state', { detail: { playing: false } }));
   };
 
   const handleNext = () => {

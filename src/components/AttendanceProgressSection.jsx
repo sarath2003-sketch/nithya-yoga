@@ -49,24 +49,25 @@ export default function AttendanceProgressSection({ user, attendanceLogs = [], l
     } catch (_) {}
   });
 
+  const hasRealActivity = logs.length > 0 && totalHoursSum > 0;
   const maxDaily = Math.max(2, ...Object.values(dayTotals));
   const weeklyBars = [
-    { day: 'Mon', hours: parseFloat(dayTotals.Mon.toFixed(1)), heightPct: Math.min(100, Math.max(12, Math.round((dayTotals.Mon / maxDaily) * 90))), color: '#B89EFA' },
-    { day: 'Tue', hours: parseFloat(dayTotals.Tue.toFixed(1)), heightPct: Math.min(100, Math.max(12, Math.round((dayTotals.Tue / maxDaily) * 90))), color: '#F8B4C8' },
-    { day: 'Wed', hours: parseFloat(dayTotals.Wed.toFixed(1)), heightPct: Math.min(100, Math.max(12, Math.round((dayTotals.Wed / maxDaily) * 90))), color: '#FCD385' },
-    { day: 'Thu', hours: parseFloat(dayTotals.Thu.toFixed(1)), heightPct: Math.min(100, Math.max(12, Math.round((dayTotals.Thu / maxDaily) * 90))), color: '#A8E090' },
-    { day: 'Fri', hours: parseFloat(dayTotals.Fri.toFixed(1)), heightPct: Math.min(100, Math.max(12, Math.round((dayTotals.Fri / maxDaily) * 90))), color: '#88D49E' },
-    { day: 'Sat', hours: parseFloat(dayTotals.Sat.toFixed(1)), heightPct: Math.min(100, Math.max(12, Math.round((dayTotals.Sat / maxDaily) * 90))), color: '#8ECCFA' },
-    { day: 'Sun', hours: parseFloat(dayTotals.Sun.toFixed(1)), heightPct: Math.min(100, Math.max(12, Math.round((dayTotals.Sun / maxDaily) * 90))), color: '#9B7AE8' }
+    { day: 'Mon', hours: parseFloat(dayTotals.Mon.toFixed(1)), heightPct: dayTotals.Mon > 0 ? Math.min(100, Math.max(14, Math.round((dayTotals.Mon / maxDaily) * 90))) : 0, color: '#B89EFA' },
+    { day: 'Tue', hours: parseFloat(dayTotals.Tue.toFixed(1)), heightPct: dayTotals.Tue > 0 ? Math.min(100, Math.max(14, Math.round((dayTotals.Tue / maxDaily) * 90))) : 0, color: '#F8B4C8' },
+    { day: 'Wed', hours: parseFloat(dayTotals.Wed.toFixed(1)), heightPct: dayTotals.Wed > 0 ? Math.min(100, Math.max(14, Math.round((dayTotals.Wed / maxDaily) * 90))) : 0, color: '#FCD385' },
+    { day: 'Thu', hours: parseFloat(dayTotals.Thu.toFixed(1)), heightPct: dayTotals.Thu > 0 ? Math.min(100, Math.max(14, Math.round((dayTotals.Thu / maxDaily) * 90))) : 0, color: '#A8E090' },
+    { day: 'Fri', hours: parseFloat(dayTotals.Fri.toFixed(1)), heightPct: dayTotals.Fri > 0 ? Math.min(100, Math.max(14, Math.round((dayTotals.Fri / maxDaily) * 90))) : 0, color: '#88D49E' },
+    { day: 'Sat', hours: parseFloat(dayTotals.Sat.toFixed(1)), heightPct: dayTotals.Sat > 0 ? Math.min(100, Math.max(14, Math.round((dayTotals.Sat / maxDaily) * 90))) : 0, color: '#8ECCFA' },
+    { day: 'Sun', hours: parseFloat(dayTotals.Sun.toFixed(1)), heightPct: dayTotals.Sun > 0 ? Math.min(100, Math.max(14, Math.round((dayTotals.Sun / maxDaily) * 90))) : 0, color: '#9B7AE8' }
   ];
 
-  const totalCatMins = Object.values(categoryMinutes).reduce((a, b) => a + b, 0) || 1;
+  const totalCatMins = Object.values(categoryMinutes).reduce((a, b) => a + b, 0);
   const focusAreas = [
-    { name: lang === 'ta' ? 'ஆசனங்கள்' : 'Asanas', pct: `${Math.round((categoryMinutes.Asanas / totalCatMins) * 100)}%`, color: '#9B7AE8' },
-    { name: lang === 'ta' ? 'பிராணாயாமம்' : 'Pranayama', pct: `${Math.round((categoryMinutes.Pranayama / totalCatMins) * 100)}%`, color: '#F8B4C8' },
-    { name: lang === 'ta' ? 'தியானம்' : 'Meditation', pct: `${Math.round((categoryMinutes.Meditation / totalCatMins) * 100)}%`, color: '#FCD385' },
-    { name: lang === 'ta' ? 'ரிலாக்சேஷன்' : 'Relaxation', pct: `${Math.round((categoryMinutes.Relaxation / totalCatMins) * 100)}%`, color: '#A8E090' },
-    { name: lang === 'ta' ? 'மற்றவை' : 'Other', pct: `${Math.round((categoryMinutes.Other / totalCatMins) * 100)}%`, color: '#8ECCFA' }
+    { name: lang === 'ta' ? 'ஆசனங்கள்' : 'Asanas', pct: hasRealActivity ? `${Math.round((categoryMinutes.Asanas / totalCatMins) * 100)}%` : '0%', color: '#9B7AE8' },
+    { name: lang === 'ta' ? 'பிராணாயாமம்' : 'Pranayama', pct: hasRealActivity ? `${Math.round((categoryMinutes.Pranayama / totalCatMins) * 100)}%` : '0%', color: '#F8B4C8' },
+    { name: lang === 'ta' ? 'தியானம்' : 'Meditation', pct: hasRealActivity ? `${Math.round((categoryMinutes.Meditation / totalCatMins) * 100)}%` : '0%', color: '#FCD385' },
+    { name: lang === 'ta' ? 'ரிலாக்சேஷன்' : 'Relaxation', pct: hasRealActivity ? `${Math.round((categoryMinutes.Relaxation / totalCatMins) * 100)}%` : '0%', color: '#A8E090' },
+    { name: lang === 'ta' ? 'மற்றவை' : 'Other', pct: hasRealActivity ? `${Math.round((categoryMinutes.Other / totalCatMins) * 100)}%` : '0%', color: '#8ECCFA' }
   ];
 
   const filteredLogs = logs.filter(log => {
@@ -171,55 +172,64 @@ export default function AttendanceProgressSection({ user, attendanceLogs = [], l
                   r="36"
                   className="donut-bg-ring"
                 />
-                {/* Asanas: 45% (offset 0) */}
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="36"
-                  className="donut-slice slice-purple"
-                  strokeDasharray="101.78 124.4"
-                  strokeDashoffset="0"
-                />
-                {/* Pranayama: 25% (offset -101.78) */}
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="36"
-                  className="donut-slice slice-pink"
-                  strokeDasharray="56.55 169.64"
-                  strokeDashoffset="-101.78"
-                />
-                {/* Meditation: 15% (offset -158.33) */}
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="36"
-                  className="donut-slice slice-yellow"
-                  strokeDasharray="33.93 192.26"
-                  strokeDashoffset="-158.33"
-                />
-                {/* Relaxation: 10% (offset -192.26) */}
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="36"
-                  className="donut-slice slice-green"
-                  strokeDasharray="22.62 203.57"
-                  strokeDashoffset="-192.26"
-                />
-                {/* Other: 5% (offset -214.88) */}
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="36"
-                  className="donut-slice slice-blue"
-                  strokeDasharray="11.31 214.88"
-                  strokeDashoffset="-214.88"
-                />
+                {hasRealActivity && (categoryMinutes.Asanas / (totalCatMins || 1)) > 0 && (
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="36"
+                    className="donut-slice slice-purple"
+                    strokeDasharray={`${((categoryMinutes.Asanas / totalCatMins) * 226.195).toFixed(2)} ${(226.195 - (categoryMinutes.Asanas / totalCatMins) * 226.195).toFixed(2)}`}
+                    strokeDashoffset="0"
+                  />
+                )}
+                {hasRealActivity && (categoryMinutes.Pranayama / (totalCatMins || 1)) > 0 && (
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="36"
+                    className="donut-slice slice-pink"
+                    strokeDasharray={`${((categoryMinutes.Pranayama / totalCatMins) * 226.195).toFixed(2)} ${(226.195 - (categoryMinutes.Pranayama / totalCatMins) * 226.195).toFixed(2)}`}
+                    strokeDashoffset={`-${((categoryMinutes.Asanas / totalCatMins) * 226.195).toFixed(2)}`}
+                  />
+                )}
+                {hasRealActivity && (categoryMinutes.Meditation / (totalCatMins || 1)) > 0 && (
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="36"
+                    className="donut-slice slice-yellow"
+                    strokeDasharray={`${((categoryMinutes.Meditation / totalCatMins) * 226.195).toFixed(2)} ${(226.195 - (categoryMinutes.Meditation / totalCatMins) * 226.195).toFixed(2)}`}
+                    strokeDashoffset={`-${(((categoryMinutes.Asanas + categoryMinutes.Pranayama) / totalCatMins) * 226.195).toFixed(2)}`}
+                  />
+                )}
+                {hasRealActivity && (categoryMinutes.Relaxation / (totalCatMins || 1)) > 0 && (
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="36"
+                    className="donut-slice slice-green"
+                    strokeDasharray={`${((categoryMinutes.Relaxation / totalCatMins) * 226.195).toFixed(2)} ${(226.195 - (categoryMinutes.Relaxation / totalCatMins) * 226.195).toFixed(2)}`}
+                    strokeDashoffset={`-${(((categoryMinutes.Asanas + categoryMinutes.Pranayama + categoryMinutes.Meditation) / totalCatMins) * 226.195).toFixed(2)}`}
+                  />
+                )}
+                {hasRealActivity && (categoryMinutes.Other / (totalCatMins || 1)) > 0 && (
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="36"
+                    className="donut-slice slice-blue"
+                    strokeDasharray={`${((categoryMinutes.Other / totalCatMins) * 226.195).toFixed(2)} ${(226.195 - (categoryMinutes.Other / totalCatMins) * 226.195).toFixed(2)}`}
+                    strokeDashoffset={`-${(((categoryMinutes.Asanas + categoryMinutes.Pranayama + categoryMinutes.Meditation + categoryMinutes.Relaxation) / totalCatMins) * 226.195).toFixed(2)}`}
+                  />
+                )}
               </svg>
               <div className="donut-center-text">
-                <span className="donut-center-pct">80%</span>
-                <span className="donut-center-sub">{lang === 'ta' ? 'முழுமை' : 'Active'}</span>
+                <span className="donut-center-pct">
+                  {hasRealActivity ? `${Math.min(100, Math.max(10, Math.round((logs.length / 5) * 100)))}%` : '0%'}
+                </span>
+                <span className="donut-center-sub">
+                  {hasRealActivity ? (lang === 'ta' ? 'முழுமை' : 'Active') : (lang === 'ta' ? 'துவங்கு' : 'Ready')}
+                </span>
               </div>
             </div>
 

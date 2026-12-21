@@ -17,37 +17,52 @@ export const YOGA_ACCORDION_ITEMS = [
   {
     id: 1,
     title: 'Surya Namaskar & Warmup Flow',
-    icon: <HiCursorArrowRipple className="size-4 -rotate-12 text-violet-400" />,
+    titleTa: 'சூரிய நமஸ்காரம் & உடல் தளர்வுப் பயிற்சி',
+    icon: <HiCursorArrowRipple className="size-4 -rotate-12" style={{ color: 'var(--primary)' }} />,
     content:
       '12 foundational postures synchronized with rhythmic pranayama to warm up joints, enhance spine flexibility, and boost circulation.',
+    contentTa:
+      'மூட்டுகளை தளர்த்தவும், முதுகெலும்பு நெகிழ்வுத்தன்மை மற்றும் இரத்த ஓட்டத்தை அதிகரிக்கவும் மூச்சுப் பயிற்சியுடன் கூடிய 12 அடிப்படை நிலைகள்.'
   },
   {
     id: 2,
     title: 'Asana Alignment & Posture Focus',
-    icon: <Layers size={20} className="text-purple-400" />,
+    titleTa: 'ஆசன நிலைகள் & உடல் சமநிலை',
+    icon: <Layers size={20} style={{ color: 'var(--primary)' }} />,
     content:
-      'Step-by-step guidance on Tadasana, Virabhadrasana, and Vrikshasana with precision micro-adjustments for optimal balance and core stability.',
+      'Step-by-step guidance on Vrikshasana, Bhujangasana, and Virabhadrasana with precision micro-adjustments for balance and core stability.',
+    contentTa:
+      'விருக்ஷாசனம், புஜங்காசனம் மற்றும் வீரபத்ராசனம் ஆகியவற்றிற்கான படிப்படியான வழிகாட்டுதல் மற்றும் சமநிலை நுணுக்கங்கள்.'
   },
   {
     id: 3,
     title: 'Pranayama & Breath Synchronization',
-    icon: <PiHandTap size={22} className="-rotate-12 text-emerald-400" />,
+    titleTa: 'பிராணாயாமம் & சுவாச ஒத்திசைவு',
+    icon: <PiHandTap size={22} className="-rotate-12" style={{ color: 'var(--primary)' }} />,
     content:
       'Conscious breath control techniques including Nadi Shodhana and Kapalabhati to calm the nervous system and deepen inner presence.',
+    contentTa:
+      'நரம்பு மண்டலத்தை அமைதிப்படுத்தவும் மன ஒருமைப்பாட்டை ஆழப்படுத்தவும் நாடி சுத்தி மற்றும் கபாலபாதி சுவாசப் பயிற்சிகள்.'
   },
   {
     id: 4,
-    title: 'Interactive Live Studio Questions',
-    icon: <Send size={20} className="text-sky-400" />,
+    title: 'Interactive Live Studio Guidance',
+    titleTa: 'நேரலை வகுப்பு & வழிகாட்டுதல்',
+    icon: <Send size={20} style={{ color: 'var(--primary)' }} />,
     content:
-      'Real-time posture feedback from verified instructors, student questions, and customized pose variations for all experience levels.',
+      'Real-time posture feedback from certified instructors, guided questions, and gentle beginner modifications for every body type.',
+    contentTa:
+      'தகுதிவாய்ந்த பயிற்றுநர்களிடமிருந்து நேரலை திருத்தங்கள், சந்தேக நிவர்த்தி மற்றும் தொடக்கநிலை மாற்றங்கள்.'
   },
   {
     id: 5,
     title: 'Shavasana & Sound Healing Relaxation',
-    icon: <IoIosTimer size={22} className="text-amber-400" />,
+    titleTa: 'சவாசனம் & இசை தியான ஓய்வு',
+    icon: <IoIosTimer size={22} style={{ color: 'var(--primary)' }} />,
     content:
-      'Deep restorative relaxation integrating 432Hz ambient sound waves and guided body scan meditation to integrate practice benefits.',
+      'Deep restorative relaxation integrating 432Hz ambient sound waves and guided body-scan stillness to seal in practice benefits.',
+    contentTa:
+      '432Hz அமைதி அதிர்வுகள் மற்றும் வழிகாட்டப்பட்ட உடல்-மன ஓய்வு மூலம் பயிற்சியின் பலன்களை முழுமையாக்குதல்.'
   },
 ];
 
@@ -95,6 +110,7 @@ const AccordionItem = ({
   index,
   total,
   openIndex,
+  lang = 'en',
 }) => {
   const [ref, bounds] = useMeasure();
   const isOpen = index === openIndex;
@@ -140,9 +156,9 @@ const AccordionItem = ({
     borderBottomRightRadius = 18;
   }
 
-  const borderColor = isOpen ? 'var(--primary-color, #8b5cf6)' : 'var(--border-subtle, rgba(226, 232, 240, 0.9))';
-  const backgroundColor = isOpen ? 'rgba(139, 92, 246, 0.04)' : 'var(--bg-card, #ffffff)';
-  const shadow = isOpen ? '0 10px 25px -5px rgba(139, 92, 246, 0.15)' : 'none';
+  const borderColor = isOpen ? 'var(--primary)' : 'var(--border-color)';
+  const backgroundColor = isOpen ? 'var(--bg-subtle)' : 'var(--bg-card)';
+  const shadow = isOpen ? 'var(--shadow-card-hover)' : 'none';
 
   return (
     <MotionConfig transition={springTransition}>
@@ -185,19 +201,19 @@ const AccordionItem = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
-              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--primary-color, #8b5cf6)' }}>
+              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--primary)' }}>
                 {item.icon}
               </span>
 
-              <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-heading, #1e1b4b)', lineHeight: 1.3 }}>
-                {item.title}
+              <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-heading)', lineHeight: 1.3 }}>
+                {lang === 'ta' && item.titleTa ? item.titleTa : item.title}
               </span>
             </div>
 
             <motion.div 
               animate={{ rotate: isOpen ? 180 : 0 }} 
               transition={{ duration: 0.25 }}
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginLeft: 'auto', color: isOpen ? 'var(--primary-color, #8b5cf6)' : 'var(--text-muted, #94a3b8)' }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginLeft: 'auto', color: isOpen ? 'var(--primary)' : 'var(--text-muted)' }}
             >
               <ChevronDown size={18} />
             </motion.div>
@@ -212,8 +228,8 @@ const AccordionItem = ({
             style={{ overflow: 'hidden' }}
           >
             <div ref={ref}>
-              <div style={{ padding: '0 16px 16px 44px', fontSize: '12.5px', fontWeight: 500, lineHeight: 1.6, color: 'var(--text-sub, #64748b)' }}>
-                {item.content}
+              <div style={{ padding: '0 16px 16px 44px', fontSize: '12.5px', fontWeight: 500, lineHeight: 1.6, color: 'var(--text-sub)' }}>
+                {lang === 'ta' && item.contentTa ? item.contentTa : item.content}
               </div>
             </div>
           </motion.div>
@@ -223,7 +239,7 @@ const AccordionItem = ({
   );
 };
 
-export const CardSplitAccordion = ({ items, className = '' }) => {
+export const CardSplitAccordion = ({ items, className = '', lang = 'en' }) => {
   const defaultItems = items ?? YOGA_ACCORDION_ITEMS;
   const [openId, setOpenId] = useState(null);
 
@@ -240,6 +256,7 @@ export const CardSplitAccordion = ({ items, className = '' }) => {
             index={index}
             total={defaultItems.length}
             openIndex={openIndex}
+            lang={lang}
           />
         ))}
       </ul>

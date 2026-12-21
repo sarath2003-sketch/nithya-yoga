@@ -24,6 +24,7 @@ import StudentDashboard from './components/StudentDashboard';
 import InAppUpdateBanner from './components/InAppUpdateBanner';
 import BottomBanner from './components/BottomBanner';
 import RecentlyPlayedDailyMix from './components/RecentlyPlayedDailyMix';
+import NithyaAICompanion from './components/NithyaAICompanion';
 import TeacherLoginPage from './components/TeacherLoginPage';
 import TeacherRegisterPage from './components/TeacherRegisterPage';
 import TeacherDashboardPage from './components/TeacherDashboardPage';
@@ -270,7 +271,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
     saveStorage('nithya_user', user);
   }, [user]);
 
-  // Purge any legacy dummy participants from local storage on mount
+  // Purge any legacy dummy participants and one-time clean slate reset for testing defaults
   useEffect(() => {
     try {
       const stored = localStorage.getItem('nithya_live_participants');
@@ -285,6 +286,22 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           );
           localStorage.setItem('nithya_live_participants', JSON.stringify(cleaned));
         }
+      }
+
+      if (!localStorage.getItem('nithya_clean_slate_v2026_2')) {
+        const existingRems = loadStorage('nithya_reminders', []);
+        const legacyIds = new Set(['rem-1', 'rem-2', 'rem-3', 'rem-4', 'rem-5']);
+        if (Array.isArray(existingRems) && existingRems.length > 0 && existingRems.every(r => legacyIds.has(r.id))) {
+          setReminders([]);
+          saveStorage('nithya_reminders', []);
+        }
+        const existingAtt = loadStorage('nithya_attendance', []);
+        if (Array.isArray(existingAtt) && existingAtt.some(a => String(a.id || '').includes('kumar'))) {
+          const realOnly = existingAtt.filter(a => !String(a.id || '').includes('kumar'));
+          setAttendanceLogs(realOnly);
+          saveStorage('nithya_attendance', realOnly);
+        }
+        localStorage.setItem('nithya_clean_slate_v2026_2', '1');
       }
     } catch (_) {}
   }, []);
@@ -436,10 +453,21 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
       });
     };
 
-    // Run check immediately and every 5 seconds
+    // Run check immediately, every 5 seconds, and on foreground/visibility wakeup
     checkScheduledReminders();
     const interval = setInterval(checkScheduledReminders, 5000);
-    return () => clearInterval(interval);
+    const onResume = () => {
+      if (document.visibilityState === 'visible') {
+        checkScheduledReminders();
+      }
+    };
+    document.addEventListener('visibilitychange', onResume);
+    window.addEventListener('focus', checkScheduledReminders);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onResume);
+      window.removeEventListener('focus', checkScheduledReminders);
+    };
   }, [reminders, lang]);
 
   const showToast = (title, message = '', type = 'success') => {
@@ -639,9 +667,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
   const handleTestSound = async () => {
     audioEngine.playMeditationTone();
 
-    // Check & request system notification permission
-    await requestSystemNotificationPermission();
-
+    const granted = await requestSystemNotificationPermission();
     const sample = reminders[0] || {
       id: 'test-sound-1',
       title: 'Yoga Practice',
@@ -649,18 +675,28 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
       message: 'Time for your healthy yoga habit! 💜',
       messageTa: 'யோகா பயிற்சி நேரம்! உங்கள் உடலையும் மனதையும் அமைதிப்படுத்துங்கள் 💜'
     };
-    await triggerImmediateSystemNotification(sample, lang);
+    const res = await triggerImmediateSystemNotification(sample, lang);
 
-    showToast(
-      lang === 'ta' ? 'அறிவிப்பு ஒலி & கணினி அறிவிப்பு சரிபார்க்கப்பட்டது 🔔' : 'Notification chime & system alert verified 🔔',
-      lang === 'ta' ? 'மொபைல் ஸ்டேட்டஸ் பாரில் (Notification Bar) அறிவிப்பு வந்துள்ளதா எனப் பார்க்கவும்.' : 'Check your device status bar / lock screen outside the app.',
-      'success'
-    );
+    if (res?.delivered) {
+      showToast(
+        lang === 'ta' ? 'அறிவிப்பு ஒலி & கணினி அறிவிப்பு அனுப்பப்பட்டது 🔔' : 'Notification chime & system alert sent 🔔',
+        lang === 'ta' ? 'மொபைல் ஸ்டேட்டஸ் பாரில் (Notification Bar) அறிவிப்பு வந்துள்ளதா எனப் பார்க்கவும்.' : 'Check your device status bar / lock screen.',
+        'success'
+      );
+    } else {
+      showToast(
+        lang === 'ta' ? 'அறிவிப்பு அனுமதி தேவை ⚠️' : 'Notification Permission Needed ⚠️',
+        granted
+          ? (lang === 'ta' ? `கணினி அறிவிப்பு இயங்கவில்லை (${res?.reason || 'blocked'})` : `System notification unavailable (${res?.reason || 'blocked'}).`)
+          : (lang === 'ta' ? 'மொபைல்/உலவி அமைப்புகளில் Notifications-ஐ அனுமதிக்கவும்.' : 'Please allow Notifications in your browser or phone settings.'),
+        'warning'
+      );
+    }
   };
 
   const handleTestSystemNotification = async () => {
     audioEngine.playAlarmChime();
-    await requestSystemNotificationPermission();
+    const granted = await requestSystemNotificationPermission();
 
     const activeRem = reminders.find(r => r.enabled !== false && !r.completed) || reminders[0] || {
       id: 'test-system-notif',
@@ -670,15 +706,25 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
       messageTa: 'யோகா பயிற்சி நேரம்! உங்கள் உடலையும் மனதையும் அமைதிப்படுத்துங்கள் 💜'
     };
 
-    await triggerImmediateSystemNotification(activeRem, lang);
+    const res = await triggerImmediateSystemNotification(activeRem, lang);
 
-    showToast(
-      lang === 'ta' ? '🔔 கணினி அறிவிப்பு அனுப்பப்பட்டது!' : '🔔 System Notification Sent!',
-      lang === 'ta' 
-        ? 'ஆப்பிற்கு வெளியே உங்கள் மொபைல் நோட்டிபிகேஷன் பார் (Status Bar) மற்றும் லாக் ஸ்கிரீனைப் பார்க்கவும்.' 
-        : 'Notification sent! Check your device status bar / lock screen outside the app.',
-      'success'
-    );
+    if (res?.delivered) {
+      showToast(
+        lang === 'ta' ? '🔔 கணினி அறிவிப்பு அனுப்பப்பட்டது!' : '🔔 System Notification Sent!',
+        lang === 'ta' 
+          ? 'ஆப்பிற்கு வெளியே உங்கள் மொபைல் நோட்டிபிகேஷன் பார் (Status Bar) மற்றும் லாக் ஸ்கிரீனைப் பார்க்கவும்.' 
+          : 'Notification sent! Check your device status bar / lock screen.',
+        'success'
+      );
+    } else {
+      showToast(
+        lang === 'ta' ? '⚠️ அறிவிப்பு அனுப்ப முடியவில்லை' : '⚠️ Could Not Send System Alert',
+        granted
+          ? (lang === 'ta' ? `காரணம்: ${res?.reason || 'உலவி கட்டுப்பாடு'}` : `Reason: ${res?.reason || 'blocked by browser/OS'}`)
+          : (lang === 'ta' ? 'தயவுசெய்து Notification அனுமதியை (Allow) வழங்கவும்.' : 'Notification permission was denied. Enable notifications in settings.'),
+        'warning'
+      );
+    }
   };
 
   const handleTabChange = (tabId) => {
@@ -800,11 +846,12 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
     setAttendanceLogs(prev => [record, ...prev]);
     setUser(prev => {
       const nextCount = (prev.classesAttended || 0) + 1;
-      const nextRate = Math.min(100, (prev.attendanceRate || 85) + 2);
-      return { ...prev, classesAttended: nextCount, attendanceRate: nextRate };
+      const nextRate = Math.min(100, nextCount * 20);
+      const nextStreak = Math.max(1, prev.dayStreak || 0);
+      return { ...prev, classesAttended: nextCount, attendanceRate: nextRate, dayStreak: nextStreak };
     });
     showToast(
-      lang === 'ta' ? 'வருகை பதிவு செய்யப்பட்டது ✓' : 'Attendance Verified & Logged ✓',
+      lang === 'ta' ? 'பயிற்சி & வருகை பதிவு செய்யப்பட்டது ✓' : 'Practice Session Logged ✓',
       `${record.className} • ${record.durationMinutes} mins`,
       'success'
     );
@@ -1105,6 +1152,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                 onSelectClass={(cls) => {
                   handleJoinLive(cls);
                 }}
+                onCompletePractice={handleRecordAttendance}
                 onShowAll={() => {}}
                 lang={lang}
               />
@@ -1262,6 +1310,13 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                 lang={lang}
               />
 
+              {/* Context-Aware Live 3D AI Wellness Companion */}
+              <NithyaAICompanion
+                currentTab={currentTab}
+                lang={lang}
+                onAction={(target) => handleTabChange(target)}
+              />
+
               {/* Row 2: Practice Overview & Focus Areas Charts (Master Reference Design) */}
               <AttendanceProgressSection
                 user={user}
@@ -1302,6 +1357,7 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
                     onSelectClass={(cls) => {
                       handleJoinLive(cls);
                     }}
+                    onCompletePractice={handleRecordAttendance}
                     onShowAll={() => handleTabChange('yoga')}
                     lang={lang}
                   />

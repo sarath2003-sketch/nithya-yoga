@@ -181,6 +181,7 @@ export default function AdminPortalSection({
   const [regPhone, setRegPhone] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [regConfirmPassword, setRegConfirmPassword] = useState('');
+  const [regAgreed, setRegAgreed] = useState(false);
   const [showRegPassword, setShowRegPassword] = useState(false);
   const [showRegConfirmPassword, setShowRegConfirmPassword] = useState(false);
 
@@ -381,13 +382,19 @@ export default function AdminPortalSection({
     }
   }, [adminToken]);
 
+  const normalizeLoginIdentifier = (rawInput) => {
+    const val = String(rawInput || '').trim().toLowerCase().replace(/\s+/g, '');
+    if (!val) return '';
+    return val.includes('@') ? val : `${val}@nithya.user`;
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoginLoading(true);
     setLoginError('');
     setRegisterSuccess('');
 
-    const cleanEmail = email.trim().toLowerCase();
+    const cleanEmail = normalizeLoginIdentifier(email);
     const cleanPass = password;
 
     try {
@@ -504,7 +511,7 @@ export default function AdminPortalSection({
     setRegisterSuccess('');
 
     const cleanName = regName.trim();
-    const cleanEmail = regEmail.trim().toLowerCase();
+    const rawUserOrEmail = regEmail.trim().toLowerCase().replace(/\s+/g, '');
     const cleanPhone = regPhone.replace(/[^\d+]/g, '');
     const cleanPass = regPassword;
 
@@ -514,12 +521,27 @@ export default function AdminPortalSection({
       return;
     }
 
+    const isEmailInput = rawUserOrEmail.includes('@');
+    const validUsernameRegex = /^[a-zA-Z]{2,}[a-zA-Z0-9._-]*\d{2,}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(cleanEmail)) {
-      setLoginError(lang === 'ta' ? 'சரியான ஜிமெயில் / மின்னஞ்சல் முகவரியை உள்ளிடவும்.' : 'Please enter a valid Gmail / Email address.');
+
+    if (isEmailInput) {
+      if (!emailRegex.test(rawUserOrEmail)) {
+        setLoginError(lang === 'ta' ? 'சரியான பயனர் பெயர் (எ.கா. sarath2003) அல்லது மின்னஞ்சலை உள்ளிடவும்.' : 'Please enter a valid username (e.g. sarath2003) or email address.');
+        setLoginLoading(false);
+        return;
+      }
+    } else if (!validUsernameRegex.test(rawUserOrEmail)) {
+      setLoginError(
+        lang === 'ta'
+          ? 'பயனர் பெயரில் பெயருடன் குறைந்தது 2 எண்கள் இருக்க வேண்டும் (எ.கா: sarath2003, nithya9025).'
+          : 'Username must start with your name and include at least 2 numbers (e.g. sarath2003, nithya9025).'
+      );
       setLoginLoading(false);
       return;
     }
+
+    const cleanEmail = isEmailInput ? rawUserOrEmail : `${rawUserOrEmail}@nithya.user`;
 
     if (cleanPass.length < 6) {
       setLoginError(lang === 'ta' ? 'கடவுச்சொல் குறைந்தது 6 எழுத்துக்கள் இருக்க வேண்டும்.' : 'Password must be at least 6 characters.');
@@ -529,6 +551,12 @@ export default function AdminPortalSection({
 
     if (cleanPass !== regConfirmPassword) {
       setLoginError(lang === 'ta' ? 'கடவுச்சொற்கள் பொருந்தவில்லை. மீண்டும் உள்ளிடவும்.' : 'Passwords do not match. Please verify.');
+      setLoginLoading(false);
+      return;
+    }
+
+    if (!regAgreed) {
+      setLoginError(lang === 'ta' ? 'தயவுசெய்து விதிமுறைகள் & கொள்கைகளுக்கு சம்மதம் (Agree) டிக் செய்யவும்.' : 'Please check "I agree" to continue creating your account.');
       setLoginLoading(false);
       return;
     }
@@ -1229,16 +1257,16 @@ export default function AdminPortalSection({
         )}
 
         {authMode === 'login' ? (
-          /* FORM 1: SIGN IN */
+          /* FORM 1: SIGN IN WITH USERNAME OR EMAIL */
           <form onSubmit={handleLogin} className="admin-auth-form" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <FloatingInput
-              type="email"
-              label={lang === 'ta' ? 'ஜிமெயில் / மின்னஞ்சல் முகவரி' : 'Gmail / Email ID'}
+              type="text"
+              label={lang === 'ta' ? 'பயனர் பெயர் (sarath2003) / மின்னஞ்சல்' : 'Username (e.g. sarath2003) or Email'}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              icon={<Mail size={18} />}
-              autoComplete="email"
+              icon={<User size={18} />}
+              autoComplete="username"
             />
 
             <FloatingInput
@@ -1282,12 +1310,12 @@ export default function AdminPortalSection({
             </div>
           </form>
         ) : (
-          /* FORM 2: REGISTER NEW TRAINER ACCOUNT */
+          /* FORM 2: CREATE NEW ACCOUNT (Name -> Username with numbers -> Password -> Confirm Password -> Agree) */
           <form onSubmit={handleRegister} className="admin-auth-form">
             <div className="admin-auth-field">
               <label className="admin-auth-label">
                 <span className="admin-auth-label-icon"><User size={14} /></span>
-                <span>{lang === 'ta' ? 'பயிற்றுநர் முழுப் பெயர்' : 'Full Name'}</span>
+                <span>{lang === 'ta' ? 'பெயர் (Full Name)' : 'Name'}</span>
                 <span className="admin-auth-req-star">*</span>
               </label>
               <div className="admin-auth-input-wrap">
@@ -1298,45 +1326,46 @@ export default function AdminPortalSection({
                   onChange={(e) => setRegName(e.target.value)}
                   required
                   className="admin-auth-input"
-                  placeholder={lang === 'ta' ? 'எ.கா. நித்யா தேவி' : 'e.g. Nithya Devi'}
+                  placeholder={lang === 'ta' ? 'எ.கா. சரத் / நித்யா' : 'e.g. Sarath / Nithya'}
                 />
               </div>
             </div>
 
             <div className="admin-auth-field">
-              <label className="admin-auth-label">
-                <span className="admin-auth-label-icon"><Mail size={14} /></span>
-                <span>{lang === 'ta' ? 'ஜிமெயில் / மின்னஞ்சல் முகவரி' : 'Gmail / Email ID'}</span>
-                <span className="admin-auth-req-star">*</span>
-              </label>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                <label className="admin-auth-label" style={{ marginBottom: 0 }}>
+                  <span className="admin-auth-label-icon"><ShieldCheck size={14} /></span>
+                  <span>{lang === 'ta' ? 'பயனர் பெயர் (பெயர் + எண்கள்)' : 'Username (Name + Numbers)'}</span>
+                  <span className="admin-auth-req-star">*</span>
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const base = (regName.trim() || 'nithya').toLowerCase().replace(/[^a-z]/g, '').slice(0, 12) || 'nithya';
+                    const num = Math.floor(100 + Math.random() * 8900);
+                    setRegEmail(`${base}${num}`);
+                  }}
+                  className="text-[11px] font-bold text-primary hover:underline cursor-pointer"
+                >
+                  ✨ {lang === 'ta' ? 'தானாக உருவாக்கு' : 'Auto-suggest'}
+                </button>
+              </div>
               <div className="admin-auth-input-wrap">
-                <Mail size={16} className="admin-auth-input-icon" />
+                <User size={16} className="admin-auth-input-icon" />
                 <input
-                  type="email"
+                  type="text"
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
                   required
                   className="admin-auth-input"
-                  placeholder="nithya.yoga@gmail.com"
+                  placeholder={lang === 'ta' ? 'எ.கா. sarath2003 அல்லது nithya9025' : 'e.g. sarath2003 or nithya9025'}
                 />
               </div>
-            </div>
-
-            <div className="admin-auth-field">
-              <label className="admin-auth-label">
-                <span className="admin-auth-label-icon"><Phone size={14} /></span>
-                <span>{lang === 'ta' ? 'மொபைல் எண் (Mobile Phone)' : 'Mobile Phone'}</span>
-              </label>
-              <div className="admin-auth-input-wrap">
-                <Phone size={16} className="admin-auth-input-icon" />
-                <input
-                  type="tel"
-                  value={regPhone}
-                  onChange={(e) => setRegPhone(e.target.value)}
-                  className="admin-auth-input"
-                  placeholder={lang === 'ta' ? 'எ.கா. 9876543210' : 'e.g. 9876543210'}
-                />
-              </div>
+              <span className="text-[11px] text-muted block mt-1">
+                {lang === 'ta'
+                  ? 'குறைந்தது 2 எண்களுடன் அமைக்கவும் (உதாரணம்: sarath2003, sarath9025, nithya9025)'
+                  : 'Include your name + at least 2 digits (e.g. sarath2003, sarath9025, nithya9025)'}
+              </span>
             </div>
 
             <div className="admin-auth-field">
@@ -1395,13 +1424,28 @@ export default function AdminPortalSection({
               </div>
             </div>
 
+            <label className="auth-agree-row">
+              <input
+                type="checkbox"
+                checked={regAgreed}
+                onChange={(e) => setRegAgreed(e.target.checked)}
+                className="auth-agree-checkbox"
+                required
+              />
+              <span className="auth-agree-copy">
+                {lang === 'ta'
+                  ? 'NITHYA யோகா விதிமுறைகள் & தனியுரிமைக் கொள்கைகளுக்கு நான் சம்மதிக்கிறேன் (Agree).'
+                  : 'I agree to the NITHYA Yoga Wellness Terms & Privacy Policy.'}
+              </span>
+            </label>
+
             <button
               type="submit"
               disabled={loginLoading}
               className="admin-auth-submit-btn"
             >
               {loginLoading ? <RefreshCw size={17} className="animate-spin" /> : <ShieldCheck size={17} />}
-              <span>{lang === 'ta' ? 'கணக்கு தொடங்கி உள்நுழைக' : 'Create Account & Sign In'}</span>
+              <span>{lang === 'ta' ? 'புதிய கணக்கு தொடங்கி உள்நுழைக' : 'Create New Account'}</span>
             </button>
 
             <div className="admin-auth-switch-wrap">

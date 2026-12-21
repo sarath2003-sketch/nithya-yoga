@@ -11,7 +11,7 @@
  * - Client messaging for smooth update notification
  */
 
-const CACHE_VERSION = 'v5.2.1';
+const CACHE_VERSION = 'v5.3.0';
 const PRECACHE_NAME = `nithya-yoga-precache-${CACHE_VERSION}`;
 const RUNTIME_CACHE_NAME = `nithya-yoga-runtime-${CACHE_VERSION}`;
 
@@ -31,6 +31,15 @@ const PRECACHE_URLS = [
   './assets/icons/icon-maskable.png',
   './assets/images/logo.png',
   './assets/images/chakra-meditation.jpg',
+  './assets/images/poses/hatha-yoga.jpg',
+  './assets/images/poses/vinyasa-flow.jpg',
+  './assets/images/poses/power-yoga.jpg',
+  './assets/images/poses/yin-yoga.jpg',
+  './assets/images/poses/vrikshasana-tree.jpg',
+  './assets/images/poses/bhujangasana-cobra.jpg',
+  './assets/images/poses/adho-mukha-dog.jpg',
+  './assets/images/poses/virabhadrasana-warrior2.jpg',
+  './assets/images/poses/padmasana-lotus.jpg',
   './assets/premium-yoga/chakra-glowing-hero.jpg',
   './assets/premium-yoga/chakra-moon-hero.svg',
   './assets/screenshots/screenshot-desktop.png',

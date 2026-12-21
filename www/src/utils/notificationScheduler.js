@@ -69,6 +69,66 @@ export function calculateNextTriggerDate(hours, minutes, specificDateStr = null)
   return target;
 }
 
+export async function getNotificationStatus() {
+  const isNative = Capacitor.isNativePlatform();
+  if (isNative) {
+    let permissionGranted = false;
+    let exactAlarmGranted = true;
+    try {
+      const perm = await LocalNotifications.checkPermissions();
+      permissionGranted = perm?.display === 'granted';
+    } catch (_) {}
+    try {
+      if (typeof LocalNotifications.checkExactNotificationSetting === 'function') {
+        const exact = await LocalNotifications.checkExactNotificationSetting();
+        exactAlarmGranted = exact?.exact_alarm === 'granted';
+      } else if (typeof window !== 'undefined' && window.AndroidNativeUpdater && typeof window.AndroidNativeUpdater.canScheduleExactAlarms === 'function') {
+        exactAlarmGranted = Boolean(window.AndroidNativeUpdater.canScheduleExactAlarms());
+      }
+    } catch (_) {}
+    return { platform: 'android', permissionGranted, exactAlarmGranted };
+  }
+
+  const supported = typeof window !== 'undefined' && 'Notification' in window;
+  const permissionGranted = supported ? Notification.permission === 'granted' : false;
+  const permissionState = supported ? Notification.permission : 'unsupported';
+  return {
+    platform: 'web',
+    permissionGranted,
+    permissionState,
+    exactAlarmGranted: false
+  };
+}
+
+export async function openExactAlarmOrNotificationSettings() {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      const perm = await LocalNotifications.checkPermissions();
+      if (perm?.display !== 'granted') {
+        const req = await LocalNotifications.requestPermissions();
+        if (req?.display !== 'granted' && window.AndroidNativeUpdater?.openAppNotificationSettings) {
+          window.AndroidNativeUpdater.openAppNotificationSettings();
+          return;
+        }
+      }
+      if (typeof LocalNotifications.changeExactNotificationSetting === 'function') {
+        await LocalNotifications.changeExactNotificationSetting();
+        return;
+      }
+      if (typeof window !== 'undefined' && window.AndroidNativeUpdater?.openExactAlarmSettings) {
+        window.AndroidNativeUpdater.openExactAlarmSettings();
+        return;
+      }
+    } catch (e) {
+      if (typeof window !== 'undefined' && window.AndroidNativeUpdater?.openAppNotificationSettings) {
+        window.AndroidNativeUpdater.openAppNotificationSettings();
+      }
+    }
+    return;
+  }
+  await requestSystemNotificationPermission();
+}
+
 /**
  * Initialize native Android notification channel and request permissions
  */
@@ -90,14 +150,14 @@ export async function initNotificationSystem() {
         lightColor: '#7c3aed'
       });
 
-      // 2. Request native permissions (Android 13+ POST_NOTIFICATIONS & SCHEDULE_EXACT_ALARM)
+      // 2. Request native permissions (Android 13+ POST_NOTIFICATIONS)
       const permStatus = await LocalNotifications.checkPermissions();
       if (permStatus.display !== 'granted') {
         await LocalNotifications.requestPermissions();
       }
 
       // 3. Register tap listener: when user taps notification outside app
-      LocalNotifications.removeAllListeners();
+      await LocalNotifications.removeAllListeners();
       LocalNotifications.addListener('localNotificationActionPerformed', (notificationAction) => {
         console.log('[Notification] Action performed outside app:', notificationAction);
         try {
@@ -110,7 +170,7 @@ export async function initNotificationSystem() {
       console.warn('[Notification] Native init error:', err);
     }
   } else {
-    // Web / PWA browser environment
+    // Web / PWA browser environment: do not aggressively spam on load if unsupported
     try {
       if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'default') {
         Notification.requestPermission().catch(() => {});
@@ -253,8 +313,10 @@ export async function syncAllRemindersWithSystem(reminders, lang = 'en') {
       await LocalNotifications.schedule({ notifications: notificationsToSchedule });
       console.log(`[Notification] Successfully scheduled ${notificationsToSchedule.length} native alarms with Android OS.`);
     }
+    return { ok: true, scheduledCount: notificationsToSchedule.length, platform: 'android' };
   } catch (err) {
     console.warn('[Notification] Failed to sync reminders with Android OS:', err);
+    return { ok: false, scheduledCount: 0, platform: 'android', error: err?.message };
   }
 }
 
@@ -263,7 +325,7 @@ export async function syncAllRemindersWithSystem(reminders, lang = 'en') {
  * Useful when an alarm rings, so it pops up in the Android notification tray immediately
  */
 export async function triggerImmediateSystemNotification(reminder, lang = 'en') {
-  if (!reminder) return;
+  if (!reminder) return { delivered: false, reason: 'No reminder payload' };
 
   const notifId = (Date.now() + Math.floor(Math.random() * 1000)) % 2147483640 + 1;
   const title = lang === 'ta'
@@ -278,11 +340,19 @@ export async function triggerImmediateSystemNotification(reminder, lang = 'en') 
   if (typeof window !== 'undefined' && window.AndroidNativeUpdater && typeof window.AndroidNativeUpdater.showNativePopupNotification === 'function') {
     try {
       window.AndroidNativeUpdater.showNativePopupNotification(title, body);
+      return { delivered: true, method: 'android_native_bridge' };
     } catch (_) {}
   }
 
   if (Capacitor.isNativePlatform()) {
     try {
+      const perm = await LocalNotifications.checkPermissions();
+      if (perm?.display !== 'granted') {
+        const req = await LocalNotifications.requestPermissions();
+        if (req?.display !== 'granted') {
+          return { delivered: false, reason: 'permission_denied' };
+        }
+      }
       await LocalNotifications.schedule({
         notifications: [
           {
@@ -294,7 +364,7 @@ export async function triggerImmediateSystemNotification(reminder, lang = 'en') 
             iconColor: '#7c3aed',
             sound: 'beep.wav',
             schedule: {
-              at: new Date(Date.now() + 200),
+              at: new Date(Date.now() + 250),
               allowWhileIdle: true
             },
             extra: {
@@ -303,33 +373,55 @@ export async function triggerImmediateSystemNotification(reminder, lang = 'en') 
           }
         ]
       });
-      return;
+      return { delivered: true, method: 'capacitor_local_notifications' };
     } catch (e) {
       console.warn('[Notification] Native immediate schedule error:', e);
+      return { delivered: false, reason: e?.message || 'native_schedule_error' };
     }
   }
 
   // Web fallback with ServiceWorker or Notification API
-  if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
+  if (typeof window !== 'undefined' && 'Notification' in window) {
+    let permission = Notification.permission;
+    if (permission === 'default') {
+      try {
+        permission = await Notification.requestPermission();
+      } catch (_) {}
+    }
+    if (permission !== 'granted') {
+      return { delivered: false, reason: 'web_permission_' + permission };
+    }
+
     if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
-      navigator.serviceWorker.ready.then(reg => {
-        reg.showNotification(title, {
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        await reg.showNotification(title, {
           body,
           icon: 'assets/images/logo.png',
           badge: 'assets/images/logo.png',
           vibrate: [300, 150, 300],
           tag: `rem-${reminder.id}-${Date.now()}`,
-          renotify: true
+          renotify: true,
+          data: { url: './?tab=reminders' }
         });
-      }).catch(() => {
+        return { delivered: true, method: 'service_worker' };
+      } catch (_) {
         try {
           new Notification(title, { body, icon: 'assets/images/logo.png' });
-        } catch (_) {}
-      });
+          return { delivered: true, method: 'web_notification_api' };
+        } catch (err) {
+          return { delivered: false, reason: err?.message || 'web_notification_failed' };
+        }
+      }
     } else {
       try {
         new Notification(title, { body, icon: 'assets/images/logo.png' });
-      } catch (_) {}
+        return { delivered: true, method: 'web_notification_api' };
+      } catch (err) {
+        return { delivered: false, reason: err?.message || 'web_notification_failed' };
+      }
     }
   }
+
+  return { delivered: false, reason: 'notifications_unsupported' };
 }

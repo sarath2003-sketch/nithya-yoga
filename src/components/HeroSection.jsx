@@ -18,6 +18,20 @@ export default function HeroSection({
         <div className="welcome-banner-decor-blob1"></div>
         <div className="welcome-banner-decor-blob2"></div>
 
+        {/* Ambient Full/Half Screen Glowing 7-Chakra Meditating Woman Backdrop */}
+        <div className="hero-chakra-card-backdrop" aria-hidden="true">
+          <img 
+            src="assets/premium-yoga/chakra-glowing-hero.jpg" 
+            alt="" 
+            className="hero-chakra-backdrop-img" 
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = "assets/images/chakra-meditation.jpg";
+            }}
+          />
+          <div className="hero-chakra-backdrop-overlay"></div>
+        </div>
+
         {/* Center: Floating Musical Notes, Greeting & CTA */}
         <div className="welcome-banner-content">
           <div className="floating-music-notes" aria-hidden="true">
@@ -63,31 +77,6 @@ export default function HeroSection({
               <span>{lang === 'ta' ? "அட்டவணை" : "Schedule"}</span>
             </button>
           </div>
-        </div>
-
-        {/* Right: Featured Chakra Moon Vector Artwork + Preserved Test Elements */}
-        <div className="welcome-banner-art-wrap hero-right-visual-wrapper">
-          <div className="chakra-moon-hero-frame">
-            <div className="chakra-hero-halo-ring" aria-hidden="true"></div>
-            <img 
-              src="assets/premium-yoga/chakra-glowing-hero.jpg" 
-              alt="Nithya Yoga Glowing 7 Chakras Meditating Woman" 
-              className="chakra-moon-hero-img" 
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                if (!e.currentTarget.src.includes('chakra-moon-hero.svg')) {
-                  e.currentTarget.src = "assets/premium-yoga/chakra-moon-hero.svg";
-                }
-              }}
-            />
-          </div>
-          {/* Preserved cross-device test element */}
-          <img 
-            src="assets/images/chakra-meditation.jpg" 
-            alt="Nithya Yoga 7 Chakras Meditation Visual" 
-            className="hero-chakra-visual-img" 
-            style={{ display: 'none' }}
-          />
         </div>
       </div>
 
@@ -139,7 +128,7 @@ export default function HeroSection({
               {lang === 'ta' ? 'தியான அமைதி இசை' : 'Meditation Audio'}
             </span>
             <strong className="stat-card-value text-base">
-              {lang === 'ta' ? '5 இசைத்தடங்கள்' : '5 Audio Tracks'}
+              {lang === 'ta' ? 'அமைதி இசை' : 'Mindful Audio'}
             </strong>
             <span className="stat-card-subtext font-semibold text-pink-500 flex items-center gap-1 mt-1">
               {lang === 'ta' ? 'இசையைக் கேள் ➔' : 'Tap to listen ➔'}

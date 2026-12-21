@@ -48,10 +48,10 @@ export default function Header({
 
       {/* Right: Header Tools & User Profile */}
       <div className="header-tools-cluster">
-        {/* Quick App Update Pill */}
+        {/* Quick App Update Pill (shown on >=640px; mobile users use Profile -> Latest Release popover) */}
         <button
           type="button"
-          className={`header-tool-btn header-update-pill cursor-pointer ${updateAvailable ? 'has-update-glow' : ''}`}
+          className={`header-tool-btn header-update-pill hidden sm:inline-flex cursor-pointer ${updateAvailable ? 'has-update-glow' : ''}`}
           onClick={onQuickUpdate}
           title={lang === 'ta' ? `நித்யா யோகா v${APP_VERSION} (புதுப்பிப்பைச் சரிபார்க்கவும்)` : `Nithya Yoga v${APP_VERSION} (Check updates)`}
         >
@@ -103,7 +103,7 @@ export default function Header({
           }
         >
           <Sparkles size={17} className="sparkle-icon" />
-          <span className="hidden lg:inline text-[10px] font-bold ml-1 text-primary">
+          <span className="header-theme-label-desktop text-[10px] font-bold ml-1 text-primary">
             {theme === 'emerald' ? '🌿 Emerald' :
              theme === 'sunset' ? '🌅 Sunset' :
              theme === 'midnight' ? '🌌 Astral' :

@@ -5,88 +5,23 @@ export const DEFAULT_USER = {
   role: "student",
   isInstructor: false,
   email: "",
+  phone: "",
   age: 26,
+  profession: "",
+  experienceLevel: "Beginner",
+  specialization: "Hatha & Pranayama",
+  bio: "",
   goal: "Daily Mindful Yoga & Healthy Living",
-  joined: "Oct 2026",
+  joined: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
   classesAttended: 0,
   attendanceRate: 0,
-  dayStreak: 1,
+  dayStreak: 0,
   level: "Beginner",
   avatar: "" // Supports Base64 data URL from file upload
 };
 
-export const DEFAULT_REMINDERS = [
-  {
-    id: "rem-1",
-    time: "06:00 PM",
-    date: "2026-10-08",
-    title: "Next Yoga Class",
-    titleTa: "அடுத்த யோகா வகுப்பு",
-    category: "Yoga",
-    message: "Keep going! You're doing great! 💜",
-    messageTa: "தொடர்ந்து செய்யுங்கள்! நீங்கள் சிறப்பாக செய்கிறீர்கள்! 💜",
-    repeat: "Daily",
-    sound: "Soft Bell",
-    enabled: true,
-    completed: false
-  },
-  {
-    id: "rem-2",
-    time: "05:30 PM",
-    date: "2026-10-08",
-    title: "Water Reminder",
-    titleTa: "தண்ணீர் நினைவூட்டல்",
-    category: "Water",
-    message: "Drink water... Stay fresh! 💧",
-    messageTa: "தண்ணீர் குடியுங்கள்... புத்துணர்ச்சியுடன் இருங்கள்! 💧",
-    repeat: "Daily",
-    sound: "Gentle Chime",
-    enabled: true,
-    completed: false
-  },
-  {
-    id: "rem-3",
-    time: "01:00 PM",
-    date: "2026-10-08",
-    title: "Meal Reminder",
-    titleTa: "உணவு நினைவூட்டல்",
-    category: "Meal",
-    message: "Healthy food = Happy you! 🥗",
-    messageTa: "ஆரோக்கிய உணவு = மகிழ்ச்சியான நீங்கள்! 🥗",
-    repeat: "Daily",
-    sound: "Peaceful Nature",
-    enabled: true,
-    completed: false
-  },
-  {
-    id: "rem-4",
-    time: "07:00 PM",
-    date: "2026-10-08",
-    title: "Call Reminder",
-    titleTa: "அழைப்பு நினைவூட்டல்",
-    category: "Call",
-    message: "Don't forget to call your loved ones. 📞",
-    messageTa: "உங்கள் அன்புக்குரியவர்களை அழைக்க மறக்காதீர்கள். 📞",
-    repeat: "Daily",
-    sound: "Soft Bell",
-    enabled: true,
-    completed: false
-  },
-  {
-    id: "rem-5",
-    time: "09:00 PM",
-    date: "2026-10-08",
-    title: "Personal Care",
-    titleTa: "சுய பராமரிப்பு",
-    category: "Personal Care",
-    message: "Take care of yourself. You matter! 💕",
-    messageTa: "உங்களை கவனித்துக் கொள்ளுங்கள். நீங்களும் முக்கியம்! 💕",
-    repeat: "Daily",
-    sound: "Meditation Tone",
-    enabled: true,
-    completed: false
-  }
-];
+// Clean slate: start with zero pre-populated reminders so the user only sees what they create
+export const DEFAULT_REMINDERS = [];
 
 export const DEFAULT_CLASSES = [
   {

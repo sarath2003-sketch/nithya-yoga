@@ -11,7 +11,7 @@
  * - Client messaging for smooth update notification
  */
 
-const CACHE_VERSION = 'v5.3.0';
+const CACHE_VERSION = 'v5.6.0';
 const PRECACHE_NAME = `nithya-yoga-precache-${CACHE_VERSION}`;
 const RUNTIME_CACHE_NAME = `nithya-yoga-runtime-${CACHE_VERSION}`;
 
@@ -31,6 +31,7 @@ const PRECACHE_URLS = [
   './assets/icons/icon-maskable.png',
   './assets/images/logo.png',
   './assets/images/chakra-meditation.jpg',
+  './assets/images/pastel/nithya_3d_avatar.png',
   './assets/images/poses/hatha-yoga.jpg',
   './assets/images/poses/vinyasa-flow.jpg',
   './assets/images/poses/power-yoga.jpg',
@@ -211,6 +212,84 @@ self.addEventListener('fetch', (event) => {
 // -------------------------------------------------------------
 // 4. CLIENT MESSAGING & LIFECYCLE HOOKS
 // -------------------------------------------------------------
+// In-memory & Cache-backed reminder list for background SW notification fallback
+let swSyncedReminders = [];
+let swSyncedLang = 'en';
+const swFiredKeys = new Set();
+
+function parseSwTime24(r) {
+  if (r.rawTime && r.rawTime.includes(':')) return r.rawTime.trim().slice(0, 5);
+  if (!r.time) return '';
+  const t = r.time.trim();
+  if (t.toUpperCase().includes('AM') || t.toUpperCase().includes('PM')) {
+    const parts = t.split(/\s+/);
+    const [hStr, mStr] = (parts[0] || '08:00').split(':');
+    let h = parseInt(hStr, 10) || 0;
+    const m = parseInt(mStr || '0', 10) || 0;
+    const isPM = (parts[1] || '').toUpperCase() === 'PM';
+    if (isPM && h < 12) h += 12;
+    if (!isPM && h === 12) h = 0;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  }
+  return t.slice(0, 5);
+}
+
+async function checkSwReminders() {
+  if (!swSyncedReminders.length) return;
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const todayStr = `${y}-${m}-${d}`;
+  const dayOfWeek = now.getDay();
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+  for (const r of swSyncedReminders) {
+    if (r.enabled === false) continue;
+    const repeat = r.repeat || 'Daily';
+    if (repeat === 'Once' && r.completed) continue;
+    if (repeat !== 'Once' && r.completedDate === todayStr) continue;
+    if (repeat === 'Once' && r.date && r.date !== todayStr) continue;
+    if (repeat === 'Weekdays' && (dayOfWeek === 0 || dayOfWeek === 6)) continue;
+    if (repeat === 'Weekends' && dayOfWeek !== 0 && dayOfWeek !== 6) continue;
+    if (repeat === 'Weekly' && r.date) {
+      const remD = new Date(`${r.date}T00:00:00`);
+      if (!Number.isNaN(remD.getTime()) && remD.getDay() !== dayOfWeek) continue;
+    }
+
+    const hhmm = parseSwTime24(r);
+    if (!hhmm || !hhmm.includes(':')) continue;
+    const [sh, sm] = hhmm.split(':').map(Number);
+    const schedMinutes = (sh || 0) * 60 + (sm || 0);
+    const diff = nowMinutes - schedMinutes;
+    if (diff < 0 || diff > 3) continue;
+
+    const key = `${r.id}_${todayStr}_${hhmm}`;
+    if (swFiredKeys.has(key)) continue;
+    swFiredKeys.add(key);
+
+    const title = swSyncedLang === 'ta'
+      ? `🔔 NITHYA யோகா: ${r.titleTa || r.title}`
+      : `🔔 NITHYA Yoga: ${r.title}`;
+    const body = swSyncedLang === 'ta'
+      ? (r.messageTa || r.message || 'நினைவூட்டல் நேரம்! 💜')
+      : (r.message || 'Time for your healthy yoga habit! 💜');
+
+    try {
+      await self.registration.showNotification(title, {
+        body,
+        icon: './assets/images/logo.png',
+        badge: './assets/images/logo.png',
+        vibrate: [350, 150, 350],
+        tag: `rem-${r.id}-${todayStr}`,
+        renotify: true,
+        requireInteraction: true,
+        data: { url: './?tab=reminders' }
+      });
+    } catch (_) {}
+  }
+}
+
 self.addEventListener('message', (event) => {
   if (!event.data) return;
 
@@ -226,6 +305,18 @@ self.addEventListener('message', (event) => {
     if (event.ports && event.ports[0]) {
       event.ports[0].postMessage({ version: CACHE_VERSION });
     }
+  } else if (event.data.type === 'SYNC_REMINDERS') {
+    swSyncedReminders = Array.isArray(event.data.reminders) ? event.data.reminders : [];
+    swSyncedLang = event.data.lang || 'en';
+    checkSwReminders();
+  } else if (event.data.type === 'CHECK_REMINDERS') {
+    checkSwReminders();
+  }
+});
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'nithya-reminder-check') {
+    event.waitUntil(checkSwReminders());
   }
 });
 

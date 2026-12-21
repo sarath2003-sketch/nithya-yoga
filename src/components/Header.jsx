@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Bell, Sparkles, Moon, Sun, Globe, RefreshCw, CheckCircle2 } from 'lucide-react';
+import { Search, BellRing, Sparkles, Moon, Sun, Globe, RefreshCw, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { APP_VERSION } from '../utils/versionManager';
 
 export default function Header({
@@ -56,7 +56,7 @@ export default function Header({
           title={lang === 'ta' ? `நித்யா யோகா v${APP_VERSION} (புதுப்பிப்பைச் சரிபார்க்கவும்)` : `Nithya Yoga v${APP_VERSION} (Check updates)`}
         >
           {updateAvailable ? (
-            <RefreshCw size={14} className="header-update-icon text-primary animate-spin" />
+            <Sparkles size={14} className="header-update-icon text-primary" />
           ) : (
             <CheckCircle2 size={14} className="header-update-icon text-emerald-500" />
           )}
@@ -116,9 +116,9 @@ export default function Header({
           type="button"
           className="header-tool-btn notif-bell-btn"
           onClick={onTestSound}
-          title="Notifications"
+          title="Notifications & Reminders"
         >
-          <Bell size={17} />
+          <BellRing size={17} strokeWidth={2.1} />
           <span className="pink-notification-dot"></span>
         </button>
 
@@ -145,8 +145,15 @@ export default function Header({
             />
           </div>
           <div className="user-greeting-meta hidden sm:flex">
-            <span className="welcome-tag">{lang === 'ta' ? 'ஹாய்,' : 'Hi,'}</span>
-            <span className="user-name-bold">{user?.name ? (user.name.includes('Master') ? (lang === 'ta' ? 'நித்யா மாஸ்டர்' : 'Nithya Master') : (lang === 'ta' ? 'நித்யா 👋' : 'Nithya 👋')) : 'Nithya'}</span>
+            <span className="welcome-tag flex items-center gap-1">
+              {user?.proofId && <ShieldCheck size={10} className="text-emerald-400" />}
+              {user?.username ? `@${user.username}` : (lang === 'ta' ? 'ஹாய்,' : 'Hi,')}
+            </span>
+            <span className="user-name-bold truncate max-w-[110px]">
+              {user?.name && !['Yoga Practitioner', 'Yoga Student'].includes(user.name)
+                ? user.name.split(' ')[0]
+                : (lang === 'ta' ? 'நித்யா 👋' : 'Nithya 👋')}
+            </span>
           </div>
         </div>
       </div>

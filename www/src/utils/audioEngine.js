@@ -177,8 +177,11 @@ class SoundEngine {
     }
   }
 
-  // Play by sound name (The 4 built-in sounds + legacy names)
+  // Play by sound name (The 4 built-in sounds + legacy names; 'Silent' is intentionally mute)
   playSoundByName(type) {
+    if (type === 'Silent' || type === 'None' || type === 'No Sound') {
+      return;
+    }
     switch (type) {
       case 'Gentle Chime':
         this.playGentleChime();

@@ -157,27 +157,29 @@ public class MainActivity extends BridgeActivity {
 
     private void createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            if (manager == null) return;
+
+            String[] channelIds = new String[]{ NOTIFICATION_CHANNEL_ID, "nithya_reminders", "nithya_yoga_reminders_sound_v2" };
             Uri soundUri = Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.beep);
             AudioAttributes audioAttrs = new AudioAttributes.Builder()
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                 .setUsage(AudioAttributes.USAGE_ALARM)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                 .build();
 
-            NotificationChannel channel = new NotificationChannel(
-                NOTIFICATION_CHANNEL_ID,
-                "NITHYA Yoga Reminders",
-                NotificationManager.IMPORTANCE_HIGH
-            );
-            channel.setDescription("Daily yoga class reminders and live announcements");
-            channel.enableLights(true);
-            channel.setLightColor(Color.MAGENTA);
-            channel.enableVibration(true);
-            channel.setVibrationPattern(new long[]{0, 400, 200, 400});
-            channel.setSound(soundUri, audioAttrs);
-            channel.setLockscreenVisibility(NotificationCompat.VISIBILITY_PUBLIC);
-
-            NotificationManager manager = getSystemService(NotificationManager.class);
-            if (manager != null) {
+            for (String channelId : channelIds) {
+                NotificationChannel channel = new NotificationChannel(
+                    channelId,
+                    "NITHYA Yoga Reminders",
+                    NotificationManager.IMPORTANCE_HIGH
+                );
+                channel.setDescription("Daily yoga class reminders, recurring alarms, and live announcements");
+                channel.enableLights(true);
+                channel.setLightColor(Color.MAGENTA);
+                channel.enableVibration(true);
+                channel.setVibrationPattern(new long[]{0, 400, 200, 400});
+                channel.setLockscreenVisibility(NotificationCompat.VISIBILITY_PUBLIC);
+                channel.setSound(soundUri, audioAttrs);
                 manager.createNotificationChannel(channel);
             }
         }

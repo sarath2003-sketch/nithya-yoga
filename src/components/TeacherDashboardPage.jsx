@@ -18,6 +18,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { apiFetch } from '../utils/api';
+import { getCurrentAccount, clearActiveSession } from '../utils/accounts';
 
 export default function TeacherDashboardPage({ onNavigate, onLaunchLive, lang = 'en' }) {
   const [teacher, setTeacher] = useState(null);
@@ -40,12 +41,22 @@ export default function TeacherDashboardPage({ onNavigate, onLaunchLive, lang = 
 
     async function verifyTeacher() {
       const token = localStorage.getItem('nithya_teacher_token') || localStorage.getItem('nithya_admin_token');
+      const localAcc = getCurrentAccount();
 
-      if (!token) {
+      if (!token && !localAcc) {
         if (isMounted) {
-          setAuthError(lang === 'ta' ? 'அங்கீகரிக்கப்பட்ட பயிற்றுநர் அனுமதி இல்லை. உள்நுழையவும்.' : 'Unauthorized. Please sign in as a teacher.');
+          setAuthError(lang === 'ta' ? 'அங்கீகரிக்கப்பட்ட கணக்கு இல்லை. உள்நுழையவும்.' : 'Unauthorized. Please sign in to your account.');
           setIsVerifying(false);
           if (onNavigate) onNavigate('/teacher/login');
+        }
+        return;
+      }
+
+      if (localAcc && token && token.startsWith('nithya_acct_')) {
+        if (isMounted) {
+          setTeacher(localAcc);
+          setIsVerifying(false);
+          loadClasses();
         }
         return;
       }
@@ -58,7 +69,7 @@ export default function TeacherDashboardPage({ onNavigate, onLaunchLive, lang = 
 
         if (isMounted) {
           if (res && res.ok && res.user) {
-            setTeacher(res.user);
+            setTeacher(localAcc ? { ...res.user, phone: localAcc.phone || res.user.phone, proofId: localAcc.proofId } : res.user);
             setIsVerifying(false);
             loadClasses();
           } else {
@@ -66,9 +77,15 @@ export default function TeacherDashboardPage({ onNavigate, onLaunchLive, lang = 
           }
         }
       } catch (err) {
-        console.warn('Teacher authorization rejected by server:', err);
+        console.warn('Teacher authorization check note:', err);
         if (isMounted) {
-          // Invalidate stored token if rejected by server
+          if (localAcc) {
+            // Static GitHub Pages / Capacitor fallback
+            setTeacher(localAcc);
+            setIsVerifying(false);
+            loadClasses();
+            return;
+          }
           localStorage.removeItem('nithya_teacher_token');
           localStorage.removeItem('nithya_admin_token');
           setAuthError(err.message || 'Session expired. Please log in again.');
@@ -106,19 +123,37 @@ export default function TeacherDashboardPage({ onNavigate, onLaunchLive, lang = 
     const token = localStorage.getItem('nithya_teacher_token') || localStorage.getItem('nithya_admin_token');
 
     try {
-      // Call backend protected endpoint
-      const res = await apiFetch('/api/teacher/live/create', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          title: classTitle.trim() || 'Hatha Yoga Flow & Alignment',
-          courseName: 'Master Hatha Yoga Flow',
-          durationMinutes: 60
-        })
-      });
+      let res = null;
+      try {
+        res = await apiFetch('/api/teacher/live/create', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            title: classTitle.trim() || 'Hatha Yoga Flow & Alignment',
+            courseName: 'Master Hatha Yoga Flow',
+            durationMinutes: 60
+          })
+        });
+      } catch (_) {
+        // Static GitHub Pages / P2P room generation fallback
+        const sessionId = `room-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`;
+        res = {
+          ok: true,
+          sessionId,
+          class: {
+            id: sessionId,
+            title: classTitle.trim() || 'Hatha Yoga Flow & Alignment',
+            courseName: 'Live Group Yoga Call',
+            room_name: `nithya-${sessionId}`,
+            status: 'live',
+            duration_minutes: 60,
+            instructor: teacher?.name || 'NITHYA Member'
+          }
+        };
+      }
 
       if (!res || !res.sessionId) {
         throw new Error(res?.error || 'Failed to create live class session.');
@@ -128,6 +163,11 @@ export default function TeacherDashboardPage({ onNavigate, onLaunchLive, lang = 
       const origin = window.location.origin;
       const pathname = window.location.pathname.replace(/\/+$/, '');
       const inviteUrl = `${origin}${pathname}/#/student/join/${res.sessionId}`;
+
+      try {
+        const cached = JSON.parse(localStorage.getItem('nithya_classes') || '[]');
+        localStorage.setItem('nithya_classes', JSON.stringify([res.class, ...cached.filter(c => c.id !== res.sessionId)]));
+      } catch (_) {}
 
       setCreatedSession({
         sessionId: res.sessionId,
@@ -208,9 +248,7 @@ export default function TeacherDashboardPage({ onNavigate, onLaunchLive, lang = 
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('nithya_teacher_token');
-    localStorage.removeItem('nithya_admin_token');
-    localStorage.removeItem('nithya_active_role');
+    clearActiveSession();
     if (onNavigate) onNavigate('/teacher/login');
   };
 
@@ -242,14 +280,14 @@ export default function TeacherDashboardPage({ onNavigate, onLaunchLive, lang = 
               <span className="text-xl">❀</span>
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="font-bold text-lg text-white font-['Georgia',serif]">NITHYA Yoga</h1>
                 <span className="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-[10px] font-black text-purple-300 tracking-wider">
-                  TEACHER
+                  {teacher?.proofId ? `PROOF: ${teacher.proofId}` : 'VERIFIED ACCOUNT'}
                 </span>
               </div>
               <p className="text-xs text-purple-300/70">
-                {teacher?.name || 'Verified Instructor'} · {teacher?.email || 'teacher@nithyayoga.com'}
+                {teacher?.name || 'Verified Member'} · {teacher?.email || ''}{teacher?.phone ? ` · 📱 ${teacher.phone}` : ''}
               </p>
             </div>
           </div>

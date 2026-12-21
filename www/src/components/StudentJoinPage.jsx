@@ -21,6 +21,13 @@ import {
   Crown
 } from 'lucide-react';
 import { apiFetch, getProductionLiveUrl } from '../utils/api';
+import { getCurrentAccount } from '../utils/accounts';
+import {
+  isLiveSessionExpired,
+  getLockedStudentProfile,
+  lockStudentProfile,
+  saveUserCallRecord
+} from '../utils/userHistory';
 import { FloatingInput } from './FloatingInput';
 import { ThreeDLotus } from './ThreeDIcons';
 
@@ -48,9 +55,15 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
   const [sessionError, setSessionError] = useState('');
   const [isClassEnded, setIsClassEnded] = useState(false);
 
-  // Student Form State
+  const lockedProfileOnMount = getLockedStudentProfile();
+  const [isPhoneLocked, setIsPhoneLocked] = useState(() => Boolean(lockedProfileOnMount?.phone));
+
+  // Student Form State (One-time verified mobile locked once registered as attendee)
   const [name, setName] = useState(() => {
     try {
+      if (lockedProfileOnMount?.name) return lockedProfileOnMount.name;
+      const acc = getCurrentAccount();
+      if (acc?.name) return acc.name;
       const saved = JSON.parse(localStorage.getItem('nithya_student_session') || '{}');
       return saved.name || localStorage.getItem('nithya_student_name') || '';
     } catch (_) {
@@ -60,6 +73,9 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
 
   const [phone, setPhone] = useState(() => {
     try {
+      if (lockedProfileOnMount?.phone) return lockedProfileOnMount.phone;
+      const acc = getCurrentAccount();
+      if (acc?.phone) return acc.phone;
       const saved = JSON.parse(localStorage.getItem('nithya_student_session') || '{}');
       return saved.phone || localStorage.getItem('nithya_student_phone') || '';
     } catch (_) {
@@ -174,6 +190,15 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
       setSessionError('');
       setIsClassEnded(false);
 
+      // Immediate link-expiration check when host has ended/cancelled this room
+      if (isLiveSessionExpired(activeId)) {
+        if (isMounted) {
+          setIsClassEnded(true);
+          setIsLoadingSession(false);
+        }
+        return;
+      }
+
       try {
         const res = await apiFetch(`/api/live/session/${encodeURIComponent(activeId)}`);
 
@@ -183,6 +208,8 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
             if (res.status === 'ended' || res.ended) {
               setIsClassEnded(true);
             }
+          } else if (res && (res.status === 'ended' || res.ended)) {
+            setIsClassEnded(true);
           } else {
             // Graceful auto-provisioning for any valid session so student is NEVER blocked
             setSessionData({
@@ -242,9 +269,13 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
 
     setIsJoining(true);
 
-    // Stop local preview stream before entering main classroom
+    // Stop local preview stream and wait briefly so Android WebView releases camera hardware cleanly
     if (previewStream) {
-      previewStream.getTracks().forEach(t => t.stop());
+      previewStream.getTracks().forEach(t => {
+        try { t.stop(); } catch (_) {}
+      });
+      setPreviewStream(null);
+      await new Promise(r => setTimeout(r, 250));
     }
 
     try {
@@ -269,7 +300,10 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
         throw new Error(lang === 'ta' ? 'இந்த யோகா வகுப்பு முடிந்துவிட்டது.' : 'This yoga class has already ended.');
       }
 
-      // 2. Save student session locally
+      // 2. Lock student's single verified mobile number + save student session locally
+      const locked = lockStudentProfile({ name: cleanName, phone: cleanPhone });
+      if (locked?.phone) setIsPhoneLocked(true);
+
       const studentSession = {
         name: cleanName,
         phone: cleanPhone,
@@ -285,6 +319,19 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
       localStorage.setItem('nithya_student_name', cleanName);
       localStorage.setItem('nithya_student_phone', cleanPhone);
       sessionStorage.setItem('nithya_current_role', 'student');
+
+      const currentAcc = getCurrentAccount();
+      if (currentAcc) {
+        saveUserCallRecord({
+          sessionId: activeId,
+          title: sessionData?.title || sessionData?.name || 'Live Yoga Flow',
+          role: 'student',
+          partners: [sessionData?.instructor || 'NITHYA Master'],
+          chatMessages: [],
+          durationSeconds: 0,
+          startedAt: new Date().toISOString()
+        }, currentAcc);
+      }
 
       // 3. Register student attendance record
       try {
@@ -311,7 +358,7 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
 
       // 4. Enter the live class room in student mode (DIRECT SEAMLESS TRANSITION)
       if (onJoinClass) {
-        onJoinClass(res?.class || sessionData, studentSession);
+        onJoinClass(res?.class || sessionData || { id: activeId }, studentSession);
       } else if (onNavigate) {
         onNavigate(`/student/live/${encodeURIComponent(resolvedSessionId || activeId)}`);
       } else {
@@ -325,17 +372,10 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0A071B] via-[#0E0A26] to-[#070512] text-white flex flex-col justify-center items-center p-4 sm:p-6 font-['Poppins',sans-serif] relative overflow-hidden">
-      {/* Background Luxury Ambient Glow Orbs */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-purple-700/20 via-violet-600/15 to-indigo-600/20 rounded-full blur-[150px]"></div>
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-900/25 rounded-full blur-[140px]"></div>
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-purple-900/25 rounded-full blur-[140px]"></div>
-      </div>
-
-      <div className="relative w-full max-w-xl bg-gradient-to-b from-[#181136]/90 via-[#130E2E]/95 to-[#0b081c]/98 border border-purple-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-2xl my-6 z-10">
+    <div className="student-join-viewport">
+      <div className="student-join-card">
         {/* Top Header Navigation */}
-        <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+        <div className="student-join-topbar">
           <button
             type="button"
             onClick={() => {
@@ -343,55 +383,60 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
               if (onNavigate) onNavigate('/');
               else window.location.hash = '#/';
             }}
-            className="text-xs font-semibold text-purple-300 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer py-1.5 px-3 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/10"
+            className="student-join-back-btn"
           >
             <ArrowLeft size={14} />
             <span>{lang === 'ta' ? 'முகப்பிற்குத் திரும்பு' : 'Back to Home'}</span>
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-emerald-500/15 to-teal-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold tracking-wide">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div className="student-join-badge">
+            <span style={{ width: '8px', height: '8px', borderRadius: '999px', background: '#34D399' }}></span>
             <span>{lang === 'ta' ? 'HD வெப்ஆர்டிசி ஸ்டுடியோ' : 'HD WebRTC Studio'}</span>
           </div>
         </div>
 
-        {/* Brand Icon & Heading (Microsoft Fluent Style) */}
-        <div className="flex flex-col items-center text-center mb-6">
-          <div className="relative mb-2">
-            <div className="absolute -inset-2 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full blur-lg opacity-50 animate-pulse"></div>
+        {/* Brand Icon & Heading (3D Deep Navy Glass Style) */}
+        <div className="student-join-hero-block">
+          <div style={{ marginBottom: '4px' }}>
             <ThreeDLotus size={58} />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-100 to-purple-300 tracking-tight">
-            NITHYA Live Yoga Studio
+          <h1 className="student-join-title">
+            {lang === 'ta' ? 'நேரலை வீடியோ காலில் இணையுங்கள்' : 'Join NITHYA Live Video Call'}
           </h1>
-          <p className="text-xs sm:text-sm text-purple-200/80 mt-1 max-w-md">
+          <p className="student-join-subtitle">
             {lang === 'ta'
-              ? 'நேரலை வகுப்பில் இணைய உங்கள் விவரங்களை உள்ளிட்டு சாதனங்களைச் சரிபார்க்கவும்'
-              : 'Interactive Live Yoga Studio — Join certified masters in real-time practice'}
+              ? 'கேமரா & மைக்கைச் சரிபார்த்து ஒரே தட்டலில் குழு வீடியோ காலில் இணையவும்'
+              : 'Quickly check your camera & mic, verify your details, and join the group video call'}
           </p>
         </div>
 
         {/* LOADING STATE */}
         {isLoadingSession && (
-          <div className="text-center py-12 flex flex-col items-center">
-            <RefreshCw size={38} className="text-purple-400 animate-spin mb-4" />
-            <h3 className="font-bold text-base text-purple-200">
+          <div style={{ textAlign: 'center', padding: '44px 12px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <RefreshCw size={36} style={{ color: '#A78BFA', marginBottom: '14px' }} />
+            <h3 style={{ margin: 0, fontWeight: 700, fontSize: '16px', color: '#DDD6FE' }}>
               {lang === 'ta' ? 'நேரலை வகுப்பு சரிபார்க்கப்படுகிறது...' : 'Validating Live Yoga Class Link...'}
             </h3>
-            <p className="text-xs text-purple-300/60 mt-1">Negotiating secure connection to NITHYA Studio</p>
+            <p style={{ margin: '6px 0 0', fontSize: '12px', color: '#94A3B8' }}>
+              Negotiating secure connection to NITHYA Studio
+            </p>
           </div>
         )}
 
         {/* CLASS ENDED STATE */}
         {!isLoadingSession && isClassEnded && (
-          <div className="text-center py-8">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-lg shadow-amber-500/10">
-              <Clock size={32} />
+          <div style={{ textAlign: 'center', padding: '28px 12px' }}>
+            <div style={{
+              width: '60px', height: '60px', margin: '0 auto 14px', borderRadius: '999px',
+              background: 'rgba(245, 158, 11, 0.14)', border: '1px solid rgba(245, 158, 11, 0.35)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FBBF24'
+            }}>
+              <Clock size={30} />
             </div>
-            <h3 className="text-xl font-bold text-white mb-2">
+            <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: 800, color: '#FFFFFF' }}>
               {lang === 'ta' ? 'நேரலை வகுப்பு முடிந்துவிட்டது' : 'Live Class Has Ended'}
             </h3>
-            <p className="text-xs text-purple-200/70 max-w-sm mx-auto leading-relaxed mb-6">
+            <p style={{ margin: '0 auto 22px', fontSize: '12.5px', color: '#CBD5E1', maxWidth: '340px', lineHeight: 1.55 }}>
               {lang === 'ta'
                 ? 'பயிற்றுநர் இந்த யோகா வகுப்பை முடித்துவிட்டார். அடுத்த நேரலை வகுப்புகளுக்கு உங்கள் டாஷ்போர்டைப் பார்க்கவும்.'
                 : 'The instructor has concluded this live yoga session. Check the schedule for upcoming live sessions.'}
@@ -402,7 +447,8 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
                 if (onNavigate) onNavigate('/');
                 else window.location.hash = '#/';
               }}
-              className="px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-purple-600/30 transition-all cursor-pointer"
+              className="student-join-cta-btn"
+              style={{ maxWidth: '220px', margin: '0 auto' }}
             >
               {lang === 'ta' ? 'முகப்பிற்குச் செல்லவும்' : 'Go to Home'}
             </button>
@@ -412,77 +458,86 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
         {/* ACTIVE CLASS: LUXURY STUDENT JOIN FORM */}
         {!isLoadingSession && !isClassEnded && sessionData && (
           <div>
-            {/* Class Info Box (Glass Card) */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-950/60 via-violet-950/40 to-indigo-950/60 border border-purple-500/35 mb-5 flex items-center gap-4 shadow-lg backdrop-blur-md">
-              <div className="w-13 h-13 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center shrink-0 shadow-inner">
-                <span className="text-2xl">🧘‍♀️</span>
+            {/* Class Info Box */}
+            <div className="student-join-class-banner">
+              <div style={{
+                width: '48px', height: '48px', borderRadius: '14px',
+                background: 'rgba(139, 92, 246, 0.22)', border: '1px solid rgba(167, 139, 250, 0.36)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '24px'
+              }}>
+                🧘‍♀️
               </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-black tracking-wider uppercase">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
+                  <span className="student-join-badge" style={{ padding: '2px 8px', fontSize: '10px' }}>
                     {lang === 'ta' ? 'வகுப்பு நேரலை' : 'CLASS LIVE NOW'}
                   </span>
-                  <span className="text-[11px] text-purple-300/70">
+                  <span style={{ fontSize: '11px', color: '#CBD5E1' }}>
                     ⏱️ {sessionData.duration || 60}m
                   </span>
                 </div>
-                <h3 className="font-bold text-sm sm:text-base text-white truncate">
+                <h3 style={{ margin: 0, fontWeight: 700, fontSize: '15px', color: '#FFFFFF', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {sessionData.title || sessionData.name || 'Hatha Yoga Flow & Alignment'}
                 </h3>
-                <p className="text-xs text-purple-200/80 truncate flex items-center gap-1 mt-0.5">
-                  <Crown size={12} className="text-amber-400" />
+                <p style={{ margin: '3px 0 0', fontSize: '12px', color: '#DDD6FE', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                  <Crown size={12} style={{ color: '#FBBF24' }} />
                   <span>{lang === 'ta' ? 'பயிற்றுநர்:' : 'Instructor:'}</span>
-                  <strong className="text-purple-100">{sessionData.instructor || 'NITHYA Master'}</strong>
+                  <strong style={{ color: '#FFFFFF' }}>{sessionData.instructor || 'NITHYA Master'}</strong>
                 </p>
               </div>
             </div>
 
-            {/* Live Camera & Mic Self-Check Mirror (Google Meet / Microsoft Teams Style) */}
-            <div className="mb-5 p-3.5 rounded-2xl bg-[#0F0A24] border border-purple-500/30">
-              <div className="flex items-center justify-between mb-2 px-1">
-                <span className="text-xs font-bold text-purple-200 flex items-center gap-1.5">
-                  <Video size={14} className="text-purple-400" />
-                  <span>{lang === 'ta' ? 'நேரலை கேமரா சோதனை (Self-Check):' : 'Camera & Audio Check:'}</span>
+            {/* Live Camera & Mic Self-Check Mirror */}
+            <div className="student-join-preview-card">
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', gap: '8px', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '12px', fontWeight: 700, color: '#EDE9FE', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <Video size={14} style={{ color: '#A78BFA' }} />
+                  <span>{lang === 'ta' ? 'நேரலை கேமரா சோதனை:' : 'Camera & Audio Check:'}</span>
                 </span>
-                <span className="text-[10px] text-purple-300/60">
+                <span style={{ fontSize: '10.5px', color: '#94A3B8' }}>
                   {lang === 'ta' ? 'வகுப்பிற்குள் நுழைவதற்கு முன் சரிபார்க்கவும்' : 'Preview before entering room'}
                 </span>
               </div>
 
               {/* Video Preview Box */}
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black/60 border border-purple-500/25 flex items-center justify-center shadow-inner">
+              <div className="student-join-preview-box">
                 {cameraActive ? (
                   <video
                     ref={previewVideoRef}
                     autoPlay
                     playsInline
+                    disablePictureInPicture
+                    poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                     muted
                     style={{ transform: 'scaleX(-1)' }}
-                    className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="flex flex-col items-center justify-center p-6 text-center">
-                    <div className="w-16 h-16 rounded-full bg-purple-900/30 border border-purple-500/30 flex items-center justify-center text-purple-300 text-xl font-bold mb-2">
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', textAlign: 'center' }}>
+                    <div style={{
+                      width: '58px', height: '58px', borderRadius: '999px',
+                      background: 'rgba(124, 58, 237, 0.28)', border: '1px solid rgba(167, 139, 250, 0.4)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      color: '#DDD6FE', fontSize: '20px', fontWeight: 700, marginBottom: '8px'
+                    }}>
                       {(name || 'Y').charAt(0).toUpperCase()}
                     </div>
-                    <span className="text-xs font-bold text-purple-200">{name || (lang === 'ta' ? 'நீங்கள்' : 'You')}</span>
-                    <span className="text-[10px] text-rose-300 font-semibold mt-0.5 bg-rose-950/40 border border-rose-500/30 px-2 py-0.5 rounded-full">
+                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#E2E8F0' }}>{name || (lang === 'ta' ? 'நீங்கள்' : 'You')}</span>
+                    <span style={{
+                      fontSize: '10px', color: '#FDA4AF', fontWeight: 600, marginTop: '4px',
+                      background: 'rgba(159, 18, 57, 0.35)', border: '1px solid rgba(244, 63, 94, 0.35)',
+                      padding: '2px 8px', borderRadius: '999px'
+                    }}>
                       {lang === 'ta' ? 'கேமரா ஆஃப்' : 'Camera Off'}
                     </span>
                   </div>
                 )}
 
                 {/* Bottom Overlay Device Controls */}
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 z-10">
+                <div className="student-join-media-controls">
                   <button
                     type="button"
                     onClick={handleTogglePreviewMic}
-                    className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                      micActive
-                        ? 'bg-purple-600/80 hover:bg-purple-600 text-white shadow-md'
-                        : 'bg-rose-600 hover:bg-rose-700 text-white shadow-md'
-                    }`}
+                    className={`student-join-media-btn ${micActive ? '' : 'off'}`}
                     title={micActive ? 'Mute Microphone' : 'Unmute Microphone'}
                   >
                     {micActive ? <Mic size={16} /> : <MicOff size={16} />}
@@ -491,11 +546,7 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
                   <button
                     type="button"
                     onClick={handleTogglePreviewCamera}
-                    className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                      cameraActive
-                        ? 'bg-purple-600/80 hover:bg-purple-600 text-white shadow-md'
-                        : 'bg-rose-600 hover:bg-rose-700 text-white shadow-md'
-                    }`}
+                    className={`student-join-media-btn ${cameraActive ? '' : 'off'}`}
                     title={cameraActive ? 'Turn Off Camera' : 'Turn On Camera'}
                   >
                     {cameraActive ? <Video size={16} /> : <VideoOff size={16} />}
@@ -504,7 +555,7 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
               </div>
 
               {deviceError && (
-                <p className="text-[11px] text-amber-300/80 text-center mt-2">
+                <p style={{ fontSize: '11px', color: '#FDE68A', textAlign: 'center', margin: '8px 0 0' }}>
                   ⚠️ {deviceError}
                 </p>
               )}
@@ -512,15 +563,19 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
 
             {/* Form Error Alert */}
             {formError && (
-              <div className="mb-4 p-3.5 rounded-2xl bg-rose-950/70 border border-rose-500/50 flex items-center gap-2.5 text-rose-200 text-xs">
-                <AlertCircle size={16} className="text-rose-400 shrink-0" />
-                <span className="leading-snug">{formError}</span>
+              <div style={{
+                marginBottom: '12px', padding: '12px 14px', borderRadius: '14px',
+                background: 'rgba(136, 19, 55, 0.55)', border: '1px solid rgba(244, 63, 94, 0.45)',
+                display: 'flex', alignItems: 'center', gap: '10px', color: '#FECDD3', fontSize: '12px'
+              }}>
+                <AlertCircle size={16} style={{ color: '#FB7185', flexShrink: 0 }} />
+                <span>{formError}</span>
               </div>
             )}
 
             {/* Student Registration Form */}
-            <form onSubmit={handleJoin} className="flex flex-col gap-3">
-              <div className="bg-[#120D2C] p-4 rounded-2xl border border-purple-500/25 flex flex-col gap-3">
+            <form onSubmit={handleJoin} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div className="student-join-form-box">
                 <FloatingInput
                   id="student-name-input"
                   label={lang === 'ta' ? 'மாணவர் முழுப் பெயர் (Your Full Name)' : 'Student Full Name'}
@@ -533,7 +588,6 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
                   placeholder="e.g. Sarath Santhosh"
                   required
                   autoFocus
-                  className="w-full"
                 />
 
                 <FloatingInput
@@ -542,19 +596,34 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
                   label={lang === 'ta' ? 'மொபைல் எண் (10-Digit Mobile Number)' : 'Mobile Phone Number (10 Digits)'}
                   value={phone}
                   onChange={(e) => {
+                    if (isPhoneLocked) return;
                     setPhone(e.target.value);
                     if (formError) setFormError('');
                   }}
+                  readOnly={isPhoneLocked}
                   icon={<Phone size={16} />}
                   placeholder="9876543210"
                   required
-                  className="w-full"
                 />
+                {isPhoneLocked && (
+                  <div className="student-phone-locked-pill" data-testid="locked-mobile-badge">
+                    <ShieldCheck size={13} style={{ color: '#34D399', flexShrink: 0 }} />
+                    <span>
+                      {lang === 'ta'
+                        ? `நிரந்தர மொபைல் எண் பூட்டப்பட்டது (${phone}) — இந்த எண்ணில் மட்டுமே இணைய முடியும்`
+                        : `Registered Mobile Locked (${phone}) — Single verified student identity`}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Attendance Tracking Notice */}
-              <div className="p-3 rounded-xl bg-purple-950/30 border border-purple-500/20 text-[11px] text-purple-300/80 flex items-start gap-2">
-                <ShieldCheck size={16} className="text-emerald-400 shrink-0 mt-0.5" />
+              <div style={{
+                padding: '10px 12px', borderRadius: '12px',
+                background: 'rgba(88, 28, 135, 0.25)', border: '1px solid rgba(167, 139, 250, 0.22)',
+                fontSize: '11.5px', color: '#DDD6FE', display: 'flex', alignItems: 'flex-start', gap: '8px'
+              }}>
+                <ShieldCheck size={16} style={{ color: '#34D399', flexShrink: 0, marginTop: '2px' }} />
                 <span>
                   {lang === 'ta'
                     ? 'வகுப்பில் நீங்கள் இருக்கும் நேரம் வருகைப் பதிவிற்காகக் (70%+) கணக்கிடப்படும்.'
@@ -566,17 +635,18 @@ export default function StudentJoinPage({ sessionId: propSessionId, onJoinClass,
               <button
                 type="submit"
                 disabled={isJoining}
-                className="w-full mt-2 py-4 px-6 bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base rounded-2xl shadow-xl shadow-purple-600/35 flex items-center justify-center gap-2.5 cursor-pointer transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60"
+                className="student-join-cta-btn"
+                style={{ opacity: isJoining ? 0.65 : 1 }}
               >
                 {isJoining ? (
                   <>
-                    <RefreshCw size={18} className="animate-spin" />
+                    <RefreshCw size={18} />
                     <span>{lang === 'ta' ? 'வகுப்பறையுடன் இணைகிறது...' : 'Entering Classroom...'}</span>
                   </>
                 ) : (
                   <>
-                    <Radio size={18} className="animate-pulse text-purple-200" />
-                    <span>{lang === 'ta' ? '🚀 நேரலை யோகா வகுப்பில் இணையுங்கள்' : '🚀 Enter Live Yoga Room'}</span>
+                    <Radio size={18} style={{ color: '#DDD6FE' }} />
+                    <span>{lang === 'ta' ? 'நேரலை யோகா வகுப்பில் இணையுங்கள்' : 'Enter Live Yoga Room'}</span>
                     <ArrowRight size={18} />
                   </>
                 )}

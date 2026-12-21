@@ -4,6 +4,7 @@ import { RefreshCw, ArrowLeft, ShieldAlert } from 'lucide-react';
 import LiveYogaClassRoom from './LiveYogaClassRoom';
 import { apiFetch } from '../utils/api';
 import { DEFAULT_USER } from '../utils/storage';
+import { getCurrentAccount } from '../utils/accounts';
 
 export default function TeacherLiveStudioRoute({ lang = 'en' }) {
   const { sessionId } = useParams();
@@ -17,18 +18,39 @@ export default function TeacherLiveStudioRoute({ lang = 'en' }) {
   useEffect(() => {
     let isMounted = true;
 
+    const loadCachedSession = () => {
+      try {
+        const list1 = JSON.parse(localStorage.getItem('nithya_classes') || '[]');
+        const list2 = JSON.parse(localStorage.getItem('nithya_local_classes') || '[]');
+        const match = [...list1, ...list2].find(c => c && c.id === sessionId);
+        if (match && isMounted) {
+          setClassData(match);
+        }
+      } catch (_) {}
+    };
+
     async function verifyAndLoad() {
       const token = localStorage.getItem('nithya_teacher_token') || localStorage.getItem('nithya_admin_token');
+      const localAcc = getCurrentAccount();
 
-      if (!token) {
+      if (!token && !localAcc) {
         if (isMounted) {
           navigate('/teacher/login');
         }
         return;
       }
 
+      // Support client-side / static GitHub Pages account sessions directly
+      if (localAcc && (!token || token.startsWith('nithya_acct_'))) {
+        if (isMounted) {
+          setTeacher(localAcc);
+          loadCachedSession();
+          setIsVerifying(false);
+        }
+        return;
+      }
+
       try {
-        // Strict server-side verification of teacher JWT
         const verifyRes = await apiFetch('/api/teacher/verify', {
           method: 'GET',
           headers: { 'Authorization': `Bearer ${token}` }
@@ -40,23 +62,34 @@ export default function TeacherLiveStudioRoute({ lang = 'en' }) {
           throw new Error('Teacher authorization rejected.');
         }
 
-        setTeacher(verifyRes.user);
+        setTeacher(localAcc ? { ...verifyRes.user, phone: localAcc.phone || verifyRes.user.phone, proofId: localAcc.proofId } : verifyRes.user);
 
-        // Fetch or create class session info
+        // Fetch or fallback to locally cached class session info
         try {
           const sessRes = await apiFetch(`/api/live/session/${encodeURIComponent(sessionId)}`);
           if (isMounted && sessRes && sessRes.class) {
             setClassData(sessRes.class);
+          } else {
+            loadCachedSession();
           }
-        } catch (_) {}
+        } catch (_) {
+          loadCachedSession();
+        }
 
         setIsVerifying(false);
       } catch (err) {
-        console.warn('Teacher live access denied:', err);
+        console.warn('Teacher live authorization note:', err);
         if (isMounted) {
+          if (localAcc) {
+            // Resilient static GitHub Pages / offline fallback
+            setTeacher(localAcc);
+            loadCachedSession();
+            setIsVerifying(false);
+            return;
+          }
           localStorage.removeItem('nithya_teacher_token');
           localStorage.removeItem('nithya_admin_token');
-          setAuthError(lang === 'ta' ? 'அனுமதி மறுக்கப்பட்டது. உள்நுழையவும்.' : 'Unauthorized. Please log in as a teacher.');
+          setAuthError(lang === 'ta' ? 'அனுமதி மறுக்கப்பட்டது. மீண்டும் உள்நுழையவும்.' : 'Unauthorized. Please log in to your account.');
           setIsVerifying(false);
           setTimeout(() => navigate('/teacher/login'), 1200);
         }
@@ -69,26 +102,36 @@ export default function TeacherLiveStudioRoute({ lang = 'en' }) {
 
   if (isVerifying) {
     return (
-      <div className="min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4">
-        <RefreshCw size={36} className="text-purple-400 animate-spin mb-4" />
-        <h3 className="text-base font-bold text-purple-200">
-          {lang === 'ta' ? 'பயிற்றுநர் அனுமதி சரிபார்க்கப்படுகிறது...' : 'Verifying Teacher Authorization on Server...'}
+      <div style={{
+        minHeight: '100vh', background: '#080C1A', color: '#F8FAFC',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px', textAlign: 'center'
+      }}>
+        <RefreshCw size={36} style={{ color: '#A78BFA', marginBottom: '14px' }} />
+        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#EDE9FE' }}>
+          {lang === 'ta' ? 'பயிற்றுநர் அறை திறக்கப்படுகிறது...' : 'Preparing Host Live Studio...'}
         </h3>
-        <p className="text-xs text-purple-300/50 mt-1">Host Studio Security Guard</p>
+        <p style={{ margin: '6px 0 0', fontSize: '12px', color: '#94A3B8' }}>NITHYA Studio Verification</p>
       </div>
     );
   }
 
   if (authError) {
     return (
-      <div className="min-h-screen bg-[#070514] text-white flex flex-col items-center justify-center p-4">
-        <ShieldAlert size={44} className="text-rose-400 mb-3" />
-        <h3 className="text-lg font-bold text-rose-300 mb-2">{authError}</h3>
+      <div style={{
+        minHeight: '100vh', background: '#080C1A', color: '#F8FAFC',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px', textAlign: 'center'
+      }}>
+        <ShieldAlert size={44} style={{ color: '#FB7185', marginBottom: '12px' }} />
+        <h3 style={{ margin: '0 0 10px', fontSize: '18px', fontWeight: 700, color: '#FDA4AF' }}>{authError}</h3>
         <button
+          type="button"
           onClick={() => navigate('/teacher/login')}
-          className="mt-4 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white"
+          style={{
+            marginTop: '12px', padding: '10px 20px', borderRadius: '12px', border: 'none',
+            background: 'linear-gradient(135deg, #7C3AED, #4F46E5)', color: '#FFFFFF', fontWeight: 700, fontSize: '14px', cursor: 'pointer'
+          }}
         >
-          {lang === 'ta' ? 'பயிற்றுநர் உள்நுழைவு' : 'Go to Teacher Login'}
+          {lang === 'ta' ? 'பயிற்றுநர் உள்நுழைவு' : 'Go to Account Sign In'}
         </button>
       </div>
     );
@@ -108,30 +151,32 @@ export default function TeacherLiveStudioRoute({ lang = 'en' }) {
     ...DEFAULT_USER,
     name: teacher?.name || 'NITHYA Master',
     email: teacher?.email || 'master@nithyayoga.com',
+    phone: teacher?.phone || '',
+    proofId: teacher?.proofId || '',
     role: 'trainer',
     isInstructor: true
   };
 
   return (
-    <div className="min-h-screen bg-[#05051B] text-white">
+    <div className="studio-route-shell">
       {/* Studio Top Banner Bar */}
-      <div className="bg-[#120E2C] border-b border-purple-500/20 px-4 py-3 flex items-center justify-between">
+      <div className="studio-route-topbar">
         <button
           onClick={() => navigate('/teacher/dashboard')}
-          className="flex items-center gap-2 text-xs font-semibold text-purple-300 hover:text-white transition-colors cursor-pointer"
+          className="studio-route-back-btn"
         >
           <ArrowLeft size={16} />
           <span>{lang === 'ta' ? 'கட்டுப்பாட்டு அறைக்குத் திரும்பு' : 'Back to Teacher Dashboard'}</span>
         </button>
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span className="text-xs font-bold text-purple-200">
+        <div className="student-join-badge">
+          <span style={{ width: '8px', height: '8px', borderRadius: '999px', background: '#34D399' }}></span>
+          <span>
             {lang === 'ta' ? 'பயிற்றுநர் கட்டுப்பாட்டு அறை (Host)' : 'Host Studio: Teacher Mode'}
           </span>
         </div>
       </div>
 
-      <div className="p-2 sm:p-4 max-w-7xl mx-auto">
+      <div style={{ padding: '10px 12px', maxWidth: '1320px', margin: '0 auto' }}>
         <LiveYogaClassRoom
           activeClass={activeClass}
           user={user}

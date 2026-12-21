@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import { TrendingUp, Flower2, Calendar, CheckCircle2, Star, ListFilter, X, ShieldCheck, ChevronDown, Search } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { TrendingUp, Flower2, Calendar, CheckCircle2, Star, ListFilter, X, ShieldCheck, ChevronDown, Search, PhoneCall, MessageSquare, Lock, Clock } from 'lucide-react';
 import { loadStorage, DEFAULT_ATTENDANCE_LOGS } from '../utils/storage';
+import { getCurrentAccount, normalizePhone10 } from '../utils/accounts';
+import { getAccountIdentifier, getUserCallHistory, syncUserCallHistoryFromBackend } from '../utils/userHistory';
 
 export default function AttendanceProgressSection({ user, attendanceLogs = [], lang = 'en' }) {
   const [showLogsModal, setShowLogsModal] = useState(false);
@@ -8,9 +10,35 @@ export default function AttendanceProgressSection({ user, attendanceLogs = [], l
   const [logSearchQuery, setLogSearchQuery] = useState('');
   const [dateFilter, setDateFilter] = useState('');
 
-  const logs = Array.isArray(attendanceLogs) && attendanceLogs.length > 0 
-    ? attendanceLogs 
+  const activeAccount = user?.email || user?.username ? user : getCurrentAccount();
+  const acctKey = getAccountIdentifier(activeAccount);
+  const [callHistory, setCallHistory] = useState(() => getUserCallHistory(activeAccount));
+
+  useEffect(() => {
+    setCallHistory(getUserCallHistory(activeAccount));
+    if (activeAccount?.email || activeAccount?.username) {
+      syncUserCallHistoryFromBackend(activeAccount).then(merged => {
+        if (Array.isArray(merged)) setCallHistory(merged);
+      }).catch(() => {});
+    }
+  }, [acctKey]);
+
+  const rawLogs = Array.isArray(attendanceLogs) && attendanceLogs.length > 0
+    ? attendanceLogs
     : loadStorage('nithya_attendance', DEFAULT_ATTENDANCE_LOGS);
+
+  const userPhone10 = normalizePhone10(activeAccount?.phone || '');
+  const userEmailLower = String(activeAccount?.email || '').toLowerCase();
+  const logs = rawLogs.filter(l => {
+    if (!activeAccount || activeAccount.role === 'admin') return true;
+    const logPhone = normalizePhone10(l.phone || l.studentPhone || '');
+    const logEmail = String(l.email || '').toLowerCase();
+    const logName = String(l.studentName || l.name || '').toLowerCase();
+    if (logEmail && userEmailLower) return logEmail === userEmailLower;
+    if (logPhone && userPhone10) return logPhone === userPhone10;
+    if (activeAccount.name && logName) return logName.includes(activeAccount.name.toLowerCase().split(' ')[0]);
+    return Boolean(l.id && String(l.id).startsWith('att-default'));
+  });
 
   // Compute actual daily hours from real attendance logs
   const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -85,7 +113,153 @@ export default function AttendanceProgressSection({ user, attendanceLogs = [], l
 
   return (
     <div className="attendance-progress-wrapper">
-      {/* 2-Card Split Grid matching Master Reference */}
+      {/* 1. Private Account Live Call & Chat History Card (Top Primary History View) */}
+      <div className="dashboard-card call-history-card">
+        <div className="chart-header-row" style={{ marginBottom: '12px' }}>
+          <div>
+            <h4 className="chart-title-main" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <PhoneCall size={17} style={{ color: '#A78BFA' }} />
+              <span>{lang === 'ta' ? 'எனது நேரலை கால் & சாட் வரலாறு' : 'My Private Live Call & Chat History'}</span>
+              <span className="notes-private-badge">
+                <Lock size={11} />
+                <span>{activeAccount?.username ? `@${activeAccount.username}` : 'Private'}</span>
+              </span>
+            </h4>
+            <span className="chart-subtitle-text">
+              {lang === 'ta'
+                ? 'உங்கள் கணக்கிற்கு மட்டுமே தெரியும் பாதுகாப்பான கால் மற்றும் மெசேஜ் பதிவுகள்.'
+                : 'Private record of your calls, participants, durations, and class chats.'}
+            </span>
+          </div>
+          <span className="wellness-progress-chip">{callHistory.length}</span>
+        </div>
+
+        {callHistory.length === 0 ? (
+          <div className="call-history-empty">
+            {lang === 'ta'
+              ? 'நீங்கள் இன்னும் நேரலை வகுப்பு காலில் இணையவில்லை. வீடியோ கால் தொடங்கியதும் உங்கள் வரலாறு இங்கே பதிவாகும்.'
+              : 'No calls recorded on this account yet. Start or join a live yoga call to record private call & chat history here.'}
+          </div>
+        ) : (
+          <div className="call-history-list">
+            {callHistory.slice(0, 12).map(item => {
+              const secs = Math.max(0, Number(item.durationSeconds || 0));
+              const mins = Math.floor(secs / 60);
+              const remSecs = secs % 60;
+              const durLabel = mins > 0 ? `${mins}m ${remSecs}s` : `${remSecs}s`;
+              const isLiveNow = item.status === 'Live' && !item.endedAt;
+              return (
+              <div key={item.id} className="call-history-row">
+                <div className="call-history-main">
+                  <div className="call-history-top">
+                    <strong>{item.title || 'Live Yoga Session'}</strong>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="call-role-pill">{item.role === 'host' ? (lang === 'ta' ? 'ஆசிரியர்' : 'Host') : (lang === 'ta' ? 'மாணவர்' : 'Student')}</span>
+                      <span className={`call-status-pill ${isLiveNow ? 'is-live' : 'is-ended'}`}>
+                        {isLiveNow ? (lang === 'ta' ? '● நேரலை' : '● Live') : (lang === 'ta' ? '✓ முடிந்தது' : '✓ Completed')}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="call-history-meta">
+                    <span>
+                      <Clock size={11} /> {durLabel}
+                    </span>
+                    <span>•</span>
+                    <span>
+                      {lang === 'ta' ? 'தொடக்கம்: ' : 'Start: '}
+                      {item.startedAt ? new Date(item.startedAt).toLocaleString() : 'Recent'}
+                    </span>
+                    {item.endedAt && (
+                      <>
+                        <span>•</span>
+                        <span>
+                          {lang === 'ta' ? 'முடிவு: ' : 'End: '}
+                          {new Date(item.endedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </span>
+                      </>
+                    )}
+                    {Array.isArray(item.partners) && item.partners.length > 0 && (
+                      <>
+                        <span>•</span>
+                        <span>👥 {item.partners.join(', ')}</span>
+                      </>
+                    )}
+                  </div>
+                  {Array.isArray(item.chatMessages) && item.chatMessages.length > 0 && (
+                    <div className="call-history-chats">
+                      <MessageSquare size={11} style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <span>
+                        {item.chatMessages.slice(-2).map(m => `${m.sender}: ${m.text}`).join(' | ')}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* 2. Inline Class Attendance History Section */}
+      <div className="dashboard-card call-history-card">
+        <div className="chart-header-row" style={{ marginBottom: '12px' }}>
+          <div>
+            <h4 className="chart-title-main" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <CheckCircle2 size={17} style={{ color: '#34D399' }} />
+              <span>{lang === 'ta' ? 'கலந்து கொண்ட வகுப்புகள் & வருகை வரலாறு' : 'Class Attendance & Session History'}</span>
+            </h4>
+            <span className="chart-subtitle-text">
+              {lang === 'ta'
+                ? 'எந்த வகுப்பு, தொடங்கிய நேரம், பங்கேற்ற கால அளவு ஆகியவை இங்கே காணப்படும்.'
+                : 'Classes attended or completed with exact date, instructor, and time spent.'}
+            </span>
+          </div>
+          <button type="button" className="btn-logs-pill" onClick={() => setShowLogsModal(true)}>
+            <ListFilter size={13} />
+            <span>{lang === 'ta' ? 'தேடு / வடிகட்டு' : 'Filter All'}</span>
+          </button>
+        </div>
+
+        {filteredLogs.length === 0 ? (
+          <div className="call-history-empty">
+            {lang === 'ta'
+              ? 'வகுப்பு வருகைப் பதிவுகள் எதுவும் இல்லை.'
+              : 'No class attendance records yet. Join a class to track your attendance automatically.'}
+          </div>
+        ) : (
+          <div className="attendance-history-table-wrapper">
+            <table className="attendance-history-table">
+              <thead>
+                <tr>
+                  <th>{lang === 'ta' ? 'வகுப்பு' : 'Class'}</th>
+                  <th>{lang === 'ta' ? 'ஆசிரியர்' : 'Teacher'}</th>
+                  <th>{lang === 'ta' ? 'தேதி & நேரம்' : 'Date & Start'}</th>
+                  <th>{lang === 'ta' ? 'கால அளவு' : 'Duration'}</th>
+                  <th>{lang === 'ta' ? 'நிலை' : 'Status'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredLogs.slice(0, 10).map((log) => (
+                  <tr key={log.id}>
+                    <td style={{ fontWeight: 600 }}>{log.className || log.classTitle}</td>
+                    <td style={{ color: 'var(--text-muted)' }}>{log.instructor || 'NITHYA Master'}</td>
+                    <td>{log.joinedAt ? new Date(log.joinedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : (log.date || log.session_date || 'Today')}</td>
+                    <td>{log.durationMinutes || Math.max(1, Math.round((log.durationSeconds || 0) / 60))} mins</td>
+                    <td>
+                      <span className="attendance-verified-chip">
+                        ✓ {log.status || 'Verified'}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {/* 3. Weekly Charts Split Grid */}
       <div className="charts-split-grid">
         {/* Card 1: Practice Overview Bar Chart (Mon-Sun) */}
         <div className="dashboard-card chart-box-card">
@@ -257,7 +431,7 @@ export default function AttendanceProgressSection({ user, attendanceLogs = [], l
             <div className="sheet-drag-handle"></div>
 
             <div className="modal-header-bar">
-              <div className="flex items-center gap-2">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <ShieldCheck size={18} className="text-green" />
                 <h3 className="modal-title-bold">
                   {lang === 'ta' ? 'சரிபார்க்கப்பட்ட வருகைப் பதிவு' : 'Verified Attendance Records'}
@@ -268,61 +442,60 @@ export default function AttendanceProgressSection({ user, attendanceLogs = [], l
               </button>
             </div>
 
-            {/* Search & Filter Bar */}
-            <div className="flex items-center gap-2 mb-3 pt-2">
-              <div className="relative flex-1">
-                <Search size={14} className="absolute left-2.5 top-2.5 text-muted pointer-events-none" />
+            <div className="attendance-modal-search-row">
+              <div className="attendance-search-input-wrap">
+                <Search size={14} className="attendance-search-icon" />
                 <input
                   type="text"
                   placeholder={lang === 'ta' ? 'வகுப்பு அல்லது ஆசிரியர் பெயர் தேட...' : 'Search class or instructor...'}
                   value={logSearchQuery}
                   onChange={(e) => setLogSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-subtle bg-card outline-none"
+                  className="attendance-search-input"
                 />
               </div>
               <input
                 type="date"
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
-                className="text-xs px-2.5 py-1.5 rounded-xl border border-subtle bg-card outline-none text-muted"
+                className="attendance-date-input"
                 title="Filter by date"
               />
               {(logSearchQuery || dateFilter) && (
                 <button
                   type="button"
                   onClick={() => { setLogSearchQuery(''); setDateFilter(''); }}
-                  className="text-xs px-2 py-1 text-primary font-bold cursor-pointer hover:underline"
+                  className="ya-btn ya-btn--soft"
                 >
                   {lang === 'ta' ? 'அழி' : 'Clear'}
                 </button>
               )}
             </div>
 
-            <div className="attendance-history-table-wrapper max-h-64 overflow-y-auto">
+            <div className="attendance-history-table-wrapper">
               {filteredLogs.length === 0 ? (
-                <div className="text-center py-6 text-xs text-muted">
+                <div style={{ textAlign: 'center', padding: '24px 12px', fontSize: '12.5px', color: 'var(--text-muted)' }}>
                   {lang === 'ta' ? 'பொருந்தும் வருகைப் பதிவுகள் எதுவும் இல்லை.' : 'No matching attendance logs found.'}
                 </div>
               ) : (
-                <table className="w-full text-left text-xs border-collapse">
+                <table className="attendance-history-table">
                   <thead>
-                    <tr className="border-b border-subtle text-muted">
-                      <th className="py-2 px-1">{lang === 'ta' ? 'வகுப்பு' : 'Class'}</th>
-                      <th className="py-2 px-1">{lang === 'ta' ? 'ஆசிரியர்' : 'Teacher'}</th>
-                      <th className="py-2 px-1">{lang === 'ta' ? 'தேதி' : 'Date'}</th>
-                      <th className="py-2 px-1">{lang === 'ta' ? 'நேரம்' : 'Duration'}</th>
-                      <th className="py-2 px-1">{lang === 'ta' ? 'நிலை' : 'Status'}</th>
+                    <tr>
+                      <th>{lang === 'ta' ? 'வகுப்பு' : 'Class'}</th>
+                      <th>{lang === 'ta' ? 'ஆசிரியர்' : 'Teacher'}</th>
+                      <th>{lang === 'ta' ? 'தேதி' : 'Date'}</th>
+                      <th>{lang === 'ta' ? 'நேரம்' : 'Duration'}</th>
+                      <th>{lang === 'ta' ? 'நிலை' : 'Status'}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredLogs.map((log) => (
-                      <tr key={log.id} className="border-b border-subtle">
-                        <td className="py-2 px-1 font-semibold">{log.className || log.classTitle}</td>
-                        <td className="py-2 px-1 text-muted">{log.instructor || 'NITHYA Master'}</td>
-                        <td className="py-2 px-1">{log.date || log.session_date || 'Today'}</td>
-                        <td className="py-2 px-1">{log.durationMinutes || Math.round((log.durationSeconds || 0) / 60)} mins</td>
-                        <td className="py-2 px-1">
-                          <span className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-green-subtle text-green font-medium">
+                      <tr key={log.id}>
+                        <td style={{ fontWeight: 600 }}>{log.className || log.classTitle}</td>
+                        <td style={{ color: 'var(--text-muted)' }}>{log.instructor || 'NITHYA Master'}</td>
+                        <td>{log.date || log.session_date || 'Today'}</td>
+                        <td>{log.durationMinutes || Math.round((log.durationSeconds || 0) / 60)} mins</td>
+                        <td>
+                          <span className="attendance-verified-chip">
                             ✓ {log.status || 'Verified'}
                           </span>
                         </td>
@@ -333,7 +506,7 @@ export default function AttendanceProgressSection({ user, attendanceLogs = [], l
               )}
             </div>
 
-            <div className="modal-actions-bar mt-4">
+            <div className="modal-actions-bar" style={{ marginTop: '14px' }}>
               <button type="button" className="btn-modal-cancel" onClick={() => setShowLogsModal(false)}>
                 {lang === 'ta' ? 'மூடு' : 'Close'}
               </button>

@@ -25,7 +25,9 @@ import {
   ChevronUp,
   Briefcase,
   Award,
-  Phone
+  Phone,
+  Palette,
+  Clock
 } from 'lucide-react';
 import { audioEngine } from '../utils/audioEngine';
 import { CURRENT_APP_VERSION, CURRENT_BUILD_NUMBER, triggerApkDownload } from './InAppUpdateBanner';
@@ -33,18 +35,29 @@ import { TimedUndoAction } from './TimedUndoAction';
 import { FloatingInput } from './FloatingInput';
 import { apiFetch } from '../utils/api';
 import { DEFAULT_USER } from '../utils/storage';
+import {
+  getCurrentAccount,
+  clearActiveSession,
+  updateAccountProfile,
+  deleteUserAccount,
+  verifyPasswordForDeletion
+} from '../utils/accounts';
 
 export default function ProfileSection({ 
   user, 
   onUpdateUser, 
   onNavigateAdmin, 
   onNavigateHome,
+  onNavigateHistory,
+  theme,
+  setTheme,
   showToast, 
   lang = 'en' 
 }) {
   const [activeTab, setActiveTab] = useState('Personal Info');
   const [isEditing, setIsEditing] = useState(false);
   const [showReleaseMenu, setShowReleaseMenu] = useState(false);
+  const editSnapshotRef = React.useRef(null);
   const [remoteUpdate, setRemoteUpdate] = useState(null);
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
   const [isUpdatingApp, setIsUpdatingApp] = useState(false);
@@ -56,10 +69,41 @@ export default function ProfileSection({
   const [deleteError, setDeleteError] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [countdownActive, setCountdownActive] = useState(false);
+
+  // Preference Toggle State (Wi-Fi Only)
+  const [wifiOnly, setWifiOnly] = useState(() => {
+    try {
+      return localStorage.getItem('nithya_wifi_only') !== 'false';
+    } catch (_) {
+      return true;
+    }
+  });
+
+  const handleToggleWifiOnly = () => {
+    const next = !wifiOnly;
+    setWifiOnly(next);
+    try {
+      localStorage.setItem('nithya_wifi_only', String(next));
+    } catch (_) {}
+    if (showToast) {
+      showToast(
+        next
+          ? (lang === 'ta' ? 'Wi-Fi மட்டும் விருப்பம் இயக்கப்பட்டது ✓' : 'Wi-Fi Only Uploads Enabled ✓')
+          : (lang === 'ta' ? 'மொபைல் டேட்டாவும் அனுமதிக்கப்பட்டது' : 'Mobile Data & Wi-Fi Allowed'),
+        '',
+        'info'
+      );
+    }
+  };
+
+  const currentAccount = getCurrentAccount();
+
   const [formData, setFormData] = useState({
-    name: user?.name || (user?.role === 'trainer' ? 'NITHYA Master' : 'Yoga Student'),
-    email: user?.email || '',
-    phone: user?.phone || '',
+    name: currentAccount?.name || user?.name || (user?.role === 'trainer' ? 'NITHYA Master' : 'Yoga Student'),
+    username: currentAccount?.username || user?.username || '',
+    email: currentAccount?.email || user?.email || '',
+    phone: currentAccount?.phone || user?.phone || '',
+    proofId: currentAccount?.proofId || user?.proofId || '',
     age: user?.age || 28,
     profession: user?.profession || '',
     experienceLevel: user?.experienceLevel || user?.level || 'Beginner',
@@ -67,20 +111,20 @@ export default function ProfileSection({
     bio: user?.bio || '',
     goal: user?.goal || 'Better Health & Peace',
     joined: user?.joined || new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
-    avatar: user?.avatar || ''
+    avatar: currentAccount?.avatar || user?.avatar || ''
   });
 
   const profileTabs = ['Personal Info', 'Preferences', 'Settings'];
 
-  // Check remote version when visiting settings
+  // Silently refresh available version badge when visiting Settings without noisy loading/toast
   useEffect(() => {
     if (activeTab === 'Settings') {
-      handleCheckUpdates();
+      handleCheckUpdates(true);
     }
   }, [activeTab]);
 
-  const handleCheckUpdates = async () => {
-    setIsCheckingUpdate(true);
+  const handleCheckUpdates = async (silent = false) => {
+    if (!silent) setIsCheckingUpdate(true);
     try {
       let data = null;
       // 1. Try local / current domain version.json
@@ -99,7 +143,7 @@ export default function ProfileSection({
 
       if (data) {
         setRemoteUpdate(data);
-        if (showToast) {
+        if (!silent && showToast) {
           showToast(
             lang === 'ta' ? 'அப்டேட் சரிபார்க்கப்பட்டது ✓' : 'Update Check Completed ✓',
             lang === 'ta' ? `கிடைக்கக்கூடிய பதிப்பு: v${data.version}` : `Available Version: v${data.version}`,
@@ -110,7 +154,7 @@ export default function ProfileSection({
     } catch (e) {
       console.warn('Update check failed:', e);
     } finally {
-      setIsCheckingUpdate(false);
+      if (!silent) setIsCheckingUpdate(false);
     }
   };
 
@@ -204,17 +248,13 @@ export default function ProfileSection({
     }, 500);
   };
 
-  // Log Out and Redirect to Home Page
+  // Log Out and Redirect to Auth Gate
   const handleLogout = () => {
+    clearActiveSession();
     try {
-      localStorage.removeItem('nithya_admin_token');
-      localStorage.removeItem('nithya_teacher_token');
-      localStorage.removeItem('nithya_auth_token');
       localStorage.removeItem('nithya_member');
-      localStorage.removeItem('nithya_student_session');
       localStorage.removeItem('nithya_trainer_id');
       localStorage.removeItem('nithya_trainer_profile');
-      localStorage.setItem('nithya_active_role', 'student');
       localStorage.setItem('nithya_active_tab', 'home');
     } catch (_) {}
 
@@ -226,6 +266,9 @@ export default function ProfileSection({
         isInstructor: false
       });
     }
+    try {
+      window.dispatchEvent(new Event('nithya-auth-changed'));
+    } catch (_) {}
 
     if (showToast) {
       showToast(
@@ -248,14 +291,18 @@ export default function ProfileSection({
   const handleStartDeleteCountdown = (e) => {
     if (e) e.preventDefault();
     setDeleteError('');
-    const isTrainerOrAdmin = Boolean(
-      localStorage.getItem('nithya_admin_token') ||
-      localStorage.getItem('nithya_teacher_token') ||
-      user?.role === 'trainer'
-    );
-
-    if (isTrainerOrAdmin && !deletePassword.trim()) {
-      setDeleteError(lang === 'ta' ? 'தயவுசெய்து உங்கள் கடவுச்சொல்லை உள்ளிடவும்.' : 'Please enter your password to confirm account deletion.');
+    const targetEmail = currentAccount?.email || formData.email || user?.email || '';
+    const check = verifyPasswordForDeletion({
+      identifier: targetEmail,
+      email: targetEmail,
+      password: deletePassword
+    });
+    if (!check.ok) {
+      setDeleteError(
+        lang === 'ta'
+          ? 'கடவுச்சொல் தவறானது அல்லது 6 எழுத்துகளுக்குக் குறைவாக உள்ளது.'
+          : check.error
+      );
       return;
     }
 
@@ -267,52 +314,12 @@ export default function ProfileSection({
     setDeleteError('');
 
     try {
-      const isTrainerOrAdmin = Boolean(
-        localStorage.getItem('nithya_admin_token') ||
-        localStorage.getItem('nithya_teacher_token') ||
-        user?.role === 'trainer'
-      );
-
-      if (isTrainerOrAdmin) {
-        const token = localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token');
-        const res = await apiFetch('/api/admin/delete-account', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-          },
-          body: JSON.stringify({
-            password: deletePassword.trim()
-          })
-        }).catch(async () => {
-          return await apiFetch('/api/trainer/delete-account', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-            },
-            body: JSON.stringify({ password: deletePassword.trim() })
-          });
-        });
-
-        if (res && res.error) {
-          throw new Error(res.error);
-        }
-      }
-
-      // Purge all user tokens and data locally
-      try {
-        localStorage.removeItem('nithya_admin_token');
-        localStorage.removeItem('nithya_teacher_token');
-        localStorage.removeItem('nithya_auth_token');
-        localStorage.removeItem('nithya_member');
-        localStorage.removeItem('nithya_student_session');
-        localStorage.removeItem('nithya_trainer_id');
-        localStorage.removeItem('nithya_trainer_profile');
-        localStorage.removeItem('nithya_live_participants');
-        localStorage.setItem('nithya_active_role', 'student');
-        localStorage.setItem('nithya_active_tab', 'home');
-      } catch (_) {}
+      const targetEmail = currentAccount?.email || formData.email || user?.email || '';
+      await deleteUserAccount({
+        identifier: targetEmail,
+        email: targetEmail,
+        password: deletePassword.trim()
+      });
 
       if (onUpdateUser) {
         onUpdateUser({
@@ -330,19 +337,10 @@ export default function ProfileSection({
       if (showToast) {
         showToast(
           lang === 'ta' ? 'கணக்கு நிரந்தரமாக நீக்கப்பட்டது ✓' : 'Account Permanently Deleted ✓',
-          lang === 'ta' ? 'உங்கள் கணக்கு விவரங்கள் அனைத்தும் அழிக்கப்பட்டன.' : 'All user data and records have been purged.',
+          lang === 'ta' ? 'மீண்டும் புதிய கணக்கை உருவாக்கலாம் அல்லது உள்நுழையலாம்.' : 'Returned to Sign In / Create Account screen.',
           'success'
         );
       }
-
-      setTimeout(() => {
-        if (onNavigateHome) {
-          onNavigateHome();
-        } else if (typeof window !== 'undefined') {
-          window.location.hash = '';
-          window.location.reload();
-        }
-      }, 400);
     } catch (err) {
       setDeleteError(err.message || (lang === 'ta' ? 'கணக்கை நீக்குவதில் பிழை ஏற்பட்டது.' : 'Failed to delete account.'));
       setCountdownActive(false);
@@ -357,8 +355,10 @@ export default function ProfileSection({
       setFormData(prev => ({
         ...prev,
         name: user.name || prev.name,
+        username: user.username !== undefined ? user.username : prev.username,
         email: user.email !== undefined ? user.email : prev.email,
         phone: user.phone !== undefined ? user.phone : prev.phone,
+        proofId: user.proofId || prev.proofId,
         age: user.age || prev.age,
         profession: user.profession !== undefined ? user.profession : prev.profession,
         experienceLevel: user.experienceLevel || user.level || prev.experienceLevel,
@@ -400,9 +400,11 @@ export default function ProfileSection({
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           const compressed = canvas.toDataURL('image/jpeg', 0.85);
           setFormData(prev => ({ ...prev, avatar: compressed }));
+          updateAccountProfile({ avatar: compressed });
           if (onUpdateUser) onUpdateUser({ avatar: compressed });
         } catch (_) {
           setFormData(prev => ({ ...prev, avatar: rawUrl }));
+          updateAccountProfile({ avatar: rawUrl });
           if (onUpdateUser) onUpdateUser({ avatar: rawUrl });
         }
       };
@@ -415,16 +417,53 @@ export default function ProfileSection({
     reader.readAsDataURL(file);
   };
 
+  // Quietly persist actual text edits without firing false "Profile Updated" toasts when idle
+  React.useEffect(() => {
+    if (!isEditing) return;
+    const snap = editSnapshotRef.current;
+    const hasChanged = snap && (
+      snap.name !== formData.name ||
+      snap.username !== formData.username ||
+      snap.email !== formData.email ||
+      Number(snap.age) !== Number(formData.age) ||
+      snap.goal !== formData.goal
+    );
+    if (!hasChanged) return;
+    const timer = setTimeout(() => {
+      updateAccountProfile({
+        name: formData.name,
+        username: formData.username,
+        age: formData.age,
+        goal: formData.goal
+      });
+      if (onUpdateUser) onUpdateUser(formData, { silent: true });
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [isEditing, formData.name, formData.username, formData.email, formData.age, formData.goal]);
+
   const handleRemovePhoto = () => {
     setFormData(prev => ({ ...prev, avatar: '' }));
+    updateAccountProfile({ avatar: '' });
     if (onUpdateUser) {
-      onUpdateUser({ avatar: '' });
+      onUpdateUser({ avatar: '' }, { silent: true });
     }
   };
 
   const handleSave = (e) => {
     e.preventDefault();
-    if (onUpdateUser) onUpdateUser(formData);
+    const snap = editSnapshotRef.current;
+    const hasChanged = !snap || (
+      snap.name !== formData.name ||
+      snap.username !== formData.username ||
+      snap.email !== formData.email ||
+      Number(snap.age) !== Number(formData.age) ||
+      snap.goal !== formData.goal
+    );
+    if (hasChanged) {
+      updateAccountProfile(formData);
+      if (onUpdateUser) onUpdateUser(formData);
+    }
+    editSnapshotRef.current = null;
     setIsEditing(false);
   };
 
@@ -436,11 +475,36 @@ export default function ProfileSection({
           <User size={18} className="text-violet" />
           <span>{lang === 'ta' ? 'சுயவிவரம்' : 'Profile'}</span>
         </h3>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          {onNavigateHistory && (
+            <button
+              type="button"
+              className="btn-edit-profile-pill"
+              onClick={onNavigateHistory}
+              title={lang === 'ta' ? 'வகுப்பு & நேரலை வரலாறு' : 'Class & Live History'}
+            >
+              <Clock size={13} />
+              <span>{lang === 'ta' ? 'வரலாறு' : 'History'}</span>
+            </button>
+          )}
           <button 
             type="button" 
             className="btn-edit-profile-pill"
-            onClick={() => setIsEditing(!isEditing)}
+            onClick={() => {
+              if (!isEditing) {
+                editSnapshotRef.current = {
+                  name: formData.name,
+                  username: formData.username,
+                  email: formData.email,
+                  age: formData.age,
+                  goal: formData.goal
+                };
+                setIsEditing(true);
+              } else {
+                editSnapshotRef.current = null;
+                setIsEditing(false);
+              }
+            }}
           >
             {isEditing ? <X size={13} /> : <Edit3 size={13} />}
             <span>
@@ -528,23 +592,23 @@ export default function ProfileSection({
           <div className="form-grid-2col">
             <div className="edit-field-group">
               <label className="field-key-label">{lang === 'ta' ? 'பெயர்:' : 'Full Name:'}</label>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 className="input-field-custom"
-                value={formData.name} 
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })} 
-                required 
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                required
               />
             </div>
 
             <div className="edit-field-group">
               <label className="field-key-label">{lang === 'ta' ? 'தொழில் / பணி:' : 'Profession / Role:'}</label>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 className="input-field-custom"
                 placeholder={lang === 'ta' ? 'எ.கா. ஆசிரியர், மென்பொறியாளர்...' : 'e.g. Instructor, Designer, Student'}
-                value={formData.profession} 
-                onChange={(e) => setFormData({ ...formData, profession: e.target.value })} 
+                value={formData.profession}
+                onChange={(e) => setFormData({ ...formData, profession: e.target.value })}
               />
             </div>
           </div>
@@ -552,23 +616,23 @@ export default function ProfileSection({
           <div className="form-grid-2col">
             <div className="edit-field-group">
               <label className="field-key-label">{lang === 'ta' ? 'மின்னஞ்சல்:' : 'Email:'}</label>
-              <input 
-                type="email" 
+              <input
+                type="email"
                 className="input-field-custom"
                 placeholder="you@example.com"
-                value={formData.email} 
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })} 
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               />
             </div>
 
             <div className="edit-field-group">
               <label className="field-key-label">{lang === 'ta' ? 'மொபைல் எண்:' : 'Phone:'}</label>
-              <input 
-                type="tel" 
+              <input
+                type="tel"
                 className="input-field-custom"
                 placeholder="+91 ..."
-                value={formData.phone} 
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })} 
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               />
             </div>
           </div>
@@ -590,11 +654,11 @@ export default function ProfileSection({
 
             <div className="edit-field-group">
               <label className="field-key-label">{lang === 'ta' ? 'வயது:' : 'Age:'}</label>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 className="input-field-custom"
-                value={formData.age} 
-                onChange={(e) => setFormData({ ...formData, age: Number(e.target.value) })} 
+                value={formData.age}
+                onChange={(e) => setFormData({ ...formData, age: Number(e.target.value) })}
               />
             </div>
           </div>
@@ -602,22 +666,22 @@ export default function ProfileSection({
           <div className="form-grid-2col">
             <div className="edit-field-group">
               <label className="field-key-label">{lang === 'ta' ? 'சிறப்புப் பயிற்சி:' : 'Specialization:'}</label>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 className="input-field-custom"
                 placeholder={lang === 'ta' ? 'ஹத யோகா, பிராணாயாமம்...' : 'Hatha, Pranayama, Meditation...'}
-                value={formData.specialization} 
-                onChange={(e) => setFormData({ ...formData, specialization: e.target.value })} 
+                value={formData.specialization}
+                onChange={(e) => setFormData({ ...formData, specialization: e.target.value })}
               />
             </div>
 
             <div className="edit-field-group">
               <label className="field-key-label">{lang === 'ta' ? 'இலக்கு:' : 'Wellness Goal:'}</label>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 className="input-field-custom"
-                value={formData.goal} 
-                onChange={(e) => setFormData({ ...formData, goal: e.target.value })} 
+                value={formData.goal}
+                onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
               />
             </div>
           </div>
@@ -637,9 +701,9 @@ export default function ProfileSection({
             <button type="button" className="btn-modal-cancel" onClick={() => setIsEditing(false)}>
               {lang === 'ta' ? 'ரத்து' : 'Cancel'}
             </button>
-            <button type="submit" className="btn-modal-save">
+            <button type="submit" className="ya-btn ya-btn--primary text-xs px-4 py-2 cursor-pointer font-bold rounded-xl flex items-center gap-1.5 shadow-md shadow-primary/20">
               <Check size={14} />
-              <span>{lang === 'ta' ? 'சேமிக்கவும் (Save)' : 'Save Profile'}</span>
+              <span>{lang === 'ta' ? 'சுயவிவரம் சேமிக்க' : 'Save Profile'}</span>
             </button>
           </div>
         </form>
@@ -647,6 +711,68 @@ export default function ProfileSection({
         /* Tab Content Switching */
         activeTab === 'Settings' ? (
           <div className="profile-settings-view flex flex-col gap-4 p-2 w-full max-w-full">
+            {/* Appearance & Wellness Theme Selector inside Settings */}
+            <div className="profile-settings-box is-portal" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '10px' }}>
+              <div style={{ minWidth: 0 }}>
+                <strong className="profile-settings-heading" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <Palette size={16} style={{ color: '#C084FC' }} />
+                  <span>{lang === 'ta' ? 'ஆப் தோற்றம் & வண்ண தீம்' : 'App Appearance & Color Theme'}</span>
+                </strong>
+                <span className="profile-settings-sub">
+                  {lang === 'ta' ? 'உங்களுக்குப் பிடித்த யோகா வண்ண அமைப்பைத் தேர்ந்தெடுக்கவும்' : 'Choose your visual theme (Lavender, Emerald, Sunset, Astral, Obsidian)'}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: 'light', label: '🌸 Lavender' },
+                  { id: 'emerald', label: '🌿 Emerald' },
+                  { id: 'sunset', label: '🌅 Sunset' },
+                  { id: 'midnight', label: '🌌 Astral' },
+                  { id: 'dark', label: '🌑 Obsidian' }
+                ].map((opt) => {
+                  const currentTheme = theme || (typeof document !== 'undefined' ? document.documentElement.getAttribute('data-theme') : 'light') || 'light';
+                  const active = currentTheme === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`ya-btn text-xs ${active ? 'ya-btn--primary' : 'ya-btn--soft'}`}
+                      onClick={() => {
+                        if (setTheme) setTheme(opt.id);
+                        try {
+                          localStorage.setItem('nithya_theme', JSON.stringify(opt.id));
+                          document.documentElement.setAttribute('data-theme', opt.id);
+                        } catch (_) {}
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {onNavigateHistory && (
+              <div className="profile-settings-box is-portal">
+                <div style={{ minWidth: 0 }}>
+                  <strong className="profile-settings-heading" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Clock size={16} style={{ color: '#38BDF8' }} />
+                    <span>{lang === 'ta' ? 'வகுப்பு & நேரலை கால் வரலாறு' : 'Class & Live Call History'}</span>
+                  </strong>
+                  <span className="profile-settings-sub">
+                    {lang === 'ta' ? 'கலந்து கொண்ட வகுப்புகள், நேரம் மற்றும் கால அளவைப் பார்க்கவும்' : 'Review attended classes, start/end timestamps & duration'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="ya-btn ya-btn--soft"
+                  onClick={onNavigateHistory}
+                >
+                  {lang === 'ta' ? 'வரலாறு காண்க →' : 'View History →'}
+                </button>
+              </div>
+            )}
+
             {/* App Version & Interactive Release Popover Card (Click "Latest Release" badge to open options) */}
             <div className="relative p-4 rounded-xl border border-primary/20 bg-primary/5 flex flex-col gap-3 w-full max-w-full box-border">
               <div className="flex items-center justify-between flex-wrap gap-2 w-full">
@@ -658,8 +784,8 @@ export default function ProfileSection({
                     <h4 className="text-xs font-black text-heading uppercase tracking-wide truncate m-0">
                       {lang === 'ta' ? 'ஆப் பதிப்பு & புதுப்பிப்புகள்' : 'App Version & Releases'}
                     </h4>
-                    <span className="text-[11px] text-muted font-medium block truncate">
-                      {lang === 'ta' ? 'தற்போதைய பதிப்பு:' : 'Installed Version:'} <strong className="text-heading">v{CURRENT_APP_VERSION}</strong>
+                    <span className="profile-settings-sub">
+                      {lang === 'ta' ? 'தற்போதைய பதிப்பு:' : 'Installed Version:'} <strong>v{CURRENT_APP_VERSION}</strong>
                     </span>
                   </div>
                 </div>
@@ -670,6 +796,7 @@ export default function ProfileSection({
                   onClick={() => setShowReleaseMenu(prev => !prev)}
                   aria-expanded={showReleaseMenu}
                   className="release-badge-toggle-btn"
+                  data-testid="release-toggle-btn"
                   title={lang === 'ta' ? 'அப்டேட் விருப்பங்களைத் திறக்க கிளிக் செய்யவும்' : 'Click to open release & update options'}
                 >
                   <span>
@@ -683,7 +810,7 @@ export default function ProfileSection({
 
               {/* Collapsible Release Options Popover (Shown ONLY when user clicks Latest Release arrow) */}
               {showReleaseMenu && (
-                <div className="release-popover-panel ya-reveal">
+                <div className="release-popover-panel ya-reveal" data-testid="release-popover-panel">
                   {remoteUpdate?.notesTa && (
                     <div className="release-notes-box">
                       <span className="release-notes-title">
@@ -697,13 +824,13 @@ export default function ProfileSection({
                     <button
                       type="button"
                       className="release-action-btn"
-                      onClick={handleCheckUpdates}
+                      onClick={() => handleCheckUpdates(false)}
                       disabled={isCheckingUpdate}
                     >
                       <RefreshCw size={13} className={isCheckingUpdate ? 'animate-spin' : ''} />
                       <span>
-                        {isCheckingUpdate 
-                          ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...') 
+                        {isCheckingUpdate
+                          ? (lang === 'ta' ? 'சரிபார்க்கிறது...' : 'Checking...')
                           : (lang === 'ta' ? 'அப்டேட்களைச் சரிபார்' : 'Check for Updates')}
                       </span>
                     </button>
@@ -716,8 +843,8 @@ export default function ProfileSection({
                     >
                       <RefreshCw size={13} className={isUpdatingApp ? 'animate-spin' : ''} />
                       <span>
-                        {isUpdatingApp 
-                          ? (lang === 'ta' ? 'அப்டேட் ஆகிறது...' : 'Updating...') 
+                        {isUpdatingApp
+                          ? (lang === 'ta' ? 'அப்டேட் ஆகிறது...' : 'Updating...')
                           : (lang === 'ta' ? 'அப்டேட் நவ் (Update Now)' : 'Update Now')}
                       </span>
                     </button>
@@ -753,39 +880,43 @@ export default function ProfileSection({
               )}
             </div>
 
-            {/* Test Reminder Sound */}
-            <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between gap-2">
-              <div>
-                <strong className="text-xs text-heading block">
-                  {lang === 'ta' ? 'அலாரம் ஒலி சோதனை' : 'Test Reminder Sound'}
-                </strong>
-                <span className="text-[11px] text-muted">
-                  {lang === 'ta' ? 'அலாரம் சரியாக வேலை செய்கிறதா என சோதிக்க' : 'Check if bell chime rings clearly'}
-                </span>
+            {/* Quick Actions: Reset Web Cache & Test Reminder Sound */}
+            <div className="profile-quick-actions-grid">
+              <div className="profile-quick-action-tile">
+                <div>
+                  <strong className="profile-settings-heading">{lang === 'ta' ? 'ஆப் கேச் (Cache) ரீசெட்' : 'Reset Web Cache'}</strong>
+                  <span className="profile-settings-sub">{lang === 'ta' ? 'சமீபத்திய மாற்றங்களைப் பெற' : 'Fetch freshest assets immediately'}</span>
+                </div>
+                <button type="button" className="ya-btn ya-btn--soft" onClick={handleClearCache}>
+                  {lang === 'ta' ? 'ரீசெட்' : 'Clear'}
+                </button>
               </div>
-              <button
-                type="button"
-                className="ya-btn ya-btn--soft text-xs px-3 py-1.5 cursor-pointer text-primary shrink-0"
-                onClick={() => audioEngine.playAlarmChime()}
-              >
-                🔔 {lang === 'ta' ? 'ஒலி எழுப்பு' : 'Play Bell'}
-              </button>
+
+              <div className="profile-quick-action-tile">
+                <div>
+                  <strong className="profile-settings-heading">{lang === 'ta' ? 'அலாரம் ஒலி சோதனை' : 'Test Reminder Sound'}</strong>
+                  <span className="profile-settings-sub">{lang === 'ta' ? 'அலாரம் சத்தத்தைச் சோதிக்க' : 'Check if bell chime rings'}</span>
+                </div>
+                <button type="button" className="ya-btn ya-btn--soft" onClick={() => audioEngine.playAlarmChime()}>
+                  🔔 {lang === 'ta' ? 'ஒலி எழுப்பு' : 'Play Bell'}
+                </button>
+              </div>
             </div>
 
             {/* Instructor & Admin Portal Card */}
-            <div className="p-4 rounded-xl border border-violet-500/30 bg-violet-500/10 flex items-center justify-between flex-wrap gap-3">
-              <div className="min-w-0">
-                <strong className="text-xs text-heading flex items-center gap-1.5 text-violet-700 dark:text-violet-300 font-bold">
-                  <ShieldCheck size={16} className="text-violet-600 dark:text-violet-400 shrink-0" />
+            <div className="profile-settings-box is-portal">
+              <div style={{ minWidth: 0 }}>
+                <strong className="profile-settings-heading" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <ShieldCheck size={16} style={{ color: '#A78BFA' }} />
                   <span>{lang === 'ta' ? 'யோகா பயிற்றுநர் & அட்மின் போர்ட்டல்' : 'Instructor & Admin Portal'}</span>
                 </strong>
-                <span className="text-[11px] text-muted block mt-0.5">
-                  {lang === 'ta' ? 'புதிய நேரலை வகுப்பை உருவாக்க மற்றும் நிர்வகிக்க உள்நுழையவும்' : 'Sign in or register to create and host live sessions'}
+                <span className="profile-settings-sub">
+                  {lang === 'ta' ? 'புதிய நேரலை வகுப்பை உருவாக்க மற்றும் நிர்வகிக்க உள்நுழையவும்' : 'Sign in or manage live rooms & registered accounts'}
                 </span>
               </div>
               <button
                 type="button"
-                className="ya-btn ya-btn--primary text-xs px-3.5 py-2 cursor-pointer font-bold shrink-0 shadow-md shadow-violet-500/20"
+                className="ya-btn ya-btn--primary"
                 onClick={() => {
                   if (onNavigateAdmin) {
                     onNavigateAdmin();
@@ -797,30 +928,30 @@ export default function ProfileSection({
                   }
                 }}
               >
-                {lang === 'ta' ? 'அட்மின் போர்ட்டல் ➡️' : 'Open Admin Portal ➡️'}
+                {lang === 'ta' ? 'அட்மின் போர்ட்டல் →' : 'Open Admin Portal →'}
               </button>
             </div>
 
             {/* Account Management & Security Zone */}
-            <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/5 flex flex-col gap-3">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <div className="min-w-0">
-                  <strong className="text-xs text-heading flex items-center gap-1.5 text-rose-700 dark:text-rose-300 font-bold">
-                    <User size={16} className="text-rose-600 dark:text-rose-400 shrink-0" />
+            <div className="profile-settings-box is-danger">
+              <div className="profile-settings-row-top">
+                <div style={{ minWidth: 0 }}>
+                  <strong className="profile-settings-heading" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#FB7185' }}>
+                    <User size={16} />
                     <span>{lang === 'ta' ? 'கணக்கு மேலாண்மை & பாதுகாப்பு' : 'Account Management & Security'}</span>
                   </strong>
-                  <span className="text-[11px] text-muted block mt-0.5">
-                    {lang === 'ta' 
-                      ? 'கணக்கிலிருந்து வெளியேறலாம் அல்லது உங்கள் கணக்கை நிரந்தரமாக நீக்கலாம்' 
-                      : 'Sign out of your session or permanently delete your account and data'}
+                  <span className="profile-settings-sub">
+                    {lang === 'ta'
+                      ? 'கணக்கிலிருந்து வெளியேறலாம் அல்லது கணக்கை நீக்கலாம்'
+                      : 'Sign out of your session or permanently delete your account'}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="profile-update-actions-row">
                   <button
                     type="button"
                     onClick={() => setShowLogoutModal(true)}
-                    className="ya-btn ya-btn--soft text-xs px-3.5 py-2 flex items-center gap-1.5 cursor-pointer font-bold text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 border border-amber-500/30 rounded-xl transition-all"
+                    className="ya-btn ya-btn--soft"
                   >
                     <LogOut size={14} />
                     <span>{lang === 'ta' ? 'லாக் அவுட்' : 'Log Out'}</span>
@@ -834,7 +965,7 @@ export default function ProfileSection({
                       setCountdownActive(false);
                       setShowDeleteModal(true);
                     }}
-                    className="ya-btn text-xs px-3.5 py-2 flex items-center gap-1.5 cursor-pointer font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20 rounded-xl transition-all"
+                    className="ya-btn profile-btn-danger"
                   >
                     <Trash2 size={14} />
                     <span>{lang === 'ta' ? 'கணக்கை நீக்கு' : 'Delete Account'}</span>
@@ -845,33 +976,65 @@ export default function ProfileSection({
           </div>
         ) : activeTab === 'Preferences' ? (
           <div className="profile-preferences-view p-3 flex flex-col gap-3">
-            <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between">
-              <div>
+            {/* Upload Preferences (Wi-Fi Only) - Reference Image 3 */}
+            <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <strong className="text-xs text-heading block">
+                  {lang === 'ta' ? 'பதிவேற்ற விருப்பம் (Wi-Fi மட்டும்)' : 'Upload Preferences (Wi-Fi Only)'}
+                </strong>
+                <span className="text-[11px] text-muted block mt-0.5">
+                  {lang === 'ta' ? 'மொபைல் டேட்டாவைச் சேமிக்க Wi-Fi-ல் மட்டுமே மீடியா மற்றும் வருகைப் பதிவுகள் பதிவேற்றப்படும்' : 'Only upload logs, attendance and media when connected to Wi-Fi'}
+                </span>
+              </div>
+              <button
+                type="button"
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${wifiOnly ? 'bg-primary' : 'bg-slate-300 dark:bg-slate-700'}`}
+                role="switch"
+                aria-checked={wifiOnly}
+                onClick={handleToggleWifiOnly}
+                title="Toggle Wi-Fi Only Uploads"
+              >
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${wifiOnly ? 'translate-x-5' : 'translate-x-0'}`}
+                />
+              </button>
+            </div>
+
+            {/* Auto Update Notification */}
+            <div className="p-3.5 rounded-xl border border-subtle bg-card flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
                 <strong className="text-xs text-heading block">
                   {lang === 'ta' ? 'தானியங்கி அப்டேட் அறிவிப்பு' : 'Auto Update Notification'}
                 </strong>
-                <span className="text-[11px] text-muted">
+                <span className="text-[11px] text-muted block mt-0.5">
                   {lang === 'ta' ? 'புதிய மாற்றங்கள் வந்தால் திரையில் உடனடியாகத் தெரிவிக்கும்' : 'Notify when a new version is pushed to GitHub'}
                 </span>
               </div>
-              <span className="text-xs font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                {lang === 'ta' ? 'இயக்கப்பட்டுள்ளது' : 'Enabled'}
+              <span className="text-xs font-bold text-emerald-600 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 shrink-0">
+                {lang === 'ta' ? 'இயக்கப்பட்டுள்ளது ✓' : 'Enabled ✓'}
               </span>
             </div>
           </div>
         ) : (
           /* Profile Details & Quote Box Flex Row (Personal & Professional Info) */
           <div className="profile-content-split">
-            {/* Left: Personal + Professional Info Key-Values */}
+            {/* Left: Personal + Professional Info Key-Values & Verified Proof */}
             <div className="profile-details-list">
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'பெயர்:' : 'Name:'}</span>
                 <strong className="field-val-text">{formData.name}</strong>
               </div>
 
+              {formData.username && (
+                <div className="detail-field-row">
+                  <span className="field-key-label">{lang === 'ta' ? 'பயனர் பெயர்:' : 'Username:'}</span>
+                  <strong className="field-val-text font-mono">@{formData.username}</strong>
+                </div>
+              )}
+
               <div className="detail-field-row">
                 <span className="field-key-label">{lang === 'ta' ? 'தொழில்:' : 'Profession:'}</span>
-                <span className="field-val-text">{formData.profession || (lang === 'ta' ? 'சேர்க்கப்படவில்லை' : 'Not set — tap Edit')}</span>
+                <span className="field-val-text">{formData.profession || (lang === 'ta' ? 'சேர்க்கப்படவில்லை — திருத்து' : 'Not set — tap Edit')}</span>
               </div>
 
               <div className="detail-field-row">
@@ -892,7 +1055,17 @@ export default function ProfileSection({
               {formData.phone && (
                 <div className="detail-field-row">
                   <span className="field-key-label">{lang === 'ta' ? 'மொபைல்:' : 'Phone:'}</span>
-                  <span className="field-val-text">{formData.phone}</span>
+                  <span className="field-val-text font-mono">{formData.phone}</span>
+                </div>
+              )}
+
+              {formData.proofId && (
+                <div className="detail-field-row">
+                  <span className="field-key-label">{lang === 'ta' ? 'கணக்கு சான்று (Proof):' : 'Account Proof ID:'}</span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 font-mono text-[11px] font-bold">
+                    <ShieldCheck size={12} />
+                    {formData.proofId}
+                  </span>
                 </div>
               )}
 
@@ -936,8 +1109,8 @@ export default function ProfileSection({
 
       {/* Account Deletion Confirmation Modal via Portal */}
       {showDeleteModal && typeof document !== 'undefined' && ReactDOM.createPortal(
-        <div 
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md ya-reveal"
+        <div
+          className="profile-confirm-overlay ya-reveal"
           onClick={() => {
             if (!countdownActive && !isDeleting) {
               setShowDeleteModal(false);
@@ -946,21 +1119,21 @@ export default function ProfileSection({
             }
           }}
         >
-          <div 
-            className="relative w-full max-w-md p-6 sm:p-7 rounded-3xl bg-[#130E2E] border border-rose-500/40 shadow-2xl text-white font-['Poppins',sans-serif]"
+          <div
+            className="profile-confirm-card is-danger"
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-rose-500/20 mb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400">
+            <div className="profile-confirm-header is-danger">
+              <div className="profile-confirm-title-row">
+                <div className="profile-confirm-icon is-danger">
                   <Trash2 size={18} />
                 </div>
                 <div>
-                  <h3 className="font-black text-base text-rose-100">
+                  <h3 className="profile-confirm-title">
                     {lang === 'ta' ? 'கணக்கை நிரந்தரமாக நீக்கு' : 'Permanently Delete Account'}
                   </h3>
-                  <span className="text-[11px] text-rose-300/70 block">
+                  <span className="profile-confirm-sub">
                     {lang === 'ta' ? 'அனைத்து தரவுகளும் நிரந்தரமாக அழிக்கப்படும்' : 'Irreversible permanent account purge'}
                   </span>
                 </div>
@@ -973,7 +1146,7 @@ export default function ProfileSection({
                     setDeletePassword('');
                     setDeleteError('');
                   }}
-                  className="p-1 rounded-full text-rose-300/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="profile-confirm-close"
                 >
                   <X size={18} />
                 </button>
@@ -982,42 +1155,39 @@ export default function ProfileSection({
 
             {/* Error Message */}
             {deleteError && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-950/80 border border-rose-500/50 flex items-center gap-2 text-rose-200 text-xs">
-                <AlertTriangle size={15} className="text-rose-400 shrink-0" />
+              <div className="profile-confirm-error">
+                <AlertTriangle size={15} style={{ flexShrink: 0 }} />
                 <span>{deleteError}</span>
               </div>
             )}
 
             {!countdownActive ? (
-              <form onSubmit={handleStartDeleteCountdown} className="flex flex-col gap-3">
-                <p className="text-xs text-rose-200/80 leading-relaxed">
+              <form onSubmit={handleStartDeleteCountdown} className="profile-confirm-form">
+                <p className="profile-confirm-body">
                   {lang === 'ta'
                     ? 'எச்சரிக்கை: இந்தச் செயல் உங்கள் வகுப்புகள், குறிப்புகள், வருகைப் பதிவுகள் மற்றும் சுயவிவரத் தரவுகள் அனைத்தையும் தரவுத்தளத்திலிருந்து நிரந்தரமாக அழிக்கும். இதை மீட்டெடுக்க முடியாது.'
                     : 'Warning: This action will permanently wipe all your hosted classes, attendance logs, and profile records from the database. This cannot be undone.'}
                 </p>
 
-                {(localStorage.getItem('nithya_admin_token') || localStorage.getItem('nithya_teacher_token') || user?.role === 'trainer') && (
-                  <div className="mt-1">
-                    <label className="block text-xs font-semibold text-rose-200 mb-1">
-                      {lang === 'ta' ? 'கடவுச்சொல்லை உள்ளிடவும் (Verify Password):' : 'Enter Password to Confirm:'}
-                    </label>
-                    <FloatingInput
-                      type="password"
-                      label={lang === 'ta' ? 'கடவுச்சொல் (Password)' : 'Account Password'}
-                      value={deletePassword}
-                      onChange={(e) => {
-                        setDeletePassword(e.target.value);
-                        if (deleteError) setDeleteError('');
-                      }}
-                      icon={<Lock size={15} />}
-                      required
-                      placeholder="••••••••"
-                      className="w-full"
-                    />
-                  </div>
-                )}
+                <div>
+                  <label className="auth-gate-label" style={{ marginBottom: '6px', display: 'block' }}>
+                    {lang === 'ta' ? 'கடவுச்சொல்லை உள்ளிடவும் (Verify Password):' : 'Enter Password to Confirm:'}
+                  </label>
+                  <FloatingInput
+                    type="password"
+                    label={lang === 'ta' ? 'கடவுச்சொல் (Password)' : 'Account Password'}
+                    value={deletePassword}
+                    onChange={(e) => {
+                      setDeletePassword(e.target.value);
+                      if (deleteError) setDeleteError('');
+                    }}
+                    icon={<Lock size={15} />}
+                    required
+                    placeholder="••••••••"
+                  />
+                </div>
 
-                <div className="flex items-center gap-2.5 mt-3">
+                <div className="profile-confirm-actions">
                   <button
                     type="button"
                     onClick={() => {
@@ -1025,14 +1195,14 @@ export default function ProfileSection({
                       setDeletePassword('');
                       setDeleteError('');
                     }}
-                    className="flex-1 py-3 px-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-xs cursor-pointer transition-all"
+                    className="profile-confirm-btn is-cancel"
                   >
                     {lang === 'ta' ? 'ரத்து செய்' : 'Cancel'}
                   </button>
 
                   <button
                     type="submit"
-                    className="flex-1 py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs cursor-pointer shadow-lg shadow-rose-600/30 transition-all flex items-center justify-center gap-1.5"
+                    className="profile-confirm-btn is-danger"
                   >
                     <Trash2 size={14} />
                     <span>{lang === 'ta' ? 'தொடரவும் (10s Countdown)' : 'Proceed to Delete'}</span>
@@ -1040,25 +1210,24 @@ export default function ProfileSection({
                 </div>
               </form>
             ) : (
-              <div className="flex flex-col items-center justify-center py-4 text-center">
-                <div className="w-full mb-4">
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '16px 0', textAlign: 'center', gap: '12px' }}>
+                <div style={{ width: '100%' }}>
                   <TimedUndoAction
-                    duration={10}
-                    initialText={lang === 'ta' ? 'கணக்கு 10 விநாடிகளில் அழிக்கப்படும்...' : 'Account will be permanently deleted in 10s...'}
-                    actionText={lang === 'ta' ? 'அழிக்கப்படுகிறது...' : 'Purging Account Records...'}
-                    accentColor="#EF4444"
-                    buttonWidth="w-full"
-                    onComplete={handleExecuteAccountDeletion}
-                    onUndo={() => {
+                    initialSeconds={10}
+                    autoStart={true}
+                    deleteLabel={lang === 'ta' ? 'கணக்கை நீக்கு (Delete)' : 'Delete Account'}
+                    undoLabel={lang === 'ta' ? 'நீக்குதலை ரத்து செய்' : 'Cancel Delete'}
+                    onDelete={handleExecuteAccountDeletion}
+                    onCancel={() => {
                       setCountdownActive(false);
                       setDeleteError(lang === 'ta' ? 'நீக்குதல் ரத்து செய்யப்பட்டது.' : 'Deletion cancelled.');
                     }}
                   />
                 </div>
-                <p className="text-[11px] text-rose-300/70">
+                <p className="profile-confirm-sub">
                   {lang === 'ta'
-                    ? '10 விநாடிகளுக்குள் நீங்கள் "Undo" அழுத்தினால் கணக்கு நீக்கப்படாது.'
-                    : 'Tap Undo within 10 seconds to stop account deletion.'}
+                    ? '10 விநாடிகளுக்குள் "Cancel Delete" அழுத்தினால் கணக்கு நீக்கப்படாது; நேரம் முடிந்ததும் தானாகவே கணக்கு நீங்கி முதல் பக்கத்திற்குச் செல்லும்.'
+                    : 'Tap Cancel Delete within 10s to stop deletion, or wait for automatic permanent deletion & return to Sign In.'}
                 </p>
               </div>
             )}
@@ -1069,25 +1238,25 @@ export default function ProfileSection({
 
       {/* Logout Confirmation Dialog Modal (Portaled) */}
       {showLogoutModal && typeof document !== 'undefined' && ReactDOM.createPortal(
-        <div 
-          className="modal-backdrop-scrim ya-reveal z-50 flex items-center justify-center p-4 fixed inset-0 bg-black/75 backdrop-blur-sm"
+        <div
+          className="profile-confirm-overlay ya-reveal"
           onClick={() => setShowLogoutModal(false)}
         >
-          <div 
-            className="relative w-full max-w-md p-6 sm:p-7 rounded-3xl bg-[#130E2E] border border-amber-500/40 shadow-2xl text-white font-['Poppins',sans-serif]"
+          <div
+            className="profile-confirm-card is-warning"
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
-                  <LogOut size={20} />
+            <div className="profile-confirm-header">
+              <div className="profile-confirm-title-row">
+                <div className="profile-confirm-icon is-warning">
+                  <LogOut size={19} />
                 </div>
                 <div>
-                  <h3 className="font-black text-base text-amber-100">
+                  <h3 className="profile-confirm-title">
                     {lang === 'ta' ? 'வெளியேறுவதை உறுதிப்படுத்தவும்' : 'Confirm Sign Out'}
                   </h3>
-                  <span className="text-[11px] text-amber-200/70 block">
+                  <span className="profile-confirm-sub">
                     {lang === 'ta' ? 'அமர்வு பாதுகாப்பு' : 'Session Security & Sign Out'}
                   </span>
                 </div>
@@ -1095,23 +1264,23 @@ export default function ProfileSection({
               <button
                 type="button"
                 onClick={() => setShowLogoutModal(false)}
-                className="p-1 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="profile-confirm-close"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <p className="text-xs text-slate-200 leading-relaxed mb-6">
+            <p className="profile-confirm-body">
               {lang === 'ta'
                 ? 'உங்கள் தற்போதைய அமர்விலிருந்து வெளியேற விரும்புகிறீர்களா? உங்கள் கணக்குத் தரவுகள் அனைத்தும் பாதுகாப்பாக இருக்கும், நீங்கள் எப்போது வேண்டுமானாலும் மீண்டும் உள்நுழையலாம்.'
                 : 'Are you sure you want to log out of your session? Your profile and class data remain safe, and you can sign in anytime.'}
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="profile-confirm-actions">
               <button
                 type="button"
                 onClick={() => setShowLogoutModal(false)}
-                className="flex-1 py-3 px-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-xs cursor-pointer transition-all"
+                className="profile-confirm-btn is-cancel"
               >
                 {lang === 'ta' ? 'ரத்து செய்' : 'Cancel'}
               </button>
@@ -1122,7 +1291,7 @@ export default function ProfileSection({
                   setShowLogoutModal(false);
                   handleLogout();
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white font-black text-xs cursor-pointer shadow-lg shadow-amber-600/30 transition-all flex items-center justify-center gap-1.5"
+                className="profile-confirm-btn is-warning"
               >
                 <LogOut size={14} />
                 <span>{lang === 'ta' ? 'ஆம், வெளியேறு' : 'Yes, Sign Out'}</span>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Lock, Eye, EyeOff, ShieldCheck, ArrowRight, ArrowLeft, RefreshCw, AlertCircle, Sparkles } from 'lucide-react';
-import { apiFetch } from '../utils/api';
+import { loginUserAccount } from '../utils/accounts';
 
 export default function TeacherLoginPage({ onLoginSuccess, onNavigate, lang = 'en' }) {
   const [email, setEmail] = useState('');
@@ -35,42 +35,15 @@ export default function TeacherLoginPage({ onLoginSuccess, onNavigate, lang = 'e
     setIsLoading(true);
 
     try {
-      // 1. Authenticate with backend API
-      const data = await apiFetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: cleanEmail, password: cleanPassword })
-      });
-
-      if (!data || !data.token) {
-        throw new Error(data?.error || (lang === 'ta' ? 'உள்நுழைவு தோல்வியடைந்தது.' : 'Login failed. Invalid response from server.'));
-      }
-
-      // 2. Strict Server-Side Verification: Ensure JWT is valid and role is teacher/admin
-      const verifyRes = await apiFetch('/api/teacher/verify', {
-        method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${data.token}`
-        }
-      });
-
-      if (!verifyRes || !verifyRes.ok || !verifyRes.user) {
-        throw new Error(lang === 'ta' ? 'பயிற்றுநர் அனுமதி சரிபார்ப்பு தோல்வியடைந்தது.' : 'Server rejected teacher authorization.');
-      }
-
-      // 3. Store ONLY the server-signed token and user metadata (NEVER store password!)
-      localStorage.setItem('nithya_teacher_token', data.token);
-      localStorage.setItem('nithya_admin_token', data.token);
-      localStorage.setItem('nithya_active_role', 'instructor');
-      localStorage.removeItem('nithya_student_session');
+      const result = await loginUserAccount({ email: cleanEmail, password: cleanPassword });
 
       if (onLoginSuccess) {
-        onLoginSuccess(verifyRes.user);
+        onLoginSuccess(result.user);
       } else if (onNavigate) {
         onNavigate('/teacher/dashboard');
       }
     } catch (err) {
-      console.error('Teacher login failed:', err);
+      console.error('Account login failed:', err);
       setErrorMessage(err.message || (lang === 'ta' ? 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது.' : 'Invalid email or password.'));
     } finally {
       setIsLoading(false);

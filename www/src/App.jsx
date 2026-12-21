@@ -952,13 +952,15 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
     );
   };
 
-  const handleUpdateUser = (updated) => {
+  const handleUpdateUser = (updated, options = {}) => {
     setUser(prev => ({ ...prev, ...updated }));
-    showToast(
-      lang === 'ta' ? 'சுயவிவரம் புதுப்பிக்கப்பட்டது ✓' : 'Profile Updated ✓',
-      lang === 'ta' ? 'மாற்றங்கள் வெற்றிகரமாக சேமிக்கப்பட்டன' : 'Changes saved successfully',
-      'success'
-    );
+    if (!options?.silent) {
+      showToast(
+        lang === 'ta' ? 'சுயவிவரம் புதுப்பிக்கப்பட்டது ✓' : 'Profile Updated ✓',
+        lang === 'ta' ? 'மாற்றங்கள் வெற்றிகரமாக சேமிக்கப்பட்டன' : 'Changes saved successfully',
+        'success'
+      );
+    }
   };
 
   const handleRecordAttendance = (record) => {

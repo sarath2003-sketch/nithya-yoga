@@ -147,55 +147,14 @@ export default function HeroSection({
             <circle cx="86" cy="118" r="3.5" fill="#34D399" />
           </svg>
 
-          {/* 3D Flying Santa Claus in Reindeer Sleigh Gliding & Bobbing Across Sky */}
+          {/* Realistic Illustrated Santa Claus & Reindeer Sleigh Gliding Smoothly Across Night Sky */}
           <div className="xmas-santa-flight-wrap">
             <div className="xmas-santa-bob-inner">
-              <svg className="xmas-santa-sleigh-svg" viewBox="0 0 360 96" fill="none">
-                <defs>
-                  <linearGradient id="sleighRed" x1="0" y1="30" x2="95" y2="85" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#FB7185" />
-                    <stop offset="55%" stopColor="#E11D48" />
-                    <stop offset="100%" stopColor="#881337" />
-                  </linearGradient>
-                  <linearGradient id="goldRunner" x1="0" y1="70" x2="100" y2="86" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#FEF08A" />
-                    <stop offset="100%" stopColor="#D97706" />
-                  </linearGradient>
-                </defs>
-                {/* Magic stardust ribbon trail */}
-                <path d="M6 68 Q28 52 54 66" stroke="#FDE68A" strokeWidth="2.5" strokeDasharray="4 4" strokeLinecap="round" opacity="0.7" />
-                {/* Santa Claus + Red Sleigh */}
-                <path d="M26 76 Q65 86 104 72 C108 70 112 64 106 62" stroke="url(#goldRunner)" strokeWidth="4" strokeLinecap="round" fill="none" />
-                <path d="M36 44 C36 66 50 74 88 70 C98 69 102 52 94 46 L72 52 L54 38 C45 34 36 38 36 44 Z" fill="url(#sleighRed)" stroke="#FDE68A" strokeWidth="1.5" />
-                {/* Gift sack in sleigh */}
-                <circle cx="48" cy="42" r="10" fill="#A855F7" />
-                <rect x="44" y="34" width="8" height="6" rx="2" fill="#FBBF24" />
-                {/* Santa figure & fluttering cap */}
-                <circle cx="72" cy="37" r="9.5" fill="#DC2626" />
-                <circle cx="74" cy="24" r="6.5" fill="#FDE68A" />
-                <path d="M68 26 Q74 33 80 26 Z" fill="#FFFFFF" />
-                <path d="M67 21 L74 11 L82 20 Z" fill="#EF4444" />
-                <circle cx="66" cy="21" r="2.5" fill="#FFFFFF" />
-                {/* Golden reins connecting to reindeer */}
-                <path d="M92 48 C135 54 195 50 326 42" stroke="#FDE68A" strokeWidth="1.4" opacity="0.85" />
-                {/* Reindeer Team (Prancing in staggered depth perspective!) */}
-                {[
-                  { x: 145, y: 40, s: 0.78, o: 0.72 },
-                  { x: 176, y: 34, s: 0.84, o: 0.8 },
-                  { x: 208, y: 42, s: 0.86, o: 0.84 },
-                  { x: 242, y: 34, s: 0.9, o: 0.88 },
-                  { x: 278, y: 41, s: 0.94, o: 0.92 },
-                  { x: 314, y: 33, s: 1.0, o: 0.98, lead: true }
-                ].map((d, idx) => (
-                  <g key={idx} transform={`translate(${d.x}, ${d.y}) scale(${d.s})`} opacity={d.o}>
-                    <ellipse cx="14" cy="18" rx="12" ry="6" fill="#92400E" />
-                    <path d="M22 15 L29 7 L34 9 L27 18 Z" fill="#B45309" />
-                    <path d="M29 7 L26 0 M29 7 L33 1 M31 4 L35 3" stroke="#FDE68A" strokeWidth="1.6" strokeLinecap="round" />
-                    <path d="M6 21 L1 29 M10 22 L8 30 M20 21 L26 28 M23 20 L31 24" stroke="#78350F" strokeWidth="2.4" strokeLinecap="round" />
-                    {d.lead && <circle cx="35" cy="9" r="2.6" fill="#EF4444" />}
-                  </g>
-                ))}
-              </svg>
+              <img
+                src="assets/images/santa-sleigh-art.png"
+                alt=""
+                className="xmas-santa-sleigh-img"
+              />
             </div>
           </div>
         </div>

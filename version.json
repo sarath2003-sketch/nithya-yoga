@@ -1,12 +1,12 @@
 {
-  "version": "5.5.2",
-  "versionCode": 17,
+  "version": "5.5.3",
+  "versionCode": 18,
   "releaseDate": "2026-12-20",
   "size": "25 MB",
-  "title": "NITHYA Yoga v5.5.2 Christmas Edition, Category Home & OTP Push Delivery",
-  "titleTa": "நித்யா யோகா v5.5.2 கிறிஸ்துமஸ் சிறப்புப் பதிப்பு, தனித்தனி பிரிவுகள் & OTP அறிவிப்பு",
-  "notes": "Streamlined MyJio/Flipkart-style Home category folders with activity summary, removed redundant Back to Home buttons while keeping bottom navigation visible on Video Call lobby, moved OTP delivery to phone/browser Notifications, added real Wikimedia yoga pose photos, live pace polls, daily mood check-in, and animated Christmas Santa sleigh & frosted winter snow effects.",
-  "notesTa": "10 வினாடி கவுண்ட்டவுன் முடிந்ததும் கணக்கு முழுமையாக நீங்கி, தானாகவே முதல் உள்நுழைவு/OTP பக்கத்திற்குத் திரும்பும் படி சரிசெய்யப்பட்டது.",
+  "title": "NITHYA Yoga v5.5.3 Live Call Studio Deck, Realistic Santa & Clean Settings",
+  "titleTa": "நித்யா யோகா v5.5.3 நேரலை ஸ்டுடியோ வசதிகள், நிஜ சாண்டா கலைப்படைப்பு & அமைப்புகள் மேம்பாடு",
+  "notes": "Replaced the hero sleigh illustration with realistic illuminated Santa & reindeer artwork, removed unnecessary loading/check toasts when opening Profile or Settings, stopped infinite header update spin, and added 4 live video call studio tools (Breath Pacer, Pose Hold Timer with bell chime, Calm Ambience Mixer, and Pinned Q&A).",
+  "notesTa": "முகப்புப் பக்கத்தில் நிஜ சாண்டா கலைப்படைப்பு சேர்க்கப்பட்டு, சுயவிவரம்/அமைப்புகள் திறக்கும்போது தேவையற்ற லோடிங் நீக்கப்பட்டதுடன், நேரலை வீடியோ காலில் மூச்சுப் பயிற்சி, ஆசன டைமர், அமைதி இசை & Q&A வசதிகள் இணைக்கப்பட்டுள்ளன.",
   "updateType": "ota_sync",
   "apkUrl": "https://sarath2003-sketch.github.io/nithya-yoga/NITHYA-Yoga-v1.0.apk"
 }

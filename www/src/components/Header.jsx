@@ -56,7 +56,7 @@ export default function Header({
           title={lang === 'ta' ? `நித்யா யோகா v${APP_VERSION} (புதுப்பிப்பைச் சரிபார்க்கவும்)` : `Nithya Yoga v${APP_VERSION} (Check updates)`}
         >
           {updateAvailable ? (
-            <RefreshCw size={14} className="header-update-icon text-primary animate-spin" />
+            <Sparkles size={14} className="header-update-icon text-primary" />
           ) : (
             <CheckCircle2 size={14} className="header-update-icon text-emerald-500" />
           )}

@@ -57,6 +57,7 @@ export default function ProfileSection({
 }) {
   const [activeTab, setActiveTab] = useState('Personal Info');
   const [isEditing, setIsEditing] = useState(false);
+  const editSnapshotRef = React.useRef(null);
   const [remoteUpdate, setRemoteUpdate] = useState(null);
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
   const [isUpdatingApp, setIsUpdatingApp] = useState(false);
@@ -125,15 +126,15 @@ export default function ProfileSection({
 
   const profileTabs = ['Personal Info', 'Preferences', 'Settings'];
 
-  // Check remote version when visiting settings
+  // Silently refresh available version badge when visiting Settings without noisy loading/toast
   useEffect(() => {
     if (activeTab === 'Settings') {
-      handleCheckUpdates();
+      handleCheckUpdates(true);
     }
   }, [activeTab]);
 
-  const handleCheckUpdates = async () => {
-    setIsCheckingUpdate(true);
+  const handleCheckUpdates = async (silent = false) => {
+    if (!silent) setIsCheckingUpdate(true);
     try {
       let data = null;
       // 1. Try local / current domain version.json
@@ -152,7 +153,7 @@ export default function ProfileSection({
 
       if (data) {
         setRemoteUpdate(data);
-        if (showToast) {
+        if (!silent && showToast) {
           showToast(
             lang === 'ta' ? 'அப்டேட் சரிபார்க்கப்பட்டது ✓' : 'Update Check Completed ✓',
             lang === 'ta' ? `கிடைக்கக்கூடிய பதிப்பு: v${data.version}` : `Available Version: v${data.version}`,
@@ -163,7 +164,7 @@ export default function ProfileSection({
     } catch (e) {
       console.warn('Update check failed:', e);
     } finally {
-      setIsCheckingUpdate(false);
+      if (!silent) setIsCheckingUpdate(false);
     }
   };
 
@@ -389,11 +390,11 @@ export default function ProfileSection({
         setFormData(prev => ({ ...prev, avatar: base64Img }));
         updateAccountProfile({ avatar: base64Img });
         if (onUpdateUser) {
-          onUpdateUser({ avatar: base64Img });
+          onUpdateUser({ avatar: base64Img }, { silent: true });
         }
         if (showToast) {
           showToast(
-            lang === 'ta' ? 'புகைப்படம் தானாக சேமிக்கப்பட்டது ✓' : 'Profile Photo Auto-Saved ✓',
+            lang === 'ta' ? 'புகைப்படம் சேமிக்கப்பட்டது ✓' : 'Profile Photo Saved ✓',
             '',
             'success'
           );
@@ -403,9 +404,18 @@ export default function ProfileSection({
     }
   };
 
-  // Auto-save text edits inside Edit Profile smoothly after 600ms pause
+  // Quietly persist actual text edits without firing false "Profile Updated" toasts when idle
   React.useEffect(() => {
     if (!isEditing) return;
+    const snap = editSnapshotRef.current;
+    const hasChanged = snap && (
+      snap.name !== formData.name ||
+      snap.username !== formData.username ||
+      snap.email !== formData.email ||
+      Number(snap.age) !== Number(formData.age) ||
+      snap.goal !== formData.goal
+    );
+    if (!hasChanged) return;
     const timer = setTimeout(() => {
       updateAccountProfile({
         name: formData.name,
@@ -413,10 +423,10 @@ export default function ProfileSection({
         age: formData.age,
         goal: formData.goal
       });
-      if (onUpdateUser) onUpdateUser(formData);
+      if (onUpdateUser) onUpdateUser(formData, { silent: true });
     }, 600);
     return () => clearTimeout(timer);
-  }, [isEditing, formData.name, formData.username, formData.age, formData.goal]);
+  }, [isEditing, formData.name, formData.username, formData.email, formData.age, formData.goal]);
 
   const handleSettingsSendResetOtp = async () => {
     setResetErr('');
@@ -492,14 +502,25 @@ export default function ProfileSection({
     setFormData(prev => ({ ...prev, avatar: '' }));
     updateAccountProfile({ avatar: '' });
     if (onUpdateUser) {
-      onUpdateUser({ avatar: '' });
+      onUpdateUser({ avatar: '' }, { silent: true });
     }
   };
 
   const handleSave = (e) => {
     e.preventDefault();
-    updateAccountProfile(formData);
-    if (onUpdateUser) onUpdateUser(formData);
+    const snap = editSnapshotRef.current;
+    const hasChanged = !snap || (
+      snap.name !== formData.name ||
+      snap.username !== formData.username ||
+      snap.email !== formData.email ||
+      Number(snap.age) !== Number(formData.age) ||
+      snap.goal !== formData.goal
+    );
+    if (hasChanged) {
+      updateAccountProfile(formData);
+      if (onUpdateUser) onUpdateUser(formData);
+    }
+    editSnapshotRef.current = null;
     setIsEditing(false);
   };
 
@@ -526,7 +547,21 @@ export default function ProfileSection({
           <button 
             type="button" 
             className="btn-edit-profile-pill"
-            onClick={() => setIsEditing(!isEditing)}
+            onClick={() => {
+              if (!isEditing) {
+                editSnapshotRef.current = {
+                  name: formData.name,
+                  username: formData.username,
+                  email: formData.email,
+                  age: formData.age,
+                  goal: formData.goal
+                };
+                setIsEditing(true);
+              } else {
+                editSnapshotRef.current = null;
+                setIsEditing(false);
+              }
+            }}
           >
             {isEditing ? <X size={13} /> : <Edit3 size={13} />}
             <span>
@@ -742,7 +777,7 @@ export default function ProfileSection({
                 <button
                   type="button"
                   className="ya-btn ya-btn--soft"
-                  onClick={handleCheckUpdates}
+                  onClick={() => handleCheckUpdates(false)}
                   disabled={isCheckingUpdate}
                 >
                   <RefreshCw size={13} className={isCheckingUpdate ? 'animate-spin' : ''} />

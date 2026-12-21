@@ -5,8 +5,8 @@
  * and state-aware update checking (idle, checking, available, current, error).
  */
 
-export const APP_VERSION = '5.5.2';
-export const APP_BUILD_NUMBER = 17;
+export const APP_VERSION = '5.5.3';
+export const APP_BUILD_NUMBER = 18;
 
 /**
  * Compare two semantic version strings (e.g. "1.2.1" vs "1.2.0")

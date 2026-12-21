@@ -54,6 +54,52 @@ import { Peer } from 'peerjs';
 
 const TRANSPARENT_VIDEO_POSTER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
+const LIVE_POSE_GUIDES = {
+  'Seated Breath': {
+    en: 'Spine tall • Relax shoulders • Smooth nasal breath',
+    ta: 'முதுகு நிமிர்ந்து • தோள்கள் தளர்வாக • சீரான மூச்சு',
+    holdSec: 45
+  },
+  'Surya Flow': {
+    en: 'Sync each stretch with full inhale & exhale',
+    ta: 'ஒவ்வொரு அசைவையும் ஆழமான மூச்சோடு இணைக்கவும்',
+    holdSec: 60
+  },
+  'Tree Pose': {
+    en: 'Fix gaze ahead • Avoid pressing heel directly on knee',
+    ta: 'முன்னால் கவனத்தை நிறுத்தவும் • முழங்காலில் அழுத்த வேண்டாம்',
+    holdSec: 30
+  },
+  'Warrior II': {
+    en: 'Square hips open • Front knee stacked above ankle',
+    ta: 'இடுப்பு நேராக • முழங்கால் கணுக்காலுக்கு மேலே இருக்கட்டும்',
+    holdSec: 30
+  },
+  'Cobra Flow': {
+    en: 'Elbows hugging ribs • Open chest gently without strain',
+    ta: 'கை முட்டிகள் அருகில் • நெஞ்சை மெதுவாக உயர்த்தவும்',
+    holdSec: 30
+  },
+  'Savasana': {
+    en: 'Palms facing sky • Total release from crown to toes',
+    ta: 'உள்ளங்கைகள் வான் நோக்கி • முழு உடலும் ஓய்வாக',
+    holdSec: 90
+  }
+};
+
+const LIVE_AMBIENCE_TRACKS = [
+  { id: 'off', icon: '🔇', en: 'Audio Off', ta: 'ஒலி நிறுத்து' },
+  { id: 'om', icon: '🕉️', en: 'Om 136Hz', ta: 'ஓம் ஒலி' },
+  { id: 'bowl', icon: '🔔', en: '432Hz Bowl', ta: '432Hz இசை' },
+  { id: 'rain', icon: '🌧️', en: 'Soft Rain', ta: 'மென்மழை' }
+];
+
+const BREATH_CADENCE_STEPS = [
+  { key: 'inhale', dur: 4, en: 'Inhale Slowly', ta: 'மெதுவாக மூச்சிழுக்கவும்' },
+  { key: 'hold', dur: 4, en: 'Hold Gently', ta: 'நிறுத்தவும்' },
+  { key: 'exhale', dur: 6, en: 'Exhale & Release', ta: 'மெதுவாக மூச்சுவிடவும்' }
+];
+
 // Single Participant Video Tile with real track attachment
 function ParticipantTile({
   participant,
@@ -732,6 +778,44 @@ export default function LiveYogaClassRoom({
   const containerRef = useRef(null);
   const [livePollVotes, setLivePollVotes] = useState({ perfect: 1, slower: 0, deeper: 0 });
   const [myPollVote, setMyPollVote] = useState('');
+  const [showBreathPacer, setShowBreathPacer] = useState(false);
+  const [breathTick, setBreathTick] = useState(0);
+  const [poseTimerRemaining, setPoseTimerRemaining] = useState(45);
+  const [poseTimerRunning, setPoseTimerRunning] = useState(false);
+  const [liveAmbience, setLiveAmbience] = useState('off');
+  const [showQaComposer, setShowQaComposer] = useState(false);
+  const [qaDraft, setQaDraft] = useState('');
+  const [pinnedQuestion, setPinnedQuestion] = useState(null);
+
+  // Breath cadence ticker (4s Inhale -> 4s Hold -> 6s Exhale)
+  useEffect(() => {
+    if (!showBreathPacer || connectionState !== 'connected') return;
+    const t = setInterval(() => setBreathTick(prev => (prev + 1) % 14), 1000);
+    return () => clearInterval(t);
+  }, [showBreathPacer, connectionState]);
+
+  // Pose Hold Countdown Timer with gentle chime at completion
+  useEffect(() => {
+    if (!poseTimerRunning || connectionState !== 'connected') return;
+    const t = setInterval(() => {
+      setPoseTimerRemaining(prev => {
+        if (prev <= 1) {
+          setPoseTimerRunning(false);
+          try { audioEngine.playGentleChime(); } catch (_) {}
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(t);
+  }, [poseTimerRunning, connectionState]);
+
+  // Cleanup studio ambient audio when unmounting or disconnecting
+  useEffect(() => {
+    return () => {
+      try { audioEngine.stopAmbient(); } catch (_) {}
+    };
+  }, []);
 
   // Notify parent viewport whether active live call dock is open (keeps bottom nav visible in Lobby!)
   useEffect(() => {
@@ -827,6 +911,17 @@ export default function LiveYogaClassRoom({
             setTimeout(() => setReactionOverlay(null), 3200);
           } else if (msg.type === 'pose_cue' && msg.pose) {
             setLivePoseCue(msg.pose);
+            const guide = LIVE_POSE_GUIDES[msg.pose];
+            if (guide) setPoseTimerRemaining(guide.holdSec);
+          } else if (msg.type === 'pose_timer_sync') {
+            setPoseTimerRemaining(Number(msg.seconds) || 30);
+            setPoseTimerRunning(Boolean(msg.running));
+          } else if (msg.type === 'pin_qa' && msg.text) {
+            setPinnedQuestion({ text: msg.text, sender: msg.sender || 'Participant' });
+          } else if (msg.type === 'clear_qa') {
+            setPinnedQuestion(null);
+          } else if (msg.type === 'chime_bell') {
+            try { audioEngine.playGentleChime(); } catch (_) {}
           }
         };
       }
@@ -1228,6 +1323,17 @@ export default function LiveYogaClassRoom({
                   setTimeout(() => setReactionOverlay(null), 3200);
                 } else if (data?.type === 'pose_cue' && data.pose) {
                   setLivePoseCue(data.pose);
+                  const guide = LIVE_POSE_GUIDES[data.pose];
+                  if (guide) setPoseTimerRemaining(guide.holdSec);
+                } else if (data?.type === 'pose_timer_sync') {
+                  setPoseTimerRemaining(Number(data.seconds) || 30);
+                  setPoseTimerRunning(Boolean(data.running));
+                } else if (data?.type === 'pin_qa' && data.text) {
+                  setPinnedQuestion({ text: data.text, sender: data.sender || 'Participant' });
+                } else if (data?.type === 'clear_qa') {
+                  setPinnedQuestion(null);
+                } else if (data?.type === 'chime_bell') {
+                  try { audioEngine.playGentleChime(); } catch (_) {}
                 } else if (data?.type === 'class-ended') {
                   setClassEndedNotice(true);
                 }
@@ -1336,6 +1442,20 @@ export default function LiveYogaClassRoom({
               relayToOtherConns(conn.peer, data);
             } else if (data?.type === 'pose_cue' && data.pose) {
               setLivePoseCue(data.pose);
+              const guide = LIVE_POSE_GUIDES[data.pose];
+              if (guide) setPoseTimerRemaining(guide.holdSec);
+              relayToOtherConns(conn.peer, data);
+            } else if (data?.type === 'pose_timer_sync' || data?.type === 'pin_qa' || data?.type === 'clear_qa' || data?.type === 'chime_bell') {
+              if (data.type === 'pose_timer_sync') {
+                setPoseTimerRemaining(Number(data.seconds) || 30);
+                setPoseTimerRunning(Boolean(data.running));
+              } else if (data.type === 'pin_qa' && data.text) {
+                setPinnedQuestion({ text: data.text, sender: data.sender || 'Participant' });
+              } else if (data.type === 'clear_qa') {
+                setPinnedQuestion(null);
+              } else if (data.type === 'chime_bell') {
+                try { audioEngine.playGentleChime(); } catch (_) {}
+              }
               relayToOtherConns(conn.peer, data);
             }
           });
@@ -1664,6 +1784,17 @@ export default function LiveYogaClassRoom({
                 setTimeout(() => setReactionOverlay(null), 3200);
               } else if (dataObj.type === 'pose_cue' && dataObj.pose) {
                 setLivePoseCue(dataObj.pose);
+                const guide = LIVE_POSE_GUIDES[dataObj.pose];
+                if (guide) setPoseTimerRemaining(guide.holdSec);
+              } else if (dataObj.type === 'pose_timer_sync') {
+                setPoseTimerRemaining(Number(dataObj.seconds) || 30);
+                setPoseTimerRunning(Boolean(dataObj.running));
+              } else if (dataObj.type === 'pin_qa' && dataObj.text) {
+                setPinnedQuestion({ text: dataObj.text, sender: dataObj.sender || 'Peer' });
+              } else if (dataObj.type === 'clear_qa') {
+                setPinnedQuestion(null);
+              } else if (dataObj.type === 'chime_bell') {
+                try { audioEngine.playGentleChime(); } catch (_) {}
               } else if (dataObj.type === 'class-ended') {
                 if (!isInstructorRole) {
                   setClassEndedNotice(true);
@@ -2121,47 +2252,97 @@ export default function LiveYogaClassRoom({
     } catch (_) {}
   };
 
+  // Unified real-time packet broadcaster across LiveKit, PeerJS mesh & local tabs
+  const broadcastLivePacket = useCallback((packet, reliable = true) => {
+    if (room?.localParticipant) {
+      try {
+        room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(packet)), { reliable });
+      } catch (_) {}
+    }
+    activeConnsRef.current.forEach(conn => {
+      try { if (conn && conn.open) conn.send(packet); } catch (_) {}
+    });
+    try {
+      if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+        const bc = new BroadcastChannel('nithya_live_class_channel');
+        bc.postMessage(packet);
+        setTimeout(() => { try { bc.close(); } catch (_) {} }, 100);
+      }
+    } catch (_) {}
+  }, [room]);
+
   // Live Quick Reactions (👏 🙏 💜 🔥) & Instructor Asana Pose Cue
   const handleSendReaction = (emoji) => {
     const activeAcc = getCurrentAccount();
     const sender = user?.name || activeAcc?.name || (isInstructorRole ? 'Host' : 'Student');
     setReactionOverlay({ id: Date.now(), emoji, sender });
     setTimeout(() => setReactionOverlay(null), 3200);
-
-    if (room?.localParticipant) {
-      try {
-        room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify({ type: 'reaction', emoji, sender })), { reliable: false });
-      } catch (_) {}
-    }
-    activeConnsRef.current.forEach(conn => {
-      try { if (conn && conn.open) conn.send({ type: 'reaction', emoji, sender }); } catch (_) {}
-    });
-    try {
-      if ('BroadcastChannel' in window) {
-        const bc = new BroadcastChannel('nithya_live_class_channel');
-        bc.postMessage({ type: 'reaction', emoji, sender });
-        setTimeout(() => { try { bc.close(); } catch (_) {} }, 100);
-      }
-    } catch (_) {}
+    broadcastLivePacket({ type: 'reaction', emoji, sender }, false);
   };
 
   const handleChangePoseCue = (pose) => {
     setLivePoseCue(pose);
-    if (room?.localParticipant) {
-      try {
-        room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify({ type: 'pose_cue', pose })), { reliable: true });
-      } catch (_) {}
+    const guide = LIVE_POSE_GUIDES[pose];
+    if (guide) {
+      setPoseTimerRemaining(guide.holdSec);
+      setPoseTimerRunning(false);
     }
-    activeConnsRef.current.forEach(conn => {
-      try { if (conn && conn.open) conn.send({ type: 'pose_cue', pose }); } catch (_) {}
-    });
+    broadcastLivePacket({ type: 'pose_cue', pose }, true);
+  };
+
+  const handleTogglePoseTimer = () => {
+    const defaultSec = LIVE_POSE_GUIDES[livePoseCue]?.holdSec || 30;
+    const nextSeconds = poseTimerRemaining <= 0 ? defaultSec : poseTimerRemaining;
+    const nextRunning = !poseTimerRunning;
+    setPoseTimerRemaining(nextSeconds);
+    setPoseTimerRunning(nextRunning);
+    if (isInstructorRole) {
+      broadcastLivePacket({ type: 'pose_timer_sync', seconds: nextSeconds, running: nextRunning }, true);
+    }
+  };
+
+  const handleResetPoseTimer = () => {
+    const defaultSec = LIVE_POSE_GUIDES[livePoseCue]?.holdSec || 30;
+    setPoseTimerRemaining(defaultSec);
+    setPoseTimerRunning(false);
+    if (isInstructorRole) {
+      broadcastLivePacket({ type: 'pose_timer_sync', seconds: defaultSec, running: false }, true);
+    }
+  };
+
+  const handleToggleAmbience = (trackId) => {
+    setLiveAmbience(trackId);
     try {
-      if ('BroadcastChannel' in window) {
-        const bc = new BroadcastChannel('nithya_live_class_channel');
-        bc.postMessage({ type: 'pose_cue', pose });
-        setTimeout(() => { try { bc.close(); } catch (_) {} }, 100);
+      if (trackId === 'off') {
+        audioEngine.stopAmbient();
+      } else {
+        audioEngine.startAmbient(trackId);
       }
     } catch (_) {}
+  };
+
+  const handleRingGuidedBell = () => {
+    try { audioEngine.playGentleChime(); } catch (_) {}
+    if (isInstructorRole) {
+      broadcastLivePacket({ type: 'chime_bell' }, true);
+    }
+  };
+
+  const handleSubmitPinnedQa = (e) => {
+    e.preventDefault();
+    const text = qaDraft.trim();
+    if (!text) return;
+    const activeAcc = getCurrentAccount();
+    const sender = user?.name || activeAcc?.name || (isInstructorRole ? 'Host' : 'Student');
+    setPinnedQuestion({ text, sender });
+    setQaDraft('');
+    setShowQaComposer(false);
+    broadcastLivePacket({ type: 'pin_qa', text, sender }, true);
+  };
+
+  const handleClearPinnedQa = () => {
+    setPinnedQuestion(null);
+    broadcastLivePacket({ type: 'clear_qa' }, true);
   };
 
   // Send in-room chat message via LiveKit Data Channel or WebRTC
@@ -2313,6 +2494,9 @@ export default function LiveYogaClassRoom({
     }
 
     localStreamRef.current = null;
+    try { audioEngine.stopAmbient(); } catch (_) {}
+    setLiveAmbience('off');
+    setPoseTimerRunning(false);
     setRoom(null);
     setLocalStream(null);
     setScreenStream(null);
@@ -3514,6 +3698,42 @@ export default function LiveYogaClassRoom({
             </div>
           )}
 
+          {/* Live Breath Cadence Orb & Pinned Student Doubt Overlay */}
+          {(showBreathPacer || pinnedQuestion) && (
+            <div className="live-stage-utility-banners">
+              {showBreathPacer && (() => {
+                const phaseInfo = breathTick < 4
+                  ? { ...BREATH_CADENCE_STEPS[0], left: 4 - breathTick }
+                  : breathTick < 8
+                    ? { ...BREATH_CADENCE_STEPS[1], left: 8 - breathTick }
+                    : { ...BREATH_CADENCE_STEPS[2], left: 14 - breathTick };
+                return (
+                  <div className="live-breath-pacer-pill" role="status" aria-live="polite">
+                    <span className={`live-breath-orb phase-${phaseInfo.key}`}></span>
+                    <span>
+                      🧘 {lang === 'ta' ? phaseInfo.ta : phaseInfo.en} ({phaseInfo.left}s)
+                    </span>
+                  </div>
+                );
+              })()}
+
+              {pinnedQuestion && (
+                <div className="live-qa-pinned-banner">
+                  <span>
+                    <strong>❓ {pinnedQuestion.sender}:</strong> {pinnedQuestion.text}
+                  </span>
+                  <button
+                    type="button"
+                    className="live-qa-resolve-btn"
+                    onClick={handleClearPinnedQa}
+                  >
+                    ✓ {lang === 'ta' ? 'தீர்க்கப்பட்டது' : 'Resolve'}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Main 2-Column Split Grid */}
           <div className="figma-live-main-grid">
             {/* Left Column (Stage, Tiles, Actions, Meeting Cards) */}
@@ -3972,26 +4192,36 @@ export default function LiveYogaClassRoom({
                 </div>
               )}
 
-              {/* Interactive Live Reactions & Active Asana Pose Cue Bar */}
+              {/* Interactive Live Reactions, Active Asana Pose Cue & Form Guidance */}
               <div className="live-interactive-strip">
-                <div className="live-pose-cue-group">
-                  <span className="live-pose-cue-pill">
-                    🪷 <strong>{lang === 'ta' ? 'ஆசனம்:' : 'Pose:'}</strong> {livePoseCue}
-                  </span>
-                  {isInstructorRole && (
-                    <div className="live-pose-switcher">
-                      {['Seated Breath', 'Surya Flow', 'Tree Pose', 'Savasana'].map((pose) => (
-                        <button
-                          key={pose}
-                          type="button"
-                          className={`live-pose-chip ${livePoseCue === pose ? 'active' : ''}`}
-                          onClick={() => handleChangePoseCue(pose)}
-                        >
-                          {pose}
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                <div className="live-pose-cue-group" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+                    <span className="live-pose-cue-pill">
+                      🪷 <strong>{lang === 'ta' ? 'ஆசனம்:' : 'Pose:'}</strong> {livePoseCue}
+                    </span>
+                    {isInstructorRole && (
+                      <div className="live-pose-switcher">
+                        {Object.keys(LIVE_POSE_GUIDES).map((pose) => (
+                          <button
+                            key={pose}
+                            type="button"
+                            className={`live-pose-chip ${livePoseCue === pose ? 'active' : ''}`}
+                            onClick={() => handleChangePoseCue(pose)}
+                          >
+                            {pose}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="live-pose-tip-text">
+                    <span>💡</span>
+                    <span>
+                      {lang === 'ta'
+                        ? (LIVE_POSE_GUIDES[livePoseCue]?.ta || LIVE_POSE_GUIDES['Seated Breath'].ta)
+                        : (LIVE_POSE_GUIDES[livePoseCue]?.en || LIVE_POSE_GUIDES['Seated Breath'].en)}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="live-reactions-bar">
@@ -4007,6 +4237,98 @@ export default function LiveYogaClassRoom({
                     </button>
                   ))}
                 </div>
+              </div>
+
+              {/* Advanced Studio Wellness Deck: Breath Pacer, Pose Countdown, Ambience Mixer & Live Q&A */}
+              <div className="live-studio-power-deck">
+                <div className="live-studio-tools-row">
+                  {/* Feature 1 & 2: Guided Breath Pacer + Synced Pose Hold Countdown */}
+                  <div className="live-tool-cluster">
+                    <button
+                      type="button"
+                      className={`live-studio-mini-btn ${showBreathPacer ? 'is-emerald' : ''}`}
+                      onClick={() => {
+                        setBreathTick(0);
+                        setShowBreathPacer(prev => !prev);
+                      }}
+                    >
+                      <span>🌬️</span>
+                      <span>{lang === 'ta' ? (showBreathPacer ? 'மூச்சு பயிற்சி: ஆன்' : 'மூச்சு வழிகாட்டி') : (showBreathPacer ? 'Breath Pacer: On' : 'Breath Pacer')}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`live-studio-mini-btn ${poseTimerRunning ? 'active' : ''}`}
+                      onClick={handleTogglePoseTimer}
+                      title={lang === 'ta' ? 'ஆசன நேர கவுண்ட்டவுன் தொடங்க/நிறுத்த' : 'Start/Pause Pose Hold Timer'}
+                    >
+                      <span>⏱️</span>
+                      <span>
+                        {poseTimerRunning ? '⏸ ' : '▶ '}
+                        {formatTimer(poseTimerRemaining)}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="live-studio-mini-btn"
+                      onClick={handleResetPoseTimer}
+                      title={lang === 'ta' ? 'நேரத்தை மீட்டமை' : 'Reset Pose Timer'}
+                    >
+                      <span>↺</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="live-studio-mini-btn"
+                      onClick={handleRingGuidedBell}
+                      title={lang === 'ta' ? 'தியான மணி ஒலி எழுப்பு' : 'Ring Yoga Session Bell'}
+                    >
+                      <span>🔔</span>
+                      <span>{lang === 'ta' ? 'மணி' : 'Chime'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`live-studio-mini-btn ${showQaComposer ? 'active' : ''}`}
+                      onClick={() => setShowQaComposer(prev => !prev)}
+                    >
+                      <span>❓</span>
+                      <span>{lang === 'ta' ? 'சந்தேகம் கேள் (Q&A)' : 'Pin Q&A'}</span>
+                    </button>
+                  </div>
+
+                  {/* Feature 3: Live Calm Studio Soundscape Ambience */}
+                  <div className="live-tool-cluster">
+                    {LIVE_AMBIENCE_TRACKS.map(track => (
+                      <button
+                        key={track.id}
+                        type="button"
+                        className={`live-studio-mini-btn ${liveAmbience === track.id && track.id !== 'off' ? 'active' : ''}`}
+                        onClick={() => handleToggleAmbience(track.id)}
+                      >
+                        <span>{track.icon}</span>
+                        <span>{lang === 'ta' ? track.ta : track.en}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {showQaComposer && (
+                  <form className="live-qa-inline-form" onSubmit={handleSubmitPinnedQa}>
+                    <input
+                      type="text"
+                      className="live-qa-inline-input"
+                      placeholder={lang === 'ta' ? 'உங்கள் கேள்வி அல்லது சந்தேகத்தை இங்கே எழுதுங்கள்...' : 'Type a live yoga doubt or question to pin on stage...'}
+                      value={qaDraft}
+                      onChange={(e) => setQaDraft(e.target.value)}
+                      maxLength={140}
+                    />
+                    <button type="submit" className="live-studio-mini-btn active">
+                      <span>{lang === 'ta' ? 'பின் செய்' : 'Pin Question'}</span>
+                    </button>
+                  </form>
+                )}
               </div>
 
               {/* Live Session Interactive Pace Poll */}

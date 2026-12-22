@@ -112,16 +112,18 @@ export default function SmartCareTimeline({
 
   return (
     <section className="dashboard-section today-reminders-section">
-      {/* Responsive Header Layout */}
-      <div className="reminders-header-bar">
+      {/* Responsive Header Layout (Purple-Editorial Minimal Logo & Actions) */}
+      <div className="reminders-header-bar reminders-editorial-header">
         <div className="reminders-header-title-wrap">
-          <ThreeDBell size={28} />
+          <div className="reminders-crescent-logo" aria-hidden="true">
+            <ThreeDBell size={22} />
+          </div>
           <div>
             <h3 className="reminders-main-heading">
-              {lang === 'ta' ? 'இன்றைய ஸ்மார்ட் நினைவூட்டல்கள்' : "Today's Smart Reminders"}
+              {lang === 'ta' ? 'என் நினைவூட்டல்கள் & அட்டவணை' : "Today's Smart Reminders"}
             </h3>
             <span className="reminders-sub-caption">
-              {lang === 'ta' ? 'தினமும் அல்லது ஒரு முறை — சரியான நேரத்தில் அலாரம்' : 'Everyday or One-Time alarms with background alerts'}
+              {lang === 'ta' ? 'தினசரி யோகா & ஆரோக்கிய அட்டவணை' : 'Daily yoga & wellness schedule'}
             </span>
           </div>
         </div>
@@ -149,6 +151,62 @@ export default function SmartCareTimeline({
           </button>
         </div>
       </div>
+
+      {/* 5-Day Schedule Strip & Real Progress Track (Inspired by Purple Schedule Mockup) */}
+      {(() => {
+        const dayOffsets = [-2, -1, 0, 1, 2];
+        const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        const totalToday = allCards.filter(c => (c.repeat || 'Daily') !== 'Once' || c.date === todayStr).length;
+        const doneToday = allCards.filter(c => c.isDoneToday).length;
+        const progressPct = totalToday > 0 ? Math.min(100, Math.round((doneToday / totalToday) * 100)) : 0;
+        const activeCount = allCards.filter(c => c.enabled !== false).length;
+
+        return (
+          <div className="reminders-schedule-card">
+            <div className="reminders-schedule-top-meta">
+              <span className="reminders-schedule-label">
+                {lang === 'ta' ? 'வாராந்திர அட்டவணை' : 'Schedule'}
+              </span>
+              <span className="reminders-schedule-date">
+                {new Date().toLocaleDateString(lang === 'ta' ? 'ta-IN' : 'en-US', { month: 'short', year: 'numeric' })}
+              </span>
+            </div>
+
+            <div className="reminders-week-strip">
+              {dayOffsets.map((offset) => {
+                const d = new Date();
+                d.setDate(d.getDate() + offset);
+                const isToday = offset === 0;
+                return (
+                  <div
+                    key={offset}
+                    className={`reminders-day-pill ${isToday ? 'is-today' : ''}`}
+                  >
+                    <span className="reminders-day-num">{d.getDate()}</span>
+                    <span className="reminders-day-char">{dayLetters[d.getDay()]}</span>
+                    {isToday && activeCount > 0 && <span className="reminders-day-dot" />}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="reminders-progress-block">
+              <div className="reminders-progress-head">
+                <span className="reminders-progress-title">
+                  {lang === 'ta' ? 'இன்றைய முன்னேற்றம்' : 'Your Progress'}
+                </span>
+                <span className="reminders-progress-count">
+                  {doneToday} / {totalToday} {lang === 'ta' ? 'முடிந்தது' : 'done'}
+                </span>
+              </div>
+              <div className="reminders-progress-track">
+                <div className="reminders-progress-fill" style={{ width: `${progressPct}%` }} />
+                <div className="reminders-progress-knob" style={{ left: `${progressPct}%` }} />
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Search & Filter Bar (when reminders exist) */}
       {allCards.length > 0 && (
@@ -208,16 +266,16 @@ export default function SmartCareTimeline({
           )}
         </div>
       ) : (
-      <div className="reminders-carousel-row">
+      <div className="reminders-carousel-row reminders-bento-grid">
         {filteredCards.length === 0 ? (
           <div className="reminders-empty-card">
             {lang === 'ta' ? 'பொருந்தும் நினைவூட்டல்கள் எதுவும் இல்லை.' : 'No reminders matching your search.'}
           </div>
         ) : (
-          filteredCards.map((card) => (
+          filteredCards.map((card, idx) => (
             <div
               key={card.id}
-              className={`reminder-pastel-card modern-3d-card ${card.themeClass} ${card.isDoneToday ? 'is-completed' : ''} ${card.enabled === false ? 'is-paused' : ''}`}
+              className={`reminder-pastel-card modern-3d-card ${card.themeClass} ${idx === 0 && card.enabled !== false && !card.isDoneToday ? 'is-featured-violet' : ''} ${card.isDoneToday ? 'is-completed' : ''} ${card.enabled === false ? 'is-paused' : ''}`}
               onClick={() => onToggleComplete && onToggleComplete(card.id)}
               role="button"
               tabIndex={0}

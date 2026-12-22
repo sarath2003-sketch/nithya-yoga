@@ -62,6 +62,18 @@ export function suggestUsernameFromName(rawName = '') {
   return `${cleanBase}${suffix}`;
 }
 
+function CloverBadgeSvg() {
+  return (
+    <svg className="auth-clover-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="22" cy="22" r="14" fill="#F2EAFC" />
+      <circle cx="42" cy="22" r="14" fill="#F2EAFC" />
+      <circle cx="22" cy="42" r="14" fill="#F2EAFC" />
+      <circle cx="42" cy="42" r="14" fill="#F2EAFC" />
+      <path d="M24 33 L30 39 L41 26" stroke="#5D00D6" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [identifier, setIdentifier] = useState('');
@@ -199,24 +211,30 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
   };
 
   const usernameValid = USERNAME_WITH_NUMBERS_RE.test(String(username || '').trim().replace(/^@+/, ''));
+  const pwLengthOk = password.length >= 6;
+  const pwMatchOk = password.length >= 6 && password === confirmPassword;
+  const regScore = [fullName.trim().length >= 2, usernameValid, pwLengthOk, pwMatchOk, agreedTerms].filter(Boolean).length;
+  const strengthPct = mode === 'register' ? Math.round((regScore / 5) * 100) : (identifier.trim() && password.length >= 6 ? 100 : 35);
 
   return (
-    <div className="auth-gate-viewport auth-editorial-backdrop">
-      <div className="auth-gate-card auth-editorial-card">
-        {/* Top Row: Brand Logo & Language Toggle */}
-        <div className="auth-gate-topbar">
+    <div className="auth-gate-viewport auth-dribbble-backdrop">
+      <div className="auth-gate-card auth-dribbble-card">
+        {/* Top Brand Row */}
+        <div className="auth-gate-topbar auth-dribbble-topbar">
           <div className="auth-gate-brand">
             <img src="assets/images/logo.png?v=20261024" alt="NITHYA Yoga" className="auth-gate-logo" />
             <div>
-              <h1 className="auth-gate-brand-name">NITHYA Yoga</h1>
-              <span className="auth-gate-brand-sub">Mindful Sanctuary · Breathe · Connect</span>
+              <h1 className="auth-gate-brand-name auth-dribbble-brand-title">NITHYA Yoga</h1>
+              <span className="auth-gate-brand-sub auth-dribbble-brand-sub">
+                {lang === 'ta' ? 'அமைதி · சுவாசம் · யோகா' : 'Calm · Breathe · Practice'}
+              </span>
             </div>
           </div>
 
           {setLang && (
             <button
               type="button"
-              className="auth-gate-lang-btn"
+              className="auth-dribbble-lang-btn"
               onClick={() => setLang(lang === 'ta' ? 'en' : 'ta')}
             >
               <Globe size={14} />
@@ -225,24 +243,58 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
           )}
         </div>
 
+        {/* Purple Onboarding Welcome Header (Dribbble 25066393 Welcome Motif) */}
+        <div className="auth-dribbble-welcome-banner">
+          <img
+            src="assets/premium-yoga/chakra-glowing-hero.jpg"
+            alt=""
+            className="auth-dribbble-welcome-bg"
+            aria-hidden="true"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
+          <div className="auth-dribbble-welcome-scrim" aria-hidden="true" />
+          <div className="auth-dribbble-welcome-content">
+            <CloverBadgeSvg />
+            <div>
+              <span className="auth-dribbble-step-label">
+                {mode === 'login'
+                  ? (lang === 'ta' ? 'வரவேற்கிறோம்' : 'Welcome back')
+                  : (lang === 'ta' ? 'புதிய கணக்கு உருவாக்கம்' : 'Step 1 / 1 · Instant Access')}
+              </span>
+              <h2 className="auth-dribbble-welcome-title">
+                {mode === 'login'
+                  ? (lang === 'ta' ? 'நித்யா யோகாவிற்குள் செல்லுங்கள்' : 'Welcome to NITHYA')
+                  : (lang === 'ta' ? 'உங்கள் யோகா கணக்கைத் தொடங்குங்கள்' : 'Create an account')}
+              </h2>
+            </div>
+          </div>
+        </div>
+
+        {/* 3-Dash Step Progress Pills (Dribbble 25066393 Signature Motif) */}
+        <div className="auth-dribbble-dashes" aria-hidden="true">
+          <span className={`auth-dash-pill ${regScore >= 1 || mode === 'login' ? 'is-filled' : ''}`} />
+          <span className={`auth-dash-pill ${regScore >= 3 || (mode === 'login' && identifier.trim()) ? 'is-filled' : ''}`} />
+          <span className={`auth-dash-pill ${regScore === 5 || (mode === 'login' && identifier.trim() && password.length >= 6) ? 'is-filled' : ''}`} />
+        </div>
+
         {/* Mode Switch Tabs */}
-        <div className="auth-gate-tabs" role="tablist">
+        <div className="auth-dribbble-tabs" role="tablist">
           <button
             type="button"
             role="tab"
             aria-selected={mode === 'login'}
-            className={`auth-gate-tab ${mode === 'login' ? 'active' : ''}`}
+            className={`auth-dribbble-tab ${mode === 'login' ? 'active' : ''}`}
             onClick={() => switchMode('login')}
             data-testid="auth-tab-login"
           >
             <LogIn size={15} />
-            <span>{lang === 'ta' ? 'உள்நுழைய (Sign In)' : 'Sign In'}</span>
+            <span>{lang === 'ta' ? 'உள்நுழைய' : 'Sign In'}</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={mode === 'register'}
-            className={`auth-gate-tab ${mode === 'register' ? 'active' : ''}`}
+            className={`auth-dribbble-tab ${mode === 'register' ? 'active' : ''}`}
             onClick={() => switchMode('register')}
             data-testid="auth-tab-register"
           >
@@ -251,25 +303,15 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
           </button>
         </div>
 
-        <p className="auth-gate-desc">
-          {mode === 'login'
-            ? (lang === 'ta'
-                ? 'உங்கள் Username (உதா: sarath2003) மற்றும் Password மூலம் உடனே உள்நுழையுங்கள்.'
-                : 'Sign in directly with your Username (e.g. sarath2003) or Email and Password.')
-            : (lang === 'ta'
-                ? 'பெயர், எண்களுடன் கூடிய யூசர் நேம் (sarath2003 / nithya9025) மற்றும் பாஸ்வேர்டு அமைத்து கணக்கைத் தொடங்குங்கள்.'
-                : 'Create your account with Name, a Username ending with numbers (e.g. sarath2003, nithya9025), and Password — enter immediately.')}
-        </p>
-
         {errorMsg && (
-          <div className="auth-gate-error" role="alert">
+          <div className="auth-dribbble-error" role="alert">
             <AlertCircle size={16} style={{ flexShrink: 0 }} />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="auth-gate-success">
+          <div className="auth-dribbble-success">
             <CheckCircle2 size={16} style={{ flexShrink: 0 }} />
             <span>{successMsg}</span>
           </div>
@@ -282,22 +324,22 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
               <div className="auth-gate-avatar-picker">
                 <button
                   type="button"
-                  className="auth-gate-avatar-btn"
+                  className="auth-dribbble-avatar-btn"
                   onClick={() => fileRef.current?.click()}
                   title={lang === 'ta' ? 'புகைப்படம் சேர்க்க' : 'Add Profile Photo'}
                 >
                   {avatar ? (
                     <img src={avatar} alt="Profile Preview" className="auth-gate-avatar-img" />
                   ) : (
-                    <div className="auth-gate-avatar-placeholder">
-                      <Camera size={22} />
+                    <div className="auth-dribbble-avatar-placeholder">
+                      <Camera size={20} />
                     </div>
                   )}
-                  <span className="auth-gate-avatar-badge">
-                    <Camera size={11} />
+                  <span className="auth-dribbble-avatar-badge">
+                    <Camera size={10} />
                   </span>
                 </button>
-                <span className="auth-gate-avatar-hint">
+                <span className="auth-dribbble-hint-center">
                   {lang === 'ta' ? 'ப்ரொபைல் போட்டோ (விருப்பம்)' : 'Tap to add profile photo (optional)'}
                 </span>
                 <input
@@ -311,15 +353,15 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
 
               {/* 1. Name */}
               <div className="auth-gate-field">
-                <label className="auth-gate-label" htmlFor="auth-reg-name">
+                <label className="auth-dribbble-label" htmlFor="auth-reg-name">
                   {lang === 'ta' ? 'பெயர் (Name)' : 'Name'} *
                 </label>
-                <div className="auth-gate-input-wrap">
-                  <User size={16} className="auth-gate-input-icon" />
+                <div className="auth-dribbble-input-wrap">
+                  <User size={16} className="auth-dribbble-input-icon" />
                   <input
                     id="auth-reg-name"
                     type="text"
-                    className="auth-gate-input"
+                    className="auth-dribbble-input"
                     placeholder="e.g. Sarath"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
@@ -331,50 +373,43 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
               {/* 2. Username with numbers */}
               <div className="auth-gate-field">
                 <div className="auth-label-split-row">
-                  <label className="auth-gate-label" htmlFor="auth-reg-username">
+                  <label className="auth-dribbble-label" htmlFor="auth-reg-username">
                     {lang === 'ta' ? 'யூசர் நேம் (Username)' : 'Username'} *
                   </label>
                   <button
                     type="button"
-                    className="auth-suggest-username-btn"
+                    className="auth-dribbble-suggest-btn"
                     onClick={handleSuggestUsername}
                   >
                     <Sparkles size={12} />
                     <span>{lang === 'ta' ? 'பரிந்துரை' : 'Auto-suggest'}</span>
                   </button>
                 </div>
-                <div className="auth-gate-input-wrap">
-                  <AtSign size={16} className="auth-gate-input-icon" />
+                <div className="auth-dribbble-input-wrap">
+                  <AtSign size={16} className="auth-dribbble-input-icon" />
                   <input
                     id="auth-reg-username"
                     type="text"
-                    className="auth-gate-input"
+                    className="auth-dribbble-input"
                     placeholder="sarath2003 / sarath9025 / nithya9025"
                     value={username}
                     onChange={(e) => setUsername(e.target.value.replace(/\s+/g, ''))}
                     required
                   />
                 </div>
-                <div className={`auth-username-rule-hint ${username ? (usernameValid ? 'is-valid' : 'is-pending') : ''}`}>
-                  {usernameValid
-                    ? `✓ ${lang === 'ta' ? 'சிறப்பான Username!' : 'Looks good — valid username with numbers'}`
-                    : (lang === 'ta'
-                        ? 'பெயர் + குறைந்தது 2 எண்கள் (உதா: sarath2003, nithya9025)'
-                        : 'Name + at least 2 numbers (e.g. sarath2003, sarath9025, nithya9025)')}
-                </div>
               </div>
 
               {/* 3. Password */}
               <div className="auth-gate-field">
-                <label className="auth-gate-label" htmlFor="auth-reg-password">
+                <label className="auth-dribbble-label" htmlFor="auth-reg-password">
                   {lang === 'ta' ? 'கடவுச்சொல் (Password)' : 'Password'} *
                 </label>
-                <div className="auth-gate-input-wrap">
-                  <Lock size={16} className="auth-gate-input-icon" />
+                <div className="auth-dribbble-input-wrap">
+                  <Lock size={16} className="auth-dribbble-input-icon" />
                   <input
                     id="auth-reg-password"
                     type={showPass ? 'text' : 'password'}
-                    className="auth-gate-input has-eye"
+                    className="auth-dribbble-input has-eye"
                     placeholder="At least 6 characters"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -382,7 +417,7 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
                   />
                   <button
                     type="button"
-                    className="auth-gate-eye-btn"
+                    className="auth-dribbble-eye-btn"
                     onClick={() => setShowPass(!showPass)}
                     aria-label="Toggle password visibility"
                   >
@@ -393,15 +428,15 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
 
               {/* 4. Confirm Password */}
               <div className="auth-gate-field">
-                <label className="auth-gate-label" htmlFor="auth-reg-confirm">
+                <label className="auth-dribbble-label" htmlFor="auth-reg-confirm">
                   {lang === 'ta' ? 'கடவுச்சொல் உறுதிப்படுத்துக (Confirm Password)' : 'Confirm Password'} *
                 </label>
-                <div className="auth-gate-input-wrap">
-                  <Lock size={16} className="auth-gate-input-icon" />
+                <div className="auth-dribbble-input-wrap">
+                  <Lock size={16} className="auth-dribbble-input-icon" />
                   <input
                     id="auth-reg-confirm"
                     type={showPass ? 'text' : 'password'}
-                    className="auth-gate-input"
+                    className="auth-dribbble-input"
                     placeholder="Re-enter password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -410,8 +445,32 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
                 </div>
               </div>
 
+              {/* Live Strength Meter + 3-Item Dribbble Checklist */}
+              <div className="auth-pw-strength-box">
+                <div className="auth-pw-strength-track">
+                  <div
+                    className={`auth-pw-strength-fill ${regScore === 5 ? 'is-strong' : ''}`}
+                    style={{ width: `${Math.max(12, strengthPct)}%` }}
+                  />
+                </div>
+                <div className="auth-dribbble-checklist">
+                  <div className={`auth-check-item ${usernameValid ? 'is-met' : ''}`}>
+                    <span className="auth-check-circle">{usernameValid && <Check size={10} strokeWidth={3} />}</span>
+                    <span>{lang === 'ta' ? 'பெயர் + எண்கள் (எ.கா. sarath2003)' : 'username with 2+ numbers (e.g. sarath2003)'}</span>
+                  </div>
+                  <div className={`auth-check-item ${pwLengthOk ? 'is-met' : ''}`}>
+                    <span className="auth-check-circle">{pwLengthOk && <Check size={10} strokeWidth={3} />}</span>
+                    <span>{lang === 'ta' ? 'குறைந்தது 6 எழுத்துகள் கடவுச்சொல்' : '6 characters minimum password'}</span>
+                  </div>
+                  <div className={`auth-check-item ${pwMatchOk ? 'is-met' : ''}`}>
+                    <span className="auth-check-circle">{pwMatchOk && <Check size={10} strokeWidth={3} />}</span>
+                    <span>{lang === 'ta' ? 'கடவுச்சொற்கள் பொருந்துகின்றன' : 'passwords match'}</span>
+                  </div>
+                </div>
+              </div>
+
               {/* 5. I Agree Checkbox */}
-              <label className="auth-agree-row" htmlFor="auth-agree-checkbox">
+              <label className="auth-agree-row auth-dribbble-agree" htmlFor="auth-agree-checkbox">
                 <input
                   id="auth-agree-checkbox"
                   type="checkbox"
@@ -419,12 +478,12 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
                   onChange={(e) => setAgreedTerms(e.target.checked)}
                   className="auth-agree-checkbox-native"
                 />
-                <span className={`auth-agree-box ${agreedTerms ? 'is-checked' : ''}`} aria-hidden="true">
-                  {agreedTerms && <Check size={13} strokeWidth={3} />}
+                <span className={`auth-dribbble-checkbox ${agreedTerms ? 'is-checked' : ''}`} aria-hidden="true">
+                  {agreedTerms && <Check size={12} strokeWidth={3} />}
                 </span>
-                <span className="auth-agree-text">
+                <span className="auth-dribbble-agree-text">
                   {lang === 'ta'
-                    ? 'NITHYA Yoga கணக்கு உருவாக்கி பயிற்சி விதிகளுக்கு நான் ஒப்புக்கொள்கிறேன் (I Agree).'
+                    ? 'NITHYA Yoga கணக்கு உருவாக்கி விதிமுறைகளுக்கு ஒப்புக்கொள்கிறேன் (I Agree).'
                     : 'I agree to create my NITHYA Yoga account and accept the mindful wellness terms.'}
                 </span>
               </label>
@@ -433,15 +492,15 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
             <>
               {/* SIGN IN: Username / Email */}
               <div className="auth-gate-field">
-                <label className="auth-gate-label" htmlFor="auth-login-ident">
+                <label className="auth-dribbble-label" htmlFor="auth-login-ident">
                   {lang === 'ta' ? 'யூசர் நேம் அல்லது ஈமெயில் (Username / Email)' : 'Username or Email'} *
                 </label>
-                <div className="auth-gate-input-wrap">
-                  <AtSign size={16} className="auth-gate-input-icon" />
+                <div className="auth-dribbble-input-wrap">
+                  <AtSign size={16} className="auth-dribbble-input-icon" />
                   <input
                     id="auth-login-ident"
                     type="text"
-                    className="auth-gate-input"
+                    className="auth-dribbble-input"
                     placeholder="e.g. sarath2003 or nithya9025"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
@@ -452,15 +511,15 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
 
               {/* SIGN IN: Password */}
               <div className="auth-gate-field">
-                <label className="auth-gate-label" htmlFor="auth-login-pass">
+                <label className="auth-dribbble-label" htmlFor="auth-login-pass">
                   {lang === 'ta' ? 'கடவுச்சொல் (Password)' : 'Password'} *
                 </label>
-                <div className="auth-gate-input-wrap">
-                  <Lock size={16} className="auth-gate-input-icon" />
+                <div className="auth-dribbble-input-wrap">
+                  <Lock size={16} className="auth-dribbble-input-icon" />
                   <input
                     id="auth-login-pass"
                     type={showPass ? 'text' : 'password'}
-                    className="auth-gate-input has-eye"
+                    className="auth-dribbble-input has-eye"
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -468,7 +527,7 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
                   />
                   <button
                     type="button"
-                    className="auth-gate-eye-btn"
+                    className="auth-dribbble-eye-btn"
                     onClick={() => setShowPass(!showPass)}
                     aria-label="Toggle password visibility"
                   >
@@ -482,7 +541,7 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
           <button
             type="submit"
             disabled={isLoading}
-            className="auth-gate-submit-btn"
+            className="auth-dribbble-submit-btn"
             data-testid="auth-submit-btn"
           >
             {isLoading ? (
@@ -493,7 +552,7 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
             ) : mode === 'login' ? (
               <>
                 <LogIn size={16} />
-                <span>{lang === 'ta' ? 'உள்நுழைய (Sign In)' : 'Sign In & Enter App'}</span>
+                <span>{lang === 'ta' ? 'உள்நுழைய (Sign In)' : 'Log in'}</span>
               </>
             ) : (
               <>
@@ -504,12 +563,12 @@ export default function AuthGateScreen({ onAuthenticated, lang = 'en', setLang }
           </button>
         </form>
 
-        <div className="auth-gate-footer-note">
-          <ShieldCheck size={14} style={{ color: '#34D399', flexShrink: 0 }} />
+        <div className="auth-dribbble-footer">
+          <ShieldCheck size={14} style={{ color: '#65A30D', flexShrink: 0 }} />
           <span>
             {lang === 'ta'
-              ? 'உங்கள் பெயர், யூசர் நேம் மற்றும் பாஸ்வேர்டு பாதுகாப்பாக சேமிக்கப்படும் — OTP தேவையில்லை.'
-              : 'Direct Username & Password login — no OTP delay. Your personal notes, reminders & progress stay private.'}
+              ? 'நேரடி Username & Password உள்நுழைவு — உங்கள் குறிப்புகளும் முன்னேற்றமும் பாதுகாப்பானவை.'
+              : 'By signing in, you agree to the NITHYA Wellness Terms & Privacy Policy.'}
           </span>
         </div>
       </div>

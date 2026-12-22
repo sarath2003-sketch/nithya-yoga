@@ -1204,13 +1204,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           {currentTab === 'student' ? (
             <main className="dedicated-page-viewport dedicated-student-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button
-                  type="button"
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  ← {lang === 'ta' ? 'முகப்பிற்கு' : 'Back to Home'}
-                </button>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   🎓 {lang === 'ta' ? 'மாணவர் போர்ட்டல்' : 'Student Learning Portal'}
                 </span>
@@ -1238,13 +1231,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : currentTab === 'admin' ? (
             <main className="dedicated-page-viewport dedicated-admin-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button
-                  type="button"
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  ← {lang === 'ta' ? 'முகப்பிற்கு' : 'Back to Home'}
-                </button>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   🛡️ {lang === 'ta' ? 'பயிற்றுநர் & நிர்வாகி பகுதி' : 'Instructor & Admin Portal'}
                 </span>
@@ -1310,13 +1296,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'yoga' || currentTab === 'classes' || currentTab === 'yoga-classes') ? (
             <main className="dedicated-page-viewport dedicated-yoga-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button
-                  type="button"
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  ← {lang === 'ta' ? 'முகப்பிற்கு' : 'Back to Home'}
-                </button>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   🧘‍♀️ {lang === 'ta' ? 'யோகா வகுப்புகள் & ஆசனங்கள்' : 'Yoga Classes & Asanas Library'}
                 </span>
@@ -1335,13 +1314,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
             <main className="dedicated-page-viewport dedicated-reminders-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
                 <div className="flex items-center gap-3 flex-wrap">
-                  <button
-                    type="button"
-                    className="btn-back-dashboard-modern"
-                    onClick={() => handleTabChange('home')}
-                  >
-                    ← {lang === 'ta' ? 'முகப்பிற்கு' : 'Back to Home'}
-                  </button>
                   <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                     🔔 {lang === 'ta' ? 'யோகா நினைவூட்டல்கள் & அலாரங்கள்' : 'Mindful Reminders & Daily Alarms'}
                   </span>
@@ -1388,13 +1360,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'profile') ? (
             <main className="dedicated-page-viewport dedicated-profile-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button
-                  type="button"
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  ← {lang === 'ta' ? 'முகப்பிற்கு' : 'Back to Home'}
-                </button>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   👤 {lang === 'ta' ? 'உறுப்பினர் சுயவிவரம் & அமைப்புகள்' : 'Member Profile & App Settings'}
                 </span>
@@ -1415,13 +1380,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'notes') ? (
             <main className="dedicated-page-viewport dedicated-notes-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button
-                  type="button"
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  ← {lang === 'ta' ? 'முகப்பிற்கு' : 'Back to Home'}
-                </button>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   📝 {lang === 'ta' ? 'யோகா குறிப்புகள்' : 'Yoga Practice Notes'}
                 </span>
@@ -1431,13 +1389,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'attendance' || currentTab === 'history') ? (
             <main className="dedicated-page-viewport dedicated-attendance-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button
-                  type="button"
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  ← {lang === 'ta' ? 'முகப்பிற்கு' : 'Back to Home'}
-                </button>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   📊 {lang === 'ta' ? 'வகுப்பு & நேரலை கால் வரலாறு' : 'Class & Live Call History'}
                 </span>
@@ -1451,13 +1402,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'features') ? (
             <main className="dedicated-page-viewport dedicated-yoga-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button
-                  type="button"
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  ← {lang === 'ta' ? 'முகப்பிற்கு' : 'Back to Home'}
-                </button>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   ✨ {lang === 'ta' ? 'புதிய யோகா & பொழுதுபோக்கு அம்சங்கள்' : 'New Wellness, Quests, Mood & Meditation Features'}
                 </span>
@@ -1467,13 +1411,6 @@ function MainPublicApp({ lang, setLang, theme, setTheme }) {
           ) : (currentTab === 'relaxation') ? (
             <main className="dedicated-page-viewport dedicated-relaxation-viewport p-4 max-w-7xl mx-auto ya-reveal">
               <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <button
-                  type="button"
-                  className="btn-back-dashboard-modern"
-                  onClick={() => handleTabChange('home')}
-                >
-                  ← {lang === 'ta' ? 'முகப்பிற்கு' : 'Back to Home'}
-                </button>
                 <span className="font-bold text-sm text-heading flex items-center gap-1.5">
                   🎵 {lang === 'ta' ? 'வழிகாட்டப்பட்ட தியானம் & அமைதி இசை' : 'Guided Meditation, Breathing & Calm Music'}
                 </span>
